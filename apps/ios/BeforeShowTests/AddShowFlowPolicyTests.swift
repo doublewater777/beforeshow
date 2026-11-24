@@ -1,3 +1,5 @@
+import SwiftUI
+import UIKit
 import XCTest
 @testable import BeforeShow
 
@@ -166,5 +168,112 @@ final class AddShowFlowPolicyTests: XCTestCase {
             "NSCocoaErrorDomain#134030"
         )
         XCTAssertEqual(AddShowSaveBarStatus.invalidEndTime.analyticsValue, "invalid_end_time")
+    }
+
+    // MARK: Imported artist auto-match
+
+    @MainActor
+    func testAutoMatchedCanonicalRenameDoesNotTriggerInteractivePickerOrMarkArtistEdited() async throws {
+        let search = FormArtistSearchRecorder(autoResults: [
+            "回春丹乐队": [
+                RecognizedArtist(
+                    id: "band",
+                    canonicalName: "回春丹",
+                    avatarURL: URL(string: "https://example.com/band.jpg"),
+                    appleMusicURL: nil
+                )
+            ]
+        ])
+        let state = FormHarnessState(
+            draft: ShowDraft(
+                name: "草莓音乐节",
+                date: date(2026, 11, 28),
+                startTime: date(2026, 11, 28, 13),
+                artists: [
+                    ArtistSlot(name: "回春丹乐队", avatarURL: nil),
+                    ArtistSlot(name: "未知乐队", avatarURL: nil)
+                ],
+                source: .link,
+                recognizedFields: [.name, .artist]
+            )
+        )
+
+        let windowScene = try XCTUnwrap(
+            UIApplication.shared.connectedScenes
+                .compactMap { $0 as? UIWindowScene }
+                .first
+        )
+        let window = UIWindow(windowScene: windowScene)
+        window.frame = CGRect(x: 0, y: 0, width: 390, height: 844)
+        let host = UIHostingController(rootView: FormHarnessView(state: state, artistSearch: search))
+        window.rootViewController = host
+        window.makeKeyAndVisible()
+        host.view.frame = window.bounds
+        host.view.layoutIfNeeded()
+        defer { window.isHidden = true }
+
+        let deadline = ContinuousClock.now + .seconds(2)
+        while state.draft.artists[0].appleMusicArtistID == nil && ContinuousClock.now < deadline {
+            try await Task.sleep(for: .milliseconds(20))
+        }
+        XCTAssertEqual(state.draft.artists[0].appleMusicArtistID, "band")
+        XCTAssertEqual(state.draft.artists[0].name, "回春丹")
+
+        // Wait past ArtistInputRow's 300ms interactive search debounce.
+        try await Task.sleep(for: .milliseconds(450))
+
+        XCTAssertFalse(state.userEditedFields.contains(.artist))
+        XCTAssertTrue(state.draft.recognizedFields.contains(.artist))
+        let interactiveQueries = await search.interactiveQueries
+        XCTAssertTrue(interactiveQueries.isEmpty)
+        let autoQueries = await search.autoQueries
+        XCTAssertEqual(autoQueries.sorted(), ["回春丹乐队", "未知乐队"])
+    }
+}
+
+@Observable
+@MainActor
+private final class FormHarnessState {
+    var draft: ShowDraft
+    var userEditedFields: Set<ShowDraftField> = []
+
+    init(draft: ShowDraft) {
+        self.draft = draft
+    }
+}
+
+private struct FormHarnessView: View {
+    @Bindable var state: FormHarnessState
+    let artistSearch: any ArtistSearchServicing
+
+    var body: some View {
+        ScrollView {
+            ShowDraftFormFields(
+                draft: $state.draft,
+                recognizedHighlight: true,
+                artistSearch: artistSearch,
+                userEditedFields: $state.userEditedFields
+            )
+        }
+    }
+}
+
+private actor FormArtistSearchRecorder: ArtistSearchServicing {
+    let autoResults: [String: [RecognizedArtist]]
+    private(set) var autoQueries: [String] = []
+    private(set) var interactiveQueries: [String] = []
+
+    init(autoResults: [String: [RecognizedArtist]]) {
+        self.autoResults = autoResults
+    }
+
+    func searchArtists(query: String) async throws -> [RecognizedArtist] {
+        autoQueries.append(query)
+        return autoResults[query] ?? []
+    }
+
+    func searchInteractiveArtists(query: String) async throws -> [RecognizedArtist] {
+        interactiveQueries.append(query)
+        return autoResults[query] ?? []
     }
 }

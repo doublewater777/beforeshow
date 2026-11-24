@@ -20,12 +20,25 @@ struct ArtistInputRow: View {
     @FocusState private var focused: Bool
     @State private var failure: ArtistSearchFailureMessage?
     @State private var showsResults = false
-    @State private var pickedName: String?
+    @State private var typedName: String?
+
+    private var userTextBinding: Binding<String> {
+        Binding(
+            get: { name },
+            set: { newValue in
+                guard newValue != name else { return }
+                typedName = newValue
+                name = newValue
+                onTextChange()
+                scheduleSearch(for: newValue)
+            }
+        )
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
             HStack(spacing: 8) {
-                TextField(BSLocalization.text("艺人名称"), text: $name)
+                TextField(BSLocalization.text("艺人名称"), text: userTextBinding)
                     .textInputAutocapitalization(.never)
                     .autocorrectionDisabled()
                     .submitLabel(.search)
@@ -49,13 +62,12 @@ struct ArtistInputRow: View {
                             .stroke(BSColor.border, lineWidth: 1)
                     )
                     .onChange(of: name) { _, newValue in
-                        if pickedName == newValue {
-                            pickedName = nil
+                        if typedName == newValue {
+                            typedName = nil
                             return
                         }
-                        pickedName = nil
-                        onTextChange()
-                        scheduleSearch(for: newValue)
+                        typedName = nil
+                        dismissResults()
                     }
 
                 if let avatar, let url = URL(string: avatar) {
@@ -63,7 +75,10 @@ struct ArtistInputRow: View {
                 }
 
                 if canDelete {
-                    Button(action: onDelete) {
+                    Button {
+                        dismissResults()
+                        onDelete()
+                    } label: {
                         Image(systemName: "xmark.circle.fill")
                             .font(.system(size: 18, weight: .regular))
                             .foregroundStyle(BSColor.textTertiary)
@@ -91,15 +106,19 @@ struct ArtistInputRow: View {
     }
 
     @MainActor
-    private func handlePick(_ option: RecognizedArtist) {
+    private func dismissResults() {
         searchTask?.cancel()
-        focused = false
         debouncing = false
         recognizedOptions = []
         isSearching = false
         failure = nil
         showsResults = false
-        pickedName = option.canonicalName
+    }
+
+    @MainActor
+    private func handlePick(_ option: RecognizedArtist) {
+        dismissResults()
+        focused = false
         onPick(option)
     }
 

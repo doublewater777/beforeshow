@@ -29,6 +29,7 @@ struct ShowDraftFormFields: View {
     @State private var coverImportMessage: String?
     @State private var coverImportFailed = false
     @State private var showsLinkField = false
+    @State private var autoMatchedArtistKeys: Set<String> = []
 
     /// 「已识别」标记只读字段级 provenance，不按字段是否有值推断。
     private var nameRecognized: Bool {
@@ -140,7 +141,7 @@ struct ShowDraftFormFields: View {
         // Imported lineup names are enriched before the user ever reaches Listen.
         // This is best-effort and invisible: only one unambiguous exact match is
         // accepted, and any user edit immediately stops automatic matching.
-        .task(id: artistAutoMatchKey) {
+        .task(id: unresolvedAutoMatchKeys) {
             await autoMatchRecognizedArtists()
         }
     }
@@ -323,25 +324,39 @@ struct ShowDraftFormFields: View {
         }
     }
 
-    private var artistAutoMatchKey: String {
+    private var unresolvedAutoMatchKeys: [String] {
         guard recognizedHighlight,
               draft.recognizedFields.contains(.artist),
               !userEditedFields.contains(.artist) else {
-            return "disabled"
+            return []
         }
-        return draft.artists.map(\.name).joined(separator: "\u{1F}")
+        return draft.artists.compactMap { slot in
+            guard slot.appleMusicArtistID == nil else { return nil }
+            let key = ArtistNameMatching.searchKey(slot.name)
+            return key.isEmpty || autoMatchedArtistKeys.contains(key) ? nil : key
+        }
     }
 
     @MainActor
     private func autoMatchRecognizedArtists() async {
-        guard recognizedHighlight,
-              draft.recognizedFields.contains(.artist),
-              !userEditedFields.contains(.artist) else { return }
+        guard !unresolvedAutoMatchKeys.isEmpty else { return }
 
         let importedArtists = draft.artists
-        let matches = await ShowDraftArtistAutoMatcher(search: artistSearch).matches(for: importedArtists)
+        let pendingSlots = importedArtists.map { slot -> ArtistSlot in
+            let key = ArtistNameMatching.searchKey(slot.name)
+            return autoMatchedArtistKeys.contains(key)
+                ? ArtistSlot(name: "", avatarURL: nil)
+                : slot
+        }
+        let attemptedKeys = Set(pendingSlots.compactMap { slot -> String? in
+            guard slot.appleMusicArtistID == nil else { return nil }
+            let key = ArtistNameMatching.searchKey(slot.name)
+            return key.isEmpty ? nil : key
+        })
+        let matches = await ShowDraftArtistAutoMatcher(search: artistSearch).matches(for: pendingSlots)
         guard !Task.isCancelled, !userEditedFields.contains(.artist) else { return }
 
+        autoMatchedArtistKeys.formUnion(attemptedKeys)
         for (index, match) in matches {
             guard importedArtists.indices.contains(index),
                   draft.artists.indices.contains(index),
@@ -396,6 +411,7 @@ struct ShowDraftFormFields: View {
     @MainActor
     private func removeArtistRow(at index: Int) {
         guard draft.artists.indices.contains(index) else { return }
+        userEditedFields.insert(.artist)
         draft.artists.remove(at: index)
         if draft.artists.isEmpty {
             draft.artists.append(ArtistSlot(name: "", avatarURL: nil))
