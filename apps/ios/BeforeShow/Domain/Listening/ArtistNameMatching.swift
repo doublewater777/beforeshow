@@ -72,20 +72,42 @@ enum ArtistNameMatching {
         return candidates.filter { $0.avatarURL != nil && seen.insert($0.id).inserted }
     }
 
-    /// Search ranking owns spelling, aliases and suffixes. Only a same-name ID
-    /// collision around the preferred result requires a manual choice.
-    static func automaticMatch(among candidates: [RecognizedArtist]) -> RecognizedArtist? {
+    /// Search ranking owns spelling, aliases and suffixes among name-related results;
+    /// unrelated results (e.g. a song title's performer) are skipped. Only a same-name
+    /// ID collision around the preferred result requires a manual choice.
+    static func automaticMatch(for query: String, among candidates: [RecognizedArtist]) -> RecognizedArtist? {
         let eligible = searchCandidates(candidates)
-        guard let first = eligible.first else { return nil }
+        guard let first = eligible.first(where: { isRelatedName(query, $0.canonicalName) }) else { return nil }
         return uniqueID(eligible.filter { hasSameName($0.canonicalName, first.canonicalName) })
     }
 
     /// While the user is typing, never replace their text with a different credit
-    /// or promote a lower-ranked exact-name artist over the preferred result.
+    /// or promote a lower-ranked exact-name artist over the preferred related result.
     static func matchForTypedName(_ query: String, among candidates: [RecognizedArtist]) -> RecognizedArtist? {
-        guard let match = automaticMatch(among: candidates),
+        guard let match = automaticMatch(for: query, among: candidates),
               normalized(query) == normalized(match.canonicalName) else { return nil }
         return match
+    }
+
+    /// Same spelling, alias, containment (suffixes like 乐队), a small typo, or a
+    /// cross-script rendering (落日飞车 ↔ Sunset Rollercoaster) that spelling cannot compare.
+    private static func isRelatedName(_ credit: String, _ candidate: String) -> Bool {
+        if isConfidentMatch(credit, candidateName: candidate) { return true }
+        let a = withoutPunctuation(credit), b = withoutPunctuation(candidate)
+        guard !a.isEmpty, !b.isEmpty else { return false }
+        if a.contains(b) || b.contains(a) { return true }
+        if editDistance(Array(a), Array(b)) <= min(a.count, b.count) / 6 { return true }
+
+        func letters(_ name: String) -> (latin: Bool, other: Bool) {
+            var result = (latin: false, other: false)
+            for scalar in name.unicodeScalars where CharacterSet.letters.contains(scalar) {
+                if scalar.isASCII { result.latin = true } else { result.other = true }
+            }
+            return result
+        }
+        let lhs = letters(a), rhs = letters(b)
+        return (lhs.latin && !lhs.other && rhs.other && !rhs.latin)
+            || (lhs.other && !lhs.latin && rhs.latin && !rhs.other)
     }
 
     static func isConfidentMatch(_ name: String, candidateName: String) -> Bool {
@@ -104,14 +126,34 @@ enum ArtistNameMatching {
 
     /// Ignore punctuation, but keep internal spaces significant ("A B" != "AB").
     private static func hasSameName(_ lhs: String, _ rhs: String) -> Bool {
-        func withoutPunctuation(_ name: String) -> String {
-            let scalars = normalized(name).unicodeScalars.filter {
-                !CharacterSet.punctuationCharacters.contains($0) && !CharacterSet.symbols.contains($0)
-            }
-            return String(String.UnicodeScalarView(scalars))
-        }
         let a = withoutPunctuation(lhs)
         return !a.isEmpty && a == withoutPunctuation(rhs)
+    }
+
+    private static func withoutPunctuation(_ name: String) -> String {
+        let scalars = normalized(name).unicodeScalars.filter {
+            !CharacterSet.punctuationCharacters.contains($0) && !CharacterSet.symbols.contains($0)
+        }
+        return String(String.UnicodeScalarView(scalars))
+            .split { $0.isWhitespace }
+            .joined(separator: " ")
+    }
+
+    /// Optimal string alignment distance for non-empty names: a transposition is one edit.
+    private static func editDistance(_ a: [Character], _ b: [Character]) -> Int {
+        var previous2: [Int] = [], previous = Array(0...b.count)
+        for i in 1...a.count {
+            var current = [i] + Array(repeating: 0, count: b.count)
+            for j in 1...b.count {
+                let cost = a[i - 1] == b[j - 1] ? 0 : 1
+                current[j] = min(previous[j] + 1, current[j - 1] + 1, previous[j - 1] + cost)
+                if i > 1, j > 1, a[i - 1] == b[j - 2], a[i - 2] == b[j - 1] {
+                    current[j] = min(current[j], previous2[j - 2] + 1)
+                }
+            }
+            (previous2, previous) = (previous, current)
+        }
+        return previous[b.count]
     }
 
     private static func uniqueID(_ candidates: [RecognizedArtist]) -> RecognizedArtist? {

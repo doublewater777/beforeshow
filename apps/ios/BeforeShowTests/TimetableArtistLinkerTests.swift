@@ -114,7 +114,7 @@ final class TimetableArtistLinkerTests: XCTestCase {
         await search.finish()
         await matching.value
 
-        XCTAssertEqual(rows.map(\.artistName), ["Renamed", "Original", "Catalog Name"])
+        XCTAssertEqual(rows.map(\.artistName), ["Renamed", "Original", "Original Band"])
         XCTAssertEqual(rows.map(\.appleMusicArtistID), [nil, "manual", "automatic"])
     }
 
@@ -142,7 +142,7 @@ final class TimetableArtistLinkerTests: XCTestCase {
                 pending = $0
                 started?.resume()
             }
-            return [RecognizedArtist(id: "automatic", canonicalName: "Catalog Name",
+            return [RecognizedArtist(id: "automatic", canonicalName: "Original Band",
                                      avatarURL: URL(string: "https://example.com/portrait.jpg"), appleMusicURL: nil)]
         }
 

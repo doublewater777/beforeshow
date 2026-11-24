@@ -80,6 +80,28 @@ import os
         XCTAssertTrue(draft.hasConfirmedArtistIdentity(draft.artists[0]))
     }
 
+    func testUnrelatedSameScriptTopResultNeverReplacesTheCredit() async throws {
+        let dylan = candidate("dylan", "Bob Dylan")
+        let band = candidate("band", "Lay Lady Lay")
+        let slot = ArtistSlot(name: "Lay Lady Lay", avatarURL: nil)
+        let skipped = try await ArtistIdentityMatcher(search: AutoMatchSearchStub(candidates: [dylan, band]))
+            .matches(for: [slot])
+        XCTAssertEqual(skipped[0]?.id, "band")
+        let unmatched = try await ArtistIdentityMatcher(search: AutoMatchSearchStub(candidates: [dylan]))
+            .matches(for: [slot])
+        XCTAssertTrue(unmatched.isEmpty)
+        let hanUnmatched = try await ArtistIdentityMatcher(search: AutoMatchSearchStub(candidates: [candidate("other", "九连真人")]))
+            .matches(for: [ArtistSlot(name: "回春丹", avatarURL: nil)])
+        XCTAssertTrue(hanUnmatched.isEmpty)
+    }
+
+    func testCrossScriptTopResultStillAutoMatches() async throws {
+        let results = try await ArtistIdentityMatcher(search: AutoMatchSearchStub(candidates: [
+            candidate("sunset", "Sunset Rollercoaster")
+        ])).matches(for: [ArtistSlot(name: "落日飞车", avatarURL: nil)])
+        XCTAssertEqual(results[0]?.id, "sunset")
+    }
+
     func testMatchedArtistsTakeCachedAppleMusicNamesAcrossShowsAndTimetables() throws {
         let container = try ModelContainerFactory.make(isStoredInMemoryOnly: true)
         let context = container.mainContext

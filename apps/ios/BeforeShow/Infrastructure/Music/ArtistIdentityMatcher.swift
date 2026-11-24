@@ -37,7 +37,7 @@ struct ArtistIdentityMatcher: Sendable {
                     do {
                         let candidates = try await search.searchArtists(query: item.query)
                         try Task.checkCancellation()
-                        return (item.indices, ArtistNameMatching.automaticMatch(among: candidates))
+                        return (item.indices, ArtistNameMatching.automaticMatch(for: item.query, among: candidates))
                     } catch {
                         try Task.checkCancellation()
                         if error is CancellationError { throw error }
