@@ -463,5 +463,6 @@ struct LiveActivityBannerView: View {
             }
             .frame(height: 96)
         }
+        .frame(maxWidth: .infinity, alignment: .leading)
     }
 }
