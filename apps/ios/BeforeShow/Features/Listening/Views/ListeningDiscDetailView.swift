@@ -176,7 +176,9 @@ struct ListeningDiscDetailView: View {
         .presentationDetents([.large])
         .listeningPlaybackFailureAlert(room)
         .presentationDragIndicator(.visible)
-        .playlistExport(isPresented: $isExporting) { disc.tracks.map { PlaylistExport.Song(title: $0.title, artistName: $0.artistName) } }
+        .playlistExport(isPresented: $isExporting, name: disc.title) {
+            disc.tracks.map { PlaylistExport.Song(title: $0.title, artistName: $0.artistName, appleMusicSongID: $0.id) }
+        }
     }
 
     @ViewBuilder

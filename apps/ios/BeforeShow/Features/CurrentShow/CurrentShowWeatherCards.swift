@@ -126,7 +126,7 @@ struct CurrentShowWeatherHero: View {
                 .foregroundStyle(Color.white.opacity(0.8))
                 .lineLimit(1)
             HStack(alignment: .center, spacing: 16) {
-                Text(verbatim: "\(weather.temperatureCelsius)°")
+                Text(verbatim: WeatherTemperatureFormatter.text(weather.temperatureCelsius))
                     .font(.system(size: 76, weight: .thin))
                     .fixedSize()
                 VStack(alignment: .leading, spacing: 4) {
@@ -136,7 +136,7 @@ struct CurrentShowWeatherHero: View {
                         Image(systemName: weather.condition.systemSymbolName).symbolRenderingMode(.multicolor)
                     }
                     .font(.system(size: 18, weight: .semibold))
-                    Text(BSLocalization.format("最高 %1$lld° 最低 %2$lld°", Int64(weather.highCelsius), Int64(weather.lowCelsius)))
+                    Text(BSLocalization.format("最高 %1$lld° 最低 %2$lld°", Int64(WeatherTemperatureFormatter.degrees(weather.highCelsius)), Int64(WeatherTemperatureFormatter.degrees(weather.lowCelsius))))
                         .font(.system(size: 15, weight: .medium))
                         .foregroundStyle(Color.white.opacity(0.85))
                 }
@@ -215,7 +215,7 @@ struct CurrentShowWeatherDayChips: View {
                     Image(systemName: weather.condition.systemSymbolName)
                         .symbolRenderingMode(.multicolor)
                         .font(.system(size: 13))
-                    Text(verbatim: "\(weather.highCelsius)°/\(weather.lowCelsius)°")
+                    Text(verbatim: "\(WeatherTemperatureFormatter.text(weather.highCelsius))/\(WeatherTemperatureFormatter.text(weather.lowCelsius))")
                         .font(.system(size: 12, weight: isSelected ? .semibold : .medium))
                         .lineLimit(1)
                         .minimumScaleFactor(0.8)
@@ -361,7 +361,7 @@ struct CurrentShowWeatherHourlyCard: View {
                     }
                 }
             }
-            Text(verbatim: "\(hour.temperatureCelsius)°")
+            Text(verbatim: WeatherTemperatureFormatter.text(hour.temperatureCelsius))
                 .font(.system(size: 17, weight: .semibold))
         }
         .foregroundStyle(Color.white)

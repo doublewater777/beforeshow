@@ -14,18 +14,6 @@ final class TimetableManagementCoordinator {
     var dayManagementError: String?
     private(set) var importSession: TimetableImportSession?
 
-    private let fallbackTimeZoneIdentifier: String
-
-    init(timeZoneIdentifier: String = "Asia/Shanghai") {
-        self.fallbackTimeZoneIdentifier = timeZoneIdentifier
-    }
-
-    /// The show's own zone when it has a valid one; times on a timetable are its local clock.
-    private func timeZoneIdentifier(for show: Show) -> String {
-        if let identifier = show.timeZoneIdentifier, TimeZone(identifier: identifier) != nil { return identifier }
-        return fallbackTimeZoneIdentifier
-    }
-
     func recognize(images: [UIImage], show: Show) async {
         draft = nil
         guard !images.isEmpty else { return }
@@ -33,7 +21,7 @@ final class TimetableManagementCoordinator {
         recognitionError = nil
 
         do {
-            let recognizer = TimetableImageRecognizer(timeZoneIdentifier: timeZoneIdentifier(for: show))
+            let recognizer = TimetableImageRecognizer(timeZoneIdentifier: show.timetableTimeZoneIdentifier)
             let parsedDraft = try await recognizer.recognize(
                 images: images,
                 defaultYear: Calendar.current.component(.year, from: show.date),
@@ -212,7 +200,7 @@ final class TimetableManagementCoordinator {
         let document = try TimetableImportParser.document(from: text)
         let result = try TimetableImportMapper.result(
             from: document,
-            defaultTimeZoneIdentifier: timeZoneIdentifier(for: show),
+            defaultTimeZoneIdentifier: show.timetableTimeZoneIdentifier,
             fallbackDate: show.date,
             unnamedStage: { BSLocalization.format("舞台 %d", $0) }
         )

@@ -5,6 +5,8 @@ enum PlaylistExport {
     struct Song: Equatable {
         let title: String
         let artistName: String
+        /// Lets Apple Music add the exact recording; songs without one are found by name.
+        var appleMusicSongID: String? = nil
     }
 
     /// Few enough rows per image that a music app's screenshot import reads every one.
@@ -19,7 +21,7 @@ enum PlaylistExport {
             let title = song.title.trimmingCharacters(in: .whitespacesAndNewlines)
             let artist = song.artistName.trimmingCharacters(in: .whitespacesAndNewlines)
             guard !title.isEmpty, seen.insert("\(title.lowercased())\u{1F}\(artist.lowercased())").inserted else { return nil }
-            return Song(title: title, artistName: artist)
+            return Song(title: title, artistName: artist, appleMusicSongID: song.appleMusicSongID)
         }
     }
 

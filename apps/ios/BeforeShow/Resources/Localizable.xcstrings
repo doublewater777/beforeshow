@@ -15611,34 +15611,34 @@
         }
       }
     },
-    "散场预计体感约 %1$lld°C，带件薄外套更稳妥": {
+    "散场预计体感约 %@，带件薄外套更稳妥": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "It may feel like %1$lld°C after the show. Bring a light jacket."
+            "value": "It may feel like %@ after the show. Bring a light jacket."
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "散場預計體感約 %1$lld°C，帶件薄外套更穩妥"
+            "value": "散場預計體感約 %@，帶件薄外套更穩妥"
           }
         }
       }
     },
-    "散场预计约 %1$lld°C，带件薄外套更稳妥": {
+    "散场预计约 %@，带件薄外套更稳妥": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "It may be around %1$lld°C after the show. Bring a light jacket."
+            "value": "It may be around %@ after the show. Bring a light jacket."
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "散場預計約 %1$lld°C，帶件薄外套更穩妥"
+            "value": "散場預計約 %@，帶件薄外套更穩妥"
           }
         }
       }
@@ -28159,18 +28159,146 @@
         }
       }
     },
-    "网易云、QQ 音乐、汽水": {
+    "一键添加到 Apple Music，或复制文字导入其他音乐 App。": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "NetEase, QQ Music, Soda"
+            "value": "Add it to Apple Music in one tap, or copy the text into another music app."
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "網易雲、QQ 音樂、汽水"
+            "value": "一鍵加入 Apple Music，或複製文字匯入其他音樂 App。"
+          }
+        }
+      }
+    },
+    "添加到 Apple Music": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add to Apple Music"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "加入 Apple Music"
+          }
+        }
+      }
+    },
+    "已添加 %1$lld 首到 Apple Music，%2$lld 首没找到": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Added to Apple Music · Songs: %1$lld · Not found: %2$lld"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已加入 %1$lld 首到 Apple Music，%2$lld 首沒找到"
+          }
+        }
+      }
+    },
+    "已添加 %lld 首到 Apple Music": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Added to Apple Music · Songs: %lld"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已加入 %lld 首到 Apple Music"
+          }
+        }
+      }
+    },
+    "请在设置中允许访问 Apple Music": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allow Apple Music access in Settings"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "請在設定中允許取用 Apple Music"
+          }
+        }
+      }
+    },
+    "Apple Music 里没有找到这些歌": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "These songs aren't on Apple Music"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Music 裡沒有找到這些歌"
+          }
+        }
+      }
+    },
+    "添加失败，请确认已开通 Apple Music 并打开「同步资料库」": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't add. Make sure you have Apple Music and Sync Library is on."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "加入失敗，請確認已開通 Apple Music 並開啟「同步資料庫」"
+          }
+        }
+      }
+    },
+    "网易云、QQ 音乐、汽水、Apple Music": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NetEase, QQ Music, Soda, Apple Music"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "網易雲、QQ 音樂、汽水、Apple Music"
+          }
+        }
+      }
+    },
+    "一键添加到 Apple Music": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add to Apple Music in one tap"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "一鍵加入 Apple Music"
           }
         }
       }

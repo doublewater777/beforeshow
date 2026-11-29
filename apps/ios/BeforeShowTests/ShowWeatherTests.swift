@@ -2,7 +2,7 @@ import XCTest
 @testable import BeforeShow
 
 final class ShowWeatherTests: XCTestCase {
-    private let policy = ShowWeatherAtmospherePolicy()
+    private let policy = ShowWeatherAtmospherePolicy(locale: Locale(identifier: "zh_CN"))
 
     func testRainyWeatherResolvesRainBlueTone() {
         let tone = policy.resolveTone(condition: .rain)
@@ -458,6 +458,20 @@ final class ShowWeatherTests: XCTestCase {
         XCTAssertEqual(result.temperatureCelsius, 27)
         XCTAssertEqual(result.condition, .clear)
     }
+    func testTemperaturesFollowTheReadersUnit() {
+        let us = Locale(identifier: "en_US")
+        XCTAssertEqual(WeatherTemperatureFormatter.text(26, locale: us), "79°")
+        XCTAssertEqual(WeatherTemperatureFormatter.textWithUnit(14, locale: us), "57°F")
+        XCTAssertEqual(WeatherTemperatureFormatter.text(26, locale: Locale(identifier: "zh_CN")), "26°")
+        XCTAssertEqual(WeatherTemperatureFormatter.text(26, locale: Locale(identifier: "en_GB")), "26°")
+        XCTAssertEqual(WeatherTemperatureFormatter.text(26, locale: Locale(identifier: "zh_CN@mu=fahrenhe")), "79°")
+
+        let usPolicy = ShowWeatherAtmospherePolicy(locale: us)
+        XCTAssertTrue(usPolicy.generateSummary(conditionDesc: "", sunsetTime: nil, high: 28, low: 19).contains("66°~82°"))
+        let list = usPolicy.generatePackingList(condition: .clear, precipitationProbability: 0, uvIndex: 1, lowCelsius: 15, highCelsius: 27, dispersalCelsius: 16, dispersalFeelsLike: 14)
+        XCTAssertTrue(try XCTUnwrap(list.first { $0.id == "jacket" }).subtitle.contains("57°F"))
+    }
+
     func testVenueAndJacketAdviceAvoidUnsupportedAssumptions() throws {
         XCTAssertEqual(ShowWeatherAtmospherePolicy.resolveVenueEnvironment(name: "音乐节", venueName: "大剧院", venueAddress: nil), .indoor)
         XCTAssertEqual(ShowWeatherAtmospherePolicy.resolveVenueEnvironment(name: "音乐节", venueName: nil, venueAddress: nil), .unspecified)

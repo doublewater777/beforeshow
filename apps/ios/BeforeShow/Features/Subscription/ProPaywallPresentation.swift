@@ -161,7 +161,13 @@ struct ProPaywallBenefitCard: View {
         Benefit(icon: "opticaldisc", title: BSLocalization.text("「挑一张」全部样式"), detail: BSLocalization.text("3D 唱片柜、旋转木马等")),
         Benefit(icon: "music.note", title: BSLocalization.text("星空音阶与星图"), detail: BSLocalization.text("4 种音阶，4 个星座")),
         Benefit(icon: "photo.on.rectangle", title: BSLocalization.text("年度海报全部样式"), detail: BSLocalization.text("票根、海报墙")),
-        Benefit(icon: "music.note.list", title: BSLocalization.text("歌单导入音乐 App"), detail: BSLocalization.text("网易云、QQ 音乐、汽水")),
+        Benefit(
+            icon: "music.note.list",
+            title: BSLocalization.text("歌单导入音乐 App"),
+            detail: ListenerMarket.isMainland
+                ? BSLocalization.text("网易云、QQ 音乐、汽水、Apple Music")
+                : BSLocalization.text("一键添加到 Apple Music")
+        ),
         Benefit(icon: "app.badge", title: BSLocalization.text("更换 App 图标"), detail: BSLocalization.text("黑白、鎏金")),
     ]
 

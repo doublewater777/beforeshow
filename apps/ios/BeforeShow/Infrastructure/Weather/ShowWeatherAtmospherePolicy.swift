@@ -1,7 +1,12 @@
 import Foundation
 
 struct ShowWeatherAtmospherePolicy: Sendable {
-    init() {}
+    /// Decides the reader's temperature unit for the copy this policy writes.
+    let locale: Locale
+
+    init(locale: Locale = .autoupdatingCurrent) {
+        self.locale = locale
+    }
 
     /// 根据天气状况、落日时刻与气温计算天幕氛围基调
     func resolveTone(
@@ -149,10 +154,10 @@ struct ShowWeatherAtmospherePolicy: Sendable {
         let jacketSubtitle: String
         if let feelsLike = dispersalFeelsLike, feelsLike <= 19 {
             needsJacket = true
-            jacketSubtitle = BSLocalization.format("散场预计体感约 %1$lld°C，带件薄外套更稳妥", Int64(feelsLike))
+            jacketSubtitle = BSLocalization.format("散场预计体感约 %@，带件薄外套更稳妥", WeatherTemperatureFormatter.textWithUnit(feelsLike, locale: locale))
         } else if dispersalFeelsLike == nil, let dispersal = dispersalCelsius, dispersal <= 19 {
             needsJacket = true
-            jacketSubtitle = BSLocalization.format("散场预计约 %1$lld°C，带件薄外套更稳妥", Int64(dispersal))
+            jacketSubtitle = BSLocalization.format("散场预计约 %@，带件薄外套更稳妥", WeatherTemperatureFormatter.textWithUnit(dispersal, locale: locale))
         } else if dispersalFeelsLike == nil && dispersalCelsius == nil && highCelsius - lowCelsius >= 6 {
             needsJacket = true
             jacketSubtitle = BSLocalization.text("昼夜温差较大，建议带件薄外套")
@@ -363,6 +368,10 @@ struct ShowWeatherAtmospherePolicy: Sendable {
         return nil
     }
 
+    private func degrees(_ celsius: Int) -> Int {
+        WeatherTemperatureFormatter.degrees(celsius, locale: locale)
+    }
+
     func generateSummary(
         conditionDesc: String,
         sunsetTime: Date?,
@@ -375,9 +384,9 @@ struct ShowWeatherAtmospherePolicy: Sendable {
             let formatter = DateFormatter()
             formatter.timeZone = timeZone
             formatter.dateFormat = "HH:mm"
-            text = BSLocalization.format("演出当天预计 %1$lld°~%2$lld°。预计 %3$@ 日落，想看日落可提前留意舞台方向。", Int64(low), Int64(high), formatter.string(from: sunset))
+            text = BSLocalization.format("演出当天预计 %1$lld°~%2$lld°。预计 %3$@ 日落，想看日落可提前留意舞台方向。", Int64(degrees(low)), Int64(degrees(high)), formatter.string(from: sunset))
         } else {
-            text = BSLocalization.format("演出当天预计 %1$lld°~%2$lld°。", Int64(low), Int64(high))
+            text = BSLocalization.format("演出当天预计 %1$lld°~%2$lld°。", Int64(degrees(low)), Int64(degrees(high)))
         }
         return text
     }

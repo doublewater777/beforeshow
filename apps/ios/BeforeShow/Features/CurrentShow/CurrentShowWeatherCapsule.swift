@@ -12,7 +12,7 @@ struct CurrentShowWeatherCapsule: View {
                     .symbolRenderingMode(.hierarchical)
                     .foregroundStyle(weather.tone.primaryTint)
 
-                Text(verbatim: "\(weather.temperatureCelsius)°")
+                Text(verbatim: WeatherTemperatureFormatter.text(weather.temperatureCelsius))
                     .font(.system(size: 13, weight: .bold, design: .rounded))
                     .foregroundStyle(Color.white)
             }
@@ -22,7 +22,7 @@ struct CurrentShowWeatherCapsule: View {
         }
         .buttonStyle(.plain)
         .accessibilityElement(children: .combine)
-        .accessibilityLabel(BSLocalization.format("天气：%1$@，%2$lld度", weather.conditionDescription, Int64(weather.temperatureCelsius)))
+        .accessibilityLabel(BSLocalization.format("天气：%1$@，%2$lld度", weather.conditionDescription, Int64(WeatherTemperatureFormatter.degrees(weather.temperatureCelsius))))
         .accessibilityHint(BSLocalization.text("轻点查看现场天气与穿搭建议"))
     }
 }

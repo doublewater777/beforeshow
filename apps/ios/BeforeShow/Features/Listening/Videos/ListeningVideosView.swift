@@ -58,8 +58,9 @@ struct ListeningVideosView: View {
     let lineup: ListeningVideoLineup
     @State private var filter: String?
     @State private var library = ListeningVideoLibrary()
+    @Environment(\.openURL) private var openURL
 
-    /// "All" hides artists Bilibili has nothing for; a single artist still says so.
+    /// "All" hides artists with no videos found; a single artist still says so.
     private var visibleArtists: [ListeningVideoLineup.Artist] {
         guard let filter else {
             return lineup.artists.filter { artist in
@@ -86,7 +87,7 @@ struct ListeningVideosView: View {
                         section(artist, stacked: visible.count == 1)
                     }
                 }
-                Text(ListeningCopy.text("视频来自哔哩哔哩"))
+                Text(ListeningCopy.text(ListenerMarket.isMainland ? "视频来自哔哩哔哩" : "视频来自 YouTube"))
                     .font(BSListeningTokens.caption)
                     .foregroundStyle(BSColor.Stage.dim)
                     .padding(.horizontal, BSSpacing.roomy)
@@ -155,9 +156,7 @@ struct ListeningVideosView: View {
                 LazyVStack(alignment: .leading, spacing: BSSpacing.lg) {
                     ForEach(videos) { video in
                         Button {
-                            ListeningVideoDock.shared.open(
-                                ListeningVideoSelection(artist: artist.name, video: video, related: videos)
-                            )
+                            watch(video, artist: artist.name, related: videos)
                         } label: {
                             ListeningVideoCard(video: video, width: nil)
                         }
@@ -170,9 +169,7 @@ struct ListeningVideosView: View {
                     LazyHStack(alignment: .top, spacing: BSSpacing.compact) {
                         ForEach(videos) { video in
                             Button {
-                                ListeningVideoDock.shared.open(
-                                    ListeningVideoSelection(artist: artist.name, video: video, related: videos)
-                                )
+                                watch(video, artist: artist.name, related: videos)
                             } label: {
                                 ListeningVideoCard(video: video)
                             }
@@ -213,6 +210,17 @@ struct ListeningVideosView: View {
                 .disabled(true)
             }
         }
+    }
+
+    /// Bilibili plays in the dock; YouTube allows no stream, so its videos open in the YouTube app.
+    private func watch(_ video: ArtistVideo, artist: String, related: [ArtistVideo]) {
+        guard video.source == .bilibili else {
+            openURL(video.appURL) { accepted in
+                if !accepted { openURL(video.webURL) }
+            }
+            return
+        }
+        ListeningVideoDock.shared.open(ListeningVideoSelection(artist: artist, video: video, related: related))
     }
 
     private func status(_ text: String) -> some View {

@@ -454,22 +454,26 @@ actor ArtistAlbumArtworkResolver {
 
     private let session: any URLSessionProtocol
     private let search: any ArtistSearchServicing
-    private let country: String
+    /// The listener's Apple Music market; a China-only lookup misses artists outside that catalog.
+    private let country: @Sendable () async -> String
     private var cache: [String: URL?] = [:]
 
     init(
         session: any URLSessionProtocol = URLSession.shared,
-        country: String = "CN",
+        country: @escaping @Sendable () async -> String = {
+            await AppleMusicArtistSearchService.currentFallbackCountry(preferred: nil)
+        },
         search: (any ArtistSearchServicing)? = nil
     ) {
         self.session = session
         self.country = country
-        self.search = search ?? AppleMusicArtistSearchService(country: country)
+        self.search = search ?? AppleMusicArtistSearchService()
     }
 
     func artworkURL(forArtistName name: String, artistID: String? = nil) async -> URL? {
         let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty else { return nil }
+        let country = await country()
         let key = "\(country)|\(artistID.map { "id:\($0)" } ?? "name:\(ArtistNameMatching.normalized(trimmed))")"
         if cache.keys.contains(key) { return cache[key] ?? nil }
         do {
@@ -482,7 +486,7 @@ actor ArtistAlbumArtworkResolver {
             }
             let resolved: URL?
             if let resolvedID, let numericID = Int(resolvedID) {
-                resolved = try await latestAlbumArtworkURL(artistID: numericID)
+                resolved = try await latestAlbumArtworkURL(artistID: numericID, country: country)
             } else {
                 resolved = nil
             }
@@ -495,7 +499,7 @@ actor ArtistAlbumArtworkResolver {
         }
     }
 
-    private func latestAlbumArtworkURL(artistID: Int) async throws -> URL? {
+    private func latestAlbumArtworkURL(artistID: Int, country: String) async throws -> URL? {
         var components = URLComponents(string: "https://itunes.apple.com/lookup")!
         components.queryItems = [
             URLQueryItem(name: "id", value: String(artistID)),

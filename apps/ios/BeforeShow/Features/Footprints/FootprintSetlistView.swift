@@ -49,7 +49,9 @@ struct FootprintSetlistView: View {
                     .accessibilityLabel(BSLocalization.text("导出到音乐 App"))
             }
         }
-        .playlistExport(isPresented: $isExporting) { rows.map { PlaylistExport.Song(title: $0.title, artistName: $0.artistName) } }
+        .playlistExport(isPresented: $isExporting, name: BSLocalization.text("听过的歌")) {
+            rows.map { PlaylistExport.Song(title: $0.title, artistName: $0.artistName, appleMusicSongID: $0.appleMusicSongID) }
+        }
         .navigationDestination(item: $detailTarget) { FootprintDetailView(show: $0.show, archive: archive) }
         .sensoryFeedback(.selection, trigger: selectedID)
         .task {

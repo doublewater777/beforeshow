@@ -149,8 +149,8 @@ struct ShowSetlistSheet: View {
                 appendSongs(songs)
             }
         }
-        .playlistExport(isPresented: $isExporting) {
-            displayRows.map { PlaylistExport.Song(title: $0.title, artistName: $0.artistName) }
+        .playlistExport(isPresented: $isExporting, name: show.name) {
+            displayRows.map { PlaylistExport.Song(title: $0.title, artistName: $0.artistName, appleMusicSongID: $0.catalogSongID) }
         }
         .onChange(of: selectedScreenshot) { _, item in
             guard let item else { return }

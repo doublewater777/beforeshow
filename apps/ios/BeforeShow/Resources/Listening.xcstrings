@@ -1208,6 +1208,23 @@
         }
       }
     },
+    "视频来自 YouTube" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Videos from YouTube"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "影片來自 YouTube"
+          }
+        }
+      }
+    },
     "视频来自哔哩哔哩" : {
       "extractionState" : "manual",
       "localizations" : {

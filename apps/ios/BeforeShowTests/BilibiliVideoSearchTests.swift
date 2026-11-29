@@ -47,6 +47,17 @@ final class BilibiliVideoSearchTests: XCTestCase {
         XCTAssertEqual(try BilibiliSearchParser.streamURL(from: play).absoluteString, "https://upos.example/v.mp4?e=1")
     }
 
+    func testYouTubeResultsOpenInTheYouTubeApp() throws {
+        let data = Data(#"{"ok":true,"videos":[{"id":"a1","title":"Live","author":"BBC Music","playCount":12,"duration":"4:05","coverURL":"https://i.ytimg.com/a1.jpg"}]}"#.utf8)
+        let video = try XCTUnwrap(YouTubeVideoSearchService.videos(from: data).first)
+
+        XCTAssertEqual(video.source, .youtube)
+        XCTAssertEqual(video.appURL.absoluteString, "youtube://watch?v=a1")
+        XCTAssertEqual(video.webURL.absoluteString, "https://www.youtube.com/watch?v=a1")
+        XCTAssertEqual(ArtistVideo(bvid: "BV1", title: "", author: "", playCount: 0, duration: "", coverURL: nil).webURL.absoluteString,
+                       "https://www.bilibili.com/video/BV1")
+    }
+
     func testStreamWithoutPartsThrows() {
         let play = Data(#"{"code":-404,"data":null}"#.utf8)
         XCTAssertThrowsError(try BilibiliSearchParser.streamURL(from: play))

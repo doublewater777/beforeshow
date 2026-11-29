@@ -178,7 +178,7 @@ struct CurrentShowWeatherSheet: View {
             .init(title: BSLocalization.text("降水"), systemImage: "umbrella.fill", tint: BSColor.Accent.info,
                   value: "\(rain)%", footnote: BSLocalization.text("演出时段")),
             .init(title: BSLocalization.text("体感"), systemImage: "thermometer.medium", tint: BSColor.Accent.danger,
-                  value: "\(weather.feelsLikeCelsius)°", footnote: anchorText(weather)),
+                  value: WeatherTemperatureFormatter.text(weather.feelsLikeCelsius), footnote: anchorText(weather)),
             light,
             .init(title: BSLocalization.text("风速"), systemImage: "wind", tint: BSColor.Accent.prepare,
                   value: wind.count == 2 ? wind[1] : weather.windDescription, footnote: wind.count == 2 ? wind[0] : nil)

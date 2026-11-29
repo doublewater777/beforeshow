@@ -1,17 +1,35 @@
 import Foundation
 
+enum ArtistVideoSource: Equatable, Sendable {
+    case bilibili
+    case youtube
+}
+
 struct ArtistVideo: Identifiable, Equatable, Sendable {
+    /// The Bilibili BV id, or the YouTube video id.
     let bvid: String
     let title: String
     let author: String
     let playCount: Int
     let duration: String
     let coverURL: URL?
+    var source: ArtistVideoSource = .bilibili
 
     var id: String { bvid }
 
-    var appURL: URL { URL(string: "bilibili://video/\(bvid)")! }
-    var webURL: URL { URL(string: "https://www.bilibili.com/video/\(bvid)")! }
+    var appURL: URL {
+        switch source {
+        case .bilibili: URL(string: "bilibili://video/\(bvid)")!
+        case .youtube: URL(string: "youtube://watch?v=\(bvid)")!
+        }
+    }
+
+    var webURL: URL {
+        switch source {
+        case .bilibili: URL(string: "https://www.bilibili.com/video/\(bvid)")!
+        case .youtube: URL(string: "https://www.youtube.com/watch?v=\(bvid)")!
+        }
+    }
 }
 
 protocol ArtistVideoSearching: Sendable {

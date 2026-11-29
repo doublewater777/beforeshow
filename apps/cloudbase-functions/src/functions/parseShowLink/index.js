@@ -7,6 +7,7 @@ import { fetchAndParseLiveNationPage } from "./liveNationParser.js";
 import { fetchAndParsePiaoxingqiu } from "./piaoxingqiuParser.js";
 import { fetchFenwandaoProjectInfo, parseFenwandaoProject } from "./fenwandaoParser.js";
 import { fetchNetEaseMusicConcert, parseNetEaseMusicConcert } from "./neteaseMusicParser.js";
+import { fetchTicketmasterEvent, parseTicketmasterEvent } from "./ticketmasterParser.js";
 
 const PUBLIC_PAGE_PLATFORMS = new Set([
   "fenwandao",
@@ -73,10 +74,22 @@ export async function parseShowLink(url, options = {}) {
   }
 
   if (normalized.platform === "ticketmaster") {
-    return fetchAndParseTicketPage({
+    const page = () => fetchAndParseTicketPage({
       url: normalized.canonicalUrl,
       source: normalized.platform,
       fetch: options.fetch
+    });
+    // Ticketmaster answers 403 to the public page from our mainland server; the Discovery API is not blocked.
+    const apiKey = options.ticketmasterApiKey ?? process.env.TICKETMASTER_API_KEY;
+    if (!normalized.eventId || !apiKey) return page();
+    return apiThenPublicPage({
+      api: async () => parseTicketmasterEvent(await fetchTicketmasterEvent({
+        eventId: normalized.eventId,
+        canonicalUrl: normalized.canonicalUrl,
+        apiKey,
+        fetch: options.fetch
+      })),
+      page
     });
   }
 

@@ -11,6 +11,8 @@ struct FootprintSetlistSong: Identifiable, Equatable {
     let lastHeard: Date
 
     var count: Int { showIDs.count }
+    /// Rows matched to the catalog are keyed `id:<Apple Music song ID>`.
+    var appleMusicSongID: String? { id.hasPrefix("id:") ? String(id.dropFirst(3)) : nil }
 }
 
 enum FootprintSetlistTab: CaseIterable, Hashable {

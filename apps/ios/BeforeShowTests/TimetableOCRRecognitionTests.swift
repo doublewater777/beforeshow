@@ -212,6 +212,18 @@ final class TimetableOCRRecognitionTests: XCTestCase {
         }
     }
 
+    func testTimetableClockFollowsTheShowsOwnZoneInsteadOfShanghai() throws {
+        let day = Date(timeIntervalSince1970: 1790956800)
+        let named = try Show(name: "LA", date: day, startTime: day, timeZoneIdentifier: "America/Los_Angeles")
+        XCTAssertEqual(named.timetableTimeZoneIdentifier, "America/Los_Angeles")
+
+        let offsetOnly = try Show(name: "Denver", date: day, startTime: day, timeZoneSecondsFromGMT: -7 * 3600)
+        XCTAssertEqual(TimeZone(identifier: offsetOnly.timetableTimeZoneIdentifier)?.secondsFromGMT(for: day), -7 * 3600)
+
+        let manual = try Show(name: "Manual", date: day, startTime: day)
+        XCTAssertEqual(manual.timetableTimeZoneIdentifier, TimeZone.current.identifier)
+    }
+
     func testFailedRecognitionClearsThePreviousImportDraft() async throws {
         let day = Date(timeIntervalSince1970: 1790956800)
         let show = try Show(name: "Festival", date: day, startTime: day.addingTimeInterval(20 * 3600))

@@ -140,10 +140,36 @@
       }
     },
     "Pro 限时优惠" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pro Limited-Time Offer"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pro 限時優惠"
+          }
+        }
+      }
     },
     "最高 20% OFF" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Up to 20% OFF"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最高 20% OFF"
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

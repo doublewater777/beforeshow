@@ -652,7 +652,7 @@ struct TimetableSheet: View {
                 try Task.checkCancellation()
                 let result = try TimetableImportMapper.result(
                     from: document,
-                    defaultTimeZoneIdentifier: timeZoneIdentifier(for: show),
+                    defaultTimeZoneIdentifier: show.timetableTimeZoneIdentifier,
                     fallbackDate: show.date,
                     unnamedStage: { BSLocalization.format("舞台 %d", $0) }
                 )
@@ -684,12 +684,5 @@ struct TimetableSheet: View {
                 UINotificationFeedbackGenerator().notificationOccurred(.error)
             }
         }
-    }
-
-    private func timeZoneIdentifier(for show: Show) -> String {
-        if let identifier = show.timeZoneIdentifier, TimeZone(identifier: identifier) != nil {
-            return identifier
-        }
-        return "Asia/Shanghai"
     }
 }

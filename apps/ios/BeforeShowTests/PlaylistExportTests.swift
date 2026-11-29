@@ -44,4 +44,30 @@ final class PlaylistExportTests: XCTestCase {
         XCTAssertEqual(images[0].size.width * images[0].scale, PlaylistExport.imageWidth * PlaylistExport.imageScale)
         XCTAssertGreaterThan(images[0].size.height, images[1].size.height)
     }
+
+    func testMainlandMusicAppsLeadOnlyForMainlandListeners() {
+        XCTAssertTrue(ListenerMarket.isMainland(region: "CN", language: "en"))
+        XCTAssertTrue(ListenerMarket.isMainland(region: "US", language: "zh-Hans"))
+        XCTAssertFalse(ListenerMarket.isMainland(region: "TW", language: "zh-Hant"))
+        XCTAssertFalse(ListenerMarket.isMainland(region: "US", language: "en"))
+    }
+
+    func testDuplicateSongsKeepTheFirstCatalogID() {
+        let songs = PlaylistExport.songs([
+            Song(title: "Motion Sickness", artistName: "Phoebe Bridgers", appleMusicSongID: "1"),
+            Song(title: "motion sickness", artistName: "phoebe bridgers", appleMusicSongID: "2"),
+        ])
+
+        XCTAssertEqual(songs.map(\.appleMusicSongID), ["1"])
+    }
+
+    func testAppleMusicSearchHitMustBeTheSameSong() {
+        let song = Song(title: "Motion Sickness", artistName: "Phoebe Bridgers")
+
+        XCTAssertTrue(AppleMusicPlaylistCreator.isSameSong(title: "motion sickness", artistName: "Phoebe Bridgers", as: song))
+        XCTAssertTrue(AppleMusicPlaylistCreator.isSameSong(title: "Motion Sickness", artistName: "Phoebe Bridgers & Friends", as: song))
+        XCTAssertFalse(AppleMusicPlaylistCreator.isSameSong(title: "Motion Sickness (Cover)", artistName: "Someone Else", as: song))
+        XCTAssertFalse(AppleMusicPlaylistCreator.isSameSong(title: "Kyoto", artistName: "Phoebe Bridgers", as: song))
+        XCTAssertTrue(AppleMusicPlaylistCreator.isSameSong(title: "Intro", artistName: "Anyone", as: Song(title: "Intro", artistName: "")))
+    }
 }

@@ -1,6 +1,6 @@
 import Observation
 
-/// The 看 lineup's Bilibili results, fetched a few artists at a time.
+/// The 看 lineup's video results (Bilibili in mainland China, YouTube elsewhere), fetched a few artists at a time.
 @MainActor
 @Observable
 final class ListeningVideoLibrary {
@@ -10,7 +10,8 @@ final class ListeningVideoLibrary {
     private(set) var results: [String: Result<[ArtistVideo], Error>] = [:]
     @ObservationIgnored private let search: any ArtistVideoSearching
 
-    init(search: any ArtistVideoSearching = BilibiliVideoSearchService.shared) {
+    init(search: any ArtistVideoSearching = ListenerMarket.isMainland
+        ? BilibiliVideoSearchService.shared : YouTubeVideoSearchService()) {
         self.search = search
     }
 

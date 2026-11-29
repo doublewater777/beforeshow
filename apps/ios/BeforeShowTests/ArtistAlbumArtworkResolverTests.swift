@@ -16,6 +16,20 @@ final class ArtistAlbumArtworkResolverTests: XCTestCase {
         )
     }
 
+    func testLooksUpArtworkInTheListenersMarketInsteadOfChina() async {
+        let requested = RequestedURLs()
+        let session = RoutingMockURLSession { url in
+            requested.append(url)
+            return Self.lookupJSON
+        }
+        let resolver = ArtistAlbumArtworkResolver(session: session, country: { "US" }, search: ArtworkArtistSearchStub())
+
+        _ = await resolver.artworkURL(forArtistName: "落日飞车")
+
+        let country = requested.urls.first.flatMap { URLComponents(url: $0, resolvingAgainstBaseURL: false)?.queryItems?.first { $0.name == "country" }?.value }
+        XCTAssertEqual(country, "US")
+    }
+
     func testReturnsNilWhenArtistNotFound() async {
         let session = RoutingMockURLSession { _ in #"{"resultCount":0,"results":[]}"# }
         let resolver = ArtistAlbumArtworkResolver(session: session, search: ArtworkArtistSearchStub(candidates: []))
@@ -120,6 +134,13 @@ final class ArtistAlbumArtworkResolverTests: XCTestCase {
     }
 
     private static let lookupJSON = #"{"resultCount":3,"results":[{"wrapperType":"collection","artistId":1230293264,"releaseDate":"2018-03-14T00:00:00Z","artworkUrl100":"https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/47/24/0a/own-older.jpg/100x100bb.jpg"},{"wrapperType":"collection","artistId":1230293264,"releaseDate":"2025-08-08T00:00:00Z","artworkUrl100":"https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/79/04/79/own-newer.jpg/100x100bb.jpg"},{"wrapperType":"collection","artistId":344112604,"releaseDate":"2026-01-28T00:00:00Z","artworkUrl100":"https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/70/a7/bd/featuring.jpg/100x100bb.jpg"}]}"#
+}
+
+private final class RequestedURLs: @unchecked Sendable {
+    private let lock = NSLock()
+    private var values: [URL] = []
+    var urls: [URL] { lock.lock(); defer { lock.unlock() }; return values }
+    func append(_ url: URL) { lock.lock(); values.append(url); lock.unlock() }
 }
 
 private final class RequestCounter: @unchecked Sendable {

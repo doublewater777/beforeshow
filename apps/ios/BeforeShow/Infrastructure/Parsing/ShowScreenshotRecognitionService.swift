@@ -2,6 +2,8 @@ import Foundation
 
 struct ShowScreenshotRecognitionService {
     var calendar: Calendar = .current
+    /// Orders ambiguous numeric dates such as 04/03: month first in the US, day first in most of Europe.
+    var locale: Locale = .autoupdatingCurrent
 
     func draft(fromRecognizedText text: String) -> ShowDraft? {
         let lines = text
@@ -93,53 +95,78 @@ struct ShowScreenshotRecognitionService {
     }
 
     private func firstDate(in lines: [String]) -> Date? {
-        let yearPatterns = [
-            #"(\d{4})[./年-](\d{1,2})[./月-](\d{1,2})[日号]?"#
-        ]
-        if let date = firstDate(in: lines, patterns: yearPatterns, usesCurrentYear: false) {
-            return date
-        }
-
-        return firstDate(
-            in: lines.filter { !isLikelyPriceOrStatusLine($0) },
-            patterns: [#"(\d{1,2})[./月-](\d{1,2})[日号]?"#],
-            usesCurrentYear: true
-        )
-    }
-
-    private func firstDate(in lines: [String], patterns: [String], usesCurrentYear: Bool) -> Date? {
-
         for line in lines {
-            for pattern in patterns {
-                let captures = captures(for: pattern, in: line)
-                guard !captures.isEmpty else { continue }
-
-                let components: DateComponents
-                if !usesCurrentYear, captures.count == 3 {
-                    components = DateComponents(
-                        calendar: calendar,
-                        timeZone: calendar.timeZone,
-                        year: Int(captures[0]),
-                        month: Int(captures[1]),
-                        day: Int(captures[2])
-                    )
-                } else {
-                    guard captures.count >= 2 else { continue }
-                    components = DateComponents(
-                        calendar: calendar,
-                        timeZone: calendar.timeZone,
-                        year: calendar.component(.year, from: Date()),
-                        month: Int(captures[0]),
-                        day: Int(captures[1])
-                    )
-                }
-                if let date = components.date {
-                    return date
-                }
+            let parts = captures(for: #"(\d{4})[./年-](\d{1,2})[./月-](\d{1,2})[日号]?"#, in: line).compactMap { Int($0) }
+            if parts.count == 3, let date = validDate(year: parts[0], month: parts[1], day: parts[2]) {
+                return date
             }
         }
-
+        for line in lines {
+            if let date = monthNameDate(in: line) ?? numericDateWithYear(in: line) {
+                return date
+            }
+        }
+        for line in lines where !isLikelyPriceOrStatusLine(line) {
+            let parts = captures(for: #"(\d{1,2})([./月-])(\d{1,2})[日号]?"#, in: line)
+            guard parts.count == 3, let first = Int(parts[0]), let second = Int(parts[2]) else { continue }
+            let monthFirst = parts[1] == "月" || prefersMonthFirst(line)
+            if let (month, day) = monthAndDay(first, second, monthFirst: monthFirst),
+               let date = validDate(year: calendar.component(.year, from: Date()), month: month, day: day) {
+                return date
+            }
+        }
         return nil
+    }
+
+    /// "Jun 14, 2026" / "Friday 14th November 2026"; a missing year means this year.
+    private func monthNameDate(in line: String) -> Date? {
+        let month = #"(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sept?(?:ember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\.?"#
+        let year = #"(?:,?\s+(\d{4}))?"#
+        let monthFirst = captures(for: #"(?i)\b"# + month + #"\s+(\d{1,2})(?:st|nd|rd|th)?\b"# + year, in: line)
+        let dayFirst = captures(for: #"(?i)\b(\d{1,2})(?:st|nd|rd|th)?\s+"# + month + #"\b"# + year, in: line)
+        let (name, dayText, yearText): (String, String, String?)
+        if monthFirst.count >= 2 {
+            (name, dayText, yearText) = (monthFirst[0], monthFirst[1], monthFirst.count > 2 ? monthFirst[2] : nil)
+        } else if dayFirst.count >= 2 {
+            (name, dayText, yearText) = (dayFirst[1], dayFirst[0], dayFirst.count > 2 ? dayFirst[2] : nil)
+        } else {
+            return nil
+        }
+        let months = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"]
+        guard let index = months.firstIndex(of: String(name.lowercased().prefix(3))), let day = Int(dayText) else { return nil }
+        return validDate(year: yearText.flatMap(Int.init) ?? calendar.component(.year, from: Date()), month: index + 1, day: day)
+    }
+
+    /// "04/03/2026" — ordered by the reader's region unless one side can only be a day.
+    private func numericDateWithYear(in line: String) -> Date? {
+        let parts = captures(for: #"(\d{1,2})[./-](\d{1,2})[./-](\d{4})"#, in: line).compactMap { Int($0) }
+        guard parts.count == 3,
+              let (month, day) = monthAndDay(parts[0], parts[1], monthFirst: prefersMonthFirst(line)) else { return nil }
+        return validDate(year: parts[2], month: month, day: day)
+    }
+
+    private func monthAndDay(_ first: Int, _ second: Int, monthFirst: Bool) -> (Int, Int)? {
+        switch (first > 12, second > 12) {
+        case (true, false): return (second, first)
+        case (false, true): return (first, second)
+        case (false, false): return monthFirst ? (first, second) : (second, first)
+        case (true, true): return nil
+        }
+    }
+
+    private func prefersMonthFirst(_ line: String) -> Bool {
+        if line.unicodeScalars.contains(where: { (0x4E00...0x9FFF).contains($0.value) }) { return true }
+        let format = DateFormatter.dateFormat(fromTemplate: "Md", options: 0, locale: locale) ?? "M/d"
+        guard let month = format.firstIndex(of: "M"), let day = format.firstIndex(of: "d") else { return true }
+        return month < day
+    }
+
+    /// Rejects out-of-range parts instead of letting the calendar roll 14/31 into a later year.
+    private func validDate(year: Int, month: Int, day: Int) -> Date? {
+        guard let date = DateComponents(calendar: calendar, timeZone: calendar.timeZone, year: year, month: month, day: day).date,
+              calendar.component(.month, from: date) == month,
+              calendar.component(.day, from: date) == day else { return nil }
+        return date
     }
 
     private func firstTime(on date: Date, in lines: [String]) -> Date? {
@@ -155,11 +182,17 @@ struct ShowScreenshotRecognitionService {
 
     private func firstTimeIgnoringStatusBar(on date: Date, in lines: [String]) -> Date? {
         for line in lines where !isLikelyPhoneStatusTime(line) {
-            let captures = captures(for: #"(\d{1,2})[:：](\d{2})"#, in: line)
-            guard captures.count == 2 else { continue }
-            guard let hour = Int(captures[0]), let minute = Int(captures[1]) else {
+            let clock = captures(for: #"(\d{1,2})[:：](\d{2})(?:\s*([AaPp])\.?\s?[Mm]\b)?"#, in: line)
+            let bare = clock.isEmpty ? captures(for: #"\b(\d{1,2})\s?([AaPp])\.?\s?[Mm]\b"#, in: line) : []
+            let hourText: String, minute: Int, meridiem: String?
+            if clock.count >= 2, let parsedMinute = Int(clock[1]) {
+                (hourText, minute, meridiem) = (clock[0], parsedMinute, clock.count > 2 ? clock[2] : nil)
+            } else if bare.count == 2 {
+                (hourText, minute, meridiem) = (bare[0], 0, bare[1])
+            } else {
                 continue
             }
+            guard let parsedHour = Int(hourText), let hour = hour24(parsedHour, meridiem: meridiem), minute < 60 else { continue }
 
             return calendar.date(
                 bySettingHour: hour,
@@ -170,6 +203,12 @@ struct ShowScreenshotRecognitionService {
         }
 
         return nil
+    }
+
+    private func hour24(_ hour: Int, meridiem: String?) -> Int? {
+        guard let meridiem = meridiem?.lowercased() else { return hour < 24 ? hour : nil }
+        guard (1...12).contains(hour) else { return nil }
+        return meridiem == "p" ? hour % 12 + 12 : hour % 12
     }
 
     private func value(afterAnyPrefix prefixes: [String], in lines: [String]) -> String? {
@@ -321,7 +360,14 @@ struct ShowScreenshotRecognitionService {
                 || value.contains("酒球会")
                 || value.localizedCaseInsensitiveContains("arena")
                 || value.localizedCaseInsensitiveContains("stadium")
-                || value.localizedCaseInsensitiveContains("theatre") {
+                || value.localizedCaseInsensitiveContains("theatre")
+                || value.localizedCaseInsensitiveContains("theater")
+                || value.localizedCaseInsensitiveContains("hall")
+                || value.localizedCaseInsensitiveContains("center")
+                || value.localizedCaseInsensitiveContains("centre")
+                || value.localizedCaseInsensitiveContains("garden")
+                || value.localizedCaseInsensitiveContains("ballroom")
+                || value.localizedCaseInsensitiveContains("amphitheat") {
                 return value
             }
         }
@@ -397,7 +443,7 @@ struct ShowScreenshotRecognitionService {
 
     private func titleScore(_ line: String) -> Int {
         var score = 0
-        let strongKeywords = ["演唱会", "巡回", "联合演出", "音乐节", "LIVE", "Live", "live"]
+        let strongKeywords = ["演唱会", "巡回", "联合演出", "音乐节", "LIVE", "Live", "live", "Tour", "Fest", "Concert"]
         let weakKeywords = ["站", "HI LIVE", "工人体育馆", "内心引力", "LOVE", "DESIRE"]
         for keyword in strongKeywords where line.localizedCaseInsensitiveContains(keyword) {
             score += 10

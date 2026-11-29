@@ -10,6 +10,11 @@ extension Show {
         return timetable
     }
 
+    /// Timetable clock times are read in the show's own zone, else the device's.
+    var timetableTimeZoneIdentifier: String {
+        timingCalendar().timeZone.identifier
+    }
+
     var timingFields: ShowTimingFields {
         var timing = declaredTimingFields
         if let timetable = lifecycleTimetable {

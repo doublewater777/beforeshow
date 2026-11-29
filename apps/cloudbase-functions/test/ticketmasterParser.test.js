@@ -141,6 +141,43 @@ describe("Ticketmaster Discovery API parser", () => {
     assert.equal(draft.name, "Page Event");
     assert.equal(new URL(requestedUrl).hostname, "www.ticketmaster.com");
   });
+  it("prefers the Discovery API when a key is configured", async () => {
+    const requestedHosts = [];
+    const fetch = async (url) => {
+      requestedHosts.push(new URL(url).hostname);
+      return { ok: true, status: 200, json: async () => EVENT };
+    };
+
+    const draft = await parseShowLink(EVENT_URL, { fetch, ticketmasterApiKey: "test-key" });
+
+    assert.equal(draft.source, "ticketmaster");
+    assert.equal(draft.name, "Example Tour");
+    assert.equal(draft.city, "Los Angeles");
+    assert.deepEqual(requestedHosts, ["app.ticketmaster.com"]);
+  });
+
+  it("falls back to the public page when the Discovery API fails", async () => {
+    const fetch = async (url) => {
+      if (new URL(url).hostname === "app.ticketmaster.com") {
+        return { ok: false, status: 500 };
+      }
+      return {
+        ok: true,
+        status: 200,
+        text: async () => `<script type="application/ld+json">${JSON.stringify({
+          "@type": "MusicEvent",
+          name: "Page Event",
+          startDate: "2026-09-19T20:00:00+00:00",
+          location: { "@type": "Place", name: "Page Arena", address: { addressLocality: "London" } }
+        })}</script>`
+      };
+    };
+
+    const draft = await parseShowLink(EVENT_URL, { fetch, ticketmasterApiKey: "test-key" });
+
+    assert.equal(draft.name, "Page Event");
+  });
+
   it("rejects missing configuration without leaking a key", async () => {
     await assert.rejects(
       fetchTicketmasterEvent({ eventId: EVENT_ID, apiKey: "", fetch: async () => ({}) }),
