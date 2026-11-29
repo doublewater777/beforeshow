@@ -121,8 +121,8 @@ targets:
         excludes:
           - Resources
           - Supporting
-    resources:
       - path: BeforeShowShare/Resources
+        buildPhase: resources
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.doublewaterapps.beforeshow.share

@@ -44,7 +44,7 @@ struct CalendarShowCandidate: Identifiable, Equatable {
             timeZoneIdentifier: timeZoneIdentifier,
             venueName: lines.first ?? "",
             venueAddress: lines.dropFirst().joined(separator: ", "),
-            sourceURL: url?.absoluteString,
+            // Calendar URLs can be private. They are only used to identify likely shows.
             source: .link
         )
         var fields: Set<ShowDraftField> = [.name, .date]

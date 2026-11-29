@@ -146,4 +146,13 @@ final class CalendarShowCandidateTests: XCTestCase {
         XCTAssertTrue(draft.recognizedFields.contains(.venueName))
         XCTAssertNil(candidate("Festival Day", allDay: true).draft().startTime)
     }
+
+    func testCalendarURLHelpsIdentifyShowsButStaysOutOfTheImportedDraft() throws {
+        let event = candidate("Fontaines D.C.", url: try XCTUnwrap(URL(string: "https://www.ticketmaster.co.uk/event/1?private=example")))
+
+        XCTAssertTrue(event.isLikelyShow)
+        let draft = event.draft()
+        XCTAssertEqual(draft.name, "Fontaines D.C.")
+        XCTAssertNil(try draft.makeShow().sourceURL)
+    }
 }

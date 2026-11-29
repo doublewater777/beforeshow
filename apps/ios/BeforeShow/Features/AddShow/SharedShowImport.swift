@@ -43,6 +43,15 @@ enum SharedShowImportRouting {
         let shows = try modelContext.fetch(FetchDescriptor<Show>())
         return ShowDuplicateMatcher.firstDuplicate(of: candidate, in: shows) == nil ? .prefill(draft) : .alreadyAdded
     }
+
+    static func draft(from shared: String, linkParser: ShowLinkDraftParser) async -> ShowDraft? {
+        if let link = AddShowPasteboardLinkSuggestion.resolve(from: shared)?.link,
+           var draft = try? await linkParser.draft(from: link) {
+            draft.sourceURL = link
+            return draft
+        }
+        return ShowShareTextReader.draft(from: shared)
+    }
 }
 
 /// Opens a scanned show once the user is past onboarding: add-show prefilled, or one toast when the show is
@@ -89,10 +98,7 @@ struct SharedShowImportHost: View {
     /// A link or sentence shared from a ticketing app waits in the App Group until the app is active.
     private func importFromShareExtension() async {
         guard scenePhase == .active, !isOnboardingActive, prefilled == nil, let shared = ShareHandoff.take() else { return }
-        let link = AddShowPasteboardLinkSuggestion.pasteableLink(from: shared)
-        var draft = try? await AddShowFlowView.defaultLinkParser().draft(from: link ?? shared)
-        if draft != nil { draft?.sourceURL = link } else { draft = ShowShareTextReader.draft(from: shared) }
-        guard let draft else {
+        guard let draft = await SharedShowImportRouting.draft(from: shared, linkParser: AddShowFlowView.defaultLinkParser()) else {
             return showToast(BSLocalization.text("没能从分享内容里读出这场现场，请手动添加"))
         }
         inbox.pending = SharedShowInbox.Pending(token: "share-extension-\(UUID().uuidString)", draft: draft)

@@ -31,6 +31,31 @@ final class SharedShowImportTests: XCTestCase {
         XCTAssertEqual(try SharedShowImportRouting.resolve(try sharedDraft(), isOnboardingActive: true, in: makeContext()), .deferred)
     }
 
+    func testShareWithoutALinkIsParsedLocally() async {
+        let service = RecordingLinkParsingService()
+        let draft = await SharedShowImportRouting.draft(
+            from: "Phoebe Bridgers at Madison Square Garden on 2026-06-14 20:00",
+            linkParser: ShowLinkDraftParser(service: service)
+        )
+
+        XCTAssertEqual(draft?.name, "Phoebe Bridgers")
+        let requestedLinks = await service.requestedLinks
+        XCTAssertTrue(requestedLinks.isEmpty)
+    }
+
+    func testShareSendsOnlyTheLinkForRemoteParsing() async {
+        let service = RecordingLinkParsingService()
+        let link = "https://dice.fm/event/abc"
+        let draft = await SharedShowImportRouting.draft(
+            from: "Phoebe Bridgers at Madison Square Garden on 2026-06-14 20:00 \(link)",
+            linkParser: ShowLinkDraftParser(service: service)
+        )
+
+        XCTAssertEqual(draft?.name, "Phoebe Bridgers")
+        let requestedLinks = await service.requestedLinks
+        XCTAssertEqual(requestedLinks, [link])
+    }
+
     func testInboxTakesShowLinksOnly() throws {
         let inbox = SharedShowInbox()
         let link = try sharedLink()
@@ -77,5 +102,14 @@ final class SharedShowImportTests: XCTestCase {
         )
         addTeardownBlock { _ = container }
         return container.mainContext
+    }
+}
+
+private actor RecordingLinkParsingService: ShowLinkParsingService {
+    private(set) var requestedLinks: [String] = []
+
+    func parse(link: String) async throws -> ShowDraft {
+        requestedLinks.append(link)
+        throw ShowLinkDraftParser.ParseError.unsupportedSource
     }
 }
