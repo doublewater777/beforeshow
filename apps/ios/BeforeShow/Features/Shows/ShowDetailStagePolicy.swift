@@ -46,7 +46,7 @@ enum ShowDetailStagePolicy {
         switch mood {
         case let .before(daysToGo):
             if exact, let start {
-                return (format(start, "HH:mm", calendar), format(start, "EEE MM.dd", calendar))
+                return (format(start, BSClockFormat.pattern(), calendar), format(start, "EEE MM.dd", calendar))
             }
             if daysToGo > 0 {
                 return (String(format: "D-%02d", daysToGo), "DAYS")
@@ -55,15 +55,15 @@ enum ShowDetailStagePolicy {
             return (duration(from: now, to: start), "TO GO")
         case .live:
             guard let start else { return ("LIVE", "ON AIR") }
-            return exact ? (format(start, "HH:mm", calendar), "START") : (duration(from: start, to: now), "ON AIR")
+            return exact ? (format(start, BSClockFormat.pattern(), calendar), "START") : (duration(from: start, to: now), "ON AIR")
         case .ended:
             if exact, let end {
-                return (format(end, "HH:mm", calendar), format(end, "EEE MM.dd", calendar))
+                return (format(end, BSClockFormat.pattern(), calendar), format(end, "EEE MM.dd", calendar))
             }
             return ("END", "HOUSE LIGHTS")
         case .dayEnded:
             if exact, let end {
-                return (format(end, "HH:mm", calendar), format(end, "EEE MM.dd", calendar))
+                return (format(end, BSClockFormat.pattern(), calendar), format(end, "EEE MM.dd", calendar))
             }
             return ("END", "TONIGHT")
         case .postponed:

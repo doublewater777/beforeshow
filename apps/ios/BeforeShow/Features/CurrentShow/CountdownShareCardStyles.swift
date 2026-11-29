@@ -190,7 +190,7 @@ struct CountdownShareInvitationCard: View {
         HStack(alignment: .top, spacing: 18) {
             figure(format(start, "MM.dd"), caption: format(start, "EEE"))
             Rectangle().fill(foil.opacity(0.5)).frame(width: 0.5, height: 44)
-            figure(format(start, "HH:mm"), caption: city)
+            figure(format(start, BSClockFormat.pattern()), caption: city)
         }
     }
 

@@ -10,6 +10,14 @@ struct ArtistReference: Identifiable, Hashable {
 
     var id: String { appleMusicArtistID ?? "name:\(name)" }
 
+    /// Spotify's search for this name; the universal link opens the Spotify app when installed.
+    var spotifySearchURL: URL? {
+        let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty,
+              let encoded = trimmed.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed.subtracting(CharacterSet(charactersIn: "/"))) else { return nil }
+        return URL(string: "https://open.spotify.com/search/\(encoded)")
+    }
+
     init(name: String, appleMusicArtistID: String?, avatarURL: URL? = nil, appleMusicURL: URL? = nil) {
         self.name = name
         self.appleMusicArtistID = appleMusicArtistID

@@ -151,4 +151,10 @@ private final class StubArtistProfileCatalogService: ListeningMusicCatalogServic
             fetchedAt: fetchedAt
         )
     }
+
+    func testSpotifySearchLinkEncodesTheArtistName() {
+        XCTAssertEqual(ArtistReference(name: "AC/DC & Friends", appleMusicArtistID: nil).spotifySearchURL?.absoluteString,
+                       "https://open.spotify.com/search/AC%2FDC%20&%20Friends")
+        XCTAssertNil(ArtistReference(name: "  ", appleMusicArtistID: nil).spotifySearchURL)
+    }
 }

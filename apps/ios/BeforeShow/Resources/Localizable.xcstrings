@@ -6389,7 +6389,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "e.g. Mayday Shanghai Concert"
+            "value": "e.g. Coldplay at Wembley Stadium"
           }
         },
         "zh-Hant": {
@@ -28435,6 +28435,159 @@
           "stringUnit": {
             "state": "translated",
             "value": "AI 辨識中"
+          }
+        }
+      }
+    },
+    "New York": {
+      "shouldTranslate": false
+    },
+    "Madison Square Garden": {
+      "shouldTranslate": false
+    },
+    "Sam": {
+      "shouldTranslate": false
+    },
+    "Primavera Sound": {
+      "shouldTranslate": false
+    },
+    "Barcelona": {
+      "shouldTranslate": false
+    },
+    "Parc del Fòrum": {
+      "shouldTranslate": false
+    },
+    "London": {
+      "shouldTranslate": false
+    },
+    "O2 Academy Brixton": {
+      "shouldTranslate": false
+    },
+    "Dublin": {
+      "shouldTranslate": false
+    },
+    "3Arena": {
+      "shouldTranslate": false
+    },
+    "Alex": {
+      "shouldTranslate": false
+    },
+    "Glastonbury": {
+      "shouldTranslate": false
+    },
+    "Pilton": {
+      "shouldTranslate": false
+    },
+    "Worthy Farm": {
+      "shouldTranslate": false
+    },
+    "Los Angeles": {
+      "shouldTranslate": false
+    },
+    "Hollywood Bowl": {
+      "shouldTranslate": false
+    },
+    "Royal Albert Hall": {
+      "shouldTranslate": false
+    },
+    "Paris": {
+      "shouldTranslate": false
+    },
+    "La Cigale": {
+      "shouldTranslate": false
+    },
+    "从日历导入": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Import from Calendar"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "從行事曆匯入"
+          }
+        }
+      }
+    },
+    "请在设置中允许开场前访问日历": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allow BeforeShow to access your calendar in Settings"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "請在設定中允許開場前取用行事曆"
+          }
+        }
+      }
+    },
+    "日历里没有接下来的日程": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No upcoming events in your calendar"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "行事曆裡沒有接下來的行程"
+          }
+        }
+      }
+    },
+    "在 Spotify 打开": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open in Spotify"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在 Spotify 開啟"
+          }
+        }
+      }
+    },
+    "链接没能打开，已从分享文字里读出信息，请核对。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't open the link, so we read the shared text. Please check the details."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "連結沒能打開，已從分享文字裡讀出資訊，請核對。"
+          }
+        }
+      }
+    },
+    "没能从分享内容里读出这场现场，请手动添加": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't read a show from what you shared. Add it by hand."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "沒能從分享內容裡讀出這場現場，請手動加入"
           }
         }
       }

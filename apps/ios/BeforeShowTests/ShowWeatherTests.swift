@@ -458,6 +458,14 @@ final class ShowWeatherTests: XCTestCase {
         XCTAssertEqual(result.temperatureCelsius, 27)
         XCTAssertEqual(result.condition, .clear)
     }
+    func testClockFollowsTheReadersHourCycle() {
+        XCTAssertEqual(BSClockFormat.pattern(locale: Locale(identifier: "en_US")), "h:mm a")
+        XCTAssertEqual(BSClockFormat.pattern(locale: Locale(identifier: "en_US@hours=h23")), "HH:mm")
+        XCTAssertEqual(BSClockFormat.pattern(locale: Locale(identifier: "zh_CN")), "HH:mm")
+        XCTAssertEqual(BSClockFormat.pattern(locale: Locale(identifier: "en_GB")), "HH:mm")
+        XCTAssertEqual(BSClockFormat.pattern(locale: Locale(identifier: "zh_CN@hours=h12")), "h:mm a")
+    }
+
     func testTemperaturesFollowTheReadersUnit() {
         let us = Locale(identifier: "en_US")
         XCTAssertEqual(WeatherTemperatureFormatter.text(26, locale: us), "79°")

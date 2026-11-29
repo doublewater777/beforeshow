@@ -251,11 +251,9 @@ struct AddShowFlowView: View {
                         isParsingLink: isParsingLink,
                         failure: linkFailure,
                         onParse: startParsingLink,
-                        onRetry: {
-                            guard !isParsingLink else { return }
-                            linkFailure = nil
-                        },
-                        onManual: switchToManual
+                        onRetry: { if !isParsingLink { linkFailure = nil } },
+                        onManual: switchToManual,
+                        onCalendarDraft: { applyLinkImport($0, sourceURL: $0.sourceURL, note: nil) }
                     )
                 }
                 HStack(spacing: BSSpacing.compact) {
@@ -434,25 +432,31 @@ struct AddShowFlowView: View {
         do {
             let parsed = try await linkParser.draft(from: requestedLink)
             guard isActiveImportRequest(requestRevision) else { return }
-            // 同上:merge 而非整段替换,保护用户已手改的字段。
-            draft.mergeRespectingUserEdits(from: parsed, userEdited: userEditedFields)
-            draft.sourceURL = requestedLink
-            userEditedFields = []
-            hasImportedDraft = true
-            linkFailure = nil
-            importRevision += 1
-            fallbackDateConfirmed = false
-            importNote = nil
+            applyLinkImport(parsed, sourceURL: requestedLink, note: nil)
             ProductAnalytics.capture(.showLinkParsed)
         } catch is CancellationError {
             return
         } catch {
             guard isActiveImportRequest(requestRevision) else { return }
+            if let fromText = ShowShareTextReader.draft(from: requestedLink) {
+                return applyLinkImport(fromText, sourceURL: AddShowPasteboardLinkSuggestion.pasteableLink(from: requestedLink), note: BSLocalization.text("链接没能打开，已从分享文字里读出信息，请核对。"))
+            }
             draft.source = .manual
             hasImportedDraft = false
             linkFailure = AddShowLinkFailurePresentation.resolve(error)
             reportFailure(stage: "link_parse", error: error)
         }
+    }
+
+    /// Merges rather than replaces, protecting fields the user already edited.
+    private func applyLinkImport(_ parsed: ShowDraft, sourceURL: String?, note: String?) {
+        draft.mergeRespectingUserEdits(from: parsed, userEdited: userEditedFields)
+        draft.sourceURL = sourceURL
+        userEditedFields = []
+        hasImportedDraft = true
+        importRevision += 1
+        fallbackDateConfirmed = false
+        importNote = note
     }
 
     @MainActor

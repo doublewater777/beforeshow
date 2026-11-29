@@ -187,7 +187,7 @@ enum DispersalCeremonyCardCopy {
     static func factsLine(startTime: Date, endedAt: Date?, calendar: Calendar) -> String? {
         guard let endedAt else { return nil }
         let formatter = DateFormatter()
-        formatter.dateFormat = "HH:mm"
+        formatter.dateFormat = BSClockFormat.pattern()
         formatter.timeZone = calendar.timeZone
         let ended = BSLocalization.format("%@ 散场", formatter.string(from: endedAt))
         guard let duration = ShowDurationFormatter.single(from: startTime, to: endedAt) else {

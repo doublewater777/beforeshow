@@ -383,7 +383,7 @@ struct ShowWeatherAtmospherePolicy: Sendable {
         if let sunset = sunsetTime {
             let formatter = DateFormatter()
             formatter.timeZone = timeZone
-            formatter.dateFormat = "HH:mm"
+            formatter.dateFormat = BSClockFormat.pattern(locale: locale)
             text = BSLocalization.format("演出当天预计 %1$lld°~%2$lld°。预计 %3$@ 日落，想看日落可提前留意舞台方向。", Int64(degrees(low)), Int64(degrees(high)), formatter.string(from: sunset))
         } else {
             text = BSLocalization.format("演出当天预计 %1$lld°~%2$lld°。", Int64(degrees(low)), Int64(degrees(high)))

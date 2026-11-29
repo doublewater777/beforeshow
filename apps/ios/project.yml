@@ -36,10 +36,13 @@ targets:
     sources:
       - path: BeforeShow
       - path: Shared
+      - path: BeforeShowShare/ShareHandoff.swift
     resources:
       - path: BeforeShow/Resources
     dependencies:
       - target: BeforeShowWidgets
+        embed: true
+      - target: BeforeShowShare
         embed: true
       - package: PostHog
       - package: RevenueCat
@@ -108,6 +111,24 @@ targets:
         PRODUCT_NAME: BeforeShowWidgets
         INFOPLIST_FILE: BeforeShowWidgets/Supporting/Info.plist
         CODE_SIGN_ENTITLEMENTS: BeforeShowWidgets/BeforeShowWidgets.entitlements
+        TARGETED_DEVICE_FAMILY: "1,2"
+        ENABLE_USER_SCRIPT_SANDBOXING: true
+  BeforeShowShare:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: BeforeShowShare
+        excludes:
+          - Resources
+          - Supporting
+    resources:
+      - path: BeforeShowShare/Resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.doublewaterapps.beforeshow.share
+        PRODUCT_NAME: BeforeShowShare
+        INFOPLIST_FILE: BeforeShowShare/Supporting/Info.plist
+        CODE_SIGN_ENTITLEMENTS: BeforeShowShare/BeforeShowShare.entitlements
         TARGETED_DEVICE_FAMILY: "1,2"
         ENABLE_USER_SCRIPT_SANDBOXING: true
   BeforeShowTests:

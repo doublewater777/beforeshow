@@ -85,3 +85,65 @@ final class ShowScreenshotEnglishTicketTests: XCTestCase {
         return [parts.hour, parts.minute].compactMap { $0 }
     }
 }
+
+final class ShowShareTextReaderTests: XCTestCase {
+    func testSharedSentenceBecomesADraft() throws {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(secondsFromGMT: 0)!
+        let recognizer = ShowScreenshotRecognitionService(calendar: calendar, locale: Locale(identifier: "en_US"))
+        let text = "Phoebe Bridgers at Madison Square Garden on Sat, Jun 14, 2026 8:00 PM https://www.bandsintown.com/e/1234567"
+
+        let draft = try XCTUnwrap(ShowShareTextReader.draft(from: text, recognizer: recognizer))
+
+        XCTAssertEqual(draft.name, "Phoebe Bridgers")
+        XCTAssertEqual(draft.venueName, "Madison Square Garden")
+        XCTAssertEqual(calendar.dateComponents([.month, .day], from: draft.date), DateComponents(month: 6, day: 14))
+        XCTAssertEqual(draft.source, .link)
+    }
+
+    func testTextWithoutADateIsNotAShow() {
+        XCTAssertNil(ShowShareTextReader.draft(from: "https://www.songkick.com/concerts/123"))
+    }
+}
+
+final class ShareHandoffTests: XCTestCase {
+    func testShareIsTakenOnceAndExpires() throws {
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: "ShareHandoffTests"))
+        defaults.removePersistentDomain(forName: "ShareHandoffTests")
+        let now = Date(timeIntervalSince1970: 1_800_000_000)
+
+        ShareHandoff.put("  https://dice.fm/event/abc  ", now: now, defaults: defaults)
+        XCTAssertEqual(ShareHandoff.take(now: now.addingTimeInterval(60), defaults: defaults), "https://dice.fm/event/abc")
+        XCTAssertNil(ShareHandoff.take(now: now.addingTimeInterval(60), defaults: defaults))
+
+        ShareHandoff.put("https://dice.fm/event/old", now: now, defaults: defaults)
+        XCTAssertNil(ShareHandoff.take(now: now.addingTimeInterval(ShareHandoff.lifetime + 1), defaults: defaults))
+    }
+}
+
+final class CalendarShowCandidateTests: XCTestCase {
+    private func candidate(_ title: String, location: String? = nil, url: URL? = nil, allDay: Bool = false) -> CalendarShowCandidate {
+        let start = Date(timeIntervalSince1970: 1_800_000_000)
+        return CalendarShowCandidate(id: title, title: title, start: start, end: start.addingTimeInterval(3 * 3600),
+                                     isAllDay: allDay, location: location, timeZoneIdentifier: "America/New_York", url: url)
+    }
+
+    func testShowsAreToldApartFromEverydayEvents() {
+        XCTAssertTrue(candidate("Phoebe Bridgers", location: "Madison Square Garden\n4 Pennsylvania Plaza, New York").isLikelyShow)
+        XCTAssertTrue(candidate("Fontaines D.C.", url: URL(string: "https://www.ticketmaster.co.uk/event/1")).isLikelyShow)
+        XCTAssertTrue(candidate("Glastonbury Festival").isLikelyShow)
+        XCTAssertFalse(candidate("Dentist", location: "12 High St").isLikelyShow)
+    }
+
+    func testEventBecomesADraftInItsOwnZone() {
+        let draft = candidate("Phoebe Bridgers", location: "Madison Square Garden\n4 Pennsylvania Plaza\nNew York").draft()
+
+        XCTAssertEqual(draft.name, "Phoebe Bridgers")
+        XCTAssertEqual(draft.venueName, "Madison Square Garden")
+        XCTAssertEqual(draft.venueAddress, "4 Pennsylvania Plaza, New York")
+        XCTAssertEqual(draft.timeZoneIdentifier, "America/New_York")
+        XCTAssertNotNil(draft.startTime)
+        XCTAssertTrue(draft.recognizedFields.contains(.venueName))
+        XCTAssertNil(candidate("Festival Day", allDay: true).draft().startTime)
+    }
+}

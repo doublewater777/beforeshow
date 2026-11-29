@@ -51,6 +51,7 @@ struct SharedShowImportHost: View {
     let isOnboardingActive: Bool
 
     @Environment(\.modelContext) private var modelContext
+    @Environment(\.scenePhase) private var scenePhase
     @State private var inbox = SharedShowInbox.shared
     @State private var prefilled: Prefilled?
     @State private var toast: BSToastPayload?
@@ -75,6 +76,26 @@ struct SharedShowImportHost: View {
             .task(id: TaskKey(pending: inbox.pending, isOnboardingActive: isOnboardingActive)) {
                 handlePending()
             }
+            .task(id: ShareTaskKey(phase: scenePhase, isOnboardingActive: isOnboardingActive)) {
+                await importFromShareExtension()
+            }
+    }
+
+    private struct ShareTaskKey: Equatable {
+        let phase: ScenePhase
+        let isOnboardingActive: Bool
+    }
+
+    /// A link or sentence shared from a ticketing app waits in the App Group until the app is active.
+    private func importFromShareExtension() async {
+        guard scenePhase == .active, !isOnboardingActive, prefilled == nil, let shared = ShareHandoff.take() else { return }
+        let link = AddShowPasteboardLinkSuggestion.pasteableLink(from: shared)
+        var draft = try? await AddShowFlowView.defaultLinkParser().draft(from: link ?? shared)
+        if draft != nil { draft?.sourceURL = link } else { draft = ShowShareTextReader.draft(from: shared) }
+        guard let draft else {
+            return showToast(BSLocalization.text("没能从分享内容里读出这场现场，请手动添加"))
+        }
+        inbox.pending = SharedShowInbox.Pending(token: "share-extension-\(UUID().uuidString)", draft: draft)
     }
 
     private func handlePending() {

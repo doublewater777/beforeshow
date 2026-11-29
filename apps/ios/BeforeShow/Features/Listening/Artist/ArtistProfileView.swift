@@ -232,26 +232,33 @@ struct ArtistProfileView: View {
         }
     }
 
-    // MARK: Apple Music
+    // MARK: Apple Music / Spotify
 
-    @ViewBuilder
     private var appleMusicLink: some View {
-        if let url = reference.appleMusicURL
-            ?? reference.appleMusicArtistID.flatMap({ URL(string: "https://music.apple.com/artist/\($0)") }) {
-            Button { openURL(url) } label: {
-                HStack(spacing: 6) {
-                    Image(systemName: "arrow.up.right")
-                    Text(BSLocalization.text("在 Apple Music 打开"))
-                }
-                .font(ListeningOverviewStyle.buttonLabel)
-                .foregroundStyle(BSColor.Stage.foreground.opacity(0.85))
-                .frame(maxWidth: .infinity)
-                .frame(height: ListeningOverviewStyle.pillHeight)
-                .background(Capsule().fill(ListeningOverviewStyle.buttonFill))
-            }
-            .buttonStyle(.plain)
-            .padding(.horizontal, BSSpacing.roomy)
+        let appleMusic = reference.appleMusicURL
+            ?? reference.appleMusicArtistID.flatMap({ URL(string: "https://music.apple.com/artist/\($0)") })
+        // Outside mainland China many listeners live in Spotify; a search link needs no Spotify account linking.
+        let spotify = ListenerMarket.isMainland ? nil : reference.spotifySearchURL
+        return HStack(spacing: BSSpacing.sm) {
+            if let appleMusic { externalPill(BSLocalization.text("在 Apple Music 打开"), url: appleMusic) }
+            if let spotify { externalPill(BSLocalization.text("在 Spotify 打开"), url: spotify) }
         }
+        .padding(.horizontal, BSSpacing.roomy)
+    }
+
+    private func externalPill(_ title: String, url: URL) -> some View {
+        Button { openURL(url) } label: {
+            HStack(spacing: 6) {
+                Image(systemName: "arrow.up.right")
+                Text(title).lineLimit(1).minimumScaleFactor(0.8)
+            }
+            .font(ListeningOverviewStyle.buttonLabel)
+            .foregroundStyle(BSColor.Stage.foreground.opacity(0.85))
+            .frame(maxWidth: .infinity)
+            .frame(height: ListeningOverviewStyle.pillHeight)
+            .background(Capsule().fill(ListeningOverviewStyle.buttonFill))
+        }
+        .buttonStyle(.plain)
     }
 }
 

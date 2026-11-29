@@ -273,7 +273,7 @@ struct ShowDetailView: View {
         if let endedAt = show.endedAt {
             rows.append(.init(
                 label: BSLocalization.text("散场"),
-                value: BSLocalization.format("已于 %@ 结束", formattedDate(endedAt, format: BSLocalization.text("M月d日 HH:mm"), calendar: endCalendar)),
+                value: BSLocalization.format("已于 %@ 结束", formattedDate(endedAt, format: BSLocalization.text("M月d日 HH:mm").replacingOccurrences(of: "HH:mm", with: BSClockFormat.pattern()), calendar: endCalendar)),
                 actionTitle: BSLocalization.text("修改"),
                 action: {
                     confirmedEndDraft = endedAt
@@ -292,7 +292,7 @@ struct ShowDetailView: View {
                 }
             ))
         } else if let endTime = timeState.effectiveEndTime {
-            rows.append(.init(label: BSLocalization.text("散场"), value: BSLocalization.format("预计 %@ 结束", formattedDate(endTime, format: "HH:mm", calendar: endCalendar))))
+            rows.append(.init(label: BSLocalization.text("散场"), value: BSLocalization.format("预计 %@ 结束", formattedDate(endTime, format: BSClockFormat.pattern(), calendar: endCalendar))))
         }
         rows.append(.init(label: BSLocalization.text("场馆"), value: show.venueName ?? BSLocalization.text("未填写场馆")))
         if let address = show.venueAddress?.trimmingCharacters(in: .whitespacesAndNewlines), !address.isEmpty {

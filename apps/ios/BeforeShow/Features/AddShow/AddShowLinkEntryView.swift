@@ -28,6 +28,7 @@ struct AddShowLinkEntryView: View {
     let onParse: () -> Void
     let onRetry: () -> Void
     let onManual: () -> Void
+    var onCalendarDraft: (ShowDraft) -> Void = { _ in }
 
     @State private var showsEmptyClipboardHint = false
     @State private var showsGuide = false
@@ -100,6 +101,9 @@ struct AddShowLinkEntryView: View {
                 AddShowLinkGuideRow {
                     dismissKeyboard()
                     showsGuide = true
+                }
+                if !ListenerMarket.isMainland {
+                    AddShowCalendarImportRow(onPick: onCalendarDraft)
                 }
             }
 

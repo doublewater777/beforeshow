@@ -261,7 +261,7 @@ struct CurrentShowWeatherSheet: View {
     private func formatHour(_ date: Date) -> String {
         let formatter = DateFormatter()
         formatter.timeZone = eventTimeZone
-        formatter.dateFormat = "HH:mm"
+        formatter.dateFormat = BSClockFormat.pattern()
         return formatter.string(from: date)
     }
 

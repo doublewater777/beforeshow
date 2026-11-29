@@ -177,7 +177,7 @@ enum BSStageDateLine {
     ) -> String {
         var text = format(start, calendar: calendar, pattern: showsYear ? "yyyy.MM.dd EEE" : "MM.dd EEE")
         if let startTime {
-            text += " " + format(startTime, calendar: calendar, pattern: "HH:mm")
+            text += " " + format(startTime, calendar: calendar, pattern: BSClockFormat.pattern())
         }
         if let end, end > start, !calendar.isDate(end, inSameDayAs: start) {
             text += " — " + format(end, calendar: endCalendar, pattern: "MM.dd EEE")

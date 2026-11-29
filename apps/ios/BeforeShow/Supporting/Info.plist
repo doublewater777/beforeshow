@@ -51,6 +51,8 @@
 	<true/>
 	<key>NSAppleMusicUsageDescription</key>
 	<string>用于获取 Apple Music 艺人和歌曲信息，并根据你的授权提供可用的试听或播放能力。</string>
+	<key>NSCalendarsFullAccessUsageDescription</key>
+	<string>用于从日历里找出你已经加好的演出，一键导入。</string>
 	<key>NSCameraUsageDescription</key>
 	<string>用于拍摄并保存当前现场的记忆碎片。</string>
 	<key>NSMicrophoneUsageDescription</key>

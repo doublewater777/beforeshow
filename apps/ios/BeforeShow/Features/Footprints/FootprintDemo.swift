@@ -22,7 +22,8 @@ enum FootprintDemo {
         return defaults
     }
 
-    static func shows(now: Date) throws -> [Show] {
+    static func shows(now: Date, mainland: Bool = ListenerMarket.isMainland) throws -> [Show] {
+        let entries = mainland ? mainlandEntries : internationalEntries
         var calendar = Calendar(identifier: .gregorian)
         calendar.timeZone = TimeZone(identifier: timeZone) ?? .current
         let today = calendar.startOfDay(for: now)
@@ -67,7 +68,7 @@ enum FootprintDemo {
     }
 
     // 一年前差三天的那场让「那年今日」亮起来；两场音乐节把常看的乐队连成星座。
-    private static let entries: [Entry] = [
+    private static let mainlandEntries: [Entry] = [
         Entry(daysAgo: 16, festival: nil, artists: ["告五人"], city: "上海", venue: "梅赛德斯-奔驰文化中心", companions: ["小林"], rating: 5, note: "大合唱的时候，全场的灯都亮了。"),
         Entry(daysAgo: 48, festival: "草莓音乐节", artists: ["告五人", "落日飞车", "椅子乐团"], city: "北京", venue: "通州运河公园", companions: ["小林"]),
         Entry(daysAgo: 95, festival: nil, artists: ["万能青年旅店"], city: "杭州", venue: "MAO Livehouse", rating: 4),
@@ -77,6 +78,19 @@ enum FootprintDemo {
         Entry(daysAgo: 430, festival: nil, artists: ["告五人"], city: "杭州", venue: "杭州奥体中心体育馆"),
         Entry(daysAgo: 520, festival: nil, artists: ["deca joins"], city: "上海", venue: "MAO Livehouse"),
         Entry(daysAgo: 610, festival: "草莓音乐节", artists: ["落日飞车", "告五人", "草东没有派对"], city: "上海", venue: "世博公园", companions: ["阿宁"])
+    ]
+
+    /// Listeners outside mainland China meet bands and rooms they know.
+    private static let internationalEntries: [Entry] = [
+        Entry(daysAgo: 16, festival: nil, artists: ["Phoebe Bridgers"], city: "New York", venue: "Madison Square Garden", companions: ["Sam"], rating: 5, note: "大合唱的时候，全场的灯都亮了。"),
+        Entry(daysAgo: 48, festival: "Primavera Sound", artists: ["Phoebe Bridgers", "Fontaines D.C.", "Japanese Breakfast"], city: "Barcelona", venue: "Parc del Fòrum", companions: ["Sam"]),
+        Entry(daysAgo: 95, festival: nil, artists: ["Japanese Breakfast"], city: "London", venue: "O2 Academy Brixton", rating: 4),
+        Entry(daysAgo: 150, festival: nil, artists: ["Fontaines D.C."], city: "Dublin", venue: "3Arena", companions: ["Alex"]),
+        Entry(daysAgo: 230, festival: "Glastonbury", artists: ["Fontaines D.C.", "Big Thief", "Wet Leg"], city: "Pilton", venue: "Worthy Farm"),
+        Entry(daysAgo: 362, festival: nil, artists: ["Big Thief"], city: "Los Angeles", venue: "Hollywood Bowl", companions: ["Sam", "Alex"], rating: 5),
+        Entry(daysAgo: 430, festival: nil, artists: ["Phoebe Bridgers"], city: "London", venue: "Royal Albert Hall"),
+        Entry(daysAgo: 520, festival: nil, artists: ["Wet Leg"], city: "Paris", venue: "La Cigale"),
+        Entry(daysAgo: 610, festival: "Primavera Sound", artists: ["Fontaines D.C.", "Phoebe Bridgers", "Big Thief"], city: "Barcelona", venue: "Parc del Fòrum", companions: ["Alex"])
     ]
 }
 
