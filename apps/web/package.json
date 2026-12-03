@@ -9,6 +9,7 @@
     "test": "node --test tests/*.test.mjs",
     "poster:xhs": "node scripts/poster-renderer/renderPoster.mjs",
     "publish:pack": "node scripts/poster-renderer/publishPack.mjs",
+    "xhs:next": "node scripts/select-next-xhs-post.mjs",
     "approvals:build": "node scripts/build-approvals-showcase.mjs",
     "approvals:serve": "node scripts/serve-approvals-preview.mjs",
     "deploy:pages": "npm run build && npx wrangler pages deploy out --branch main",
