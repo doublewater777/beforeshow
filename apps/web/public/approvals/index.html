@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>全国演出过审快报 — 开场前 BeforeShow</title>
-  <meta name="description" content="覆盖华东、华南、华北、西南、华中、西北主要城市近期获批演唱会与音乐节官方报批歌单，提前预习打勾，一键加入《开场前》锁屏倒计时。" />
+  <meta name="description" content="直连全国七大区域（华东、华南、华北、西南、华中、东北、西北）各级政府文旅官网营业性演出行政许可公示与报批歌单，一键加入《开场前》锁屏倒计时。" />
   <link rel="icon" href="../app-icon.png" type="image/png" />
   <style>
     :root {
@@ -66,7 +66,7 @@
 
     .hero { margin-bottom: 22px; }
     .hero h1 { font-size: clamp(30px, 5vw, 44px); font-weight: 850; letter-spacing: -0.03em; line-height: 1.12; }
-    .hero p { margin-top: 10px; color: var(--text-soft); font-size: 15.5px; max-width: 680px; }
+    .hero p { margin-top: 10px; color: var(--text-soft); font-size: 15.5px; max-width: 720px; }
 
     .filter-stack { display: flex; flex-direction: column; gap: 12px; margin-bottom: 24px; }
     .toolbar { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
@@ -116,6 +116,7 @@
     .tc-songs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
     .tc-song { padding: 3px 9px; border-radius: 8px; background: #f3ede0; font-size: 12.5px; font-weight: 650; color: var(--paper-ink); }
     .tc-song.is-new { background: var(--crimson-soft); color: var(--crimson); border: 1px solid rgba(217,43,58,0.3); font-weight: 800; }
+    .tc-song.is-gov { background: #f6f2e8; color: var(--paper-soft); border: 1px dashed #d6cdbc; font-weight: 600; }
     .tc-perf { position: relative; height: 18px; display: flex; align-items: center; }
     .tc-perf::before, .tc-perf::after {
       content: ""; position: absolute; width: 18px; height: 18px; border-radius: 50%;
@@ -124,8 +125,9 @@
     .tc-perf::before { left: -11px; }
     .tc-perf::after { right: -11px; }
     .tc-perf-line { width: 100%; margin: 0 14px; border-top: 1.5px dashed #c8bfb0; }
-    .tc-foot { padding: 8px 20px 16px; display: flex; align-items: center; justify-content: space-between; font-size: 12.5px; color: var(--paper-faint); }
-    .tc-cta { font-weight: 800; color: var(--crimson); }
+    .tc-foot { padding: 8px 20px 16px; display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12.5px; color: var(--paper-faint); }
+    .tc-foot-src { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .tc-cta { font-weight: 800; color: var(--crimson); flex-shrink: 0; }
 
     .xhs-shell { background: #f4f4f6; color: #1c1c1e; border-radius: 28px; padding: 24px 20px 32px; box-shadow: 0 24px 64px rgba(0,0,0,0.55); }
     .xhs-feed-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 0 6px 18px; border-bottom: 1px solid rgba(0,0,0,0.07); margin-bottom: 20px; }
@@ -189,6 +191,8 @@
     .song-num { font-size: 12.5px; font-weight: 800; color: var(--paper-faint); font-variant-numeric: tabular-nums; min-width: 22px; }
     .song-label { flex: 1; font-size: 14.5px; font-weight: 700; color: var(--paper-ink); }
     .song-new-pill { padding: 2px 8px; border-radius: 999px; background: var(--crimson); color: #fff; font-size: 11px; font-weight: 800; }
+    .gov-notice-box { padding: 16px 18px; border-radius: 16px; background: #f8f4ea; border: 1.5px dashed #d6cdbc; color: var(--paper-soft); font-size: 14px; line-height: 1.65; display: flex; flex-direction: column; gap: 8px; }
+    .gov-notice-box strong { color: var(--paper-ink); font-size: 14.5px; }
     .primary-actions { margin-top: auto; padding-top: 12px; border-top: 1px solid #e6dfd0; display: flex; gap: 10px; flex-wrap: wrap; }
     .btn-open-app { flex: 1; min-width: 210px; padding: 13px 18px; border-radius: 14px; background: var(--paper-ink); color: var(--paper); font-size: 14.5px; font-weight: 800; text-align: center; }
     .btn-guide { padding: 13px 16px; border-radius: 14px; border: 1.5px solid var(--paper-ink); background: transparent; color: var(--paper-ink); font-size: 13.5px; font-weight: 750; }
@@ -218,7 +222,7 @@
 
       <div class="top-controls">
         <div class="seg" role="tablist" aria-label="View Mode">
-          <button type="button" id="modeFanBtn" class="active">全国过审歌单</button>
+          <button type="button" id="modeFanBtn" class="active">全国过审演出</button>
           <button type="button" id="modeXhsBtn">小红书成片实景</button>
         </div>
         <div class="seg" aria-label="Language">
@@ -230,8 +234,8 @@
     </header>
 
     <section class="hero">
-      <h1 id="heroTitle">全国主要城市刚刚过审的现场歌单</h1>
-      <p id="heroSub">覆盖华东、华南、华北、西南、华中、西北各地文旅审批公示与新增曲目。点开任意一场即可预习打勾、保存 3:4 歌单手账图，或一键加进《开场前》锁屏倒计时。</p>
+      <h1 id="heroTitle">全国七大区域政府官网过审演出库</h1>
+      <p id="heroSub">100% 源自各级政府文旅部门官网（*.gov.cn）营业性演出准予行政许可公示。点开任意一场即可核验官方批文原件、预习报批歌单、保存 3:4 手账图，或一键加进《开场前》锁屏倒计时。</p>
     </section>
 
     <section class="filter-stack">
@@ -239,7 +243,7 @@
         <div class="regions" id="regionBar"></div>
         <div class="search-box">
           <span class="search-icon">⌕</span>
-          <input type="search" id="searchInput" placeholder="搜歌手、城市或歌名（如 周深 / 心太软 / Dopamine）" />
+          <input type="search" id="searchInput" placeholder="搜歌手、城市、文号或歌名（如 周杰伦 / 任贤齐 / 心太软）" />
         </div>
       </div>
       <div class="cities" id="cityBar"></div>
@@ -280,7 +284,7 @@
         </div>
 
         <div class="poster-foot-bar">
-          <span id="slideCounter">1 / 2</span>
+          <span id="slideCounter">1 / 1</span>
           <a id="downloadPosterLink" class="dl-link" href="#" download>保存当前高清图</a>
         </div>
       </div>
@@ -293,71 +297,80 @@
   <script>
     (function () {
       var SHOWS = Array.isArray(window.__BS_APPROVALS_CATALOG__) ? window.__BS_APPROVALS_CATALOG__ : [];
-      var REGION_ORDER = ["华东", "华南", "华北", "西南", "华中", "西北"];
+      var REGION_ORDER = ["华东", "华南", "华北", "西南", "华中", "东北", "西北"];
       var posterCache = {};
 
       var I18N = {
         "zh-Hans": {
           badge: "全国过审快报",
-          modeFan: "全国过审歌单",
+          modeFan: "全国过审演出",
           modeXhs: "小红书成片实景",
-          heroTitle: "全国主要城市刚刚过审的现场歌单",
-          heroSub: "覆盖华东、华南、华北、西南、华中、西北各地文旅审批公示与新增曲目。点开任意一场即可预习打勾、保存 3:4 歌单手账图，或一键加进《开场前》锁屏倒计时。",
-          searchPh: "搜歌手、城市或歌名（如 周深 / 心太软 / Dopamine）",
+          heroTitle: "全国七大区域政府官网过审演出库",
+          heroSub: "100% 源自各级政府文旅部门官网（*.gov.cn）营业性演出准予行政许可公示。点开任意一场即可核验官方批文原件、预习报批歌单、保存 3:4 手账图，或一键加进《开场前》锁屏倒计时。",
+          searchPh: "搜歌手、城市、文号或歌名（如 周杰伦 / 任贤齐 / 心太软）",
           allRegions: "全国",
           allCities: "全部城市",
           amendTag: "批文变更",
           newTag: "准予许可",
-          openCta: "查看完整歌单 & 手账图 →",
-          daysLeft: function (d) { return d === 0 ? "今天开演" : d > 0 ? (d + " 天后开唱") : "近期场次"; },
+          openCta: "查看批文详情 & 快报图 →",
+          daysLeft: function (d) { return d === 0 ? "今天开演" : d > 0 ? (d + " 天后开唱") : "政府已批复"; },
           copyPlaylist: "复制歌单去音乐 App 导入",
           copiedPlaylist: function (n) { return "✓ 已复制 " + n + " 首，去音乐 App 粘贴"; },
           addApp: "在《开场前》打开 · 设锁屏倒计时",
           importGuide: "音乐 App 导入教程",
-          verifySource: "查看官方公示来源 ↗",
+          verifySource: "核验政府官网批文原件 ↗",
           progText: function (done, total) { return "报批预习歌单（已打卡 " + done + " / " + total + " 首，点击曲目打勾）"; },
+          govPermitChip: "📄 政府行政许可双公示 · 原件未附曲目单",
+          govNoticeTitle: "✦ 官方行政许可真实性说明（*.gov.cn）",
+          govNoticeBody: "本场数据直接采集自中国政府文化和旅游行政部门官方网站行政许可公示，原公示决定书/台账未附具体演唱曲目单。你可以点击上方「核验政府官网批文原件 ↗」查看政务原文，或先加入《开场前》开启锁屏倒计时；后续若公示变更批文或曲目附件将自动追更。",
           empty: "当前筛选下暂无匹配的过审演出。"
         },
         "zh-Hant": {
           badge: "全國過審快報",
-          modeFan: "全國過審歌單",
+          modeFan: "全國過審演出",
           modeXhs: "小紅書成片實景",
-          heroTitle: "全國主要城市剛剛過審的現場歌單",
-          heroSub: "涵蓋華東、華南、華北、西南、華中、西北各地文旅審批公示與新增曲目。點開任一場即可預習打勾、儲存 3:4 歌單手帳圖，或一鍵加入《開場前》鎖定畫面倒數。",
-          searchPh: "搜歌手、城市或歌名（如 周深 / 心太軟 / Dopamine）",
+          heroTitle: "全國七大區域政府官網過審演出庫",
+          heroSub: "100% 源自各級政府文旅部門官網（*.gov.cn）營業性演出准予行政許可公示。點開任一場即可核驗官方批文原件、預習報批歌單、儲存 3:4 手帳圖，或一鍵加入《開場前》鎖定畫面倒數。",
+          searchPh: "搜歌手、城市、文號或歌名（如 周杰倫 / 任賢齊 / 心太軟）",
           allRegions: "全國",
           allCities: "全部城市",
           amendTag: "批文變更",
           newTag: "准予許可",
-          openCta: "查看完整歌單 & 手帳圖 →",
-          daysLeft: function (d) { return d === 0 ? "今天開演" : d > 0 ? (d + " 天後開唱") : "近期場次"; },
+          openCta: "查看批文詳情 & 快報圖 →",
+          daysLeft: function (d) { return d === 0 ? "今天開演" : d > 0 ? (d + " 天後開唱") : "政府已批覆"; },
           copyPlaylist: "複製歌單去音樂 App 導入",
           copiedPlaylist: function (n) { return "✓ 已複製 " + n + " 首，去音樂 App 貼上"; },
           addApp: "在《開場前》打開 · 設鎖定畫面倒數",
           importGuide: "音樂 App 導入教學",
-          verifySource: "查看官方公示來源 ↗",
+          verifySource: "核驗政府官網批文原件 ↗",
           progText: function (done, total) { return "報批預習歌單（已打卡 " + done + " / " + total + " 首，點擊曲目打勾）"; },
+          govPermitChip: "📄 政府行政許可雙公示 · 原件未附曲目單",
+          govNoticeTitle: "✦ 官方行政許可真實性說明（*.gov.cn）",
+          govNoticeBody: "本場資料直接採集自中國政府文化和旅遊行政部門官方網站行政許可公示，原公示決定書未附具體演唱曲目單。可點擊上方「核驗政府官網批文原件 ↗」查看政務原文，或先加入《開場前》開啟鎖定畫面倒數。",
           empty: "目前篩選下暫無符合的過審演出。"
         },
         en: {
-          badge: "China Approved Setlists",
-          modeFan: "Nationwide Setlists",
+          badge: "Official Permits",
+          modeFan: "Nationwide Permits",
           modeXhs: "Social Feed Preview",
-          heroTitle: "Newly Approved Concert Setlists Across China",
-          heroSub: "Official concert permits across East, South, North, Southwest, Central & Northwest China. Check off pre-show setlists, download 3:4 zine posters, or add Lock Screen countdowns in BeforeShow.",
-          searchPh: "Search artist, city, or song title...",
+          heroTitle: "Official *.gov.cn Approved Concerts Across China",
+          heroSub: "100% sourced from official Chinese government cultural & administrative permit portals (*.gov.cn) across all 7 major regions. Verify official filings, check pre-show setlists, download 3:4 zine posters, or add Lock Screen countdowns.",
+          searchPh: "Search artist, city, permit no., or song...",
           allRegions: "All China",
           allCities: "All Cities",
           amendTag: "Permit Update",
           newTag: "Approved",
-          openCta: "Full Setlist & Posters →",
+          openCta: "Permit Details & Poster →",
           daysLeft: function (d) { return d === 0 ? "Tonight" : d > 0 ? ("In " + d + " days") : "Approved"; },
           copyPlaylist: "Copy Setlist for Music App",
           copiedPlaylist: function (n) { return "✓ Copied " + n + " songs"; },
           addApp: "Open in BeforeShow · Countdown",
           importGuide: "Import Guide",
-          verifySource: "Official Filing Source ↗",
+          verifySource: "Official *.gov.cn Filing ↗",
           progText: function (done, total) { return "Approved Setlist (" + done + " / " + total + " checked)"; },
+          govPermitChip: "📄 Official *.gov.cn Permit · Setlist Not Attached",
+          govNoticeTitle: "✦ Official Government Permit Filing (*.gov.cn)",
+          govNoticeBody: "Sourced directly from an official Chinese government administrative permit portal (*.gov.cn). This batch notice did not attach individual song titles. You can inspect the original government notice above or add this show to BeforeShow for Lock Screen countdowns.",
           empty: "No matching approved shows found."
         }
       };
@@ -402,7 +415,7 @@
         return title;
       }
 
-      // ── Browser-Native 1080x1440 Warm-Paper Editorial Poster Canvas Engine (Zero PNG Repo Bloat!) ──
+      // ── Browser-Native 1080x1440 Warm-Paper Editorial Poster Canvas Engine ──
       function roundRectPath(ctx, x, y, w, h, r) {
         ctx.beginPath();
         ctx.moveTo(x + r, y);
@@ -430,12 +443,12 @@
         var ctx = canvas.getContext("2d");
         var fontSans = '-apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif';
         var pm = show.posterMeta || {};
-        var hero = pm.hero || { kicker: "✦ 文旅审批通过", heroLine1: show.name, heroLine2: "" };
-        var totalSetlistPages = Math.max(1, Math.ceil((show.setlist || []).length / 15));
+        var hero = pm.hero || { kicker: "✦ 政务双公示 · 准予行政许可", heroLine1: show.name, heroLine2: "" };
+        var rawSongs = show.setlist || [];
+        var totalSetlistPages = Math.ceil(rawSongs.length / 15);
         var totalDocPages = 1 + totalSetlistPages;
         var isCover = pageIdx === 0;
 
-        // 1. Paper backdrop + dot grid
         ctx.fillStyle = "#EAE3D5";
         ctx.fillRect(0, 0, W, H);
         ctx.fillStyle = "rgba(25,23,21,0.055)";
@@ -445,7 +458,6 @@
           }
         }
 
-        // 2. Ticket Sheet
         ctx.save();
         ctx.shadowColor = "rgba(28,24,18,0.14)"; ctx.shadowBlur = 32; ctx.shadowOffsetY = 14;
         roundRectPath(ctx, 44, 38, 992, 1364, 32);
@@ -459,7 +471,6 @@
         ctx.fillStyle = "#D92B3A";
         ctx.fillRect(44, 38, 992, 14);
 
-        // Masthead
         ctx.fillStyle = "#D92B3A";
         ctx.fillRect(88, 78, 15, 15);
         ctx.fillStyle = "#191715";
@@ -469,8 +480,8 @@
         ctx.fillText(mastL, 114, 73);
 
         var mastR = isCover
-          ? ("1 / " + totalDocPages + " · 左滑看全歌单 ➔")
-          : ((pageIdx + 1) + " / " + totalDocPages + " · 共 " + (show.setlist || []).length + " 首可存图打勾");
+          ? (totalDocPages > 1 ? ("1 / " + totalDocPages + " · 左滑看全歌单 ➔") : ((show.city || "全国") + " · 政务过审快报"))
+          : ((pageIdx + 1) + " / " + totalDocPages + " · 共 " + rawSongs.length + " 首可存图打勾");
         ctx.font = "700 19px " + fontSans;
         var pillW = ctx.measureText(mastR).width + 40;
         roundRectPath(ctx, 992 - pillW, 66, pillW, 38, 19);
@@ -496,9 +507,8 @@
             h1Size -= 4; ctx.font = "900 " + h1Size + "px " + fontSans;
           }
           ctx.fillStyle = "#191715";
-          ctx.fillText(hero.heroLine1, 88, 214);
+          ctx.fillText(fitText(ctx, hero.heroLine1, 685), 88, 214);
 
-          // Rotated Official Seal
           ctx.save();
           ctx.translate(896, 238); ctx.rotate(-12 * Math.PI / 180);
           ctx.beginPath(); ctx.arc(0, 0, 84, 0, Math.PI * 2);
@@ -515,6 +525,9 @@
 
           var h2Size = hero.heroLine2.length > 14 ? 48 : 56;
           ctx.font = "900 " + h2Size + "px " + fontSans;
+          while (ctx.measureText(hero.heroLine2).width > 880 && h2Size > 38) {
+            h2Size -= 3; ctx.font = "900 " + h2Size + "px " + fontSans;
+          }
           var h2W = Math.min(900, ctx.measureText(hero.heroLine2).width + 24);
           roundRectPath(ctx, 84, 346, h2W, 34, 7);
           ctx.fillStyle = "#FFE169"; ctx.fill();
@@ -524,7 +537,6 @@
           var subLine = show.approvalType === "amendment" && show.amendmentSummary ? (show.name + "（" + show.amendmentSummary + "）") : show.name;
           ctx.fillText(fitText(ctx, subLine, 900), 88, 404);
 
-          // Date & Venue Strip
           ctx.fillStyle = "#F7F2E7"; ctx.fillRect(88, 452, 904, 144);
           ctx.fillStyle = "#191715";
           ctx.fillRect(88, 452, 904, 2); ctx.fillRect(88, 594, 904, 2); ctx.fillRect(506, 452, 2, 144);
@@ -541,13 +553,12 @@
           ctx.fillText("批文公示：" + (show.approvalDate || "近期公示"), 110, 550);
           if (show.venueAddress) ctx.fillText(fitText(ctx, show.venueAddress, 444), 530, 550);
 
-          var isFest = show.eventCategory === "festival" || (show.artists || []).length >= 3;
-          roundRectPath(ctx, 88, 620, 138, 36, 7);
-          ctx.fillStyle = "#FFE169"; ctx.fill(); ctx.lineWidth = 1.5; ctx.strokeStyle = "#191715"; ctx.stroke();
-          ctx.font = "800 18px " + fontSans; ctx.fillStyle = "#191715";
-          ctx.fillText(isFest ? "★ 阵容划重点" : "★ 歌单划重点", 100, 628);
-
-          if (isFest) {
+          var hasFestLineup = (show.eventCategory === "festival" || (show.artists || []).length >= 3) && (show.artists || []).length > 0;
+          if (hasFestLineup) {
+            roundRectPath(ctx, 88, 620, 138, 36, 7);
+            ctx.fillStyle = "#FFE169"; ctx.fill(); ctx.lineWidth = 1.5; ctx.strokeStyle = "#191715"; ctx.stroke();
+            ctx.font = "800 18px " + fontSans; ctx.fillStyle = "#191715";
+            ctx.fillText("★ 阵容划重点", 100, 628);
             ctx.font = "800 23px " + fontSans;
             ctx.fillText("过审参演乐队与艺人（共 " + (show.artists || []).length + " 组）", 240, 625);
             var t1 = (show.artists || []).filter(function (a) { return a.tier === "headliner"; }).map(function (a) { return a.name; }).join("  ·  ");
@@ -565,10 +576,14 @@
               ctx.fillText(fitText(ctx, tier[0], 846), 118, fy + 52);
               fy += tier[5] + 16;
             });
-          } else {
+          } else if (rawSongs.length > 0) {
+            roundRectPath(ctx, 88, 620, 138, 36, 7);
+            ctx.fillStyle = "#FFE169"; ctx.fill(); ctx.lineWidth = 1.5; ctx.strokeStyle = "#191715"; ctx.stroke();
+            ctx.font = "800 18px " + fontSans; ctx.fillStyle = "#191715";
+            ctx.fillText("★ 歌单划重点", 100, 628);
             var featured = pm.featuredSongs || [];
             ctx.font = "800 23px " + fontSans;
-            ctx.fillText("报批主打与新增曲目速览（精选 " + featured.length + " 首 / 全场 " + (show.setlist || []).length + " 首）", 240, 625);
+            ctx.fillText("报批主打与新增曲目速览（精选 " + featured.length + " 首 / 全场 " + rawSongs.length + " 首）", 240, 625);
             featured.slice(0, 10).forEach(function (song, idx) {
               var col = idx % 2, row = Math.floor(idx / 2);
               var cx = col === 0 ? 88 : 554, cy = 678 + row * 80, cw = 438, ch = 66;
@@ -593,13 +608,44 @@
             roundRectPath(ctx, 88, 1104, 904, 60, 14);
             ctx.fillStyle = "#F7F2E7"; ctx.fill(); ctx.strokeStyle = "#DFD8C8"; ctx.lineWidth = 1.5; ctx.stroke();
             ctx.font = "700 20px " + fontSans; ctx.fillStyle = "#5C5549";
-            ctx.fillText("👈 左滑看完整 " + (show.setlist || []).length + " 首官方报批歌单（每页 15 首，可存图打勾）", 112, 1123);
+            ctx.fillText("👈 左滑看完整 " + rawSongs.length + " 首官方报批歌单（每页 15 首，可存图打勾）", 112, 1123);
             ctx.fillStyle = "#D92B3A"; ctx.font = "800 20px " + fontSans;
             ctx.fillText(totalDocPages > 2 ? ("全歌单 P2-" + totalDocPages + " ➔") : "全歌单见 P2 ➔", 815, 1123);
+          } else {
+            roundRectPath(ctx, 88, 620, 156, 36, 7);
+            ctx.fillStyle = "#FFE169"; ctx.fill(); ctx.lineWidth = 1.5; ctx.strokeStyle = "#191715"; ctx.stroke();
+            ctx.font = "800 18px " + fontSans; ctx.fillStyle = "#191715";
+            ctx.fillText("★ 政务许可摘要", 100, 628);
+            ctx.font = "800 23px " + fontSans;
+            ctx.fillText("官方营业性演出准予行政许可核验", 258, 625);
+
+            var artistNames = (show.artists || []).map(function (a) { return a.name; }).join("  ·  ") || show.name;
+            var permitRows = [
+              [show.approvalNo || "文旅审批已通过", "PERMIT NO. · 行政许可决定文号", "#FFF7D6", "#D92B3A", 32, 122],
+              [show.approvalSourcePlatform || "文化和旅游行政部门", "AUTHORITY · 审批监管机关", "#F7F2E7", "#191715", 28, 114],
+              [artistNames, "LINEUP · 获批参演艺人 / 主体", "#F7F2E7", "#5C5549", 27, 114]
+            ];
+            var py = 678;
+            permitRows.forEach(function (card) {
+              roundRectPath(ctx, 88, py, 904, card[5], 16);
+              ctx.fillStyle = card[2]; ctx.fill();
+              ctx.strokeStyle = "#DFD8C8"; ctx.lineWidth = 1.5; ctx.stroke();
+              ctx.fillStyle = card[3]; ctx.fillRect(88, py + 10, 9, card[5] - 20);
+              ctx.font = "800 18px " + fontSans; ctx.fillText(card[1], 118, py + 18);
+              ctx.font = "800 " + card[4] + "px " + fontSans; ctx.fillStyle = "#191715";
+              ctx.fillText(fitText(ctx, card[0], 846), 118, py + 54);
+              py += card[5] + 16;
+            });
+
+            roundRectPath(ctx, 88, 1104, 904, 60, 14);
+            ctx.fillStyle = "#F7F2E7"; ctx.fill(); ctx.strokeStyle = "#DFD8C8"; ctx.lineWidth = 1.5; ctx.stroke();
+            ctx.font = "700 20px " + fontSans; ctx.fillStyle = "#5C5549";
+            ctx.fillText("📄 本批次政府双公示未附曲目单 · 后续若有变更批文将自动追更", 112, 1123);
+            ctx.fillStyle = "#D92B3A"; ctx.font = "800 20px " + fontSans;
+            ctx.fillText("政务官网可查 ✓", 820, 1123);
           }
         } else {
-          // Setlist Sheet Page
-          var songs = (show.setlist || []).slice((pageIdx - 1) * 15, pageIdx * 15);
+          var songs = rawSongs.slice((pageIdx - 1) * 15, pageIdx * 15);
           ctx.font = "800 19px " + fontSans; ctx.fillStyle = "#D92B3A";
           ctx.fillText((show.city || "全国") + "站 · 报批曲目手账清单（每页 15 首）", 88, 148);
           ctx.font = "900 31px " + fontSans; ctx.fillStyle = "#191715";
@@ -652,7 +698,6 @@
           }
         }
 
-        // Tear-off Footer
         ctx.save(); ctx.setLineDash([10, 8]); ctx.strokeStyle = "#C5BCAE"; ctx.lineWidth = 2;
         ctx.beginPath(); ctx.moveTo(78, ripY); ctx.lineTo(1002, ripY); ctx.stroke(); ctx.restore();
 
@@ -662,7 +707,7 @@
         ctx.font = "800 24px " + fontSans; ctx.fillStyle = "#191715";
         ctx.fillText("BeforeShow · 现场歌单预习与散场票根", 188, ripY + 32);
         ctx.font = "500 20px " + fontSans; ctx.fillStyle = "#5C5549";
-        ctx.fillText(mode === "wechat" ? "长按扫码一键加入锁屏倒计时 · 同步整场报批歌单" : "免绑音乐会员试听整场报批曲目 · 演出当晚可打勾记录歌单", 88, ripY + 78);
+        ctx.fillText(mode === "wechat" ? "长按扫码一键加入锁屏倒计时 · 同步官方批文排期" : "免绑音乐会员试听报批曲目 · 演出当晚可打勾记录歌单", 88, ripY + 78);
         ctx.font = "400 17px " + fontSans; ctx.fillStyle = "#8A8173";
         ctx.fillText(fitText(ctx, "来源：" + (show.approvalSourcePlatform || "文旅公示") + " · " + (show.approvalNo || "") + " · 以现场为准", mode === "wechat" ? 700 : 560), 88, ripY + 116);
 
@@ -715,7 +760,7 @@
           if (state.city !== "ALL" && s.city !== state.city) return false;
           if (!q) return true;
           var hay = [
-            s.name, s.region, s.city, s.venueName, s.approvalNo,
+            s.name, s.region, s.city, s.venueName, s.approvalNo, s.approvalSourcePlatform,
             (s.artists || []).map(function (a) { return a.name; }).join(" "),
             (s.setlist || []).map(function (song) { return song.title + " " + (song.rawTitle || ""); }).join(" ")
           ].join(" ").toLowerCase();
@@ -771,12 +816,25 @@
         }
         grid.innerHTML = list.map(function (s) {
           var isAmend = s.approvalType === "amendment";
-          var dLeft = daysUntil(s.date);
+          var dLeft = daysUntil(s.endDate || s.date);
           var badge = isAmend ? ("🔥 " + (s.amendmentSummary || t.amendTag)) : ("✦ " + t.newTag);
           var dateLine = (s.posterMeta && s.posterMeta.dateDisplay) || s.date;
-          var newSongs = (s.setlist || []).filter(function (x) { return x.isNewlyAdded; });
-          var regularSongs = (s.setlist || []).filter(function (x) { return !x.isNewlyAdded; });
+          var songs = s.setlist || [];
+          var newSongs = songs.filter(function (x) { return x.isNewlyAdded; });
+          var regularSongs = songs.filter(function (x) { return !x.isNewlyAdded; });
           var preview = newSongs.concat(regularSongs).slice(0, 5);
+
+          var chipsHtml = "";
+          if (preview.length > 0) {
+            chipsHtml = preview.map(function (song) {
+              return '<span class="tc-song ' + (song.isNewlyAdded ? "is-new" : "") + '">《' + esc(song.title) + '》' + (song.isNewlyAdded ? " +" : "") + '</span>';
+            }).join("") + (songs.length > 5 ? '<span class="tc-song">共 ' + songs.length + ' 首</span>' : '');
+          } else {
+            var artistChips = (s.artists || []).slice(0, 3).map(function (a) {
+              return '<span class="tc-song">🎤 ' + esc(a.name) + '</span>';
+            }).join("");
+            chipsHtml = artistChips + '<span class="tc-song is-gov">' + esc(t.govPermitChip) + '</span>';
+          }
 
           return (
             '<article class="ticket-card" data-open-id="' + esc(s._id) + '">' +
@@ -791,16 +849,11 @@
                   '<strong>📅 ' + esc(dateLine) + '</strong>' +
                   '<span>📍 ' + esc((s.region ? s.region + " · " : "") + s.city + " · " + s.venueName) + '</span>' +
                 '</div>' +
-                '<div class="tc-songs">' +
-                  preview.map(function (song) {
-                    return '<span class="tc-song ' + (song.isNewlyAdded ? "is-new" : "") + '">《' + esc(song.title) + '》' + (song.isNewlyAdded ? " +" : "") + '</span>';
-                  }).join("") +
-                  ((s.setlist || []).length > 5 ? '<span class="tc-song">共 ' + s.setlist.length + ' 首</span>' : '') +
-                '</div>' +
+                '<div class="tc-songs">' + chipsHtml + '</div>' +
               '</div>' +
               '<div class="tc-perf"><div class="tc-perf-line"></div></div>' +
               '<div class="tc-foot">' +
-                '<span>' + esc(s.approvalSourcePlatform + " · " + s.approvalNo) + '</span>' +
+                '<span class="tc-foot-src">' + esc(s.approvalSourcePlatform + " · " + s.approvalNo) + '</span>' +
                 '<span class="tc-cta">' + esc(t.openCta) + '</span>' +
               '</div>' +
             '</article>'
@@ -901,9 +954,38 @@
           return;
         }
 
+        var songs = s.setlist || [];
         var checkedForShow = state.checkedSongs[s._id] || {};
-        var doneCount = (s.setlist || []).filter(function (song) { return Boolean(checkedForShow[song.order]); }).length;
+        var doneCount = songs.filter(function (song) { return Boolean(checkedForShow[song.order]); }).length;
         var dateLine = (s.posterMeta && s.posterMeta.dateDisplay) || s.date;
+
+        var setlistBlock = "";
+        if (songs.length > 0) {
+          setlistBlock =
+            '<div class="setlist-toolbar">' +
+              '<span class="setlist-prog">' + esc(t.progText(doneCount, songs.length)) + '</span>' +
+              '<button type="button" class="inline-btn" id="copyPlaylistBtn">' + esc(t.copyPlaylist) + '</button>' +
+            '</div>' +
+            '<div class="song-checklist">' +
+              songs.map(function (song) {
+                var isChecked = Boolean(checkedForShow[song.order]);
+                return (
+                  '<div class="song-item ' + (song.isNewlyAdded ? "is-new " : "") + (isChecked ? "checked" : "") + '" data-order="' + song.order + '">' +
+                    '<span class="song-box">' + (isChecked ? "✓" : "") + '</span>' +
+                    '<span class="song-num">' + String(song.order).padStart(2, "0") + '</span>' +
+                    '<span class="song-label">' + esc(formatSongName(song)) + '</span>' +
+                    (song.isNewlyAdded ? '<span class="song-new-pill">+新增</span>' : '') +
+                  '</div>'
+                );
+              }).join("") +
+            '</div>';
+        } else {
+          setlistBlock =
+            '<div class="gov-notice-box">' +
+              '<strong>' + esc(t.govNoticeTitle) + '</strong>' +
+              '<span>' + esc(t.govNoticeBody) + '</span>' +
+            '</div>';
+        }
 
         pane.innerHTML =
           '<span class="dp-kicker">' + esc(s.approvalType === "amendment" ? (s.amendmentSummary || t.amendTag) : t.newTag) + '</span>' +
@@ -912,34 +994,21 @@
             '<div><strong>演出时间：</strong>' + esc(dateLine) + '　<strong>场馆：</strong>' + esc(s.city + " · " + s.venueName) + '</div>' +
             '<div><strong>审批文号：</strong>' + esc(s.approvalSourcePlatform + " · " + s.approvalNo) + (s.approvalSourceURL ? ' · <a class="dp-source-link" href="' + esc(s.approvalSourceURL) + '" target="_blank" rel="noopener noreferrer">' + esc(t.verifySource) + '</a>' : '') + '</div>' +
           '</div>' +
-          '<div class="setlist-toolbar">' +
-            '<span class="setlist-prog">' + esc(t.progText(doneCount, s.setlist.length)) + '</span>' +
-            '<button type="button" class="inline-btn" id="copyPlaylistBtn">' + esc(t.copyPlaylist) + '</button>' +
-          '</div>' +
-          '<div class="song-checklist">' +
-            (s.setlist || []).map(function (song) {
-              var isChecked = Boolean(checkedForShow[song.order]);
-              return (
-                '<div class="song-item ' + (song.isNewlyAdded ? "is-new " : "") + (isChecked ? "checked" : "") + '" data-order="' + song.order + '">' +
-                  '<span class="song-box">' + (isChecked ? "✓" : "") + '</span>' +
-                  '<span class="song-num">' + String(song.order).padStart(2, "0") + '</span>' +
-                  '<span class="song-label">' + esc(formatSongName(song)) + '</span>' +
-                  (song.isNewlyAdded ? '<span class="song-new-pill">+新增</span>' : '') +
-                '</div>'
-              );
-            }).join("") +
-          '</div>' +
+          setlistBlock +
           '<div class="primary-actions">' +
             '<a class="btn-open-app" href="' + esc(s.sharePageHref || ('/s/' + s.shareToken)) + '">' + esc(t.addApp) + '</a>' +
-            '<a class="btn-guide" href="' + esc(s.guideHref || '../playlist-guide/index.html') + '">' + esc(t.importGuide) + '</a>' +
+            (songs.length > 0 ? '<a class="btn-guide" href="' + esc(s.guideHref || '../playlist-guide/index.html') + '">' + esc(t.importGuide) + '</a>' : '') +
           '</div>';
 
-        document.getElementById("copyPlaylistBtn").addEventListener("click", function (e) {
-          var lines = (s.setlist || []).map(function (song) {
-            return song.title + " - " + (song.artistName || (s.artists[0] && s.artists[0].name) || "");
-          }).join("\n");
-          copyWithFeedback(e.currentTarget, lines, t.copiedPlaylist(s.setlist.length));
-        });
+        var copyBtn = document.getElementById("copyPlaylistBtn");
+        if (copyBtn) {
+          copyBtn.addEventListener("click", function (e) {
+            var lines = songs.map(function (song) {
+              return song.title + " - " + (song.artistName || (s.artists[0] && s.artists[0].name) || "");
+            }).join("\n");
+            copyWithFeedback(e.currentTarget, lines, t.copiedPlaylist(songs.length));
+          });
+        }
 
         pane.querySelectorAll("[data-order]").forEach(function (row) {
           row.addEventListener("click", function () {

@@ -85,13 +85,15 @@ export function deriveCoverHero(show) {
   const artistCount = Array.isArray(show.artists) ? show.artists.length : 0;
   const daySpan = computeDaySpan(show);
 
-  let kicker = "✦ 文旅审批通过 · 官方歌单公示";
+  let kicker = "✦ 政务双公示 · 准予行政许可";
   if (isAmendment) {
     kicker = addedCount > 0
       ? `🔥 批文变更实锤 · 新增 ${addedCount} 首报批曲目`
-      : `🔥 批文变更实锤 · ${show.amendmentSummary || "内容更新"}`;
+      : `🔥 批文变更实锤 · ${show.amendmentSummary || "许可内容更新"}`;
   } else if (isFestival) {
-    kicker = `✦ 文旅审批通过 · 首批 ${artistCount || "多"} 组阵容实锤`;
+    kicker = artistCount > 0
+      ? `✦ 文旅审批通过 · 首批 ${artistCount} 组阵容实锤`
+      : "✦ 文旅审批通过 · 官方准予许可";
   } else if (totalSongs > 0) {
     kicker = `✦ 文旅审批通过 · ${totalSongs} 首全歌单出炉`;
   }
@@ -119,17 +121,17 @@ export function deriveCoverHero(show) {
     const verb = addedCount >= 3 ? "狂加" : "新增";
     heroLine2 = addedCount > 0
       ? `${verb} ${addedCount} 首新歌！共 ${totalSongs} 首过审`
-      : (show.amendmentSummary || `最新批文变更 · 共 ${totalSongs} 首过审`);
+      : (show.amendmentSummary || "最新变更批文正式通过");
   } else if (isFestival) {
     const dayPrefix = daySpan > 1
       ? `${l1HasCity ? "" : (city ? `${city}` : "")}连嗨 ${daySpan} 天！`
       : `${l1HasCity ? "" : (city ? `${city}站 · ` : "")}`;
-    heroLine2 = `${dayPrefix}${artistCount} 组乐队首批过审`;
+    heroLine2 = artistCount > 0 ? `${dayPrefix}${artistCount} 组乐队首批过审` : `${dayPrefix}官方准予行政许可`;
   } else {
     const prefix = daySpan > 1
-      ? `${l1HasCity ? "" : city}连开 ${daySpan} 场！`
+      ? `${l1HasCity ? "" : city}连开 ${daySpan} 天！`
       : `${l1HasCity ? "正式过审！" : (city ? `${city}站过审！` : "正式过审！")}`;
-    heroLine2 = totalSongs > 0 ? `${prefix}${totalSongs} 首报批全公开` : `${prefix}官方批文已公示`;
+    heroLine2 = totalSongs > 0 ? `${prefix}${totalSongs} 首报批全公开` : `${prefix}政务批文已公示`;
   }
 
   return { kicker, heroLine1, heroLine2 };
@@ -436,6 +438,32 @@ function buildCoverPosterHtml(show, { shareUrl, qrSvg, totalSetlistCount, totalD
         <div class="swipe-bar">
           <span>👈 左滑查看完整 ${totalSetlistCount} 首官方报批歌单（每页 15 首，可存图打勾）</span>
           <strong>${totalDocPages > 2 ? `全歌单 P2-${totalDocPages} ➔` : "全歌单见 P2 ➔"}</strong>
+        </div>
+      </div>`;
+  } else {
+    highlightSection = `
+      <div class="highlight-wrap">
+        <div class="hl-header">
+          <span class="hl-badge">★ 政务许可摘要</span>
+          <span class="hl-title">官方营业性演出准予行政许可核验</span>
+        </div>
+        <div class="fest-stack">
+          <div class="fest-card fest-headliner">
+            <div class="fest-tier-tag">PERMIT NO. · 行政许可决定文号</div>
+            <div class="fest-names-2">${escapeHTML(show.approvalNo || "文旅审批已通过")}</div>
+          </div>
+          <div class="fest-card">
+            <div class="fest-tier-tag" style="color: var(--gold);">AUTHORITY · 审批监管机关</div>
+            <div class="fest-names-3">${escapeHTML(show.approvalSourcePlatform || "文化和旅游行政部门")}</div>
+          </div>
+          <div class="fest-card">
+            <div class="fest-tier-tag" style="color: var(--ink-soft);">PRE-SHOW CHECKLIST · 观演前必查</div>
+            <div class="fest-names-3">□ 身份证原件（强实名入场核验） · □ 满电充电宝 · □ 散场交通路线</div>
+          </div>
+        </div>
+        <div class="swipe-bar">
+          <span>📄 本批次政府双公示未附曲目单 · 后续若有变更批文将自动追更</span>
+          <strong>政务官网可查 ✓</strong>
         </div>
       </div>`;
   }

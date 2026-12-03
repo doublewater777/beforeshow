@@ -148,7 +148,7 @@ final class ApprovedShowCatalogMemoryCache: @unchecked Sendable {
 
 /// 开场前自有全国过审演出库服务：包内离线种子 0ms 秒开 + 后台增量拉取官网与云函数最新批次。
 struct ApprovedShowCatalogService: Sendable {
-    static let regionOrder = ["华东", "华南", "华北", "西南", "华中", "西北", "东北"]
+    static let regionOrder = ["华东", "华南", "华北", "西南", "华中", "东北", "西北"]
 
     var webHost: String
     var cloudRootURL: URL
@@ -256,9 +256,23 @@ struct ApprovedShowCatalogService: Sendable {
     }
 
     private static func sortShows(_ shows: [ApprovedCatalogShow]) -> [ApprovedCatalogShow] {
-        shows.sorted { lhs, rhs in
+        let formatter = DateFormatter()
+        formatter.calendar = Calendar(identifier: .gregorian)
+        formatter.locale = Locale(identifier: "en_US_POSIX")
+        formatter.timeZone = TimeZone(identifier: "Asia/Shanghai") ?? TimeZone(secondsFromGMT: 8 * 3_600)
+        formatter.dateFormat = "yyyy-MM-dd"
+        let today = formatter.string(from: Date())
+
+        return shows.sorted { lhs, rhs in
+            let lhsEffective = (lhs.endDate?.isEmpty == false ? lhs.endDate! : lhs.date)
+            let rhsEffective = (rhs.endDate?.isEmpty == false ? rhs.endDate! : rhs.date)
+            let lhsUpcoming = lhsEffective >= today
+            let rhsUpcoming = rhsEffective >= today
+            if lhsUpcoming != rhsUpcoming {
+                return lhsUpcoming && !rhsUpcoming
+            }
             if lhs.date != rhs.date {
-                return lhs.date < rhs.date
+                return lhsUpcoming ? (lhs.date < rhs.date) : (lhs.date > rhs.date)
             }
             return lhs.id < rhs.id
         }

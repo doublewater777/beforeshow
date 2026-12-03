@@ -84,6 +84,37 @@ test("template defaults to Xiaohongshu anti-QR editorial style and supports opti
   const bjPages = buildApprovedShowPosterPages(bj);
   assert.equal(bjPages.length, 2);
   assert.match(bjPages[0].html, /万能青年旅店 · 草东没有派对/);
+
+  const permitOnly = {
+    _id: "wh-2027-0370",
+    city: "武汉",
+    name: "兰亭序·武汉·嘉年华 2027 周杰伦世界巡回演唱会",
+    date: "2027-04-09",
+    endDate: "2027-04-11",
+    startTime: "19:30",
+    hasExactStartTime: false,
+    startDayUnix: 1807200000,
+    startTimeUnix: 1807270200,
+    endDayUnix: 1807372800,
+    venueName: "武汉体育中心主体育场",
+    approvalNo: "420100522026000370",
+    approvalSourcePlatform: "武汉市文化和旅游局",
+    approvalType: "new",
+    eventCategory: "concert",
+    artists: [{ name: "周杰伦", tier: "headliner", isNewlyAdded: false }],
+    setlist: [],
+  };
+  const permitPages = buildApprovedShowPosterPages(permitOnly);
+  assert.equal(permitPages.length, 1);
+  assert.match(permitPages[0].html, /政务许可摘要/);
+  assert.match(permitPages[0].html, /420100522026000370/);
+  assert.doesNotMatch(permitPages[0].html, /0 首/);
+
+  const permitCopy = generateSocialCopyPack(permitOnly);
+  for (const title of permitCopy.xiaohongshu.titles) {
+    assert.ok(xhsTitleUnits(title) <= 20, `permit-only title exceeded 20 units: ${title}`);
+    assert.doesNotMatch(title, /0首/);
+  }
 });
 
 test("copywriter produces <=20 char Xiaohongshu titles, link-free body, pinned comment and Weibo/WeChat copy", async () => {

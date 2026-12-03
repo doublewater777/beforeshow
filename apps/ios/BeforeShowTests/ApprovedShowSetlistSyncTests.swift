@@ -142,13 +142,16 @@ final class ApprovedShowSetlistSyncTests: XCTestCase {
 
         let bundled = ApprovedShowCatalogService.bundledShows()
         if !bundled.isEmpty {
+            XCTAssertGreaterThanOrEqual(bundled.count, 100)
             let regions = Set(bundled.map(\.region))
-            XCTAssertTrue(regions.contains("华东"))
-            XCTAssertTrue(regions.contains("华南"))
-            XCTAssertTrue(regions.contains("华北"))
-            XCTAssertTrue(regions.contains("西南"))
-            XCTAssertTrue(regions.contains("华中"))
-            XCTAssertTrue(regions.contains("西北"))
+            for expected in ["华东", "华南", "华北", "西南", "华中", "东北", "西北"] {
+                XCTAssertTrue(regions.contains(expected), "Missing region: \(expected)")
+            }
+            for item in bundled {
+                let rawURL = try XCTUnwrap(item.approvalSourceURL, "Missing approvalSourceURL on \(item.id)")
+                let host = try XCTUnwrap(URL(string: rawURL)?.host?.lowercased(), "Invalid URL on \(item.id)")
+                XCTAssertTrue(host.hasSuffix(".gov.cn"), "Non-gov source URL on \(item.id): \(rawURL)")
+            }
 
             let southwest = ApprovedShowCatalogService.filter(bundled, region: "西南", city: nil, query: "")
             XCTAssertFalse(southwest.isEmpty)

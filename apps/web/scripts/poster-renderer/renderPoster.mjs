@@ -344,7 +344,7 @@ func renderSpec(_ spec: PosterSpec) throws {
                 fillRounded(barRect, radius: 14, fill: tintBg, stroke: rule, lineWidth: 1.5)
                 drawText("已报批代表曲目：" + sample, rect: CGRect(x: 112, y: 1123, width: 856, height: 30), font: sysFont(20, weight: .bold), color: inkSoft)
             }
-        } else {
+        } else if spec.totalSongs > 0 {
             fillRounded(CGRect(x: 88, y: 620, width: 138, height: 36), radius: 7, fill: highlighter, stroke: ink, lineWidth: 1.5)
             drawText("★ 歌单划重点", rect: CGRect(x: 88, y: 625, width: 138, height: 26), font: sysFont(18, weight: .heavy), color: ink, align: .center)
             let hlTitle = spec.isAmendment
@@ -386,6 +386,35 @@ func renderSpec(_ spec: PosterSpec) throws {
             drawText("👈 左滑看完整 \\(spec.totalSongs) 首官方报批歌单（每页 15 首，可存图打勾）", rect: CGRect(x: 112, y: 1120, width: 690, height: 30), font: sysFont(20, weight: .bold), color: inkSoft)
             let rightPageHint = spec.totalDocPages > 2 ? "全歌单 P2-\\(spec.totalDocPages) ➔" : "全歌单见 P2 ➔"
             drawText(rightPageHint, rect: CGRect(x: 780, y: 1120, width: 190, height: 30), font: sysFont(20, weight: .heavy), color: crimson, align: .right)
+        } else {
+            fillRounded(CGRect(x: 88, y: 620, width: 156, height: 36), radius: 7, fill: highlighter, stroke: ink, lineWidth: 1.5)
+            drawText("★ 政务许可摘要", rect: CGRect(x: 88, y: 625, width: 156, height: 26), font: sysFont(18, weight: .heavy), color: ink, align: .center)
+            drawText("官方营业性演出准予行政许可核验", rect: CGRect(x: 258, y: 623, width: 730, height: 32), font: sysFont(23, weight: .heavy), color: ink)
+
+            let r1 = CGRect(x: 88, y: 678, width: 904, height: 122)
+            fillRoundedWithLeftBar(cg, rect: r1, radius: 16, fill: color(255, 247, 214), barColor: crimson, barWidth: 12, stroke: ink, lineWidth: 2)
+            drawText("PERMIT NO. · 行政许可与来源核验", rect: CGRect(x: 118, y: 696, width: 840, height: 24), font: sysFont(18, weight: .heavy), color: crimson, kern: 0.8)
+            let cleanMeta = spec.approvalMeta
+                .replacingOccurrences(of: "来源：", with: "")
+                .replacingOccurrences(of: " · 以现场为准", with: "")
+            drawText(cleanMeta, rect: CGRect(x: 118, y: 730, width: 846, height: 48), font: sysFont(29, weight: .black), color: ink)
+
+            let r2 = CGRect(x: 88, y: 818, width: 904, height: 114)
+            fillRoundedWithLeftBar(cg, rect: r2, radius: 16, fill: tintBg, barColor: ink, barWidth: 10, stroke: rule, lineWidth: 1.5)
+            drawText("LINEUP · 获批参演艺人 / 团体", rect: CGRect(x: 118, y: 836, width: 840, height: 24), font: sysFont(18, weight: .heavy), color: gold, kern: 0.8)
+            let artistLine = spec.artists.isEmpty ? spec.fullShowLine : spec.artists.map(\\.name).joined(separator: "  ·  ")
+            drawText(artistLine, rect: CGRect(x: 118, y: 870, width: 846, height: 44), font: sysFont(29, weight: .heavy), color: ink)
+
+            let r3 = CGRect(x: 88, y: 950, width: 904, height: 126)
+            fillRoundedWithLeftBar(cg, rect: r3, radius: 16, fill: tintBg, barColor: inkSoft, barWidth: 10, stroke: rule, lineWidth: 1.5)
+            drawText("PRE-SHOW CHECKLIST · 观演前必查清单", rect: CGRect(x: 118, y: 968, width: 840, height: 24), font: sysFont(18, weight: .heavy), color: inkSoft, kern: 0.8)
+            drawText("□ 身份证原件（强实名入场核验）    □ 满电充电宝 / 便携纸巾", rect: CGRect(x: 118, y: 1002, width: 846, height: 28), font: sysFont(21, weight: .bold), color: ink)
+            drawText("□ 提前查好散场地铁末班车路线      □ 加入《开场前》锁屏倒计时", rect: CGRect(x: 118, y: 1036, width: 846, height: 28), font: sysFont(21, weight: .bold), color: inkSoft)
+
+            let barRect = CGRect(x: 88, y: 1104, width: 904, height: 60)
+            fillRounded(barRect, radius: 14, fill: tintBg, stroke: rule, lineWidth: 1.5)
+            drawText("📄 本批次政府双公示未附曲目单 · 后续若有变更批文将自动追更", rect: CGRect(x: 112, y: 1120, width: 690, height: 30), font: sysFont(20, weight: .bold), color: inkSoft)
+            drawText("政务官网可查 ✓", rect: CGRect(x: 780, y: 1120, width: 190, height: 30), font: sysFont(20, weight: .heavy), color: crimson, align: .right)
         }
     } else {
         // SETLIST CHECKLIST SHEET

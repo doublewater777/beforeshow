@@ -17,11 +17,11 @@ struct AddShowApprovedCatalogImportCard: View {
             icon: "checkmark.seal.fill",
             tint: BSColor.Stage.accent,
             pillText: summary.cityCount > 0
-                ? BSLocalization.format("%lld 城 · 含报批歌单", summary.cityCount)
+                ? BSLocalization.format("%lld 城 · 官方批文库", summary.cityCount)
                 : BSLocalization.text("官方渠道"),
             pillTint: BSColor.Stage.accent
         ) {
-            Text(BSLocalization.text("覆盖华东、华南、华北、西南、华中、西北最新过审场次，免复制链接，一键带入排期场馆与整场报批歌单。"))
+            Text(BSLocalization.text("直连全国七大区域政府文旅官网行政许可公示，免复制链接，一键带入排期场馆与官方报批歌单。"))
                 .font(BSFont.caption)
                 .foregroundStyle(BSColor.Stage.muted)
                 .fixedSize(horizontal: false, vertical: true)
@@ -345,6 +345,10 @@ private struct ApprovedCatalogShowCard: View {
                     Text(BSLocalization.format("共 %lld 首报批歌单", item.setlist.count))
                         .font(.system(size: 11, weight: .medium))
                         .foregroundStyle(BSColor.Stage.muted)
+                } else {
+                    Text(BSLocalization.text("政务许可公示"))
+                        .font(.system(size: 11, weight: .medium))
+                        .foregroundStyle(BSColor.Stage.dim)
                 }
             }
 

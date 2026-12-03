@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "next dev --hostname 0.0.0.0",
-    "build": "node scripts/build-approvals-showcase.mjs && next build",
+    "build": "node scripts/build-approvals-showcase.mjs --web-only && next build",
     "test": "node --test tests/*.test.mjs",
     "poster:xhs": "node scripts/poster-renderer/renderPoster.mjs",
     "publish:pack": "node scripts/poster-renderer/publishPack.mjs",
