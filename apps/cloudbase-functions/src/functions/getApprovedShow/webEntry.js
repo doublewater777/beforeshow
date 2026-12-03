@@ -1,5 +1,5 @@
 import http from "node:http";
-import { handleGetApprovedShow } from "./entry.js";
+import { handleGetApprovedShow, handleListApprovedShows } from "./entry.js";
 
 const PORT = process.env.PORT || 9000;
 
@@ -20,10 +20,12 @@ const server = http.createServer(async (req, res) => {
   }
 
   try {
-    const url = new URL(req.url || "/", "http://localhost");
-    const id = url.searchParams.get("id") ?? "";
-    const result = await handleGetApprovedShow(id);
-    res.setHeader("Cache-Control", result.status === 200 ? "public, max-age=300" : "no-store");
+    const parsedUrl = new URL(req.url || "/", "http://localhost");
+    const params = Object.fromEntries(parsedUrl.searchParams.entries());
+    const result = params.list === "recent"
+      ? await handleListApprovedShows(params)
+      : await handleGetApprovedShow(params.id ?? "");
+    res.setHeader("Cache-Control", result.status === 200 ? "public, max-age=180" : "no-store");
     res.statusCode = result.status;
     res.end(JSON.stringify(result.body));
   } catch (err) {

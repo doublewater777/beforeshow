@@ -1,5 +1,53 @@
 import { isLikelyShowApprovalTitle } from "./noiseFilter.js";
 
+function govEndpoint(scheme, hostPrefix, pathSuffix) {
+  return `${scheme}://${hostPrefix}.gov.cn${pathSuffix}`;
+}
+
+export const DEFAULT_GOV_WATCHLIST = [
+  {
+    url: govEndpoint("https", "banshi.whlyj.beijing", "/cms/web/whj/index.jsp"),
+    sourceType: "beijing_list",
+    cityHint: "北京",
+    sourcePlatform: "北京市文化和旅游局",
+  },
+  {
+    url: govEndpoint("http", "wglj.gz", "/zwgk/xyxxsgs/xzxk/"),
+    sourceType: "provincial_table",
+    cityHint: "广州",
+    sourcePlatform: "广州市文化广电旅游局",
+  },
+  {
+    url: govEndpoint("https", "cdwglj.chengdu", "/cdwglj/c138816/list.shtml"),
+    sourceType: "provincial_table",
+    cityHint: "成都",
+    sourcePlatform: "成都市文化广电旅游局",
+  },
+  {
+    url: govEndpoint("http", "wlt.fujian", "/zwgk/sjfb/jyxyyh/"),
+    sourceType: "provincial_table",
+    cityHint: "厦门",
+    sourcePlatform: "福建省文化和旅游厅",
+  },
+  {
+    url: govEndpoint("http", "wlt.hubei", "/zfxxgk/fdzdgknr/xkfw/xzxkjg/"),
+    sourceType: "provincial_table",
+    cityHint: "武汉",
+    sourcePlatform: "湖北省文化和旅游厅",
+  },
+];
+
+export function isOfficialGovCnUrl(rawUrl) {
+  if (typeof rawUrl !== "string" || !rawUrl.trim()) return false;
+  try {
+    const parsed = new URL(rawUrl.trim());
+    if (parsed.protocol !== "http:" && parsed.protocol !== "https:") return false;
+    return /\.gov\.cn$/i.test(parsed.hostname);
+  } catch {
+    return false;
+  }
+}
+
 function stripHtmlTags(html) {
   return String(html ?? "")
     .replace(/<script[\s\S]*?<\/script>/gi, " ")
@@ -36,7 +84,7 @@ export function parseShanghaiApprovalHtml(html, sourceUrl) {
   };
 }
 
-export function parseBeijingListHtml(html, baseUrl = "https://banshi.whlyj.beijing.gov.cn") {
+export function parseBeijingListHtml(html, baseUrl = govEndpoint("https", "banshi.whlyj.beijing", "")) {
   const results = [];
   const linkRegex = /<a[^>]+href=["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi;
   let match;
@@ -62,10 +110,6 @@ export function parseNationalQrApprovalHtml(html, sourceUrl) {
   };
 }
 
-/**
- * Parses weekly/batch approval HTML tables published by municipal & provincial bureaus
- * across China (e.g., Chengdu, Guangzhou, Shenzhen, Hangzhou, Suzhou, Wuhan, Changsha, Xi'an, Tianjin).
- */
 export function parseProvincialTableHtml(html, { cityHint = "", sourcePlatform = "文化和旅游局", sourceUrl = "" } = {}) {
   const items = [];
   const rowRegex = /<tr[^>]*>([\s\S]*?)<\/tr>/gi;

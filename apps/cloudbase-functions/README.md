@@ -108,3 +108,14 @@ npm run feedback:list -- --limit=100 --json
 - submission time
 
 It does not expose database IDs, rate-limit identifiers, app-instance IDs, or app signatures.
+
+## Approved Shows Pipeline (`syncApprovedShows` + `getApprovedShow`)
+
+`*.gov.cn portals -> syncApprovedShows (Event + Timer 10:00 & 20:00 daily) -> approvedShows <- getApprovedShow (HTTP)`
+
+`syncApprovedShows` enforces a strict `*.gov.cn` domain whitelist (`DEFAULT_GOV_WATCHLIST`), runs twice daily via `twiceDailyGovSync` (`0 0 10,20 * * * *`), and supports direct batch seeding of `GOV_APPROVED_SHOWS`.
+
+```bash
+npm run deploy:approvals
+```
+

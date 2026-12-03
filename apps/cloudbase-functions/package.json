@@ -15,6 +15,7 @@
     "prepare:deploy:dispatchLiveActivityPush": "node scripts/prepare-dispatchLiveActivityPush.mjs",
     "prepare:deploy:syncApprovedShows": "node scripts/prepare-syncApprovedShows.mjs",
     "prepare:deploy:getApprovedShow": "node scripts/prepare-getApprovedShow.mjs",
+    "deploy:approvals": "bash scripts/deploy-approved-shows.sh",
     "feedback:list": "node scripts/list-feedback.mjs"
   },
   "engines": {

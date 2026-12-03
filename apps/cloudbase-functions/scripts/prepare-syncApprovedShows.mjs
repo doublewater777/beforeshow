@@ -11,30 +11,24 @@ await rm(outputRoot, { force: true, recursive: true });
 await mkdir(outputRoot, { recursive: true });
 
 await esbuild.build({
-  entryPoints: [resolve(packageRoot, "src/functions/syncApprovedShows/webEntry.js")],
+  entryPoints: [resolve(packageRoot, "src/functions/syncApprovedShows/entry.js")],
   bundle: true,
   platform: "node",
   target: "node18",
   format: "cjs",
-  external: ["@cloudbase/node-sdk"],
+  minify: true,
   outfile: resolve(outputRoot, "index.js")
 });
 
 await writeFile(
   resolve(outputRoot, "package.json"),
   JSON.stringify({
-    name: "beforeshow-sync-approved-shows",
+    name: "beforeshow-syncapprovedshows",
     version: "0.1.0",
     private: true,
     main: "index.js",
-    dependencies: { "@cloudbase/node-sdk": "3.18.3" },
     engines: { node: ">=18" }
   }, null, 2) + "\n"
-);
-
-await writeFile(
-  resolve(outputRoot, "scf_bootstrap"),
-  "#!/bin/bash\nexport PORT=9000\nnode index.js\n"
 );
 
 console.log(`Prepared CloudBase function at ${outputRoot}`);

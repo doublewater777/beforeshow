@@ -8,6 +8,8 @@ import { main as syncMain } from "../src/functions/syncApprovedShows/entry.js";
 import { cleanSongTitle, normalizeApprovedShow } from "../src/functions/syncApprovedShows/extractor.js";
 import { isLikelyShowApprovalTitle } from "../src/functions/syncApprovedShows/noiseFilter.js";
 import {
+  DEFAULT_GOV_WATCHLIST,
+  isOfficialGovCnUrl,
   parseBeijingListHtml,
   parseProvincialTableHtml,
   parseShanghaiApprovalHtml,
@@ -102,7 +104,10 @@ test("syncApprovedShows and getApprovedShow handle store round-trip, auth, urls 
         { title: "批准某公司申请设立经营性互联网文化单位", plainText: "..." },
         { rawTitle: fixture.rawApprovalTitle, extracted: fixture },
       ],
-      urls: [{ url: "http://example.local/sh/6635", sourceType: "shanghai" }],
+      urls: [
+        { url: DEFAULT_GOV_WATCHLIST[1].url, sourceType: "shanghai" },
+        { url: "invalid-third-party-source", sourceType: "shanghai" },
+      ],
     }, {}, {
       httpGetText: async () => "<div>批文号：沪文旅许[2026]6635号</div><div>演出名称：任贤齐上海站演唱会 原批文号：沪文旅许[2026]5370号</div><div>2026-11-18</div>",
       callExtractor: async () => shFixture,
@@ -111,7 +116,22 @@ test("syncApprovedShows and getApprovedShow handle store round-trip, auth, urls 
 
     assert.equal(syncRes.ok, true);
     assert.equal(syncRes.savedCount, 2);
-    assert.equal(syncRes.skippedCount, 1);
+    assert.equal(syncRes.skippedCount, 2);
+    assert.ok(syncRes.skipped.some(s => s.reason === "non_gov_domain"));
+    assert.ok(DEFAULT_GOV_WATCHLIST.every(item => isOfficialGovCnUrl(item.url)));
+
+    let polledCount = 0;
+    const timerRes = await syncMain({ Type: "Timer", TriggerName: "twiceDailyGovSync" }, {}, {
+      httpGetText: async () => {
+        polledCount += 1;
+        return "<table><tr><th>许可决定编号</th><th>主体</th><th>演出名称</th><th>场地</th></tr></table>";
+      },
+      callExtractor: async () => shFixture,
+      upsertShow: async show => { db.set(show._id, show); },
+    });
+    assert.equal(timerRes.ok, true);
+    assert.equal(timerRes.trigger, "timer");
+    assert.equal(polledCount, DEFAULT_GOV_WATCHLIST.length);
   } finally {
     delete process.env.APPROVAL_SYNC_TOKEN;
   }

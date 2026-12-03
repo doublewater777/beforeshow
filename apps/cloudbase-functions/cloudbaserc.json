@@ -91,15 +91,23 @@
     },
     {
       "name": "syncApprovedShows",
-      "type": "HTTP",
+      "type": "Event",
       "timeout": 120,
       "runtime": "Nodejs18.15",
       "memorySize": 512,
-      "installDependency": true,
+      "installDependency": false,
+      "triggers": [
+        {
+          "name": "twiceDailyGovSync",
+          "type": "timer",
+          "config": "0 0 10,20 * * * *"
+        }
+      ],
       "envVariables": {
         "DASHSCOPE_API_KEY": "{{env.DASHSCOPE_API_KEY}}",
         "DASHSCOPE_BASE_URL": "{{env.DASHSCOPE_BASE_URL}}",
-        "APPROVAL_MODEL": "{{env.APPROVAL_MODEL}}"
+        "APPROVAL_MODEL": "{{env.APPROVAL_MODEL}}",
+        "APPROVAL_SYNC_TOKEN": "{{env.APPROVAL_SYNC_TOKEN}}"
       }
     },
     {
