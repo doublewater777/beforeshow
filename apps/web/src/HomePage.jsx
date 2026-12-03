@@ -705,7 +705,7 @@ export default function HomePage() {
         <nav className="nav-menu" aria-label="网站主要导航">
           <a href="#features">核心特色</a>
           <a href="#all-features">全流程功能</a>
-          <a href="#reminders">节奏提醒</a>
+          <a href="/approvals/">过审歌单快报</a>
           <a href="#faqs">常见问题</a>
         </nav>
         <a className="nav-cta" href={APP_STORE_URL} target="_blank" rel="noopener noreferrer">App Store 下载</a>

@@ -13,6 +13,7 @@ struct ShowLinkGuidePlatform: Identifiable, Equatable {
 
 enum ShowLinkPlatformCatalog {
     private static let domainEntries: [(domain: String, displayName: String)] = [
+        (ShowShareLink.host, "开场前"),
         ("damai.cn", "大麦"),
         ("showstart.com", "秀动"),
         ("maoyan.com", "猫眼"),

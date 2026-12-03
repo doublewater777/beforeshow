@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "prepare:deploy": "npm run prepare:deploy:parseShowLink && npm run prepare:deploy:submitFeedback && npm run prepare:deploy:listFeedback && npm run prepare:deploy:recognizeTimetable && npm run prepare:deploy:syncLiveActivityPlan && npm run prepare:deploy:revokeLiveActivityPlan && npm run prepare:deploy:dispatchLiveActivityPush",
+    "prepare:deploy": "npm run prepare:deploy:parseShowLink && npm run prepare:deploy:submitFeedback && npm run prepare:deploy:listFeedback && npm run prepare:deploy:recognizeTimetable && npm run prepare:deploy:syncLiveActivityPlan && npm run prepare:deploy:revokeLiveActivityPlan && npm run prepare:deploy:dispatchLiveActivityPush && npm run prepare:deploy:syncApprovedShows && npm run prepare:deploy:getApprovedShow",
     "prepare:deploy:parseShowLink": "node scripts/prepare-parseShowLink.mjs",
     "test": "node --test",
     "prepare:deploy:submitFeedback": "node scripts/prepare-submitFeedback.mjs",
@@ -13,6 +13,8 @@
     "prepare:deploy:syncLiveActivityPlan": "node scripts/prepare-syncLiveActivityPlan.mjs",
     "prepare:deploy:revokeLiveActivityPlan": "node scripts/prepare-revokeLiveActivityPlan.mjs",
     "prepare:deploy:dispatchLiveActivityPush": "node scripts/prepare-dispatchLiveActivityPush.mjs",
+    "prepare:deploy:syncApprovedShows": "node scripts/prepare-syncApprovedShows.mjs",
+    "prepare:deploy:getApprovedShow": "node scripts/prepare-getApprovedShow.mjs",
     "feedback:list": "node scripts/list-feedback.mjs"
   },
   "engines": {

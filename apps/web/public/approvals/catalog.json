@@ -1,0 +1,1931 @@
+{
+  "ok": true,
+  "updatedAt": "2026-12-03",
+  "shows": [
+    {
+      "id": "sh-2026-6635",
+      "region": "华东",
+      "city": "上海",
+      "name": "任贤齐「齐迹2026」巡回演唱会 - 上海站",
+      "date": "2026-12-06",
+      "startTime": "19:00",
+      "hasExactStartTime": true,
+      "endDate": null,
+      "venueName": "梅赛德斯-奔驰文化中心",
+      "venueAddress": "浦东新区世博大道1200号",
+      "approvalNo": "沪文旅许[2026]6635号",
+      "approvalSourcePlatform": "上海市文化和旅游局",
+      "approvalSourceURL": "http://wsbs.wgj.sh.gov.cn/shwgj_ywtb/core/web/welcome/index!getDocumentinfobyId.action?id=00000000a182169b01a1ed8aa9e119e1",
+      "approvalType": "amendment",
+      "amendmentSummary": "新增1名参演人员及6首报批曲目",
+      "artists": [
+        "任贤齐"
+      ],
+      "setlist": [
+        {
+          "order": 1,
+          "title": "春天花会开",
+          "artistName": "任贤齐",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 2,
+          "title": "浪花一朵朵",
+          "artistName": "任贤齐",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 3,
+          "title": "依靠",
+          "artistName": "任贤齐",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 4,
+          "title": "很受伤",
+          "artistName": "任贤齐",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 5,
+          "title": "天使也一样",
+          "artistName": "任贤齐",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 6,
+          "title": "小雪",
+          "artistName": "任贤齐",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 7,
+          "title": "流着泪的你的脸",
+          "artistName": "任贤齐",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 8,
+          "title": "只爱你一个人",
+          "artistName": "任贤齐",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 9,
+          "title": "沧海一声笑",
+          "artistName": "任贤齐",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 10,
+          "title": "任逍遥",
+          "artistName": "任贤齐",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 11,
+          "title": "天涯",
+          "artistName": "任贤齐",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 12,
+          "title": "伤心太平洋",
+          "artistName": "任贤齐",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 13,
+          "title": "心太软",
+          "artistName": "任贤齐",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 14,
+          "title": "对面的女孩看过来",
+          "artistName": "任贤齐",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 15,
+          "title": "我是一只鱼",
+          "artistName": "任贤齐",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 16,
+          "title": "花太香",
+          "artistName": "任贤齐",
+          "isNewlyAdded": true
+        },
+        {
+          "order": 17,
+          "title": "死不了",
+          "artistName": "任贤齐",
+          "isNewlyAdded": true
+        },
+        {
+          "order": 18,
+          "title": "兄弟",
+          "artistName": "任贤齐",
+          "isNewlyAdded": true
+        },
+        {
+          "order": 19,
+          "title": "诛仙我回来",
+          "artistName": "任贤齐",
+          "isNewlyAdded": true
+        },
+        {
+          "order": 20,
+          "title": "还有我",
+          "artistName": "任贤齐",
+          "isNewlyAdded": true
+        },
+        {
+          "order": 21,
+          "title": "再出发",
+          "artistName": "任贤齐",
+          "isNewlyAdded": true
+        }
+      ],
+      "shareUrl": "https://beforeshow.doublewaterapps.com/s/eyJ2IjoxLCJuIjoi5Lu76LSk6b2Q44CM6b2Q6L-5MjAyNuOAjeW3oeWbnua8lOWUseS8miAtIOS4iua1t-ermSIsImQiOjE3OTY0ODY0MDAsInQiOjE3OTY1NTQ4MDAsInoiOiJBc2lhL1NoYW5naGFpIiwicyI6Mjg4MDAsImMiOiLkuIrmtbciLCJsIjoi5qKF6LWb5b635pavLeWllOmpsOaWh-WMluS4reW_gyIsInZhIjoi5rWm5Lic5paw5Yy65LiW5Y2a5aSn6YGTMTIwMOWPtyIsImEiOlsi5Lu76LSk6b2QIl0sImFpZCI6InNoLTIwMjYtNjYzNSJ9"
+    },
+    {
+      "id": "cd-2026-0861",
+      "region": "西南",
+      "city": "成都",
+      "name": "王嘉尔「MAGICMAN 2」世界巡回演唱会 - 成都站",
+      "date": "2026-12-11",
+      "startTime": "19:30",
+      "hasExactStartTime": true,
+      "endDate": "2026-12-12",
+      "venueName": "五粮液文化体育中心综合体育馆",
+      "venueAddress": "金牛区北星大道一段4228号",
+      "approvalNo": "510100522026000861",
+      "approvalSourcePlatform": "成都市文化广电旅游局",
+      "approvalSourceURL": "https://cdwglj.chengdu.gov.cn/cdwglj/c138816/2026-11/26/content_27458de797414410a120e18e8ab01042.shtml",
+      "approvalType": "amendment",
+      "amendmentSummary": "变更批文通过：新增报批演唱曲目",
+      "artists": [
+        "王嘉尔"
+      ],
+      "setlist": [
+        {
+          "order": 1,
+          "title": "High Alone",
+          "artistName": "王嘉尔",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 2,
+          "title": "Access",
+          "artistName": "王嘉尔",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 3,
+          "title": "Hate to Love",
+          "artistName": "王嘉尔",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 4,
+          "title": "Not For Me",
+          "artistName": "王嘉尔",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 5,
+          "title": "Blue",
+          "artistName": "王嘉尔",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 6,
+          "title": "Everything",
+          "artistName": "王嘉尔",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 7,
+          "title": "Dopamine",
+          "artistName": "王嘉尔",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 8,
+          "title": "BUCK",
+          "artistName": "王嘉尔",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 9,
+          "title": "Let Loose",
+          "artistName": "王嘉尔",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 10,
+          "title": "TITANIC",
+          "artistName": "王嘉尔",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 11,
+          "title": "Cruel",
+          "artistName": "王嘉尔",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 12,
+          "title": "GBAD",
+          "artistName": "王嘉尔",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 13,
+          "title": "One Time",
+          "artistName": "王嘉尔",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 14,
+          "title": "Made Me a Man",
+          "artistName": "王嘉尔",
+          "isNewlyAdded": true
+        },
+        {
+          "order": 15,
+          "title": "Sophie Ricky",
+          "artistName": "王嘉尔",
+          "isNewlyAdded": true
+        }
+      ],
+      "shareUrl": "https://beforeshow.doublewaterapps.com/s/eyJ2IjoxLCJuIjoi546L5ZiJ5bCU44CMTUFHSUNNQU4gMuOAjeS4lueVjOW3oeWbnua8lOWUseS8miAtIOaIkOmDveermSIsImQiOjE3OTY5MTg0MDAsInQiOjE3OTY5ODg2MDAsImUiOjE3OTcwMDQ4MDAsInoiOiJBc2lhL1NoYW5naGFpIiwicyI6Mjg4MDAsImMiOiLmiJDpg70iLCJsIjoi5LqU57Ku5ray5paH5YyW5L2T6IKy5Lit5b-D57u85ZCI5L2T6IKy6aaGIiwidmEiOiLph5HniZvljLrljJfmmJ_lpKfpgZPkuIDmrrU0MjI45Y-3IiwiYSI6WyLnjovlmInlsJQiXSwiYWlkIjoiY2QtMjAyNi0wODYxIn0"
+    },
+    {
+      "id": "sh-2026-6911",
+      "region": "华东",
+      "city": "上海",
+      "name": "Joanna 王若琳「Lush Life 绚烂浮生」巡演 - 上海站",
+      "date": "2026-12-11",
+      "startTime": "20:00",
+      "hasExactStartTime": true,
+      "endDate": null,
+      "venueName": "回响之地 Music Park",
+      "venueAddress": "长宁区绥宁路820号1幢",
+      "approvalNo": "沪文旅许[2026]6911号",
+      "approvalSourcePlatform": "上海市文化和旅游局",
+      "approvalSourceURL": "http://wsbs.wgj.sh.gov.cn/shwgj_ywtb/core/web/welcome/index!getDocumentinfobyId.action?id=00000000a1f8090701a22a4bb1b46cbf",
+      "approvalType": "amendment",
+      "amendmentSummary": "最新变更：增加1首新歌《微醺的爱》",
+      "artists": [
+        "王若琳"
+      ],
+      "setlist": [
+        {
+          "order": 1,
+          "title": "迷宫",
+          "artistName": "王若琳",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 2,
+          "title": "有你的快乐",
+          "artistName": "王若琳",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 3,
+          "title": "I Love You",
+          "artistName": "王若琳",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 4,
+          "title": "因为你爱我",
+          "artistName": "王若琳",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 5,
+          "title": "亲密爱人",
+          "artistName": "王若琳",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 6,
+          "title": "夜来香",
+          "artistName": "王若琳",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 7,
+          "title": "爱人",
+          "artistName": "王若琳",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 8,
+          "title": "漫步人生路",
+          "artistName": "王若琳",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 9,
+          "title": "三个人的晚餐",
+          "artistName": "王若琳",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 10,
+          "title": "一生守候",
+          "artistName": "王若琳",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 11,
+          "title": "鬼才出道",
+          "artistName": "王若琳",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 12,
+          "title": "Dead Talents Society",
+          "artistName": "王若琳",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 13,
+          "title": "微醺的爱",
+          "artistName": "王若琳",
+          "isNewlyAdded": true
+        }
+      ],
+      "shareUrl": "https://beforeshow.doublewaterapps.com/s/eyJ2IjoxLCJuIjoiSm9hbm5hIOeOi-iLpeeQs-OAjEx1c2ggTGlmZSDnu5rng4Lmta7nlJ_jgI3lt6HmvJQgLSDkuIrmtbfnq5kiLCJkIjoxNzk2OTE4NDAwLCJ0IjoxNzk2OTkwNDAwLCJ6IjoiQXNpYS9TaGFuZ2hhaSIsInMiOjI4ODAwLCJjIjoi5LiK5rW3IiwibCI6IuWbnuWTjeS5i-WcsCBNdXNpYyBQYXJrIiwidmEiOiLplb_lroHljLrnu6XlroHot684MjDlj7cx5bmiIiwiYSI6WyLnjovoi6XnkLMiXSwiYWlkIjoic2gtMjAyNi02OTExIn0"
+    },
+    {
+      "id": "cd-2026-0860",
+      "region": "西南",
+      "city": "成都",
+      "name": "「整晚哈音乐」庾澄庆 2026 巡回演唱会 - 成都站",
+      "date": "2026-12-12",
+      "startTime": "19:00",
+      "hasExactStartTime": true,
+      "endDate": null,
+      "venueName": "成都金融城演艺中心",
+      "venueAddress": "高新区天府大道北段1777号",
+      "approvalNo": "510100522026000860",
+      "approvalSourcePlatform": "成都市文化广电旅游局",
+      "approvalSourceURL": "https://cdwglj.chengdu.gov.cn/cdwglj/c138816/2026-11/26/content_27458de797414410a120e18e8ab01042.shtml",
+      "approvalType": "amendment",
+      "amendmentSummary": "变更批文通过：增加特邀嘉宾及演唱曲目",
+      "artists": [
+        "庾澄庆"
+      ],
+      "setlist": [
+        {
+          "order": 1,
+          "title": "让我一次爱个够",
+          "artistName": "庾澄庆",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 2,
+          "title": "情非得已",
+          "artistName": "庾澄庆",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 3,
+          "title": "春泥",
+          "artistName": "庾澄庆",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 4,
+          "title": "我最摇摆",
+          "artistName": "庾澄庆",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 5,
+          "title": "快乐颂",
+          "artistName": "庾澄庆",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 6,
+          "title": "老实情歌",
+          "artistName": "庾澄庆",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 7,
+          "title": "热情的沙漠",
+          "artistName": "庾澄庆",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 8,
+          "title": "改变所有的错",
+          "artistName": "庾澄庆",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 9,
+          "title": "只有为你",
+          "artistName": "庾澄庆",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 10,
+          "title": "想念你",
+          "artistName": "庾澄庆",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 11,
+          "title": "靠近",
+          "artistName": "庾澄庆",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 12,
+          "title": "猴喜翻",
+          "artistName": "庾澄庆",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 13,
+          "title": "静静的",
+          "artistName": "庾澄庆",
+          "isNewlyAdded": true
+        },
+        {
+          "order": 14,
+          "title": "缺口",
+          "artistName": "庾澄庆",
+          "isNewlyAdded": true
+        }
+      ],
+      "shareUrl": "https://beforeshow.doublewaterapps.com/s/eyJ2IjoxLCJuIjoi44CM5pW05pma5ZOI6Z-z5LmQ44CN5bq-5r6E5bqGIDIwMjYg5beh5Zue5ryU5ZSx5LyaIC0g5oiQ6YO956uZIiwiZCI6MTc5NzAwNDgwMCwidCI6MTc5NzA3MzIwMCwieiI6IkFzaWEvU2hhbmdoYWkiLCJzIjoyODgwMCwiYyI6IuaIkOmDvSIsImwiOiLmiJDpg73ph5Hono3ln47mvJToibrkuK3lv4MiLCJ2YSI6IumrmOaWsOWMuuWkqeW6nOWkp-mBk-WMl-autTE3Nzflj7ciLCJhIjpbIuW6vua-hOW6hiJdLCJhaWQiOiJjZC0yMDI2LTA4NjAifQ"
+    },
+    {
+      "id": "gz-2026-1218",
+      "region": "华南",
+      "city": "广州",
+      "name": "谢霆锋「EvolutionNicLive 进化」演唱会 - 广州站",
+      "date": "2026-12-18",
+      "startTime": "19:30",
+      "hasExactStartTime": true,
+      "endDate": "2026-12-20",
+      "venueName": "广东奥林匹克体育中心体育场",
+      "venueAddress": "天河区奥体路818号",
+      "approvalNo": "粤文旅审〔2026〕0922号",
+      "approvalSourcePlatform": "广东省文化和旅游厅",
+      "approvalSourceURL": "https://www.sohu.com/a/1079479491_121106875",
+      "approvalType": "new",
+      "amendmentSummary": null,
+      "artists": [
+        "谢霆锋"
+      ],
+      "setlist": [
+        {
+          "order": 1,
+          "title": "活着VIVA",
+          "artistName": "谢霆锋",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 2,
+          "title": "因为爱所以爱",
+          "artistName": "谢霆锋",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 3,
+          "title": "谢谢你的爱1999",
+          "artistName": "谢霆锋",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 4,
+          "title": "玉蝴蝶",
+          "artistName": "谢霆锋",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 5,
+          "title": "黄种人",
+          "artistName": "谢霆锋",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 6,
+          "title": "非走不可",
+          "artistName": "谢霆锋",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 7,
+          "title": "潜龙勿用",
+          "artistName": "谢霆锋",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 8,
+          "title": "无声仿有声",
+          "artistName": "谢霆锋",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 9,
+          "title": "边走边爱",
+          "artistName": "谢霆锋",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 10,
+          "title": "游乐场",
+          "artistName": "谢霆锋",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 11,
+          "title": "只要为你活一天",
+          "artistName": "谢霆锋",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 12,
+          "title": "光辉岁月",
+          "artistName": "谢霆锋",
+          "isNewlyAdded": false
+        }
+      ],
+      "shareUrl": "https://beforeshow.doublewaterapps.com/s/eyJ2IjoxLCJuIjoi6LCi6ZyG6ZSL44CMRXZvbHV0aW9uTmljTGl2ZSDov5vljJbjgI3mvJTllLHkvJogLSDlub_lt57nq5kiLCJkIjoxNzk3NTIzMjAwLCJ0IjoxNzk3NTkzNDAwLCJlIjoxNzk3Njk2MDAwLCJ6IjoiQXNpYS9TaGFuZ2hhaSIsInMiOjI4ODAwLCJjIjoi5bm_5beeIiwibCI6IuW5v-S4nOWlpeael-WMueWFi-S9k-iCsuS4reW_g-S9k-iCsuWcuiIsInZhIjoi5aSp5rKz5Yy65aWl5L2T6LevODE45Y-3IiwiYSI6WyLosKLpnIbplIsiXSwiYWlkIjoiZ3otMjAyNi0xMjE4In0"
+    },
+    {
+      "id": "bj-2026-1219",
+      "region": "华北",
+      "city": "北京",
+      "name": "丁当「夜游 2.0 A Night Tour」巡回演唱会 - 北京站",
+      "date": "2026-12-19",
+      "startTime": "19:30",
+      "hasExactStartTime": true,
+      "endDate": null,
+      "venueName": "北京首都体育馆",
+      "venueAddress": "海淀区中关村南大街56号",
+      "approvalNo": "京演〔2026〕0912号",
+      "approvalSourcePlatform": "北京市文化和旅游局",
+      "approvalSourceURL": "https://k.sina.com.cn/article_7857201856_1d45362c001908widw.html?from=ent",
+      "approvalType": "new",
+      "amendmentSummary": null,
+      "artists": [
+        "丁当"
+      ],
+      "setlist": [
+        {
+          "order": 1,
+          "title": "我爱他",
+          "artistName": "丁当",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 2,
+          "title": "猜不透",
+          "artistName": "丁当",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 3,
+          "title": "手掌心",
+          "artistName": "丁当",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 4,
+          "title": "你为什么说谎",
+          "artistName": "丁当",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 5,
+          "title": "离家出走",
+          "artistName": "丁当",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 6,
+          "title": "可以不可以",
+          "artistName": "丁当",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 7,
+          "title": "夜猫",
+          "artistName": "丁当",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 8,
+          "title": "野兽",
+          "artistName": "丁当",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 9,
+          "title": "一半",
+          "artistName": "丁当",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 10,
+          "title": "亲人",
+          "artistName": "丁当",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 11,
+          "title": "想恋一个爱",
+          "artistName": "丁当",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 12,
+          "title": "夜游",
+          "artistName": "丁当",
+          "isNewlyAdded": false
+        }
+      ],
+      "shareUrl": "https://beforeshow.doublewaterapps.com/s/eyJ2IjoxLCJuIjoi5LiB5b2T44CM5aSc5ri4IDIuMCBBIE5pZ2h0IFRvdXLjgI3lt6Hlm57mvJTllLHkvJogLSDljJfkuqznq5kiLCJkIjoxNzk3NjA5NjAwLCJ0IjoxNzk3Njc5ODAwLCJ6IjoiQXNpYS9TaGFuZ2hhaSIsInMiOjI4ODAwLCJjIjoi5YyX5LqsIiwibCI6IuWMl-S6rOmmlumDveS9k-iCsummhiIsInZhIjoi5rW35reA5Yy65Lit5YWz5p2R5Y2X5aSn6KGXNTblj7ciLCJhIjpbIuS4geW9kyJdLCJhaWQiOiJiai0yMDI2LTEyMTkifQ"
+    },
+    {
+      "id": "tj-2026-1219",
+      "region": "华北",
+      "city": "天津",
+      "name": "张智霖「在」巡回演唱会 - 天津站",
+      "date": "2026-12-19",
+      "startTime": "19:30",
+      "hasExactStartTime": true,
+      "endDate": null,
+      "venueName": "天津奥林匹克中心体育馆",
+      "venueAddress": "南开区宾水西道3号",
+      "approvalNo": "津文旅审〔2026〕1012号",
+      "approvalSourcePlatform": "天津市文化和旅游局",
+      "approvalSourceURL": "https://m.sohu.com/a/1087073798_121443915",
+      "approvalType": "new",
+      "amendmentSummary": null,
+      "artists": [
+        "张智霖"
+      ],
+      "setlist": [
+        {
+          "order": 1,
+          "title": "十指紧扣",
+          "artistName": "张智霖",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 2,
+          "title": "祝君好",
+          "artistName": "张智霖",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 3,
+          "title": "现代爱情故事",
+          "artistName": "张智霖",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 4,
+          "title": "岁月如歌",
+          "artistName": "张智霖",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 5,
+          "title": "分分钟需要你",
+          "artistName": "张智霖",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 6,
+          "title": "相逢何必曾相识",
+          "artistName": "张智霖",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 7,
+          "title": "片片枫叶情",
+          "artistName": "张智霖",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 8,
+          "title": "多谢关心",
+          "artistName": "张智霖",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 9,
+          "title": "你太善良",
+          "artistName": "张智霖",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 10,
+          "title": "似水流年",
+          "artistName": "张智霖",
+          "isNewlyAdded": false
+        }
+      ],
+      "shareUrl": "https://beforeshow.doublewaterapps.com/s/eyJ2IjoxLCJuIjoi5byg5pm66ZyW44CM5Zyo44CN5beh5Zue5ryU5ZSx5LyaIC0g5aSp5rSl56uZIiwiZCI6MTc5NzYwOTYwMCwidCI6MTc5NzY3OTgwMCwieiI6IkFzaWEvU2hhbmdoYWkiLCJzIjoyODgwMCwiYyI6IuWkqea0pSIsImwiOiLlpKnmtKXlpaXmnpfljLnlhYvkuK3lv4PkvZPogrLppoYiLCJ2YSI6IuWNl-W8gOWMuuWuvuawtOilv-mBkzPlj7ciLCJhIjpbIuW8oOaZuumcliJdLCJhaWQiOiJ0ai0yMDI2LTEyMTkifQ"
+    },
+    {
+      "id": "sz-2026-1225",
+      "region": "华南",
+      "city": "深圳",
+      "name": "汪苏泷「明日世界」世界巡回演唱会 - 深圳跨年站",
+      "date": "2026-12-25",
+      "startTime": "18:30",
+      "hasExactStartTime": true,
+      "endDate": "2027-01-02",
+      "venueName": "深圳大运中心体育场",
+      "venueAddress": "龙岗区龙翔大道3001号",
+      "approvalNo": "文旅涉外审〔2026〕5139号",
+      "approvalSourcePlatform": "深圳市龙岗区文化广电旅游体育局",
+      "approvalSourceURL": "https://www.lg.gov.cn/hdjlpt/detail?pid=3541864&via=m",
+      "approvalType": "new",
+      "amendmentSummary": null,
+      "artists": [
+        "汪苏泷"
+      ],
+      "setlist": [
+        {
+          "order": 1,
+          "title": "一笑倾城",
+          "artistName": "汪苏泷",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 2,
+          "title": "有点甜",
+          "artistName": "汪苏泷",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 3,
+          "title": "万有引力",
+          "artistName": "汪苏泷",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 4,
+          "title": "小星星",
+          "artistName": "汪苏泷",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 5,
+          "title": "不分手的恋爱",
+          "artistName": "汪苏泷",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 6,
+          "title": "年轮",
+          "artistName": "汪苏泷",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 7,
+          "title": "大娱乐家",
+          "artistName": "汪苏泷",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 8,
+          "title": "全城热恋",
+          "artistName": "汪苏泷",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 9,
+          "title": "银河",
+          "artistName": "汪苏泷",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 10,
+          "title": "行走的鱼",
+          "artistName": "汪苏泷",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 11,
+          "title": "告别前一定要说再见",
+          "artistName": "汪苏泷",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 12,
+          "title": "就让这大雨全都落下",
+          "artistName": "汪苏泷",
+          "isNewlyAdded": false
+        }
+      ],
+      "shareUrl": "https://beforeshow.doublewaterapps.com/s/eyJ2IjoxLCJuIjoi5rGq6IuP5rO344CM5piO5pel5LiW55WM44CN5LiW55WM5beh5Zue5ryU5ZSx5LyaIC0g5rex5Zyz6Leo5bm056uZIiwiZCI6MTc5ODEyODAwMCwidCI6MTc5ODE5NDYwMCwiZSI6MTc5ODgxOTIwMCwieiI6IkFzaWEvU2hhbmdoYWkiLCJzIjoyODgwMCwiYyI6Iua3seWcsyIsImwiOiLmt7HlnLPlpKfov5DkuK3lv4PkvZPogrLlnLoiLCJ2YSI6Ium-meWyl-WMuum-mee_lOWkp-mBkzMwMDHlj7ciLCJhIjpbIuaxquiLj-aztyJdLCJhaWQiOiJzei0yMDI2LTEyMjUifQ"
+    },
+    {
+      "id": "xa-2026-1226",
+      "region": "西北",
+      "city": "西安",
+      "name": "那英「我来，因为你在」巡回演唱会 - 西安站",
+      "date": "2026-12-26",
+      "startTime": "19:30",
+      "hasExactStartTime": true,
+      "endDate": null,
+      "venueName": "西安奥体中心体育馆",
+      "venueAddress": "国际港务区港兴二路",
+      "approvalNo": "陕文旅审〔2026〕1124号",
+      "approvalSourcePlatform": "西安市文化和旅游局",
+      "approvalSourceURL": "https://m.xa.bendibao.com/xiuxian/51901.shtm",
+      "approvalType": "new",
+      "amendmentSummary": null,
+      "artists": [
+        "那英"
+      ],
+      "setlist": [
+        {
+          "order": 1,
+          "title": "征服",
+          "artistName": "那英",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 2,
+          "title": "默",
+          "artistName": "那英",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 3,
+          "title": "白天不懂夜的黑",
+          "artistName": "那英",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 4,
+          "title": "一笑而过",
+          "artistName": "那英",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 5,
+          "title": "山不转水转",
+          "artistName": "那英",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 6,
+          "title": "雾里看花",
+          "artistName": "那英",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 7,
+          "title": "心酸的浪漫",
+          "artistName": "那英",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 8,
+          "title": "梦一场",
+          "artistName": "那英",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 9,
+          "title": "出卖",
+          "artistName": "那英",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 10,
+          "title": "春暖花开",
+          "artistName": "那英",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 11,
+          "title": "有个爱你的人不容易",
+          "artistName": "那英",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 12,
+          "title": "相见不如怀念",
+          "artistName": "那英",
+          "isNewlyAdded": false
+        }
+      ],
+      "shareUrl": "https://beforeshow.doublewaterapps.com/s/eyJ2IjoxLCJuIjoi6YKj6Iux44CM5oiR5p2l77yM5Zug5Li65L2g5Zyo44CN5beh5Zue5ryU5ZSx5LyaIC0g6KW_5a6J56uZIiwiZCI6MTc5ODIxNDQwMCwidCI6MTc5ODI4NDYwMCwieiI6IkFzaWEvU2hhbmdoYWkiLCJzIjoyODgwMCwiYyI6Iuilv-WuiSIsImwiOiLopb_lronlpaXkvZPkuK3lv4PkvZPogrLppoYiLCJ2YSI6IuWbvemZhea4r-WKoeWMuua4r-WFtOS6jOi3ryIsImEiOlsi6YKj6IuxIl0sImFpZCI6InhhLTIwMjYtMTIyNiJ9"
+    },
+    {
+      "id": "cq-2026-1231",
+      "region": "西南",
+      "city": "重庆",
+      "name": "杨丞琳「房间里的大象」世界巡回演唱会 - 重庆跨年站",
+      "date": "2026-12-31",
+      "startTime": "19:30",
+      "hasExactStartTime": true,
+      "endDate": null,
+      "venueName": "华熙生物·润百颜ECM中心",
+      "venueAddress": "巴南区平江东路5号",
+      "approvalNo": "渝文旅审〔2026〕1126号",
+      "approvalSourcePlatform": "重庆市文化和旅游发展委员会",
+      "approvalSourceURL": "https://m.cq.bendibao.com/xiuxian/yanchanghuitime/",
+      "approvalType": "new",
+      "amendmentSummary": null,
+      "artists": [
+        "杨丞琳"
+      ],
+      "setlist": [
+        {
+          "order": 1,
+          "title": "暧昧",
+          "artistName": "杨丞琳",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 2,
+          "title": "雨爱",
+          "artistName": "杨丞琳",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 3,
+          "title": "带我走",
+          "artistName": "杨丞琳",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 4,
+          "title": "年轮说",
+          "artistName": "杨丞琳",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 5,
+          "title": "匿名的好友",
+          "artistName": "杨丞琳",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 6,
+          "title": "左边",
+          "artistName": "杨丞琳",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 7,
+          "title": "缺氧",
+          "artistName": "杨丞琳",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 8,
+          "title": "青春住了谁",
+          "artistName": "杨丞琳",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 9,
+          "title": "删·拾",
+          "artistName": "杨丞琳",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 10,
+          "title": "像是一颗星星",
+          "artistName": "杨丞琳",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 11,
+          "title": "点水",
+          "artistName": "杨丞琳",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 12,
+          "title": "房间里的大象",
+          "artistName": "杨丞琳",
+          "isNewlyAdded": false
+        }
+      ],
+      "shareUrl": "https://beforeshow.doublewaterapps.com/s/eyJ2IjoxLCJuIjoi5p2o5Lie55Cz44CM5oi_6Ze06YeM55qE5aSn6LGh44CN5LiW55WM5beh5Zue5ryU5ZSx5LyaIC0g6YeN5bqG6Leo5bm056uZIiwiZCI6MTc5ODY0NjQwMCwidCI6MTc5ODcxNjYwMCwieiI6IkFzaWEvU2hhbmdoYWkiLCJzIjoyODgwMCwiYyI6IumHjeW6hiIsImwiOiLljY7nhpnnlJ_nianCt-a2pueZvuminEVDTeS4reW_gyIsInZhIjoi5be05Y2X5Yy65bmz5rGf5Lic6LevNeWPtyIsImEiOlsi5p2o5Lie55CzIl0sImFpZCI6ImNxLTIwMjYtMTIzMSJ9"
+    },
+    {
+      "id": "gd-2026-1231",
+      "region": "华南",
+      "city": "清远",
+      "name": "王源「宇宙超级无敌大大狂欢」跨年演唱会 - 清远站",
+      "date": "2026-12-31",
+      "startTime": "21:00",
+      "hasExactStartTime": true,
+      "endDate": "2027-01-01",
+      "venueName": "清远体育中心体育场",
+      "venueAddress": "清城区东城街道清晖北路67号",
+      "approvalNo": "粤文旅许〔2026〕1119号",
+      "approvalSourcePlatform": "广东省文化和旅游厅",
+      "approvalSourceURL": "https://www.sohu.com/a/1106266546_121106875",
+      "approvalType": "new",
+      "amendmentSummary": null,
+      "artists": [
+        "王源"
+      ],
+      "setlist": [
+        {
+          "order": 1,
+          "title": "宇宙超级无敌大",
+          "artistName": "王源",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 2,
+          "title": "客厅狂欢",
+          "artistName": "王源",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 3,
+          "title": "骄傲",
+          "artistName": "王源",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 4,
+          "title": "十七",
+          "artistName": "王源",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 5,
+          "title": "滚烫的青春",
+          "artistName": "王源",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 6,
+          "title": "世界上没有真正的感同身受",
+          "artistName": "王源",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 7,
+          "title": "流星也为你落下来了",
+          "artistName": "王源",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 8,
+          "title": "圆舞曲",
+          "artistName": "王源",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 9,
+          "title": "夏野了",
+          "artistName": "王源",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 10,
+          "title": "疯人公园",
+          "artistName": "王源",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 11,
+          "title": "天亮一起追太阳",
+          "artistName": "王源",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 12,
+          "title": "Fingerprints",
+          "artistName": "王源",
+          "isNewlyAdded": false
+        }
+      ],
+      "shareUrl": "https://beforeshow.doublewaterapps.com/s/eyJ2IjoxLCJuIjoi546L5rqQ44CM5a6H5a6Z6LaF57qn5peg5pWM5aSn5aSn54uC5qyi44CN6Leo5bm05ryU5ZSx5LyaIC0g5riF6L-c56uZIiwiZCI6MTc5ODY0NjQwMCwidCI6MTc5ODcyMjAwMCwiZSI6MTc5ODczMjgwMCwieiI6IkFzaWEvU2hhbmdoYWkiLCJzIjoyODgwMCwiYyI6Iua4hei_nCIsImwiOiLmuIXov5zkvZPogrLkuK3lv4PkvZPogrLlnLoiLCJ2YSI6Iua4heWfjuWMuuS4nOWfjuihl-mBk-a4heaZluWMl-i3rzY35Y-3IiwiYSI6WyLnjovmupAiXSwiYWlkIjoiZ2QtMjAyNi0xMjMxIn0"
+    },
+    {
+      "id": "hz-2026-1231",
+      "region": "华东",
+      "city": "杭州",
+      "name": "蔡琴「不要告别」演唱会 - 杭州跨年特别场",
+      "date": "2026-12-31",
+      "startTime": "19:30",
+      "hasExactStartTime": true,
+      "endDate": null,
+      "venueName": "杭州奥体 AT 中心体育馆",
+      "venueAddress": "萧山区博奥路2657号",
+      "approvalNo": "浙文广旅审〔2026〕1202号",
+      "approvalSourcePlatform": "杭州市文化广电旅游局",
+      "approvalSourceURL": "https://finance.sina.com.cn/wm/2026-12-02/doc-inkatmfi2589550.shtml",
+      "approvalType": "new",
+      "amendmentSummary": null,
+      "artists": [
+        "蔡琴"
+      ],
+      "setlist": [
+        {
+          "order": 1,
+          "title": "被遗忘的时光",
+          "artistName": "蔡琴",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 2,
+          "title": "恰似你的温柔",
+          "artistName": "蔡琴",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 3,
+          "title": "你的眼神",
+          "artistName": "蔡琴",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 4,
+          "title": "渡口",
+          "artistName": "蔡琴",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 5,
+          "title": "读你",
+          "artistName": "蔡琴",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 6,
+          "title": "南屏晚钟",
+          "artistName": "蔡琴",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 7,
+          "title": "明月千里寄相思",
+          "artistName": "蔡琴",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 8,
+          "title": "新不了情",
+          "artistName": "蔡琴",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 9,
+          "title": "最后一夜",
+          "artistName": "蔡琴",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 10,
+          "title": "出塞曲",
+          "artistName": "蔡琴",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 11,
+          "title": "抉择",
+          "artistName": "蔡琴",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 12,
+          "title": "张三的歌",
+          "artistName": "蔡琴",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 13,
+          "title": "给电影人的情书",
+          "artistName": "蔡琴",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 14,
+          "title": "不要告别",
+          "artistName": "蔡琴",
+          "isNewlyAdded": false
+        }
+      ],
+      "shareUrl": "https://beforeshow.doublewaterapps.com/s/eyJ2IjoxLCJuIjoi6JSh55C044CM5LiN6KaB5ZGK5Yir44CN5ryU5ZSx5LyaIC0g5p2t5bee6Leo5bm054m55Yir5Zy6IiwiZCI6MTc5ODY0NjQwMCwidCI6MTc5ODcxNjYwMCwieiI6IkFzaWEvU2hhbmdoYWkiLCJzIjoyODgwMCwiYyI6IuadreW3niIsImwiOiLmna3lt57lpaXkvZMgQVQg5Lit5b-D5L2T6IKy6aaGIiwidmEiOiLokKflsbHljLrljZrlpaXot68yNjU35Y-3IiwiYSI6WyLolKHnkLQiXSwiYWlkIjoiaHotMjAyNi0xMjMxIn0"
+    },
+    {
+      "id": "nj-2026-1231",
+      "region": "华东",
+      "city": "南京",
+      "name": "王赫野「WINDY」跨年巡回演唱会 - 南京站",
+      "date": "2026-12-31",
+      "startTime": "21:00",
+      "hasExactStartTime": true,
+      "endDate": "2027-01-01",
+      "venueName": "梦之蓝青奥体育公园体育馆",
+      "venueAddress": "浦口区江浦街道横江大道与海滨路交叉口",
+      "approvalNo": "宁文旅审〔2026〕1123号",
+      "approvalSourcePlatform": "南京市文化和旅游局",
+      "approvalSourceURL": "https://m.nj.bendibao.com/xiuxian/169081.shtm",
+      "approvalType": "new",
+      "amendmentSummary": null,
+      "artists": [
+        "王赫野"
+      ],
+      "setlist": [
+        {
+          "order": 1,
+          "title": "大风吹",
+          "artistName": "王赫野",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 2,
+          "title": "秒针",
+          "artistName": "王赫野",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 3,
+          "title": "篇章",
+          "artistName": "王赫野",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 4,
+          "title": "从前那个女孩",
+          "artistName": "王赫野",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 5,
+          "title": "字字句句",
+          "artistName": "王赫野",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 6,
+          "title": "致你",
+          "artistName": "王赫野",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 7,
+          "title": "热铁皮房顶的夏天",
+          "artistName": "王赫野",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 8,
+          "title": "手心的蔷薇",
+          "artistName": "王赫野",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 9,
+          "title": "最后一页",
+          "artistName": "王赫野",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 10,
+          "title": "晚风心里吹",
+          "artistName": "王赫野",
+          "isNewlyAdded": false
+        }
+      ],
+      "shareUrl": "https://beforeshow.doublewaterapps.com/s/eyJ2IjoxLCJuIjoi546L6LWr6YeO44CMV0lORFnjgI3ot6jlubTlt6Hlm57mvJTllLHkvJogLSDljZfkuqznq5kiLCJkIjoxNzk4NjQ2NDAwLCJ0IjoxNzk4NzIyMDAwLCJlIjoxNzk4NzMyODAwLCJ6IjoiQXNpYS9TaGFuZ2hhaSIsInMiOjI4ODAwLCJjIjoi5Y2X5LqsIiwibCI6IuaipuS5i-iTnemdkuWlpeS9k-iCsuWFrOWbreS9k-iCsummhiIsInZhIjoi5rWm5Y-j5Yy65rGf5rWm6KGX6YGT5qiq5rGf5aSn6YGT5LiO5rW35ruo6Lev5Lqk5Y-J5Y-jIiwiYSI6WyLnjovotavph44iXSwiYWlkIjoibmotMjAyNi0xMjMxIn0"
+    },
+    {
+      "id": "nn-2026-1231",
+      "region": "华南",
+      "city": "南宁",
+      "name": "周深「深深的」巡回演唱会 - 南宁跨年站",
+      "date": "2026-12-31",
+      "startTime": "19:30",
+      "hasExactStartTime": true,
+      "endDate": "2027-01-01",
+      "venueName": "广西体育中心体育场",
+      "venueAddress": "良庆区五象大道669号",
+      "approvalNo": "桂文旅审〔2026〕1231号",
+      "approvalSourcePlatform": "广西壮族自治区文化和旅游厅",
+      "approvalSourceURL": "https://zh.wikipedia.org/wiki/%E5%91%A8%E6%B7%B1%E3%80%8C%E6%B7%B1%E6%B7%B1%E7%9A%84%E3%80%8D%E5%B7%A1%E8%BF%B4%E6%BC%94%E5%94%B1%E6%9C%83",
+      "approvalType": "new",
+      "amendmentSummary": null,
+      "artists": [
+        "周深"
+      ],
+      "setlist": [
+        {
+          "order": 1,
+          "title": "大鱼",
+          "artistName": "周深",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 2,
+          "title": "光亮",
+          "artistName": "周深",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 3,
+          "title": "花开忘忧",
+          "artistName": "周深",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 4,
+          "title": "小美满",
+          "artistName": "周深",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 5,
+          "title": "灯火里的中国",
+          "artistName": "周深",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 6,
+          "title": "达拉崩吧",
+          "artistName": "周深",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 7,
+          "title": "浮光",
+          "artistName": "周深",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 8,
+          "title": "若梦",
+          "artistName": "周深",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 9,
+          "title": "人是_",
+          "artistName": "周深",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 10,
+          "title": "亲爱的旅人啊",
+          "artistName": "周深",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 11,
+          "title": "悬崖之上",
+          "artistName": "周深",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 12,
+          "title": "璀璨冒险人",
+          "artistName": "周深",
+          "isNewlyAdded": false
+        }
+      ],
+      "shareUrl": "https://beforeshow.doublewaterapps.com/s/eyJ2IjoxLCJuIjoi5ZGo5rex44CM5rex5rex55qE44CN5beh5Zue5ryU5ZSx5LyaIC0g5Y2X5a6B6Leo5bm056uZIiwiZCI6MTc5ODY0NjQwMCwidCI6MTc5ODcxNjYwMCwiZSI6MTc5ODczMjgwMCwieiI6IkFzaWEvU2hhbmdoYWkiLCJzIjoyODgwMCwiYyI6IuWNl-WugSIsImwiOiLlub_opb_kvZPogrLkuK3lv4PkvZPogrLlnLoiLCJ2YSI6IuiJr-W6huWMuuS6lOixoeWkp-mBkzY2OeWPtyIsImEiOlsi5ZGo5rexIl0sImFpZCI6Im5uLTIwMjYtMTIzMSJ9"
+    },
+    {
+      "id": "szu-2026-1231",
+      "region": "华东",
+      "city": "苏州",
+      "name": "陆虎「像你这样的朋友 3.0」跨年演唱会 - 苏州站",
+      "date": "2026-12-31",
+      "startTime": "19:30",
+      "hasExactStartTime": true,
+      "endDate": "2027-01-01",
+      "venueName": "苏州奥林匹克体育中心体育馆",
+      "venueAddress": "苏州工业园区中新大道东999号",
+      "approvalNo": "苏文广旅许〔2026〕1124号",
+      "approvalSourcePlatform": "苏州市文化广电和旅游局",
+      "approvalSourceURL": "https://www.sohu.com/a/1105812051_121106832",
+      "approvalType": "new",
+      "amendmentSummary": null,
+      "artists": [
+        "陆虎"
+      ],
+      "setlist": [
+        {
+          "order": 1,
+          "title": "像你这样的朋友",
+          "artistName": "陆虎",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 2,
+          "title": "雪落下的声音",
+          "artistName": "陆虎",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 3,
+          "title": "拉过勾的",
+          "artistName": "陆虎",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 4,
+          "title": "看月亮爬上来",
+          "artistName": "陆虎",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 5,
+          "title": "别丢下我不管",
+          "artistName": "陆虎",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 6,
+          "title": "拾忆",
+          "artistName": "陆虎",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 7,
+          "title": "爸爸妈妈去上班我去幼儿园",
+          "artistName": "陆虎",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 8,
+          "title": "鬓边不是海棠红",
+          "artistName": "陆虎",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 9,
+          "title": "吟游诗人",
+          "artistName": "陆虎",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 10,
+          "title": "很扯的雨天",
+          "artistName": "陆虎",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 11,
+          "title": "你还好吗",
+          "artistName": "陆虎",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 12,
+          "title": "齐天大圣",
+          "artistName": "陆虎",
+          "isNewlyAdded": false
+        }
+      ],
+      "shareUrl": "https://beforeshow.doublewaterapps.com/s/eyJ2IjoxLCJuIjoi6ZmG6JmO44CM5YOP5L2g6L-Z5qC355qE5pyL5Y-LIDMuMOOAjei3qOW5tOa8lOWUseS8miAtIOiLj-W3nuermSIsImQiOjE3OTg2NDY0MDAsInQiOjE3OTg3MTY2MDAsImUiOjE3OTg3MzI4MDAsInoiOiJBc2lhL1NoYW5naGFpIiwicyI6Mjg4MDAsImMiOiLoi4_lt54iLCJsIjoi6IuP5bee5aWl5p6X5Yy55YWL5L2T6IKy5Lit5b-D5L2T6IKy6aaGIiwidmEiOiLoi4_lt57lt6XkuJrlm63ljLrkuK3mlrDlpKfpgZPkuJw5OTnlj7ciLCJhIjpbIumZhuiZjiJdLCJhaWQiOiJzenUtMjAyNi0xMjMxIn0"
+    },
+    {
+      "id": "zz-2026-1231",
+      "region": "华中",
+      "city": "郑州",
+      "name": "徐良「时间折叠」跨年巡回演唱会 - 郑州站（4场连开）",
+      "date": "2026-12-31",
+      "startTime": "19:30",
+      "hasExactStartTime": true,
+      "endDate": "2027-01-03",
+      "venueName": "郑州奥林匹克体育中心体育馆",
+      "venueAddress": "中原区博体路86号",
+      "approvalNo": "郑中原审〔2026〕1120号",
+      "approvalSourcePlatform": "郑州市中原区文化旅游体育局",
+      "approvalSourceURL": "https://m.zz.bendibao.com/xiuxian/156320.shtm",
+      "approvalType": "new",
+      "amendmentSummary": null,
+      "artists": [
+        "徐良"
+      ],
+      "setlist": [
+        {
+          "order": 1,
+          "title": "客官不可以",
+          "artistName": "徐良",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 2,
+          "title": "犯贱",
+          "artistName": "徐良",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 3,
+          "title": "坏女孩",
+          "artistName": "徐良",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 4,
+          "title": "后会无期",
+          "artistName": "徐良",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 5,
+          "title": "红装",
+          "artistName": "徐良",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 6,
+          "title": "七秒钟的记忆",
+          "artistName": "徐良",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 7,
+          "title": "那时雨",
+          "artistName": "徐良",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 8,
+          "title": "和平分手",
+          "artistName": "徐良",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 9,
+          "title": "虐心",
+          "artistName": "徐良",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 10,
+          "title": "考试什么的都去死吧",
+          "artistName": "徐良",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 11,
+          "title": "何慕卿",
+          "artistName": "徐良",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 12,
+          "title": "你轻轻遮住我的眼睛",
+          "artistName": "徐良",
+          "isNewlyAdded": false
+        }
+      ],
+      "shareUrl": "https://beforeshow.doublewaterapps.com/s/eyJ2IjoxLCJuIjoi5b6Q6Imv44CM5pe26Ze05oqY5Y-g44CN6Leo5bm05beh5Zue5ryU5ZSx5LyaIC0g6YOR5bee56uZ77yINOWcuui_nuW8gO-8iSIsImQiOjE3OTg2NDY0MDAsInQiOjE3OTg3MTY2MDAsImUiOjE3OTg5MDU2MDAsInoiOiJBc2lhL1NoYW5naGFpIiwicyI6Mjg4MDAsImMiOiLpg5Hlt54iLCJsIjoi6YOR5bee5aWl5p6X5Yy55YWL5L2T6IKy5Lit5b-D5L2T6IKy6aaGIiwidmEiOiLkuK3ljp_ljLrljZrkvZPot684NuWPtyIsImEiOlsi5b6Q6ImvIl0sImFpZCI6Inp6LTIwMjYtMTIzMSJ9"
+    },
+    {
+      "id": "cs-2027-0109",
+      "region": "华中",
+      "city": "长沙",
+      "name": "曾沛慈《礼物》世界巡回演唱会 - 长沙首站",
+      "date": "2027-01-09",
+      "startTime": "19:30",
+      "hasExactStartTime": true,
+      "endDate": null,
+      "venueName": "湖南国际会展中心·芒果馆",
+      "venueAddress": "开福区三一大道471号",
+      "approvalNo": "湘文外准字〔2026〕342号",
+      "approvalSourcePlatform": "湖南省文化和旅游厅",
+      "approvalSourceURL": "https://m.s.weibo.com/zhisou/zhisoushare?url=sinaweibo%3A%2F%2Fsearchall%3Fcontainerid%3D230958",
+      "approvalType": "new",
+      "amendmentSummary": null,
+      "artists": [
+        "曾沛慈"
+      ],
+      "setlist": [
+        {
+          "order": 1,
+          "title": "一个人想着一个人",
+          "artistName": "曾沛慈",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 2,
+          "title": "不过失去了一点点",
+          "artistName": "曾沛慈",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 3,
+          "title": "够爱",
+          "artistName": "曾沛慈",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 4,
+          "title": "泪了",
+          "artistName": "曾沛慈",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 5,
+          "title": "我不是你该爱的那个人",
+          "artistName": "曾沛慈",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 6,
+          "title": "大风吹",
+          "artistName": "曾沛慈",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 7,
+          "title": "偏爱",
+          "artistName": "曾沛慈",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 8,
+          "title": "小人物的大愿望",
+          "artistName": "曾沛慈",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 9,
+          "title": "傻瓜",
+          "artistName": "曾沛慈",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 10,
+          "title": "多年后",
+          "artistName": "曾沛慈",
+          "isNewlyAdded": false
+        }
+      ],
+      "shareUrl": "https://beforeshow.doublewaterapps.com/s/eyJ2IjoxLCJuIjoi5pu-5rKb5oWI44CK56S854mp44CL5LiW55WM5beh5Zue5ryU5ZSx5LyaIC0g6ZW_5rKZ6aaW56uZIiwiZCI6MTc5OTQyNDAwMCwidCI6MTc5OTQ5NDIwMCwieiI6IkFzaWEvU2hhbmdoYWkiLCJzIjoyODgwMCwiYyI6IumVv-aymSIsImwiOiLmuZbljZflm73pmYXkvJrlsZXkuK3lv4PCt-iKkuaenOmmhiIsInZhIjoi5byA56aP5Yy65LiJ5LiA5aSn6YGTNDcx5Y-3IiwiYSI6WyLmm77mspvmhYgiXSwiYWlkIjoiY3MtMjAyNy0wMTA5In0"
+    },
+    {
+      "id": "xm-2027-0109",
+      "region": "华东",
+      "city": "厦门",
+      "name": "张韶涵 2027 巡回演唱会 - 厦门站",
+      "date": "2027-01-09",
+      "startTime": "19:00",
+      "hasExactStartTime": true,
+      "endDate": null,
+      "venueName": "厦门奥林匹克体育中心白鹭体育场",
+      "venueAddress": "翔安区鸿江道998号",
+      "approvalNo": "闽文旅审〔2026〕1130号",
+      "approvalSourcePlatform": "福建省文化和旅游厅",
+      "approvalSourceURL": "https://xm.bendibao.com/xiuxian/yanchanghuitime/",
+      "approvalType": "new",
+      "amendmentSummary": null,
+      "artists": [
+        "张韶涵"
+      ],
+      "setlist": [
+        {
+          "order": 1,
+          "title": "隐形的翅膀",
+          "artistName": "张韶涵",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 2,
+          "title": "欧若拉",
+          "artistName": "张韶涵",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 3,
+          "title": "遗失的美好",
+          "artistName": "张韶涵",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 4,
+          "title": "寓言",
+          "artistName": "张韶涵",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 5,
+          "title": "淋雨一直走",
+          "artistName": "张韶涵",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 6,
+          "title": "阿刁",
+          "artistName": "张韶涵",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 7,
+          "title": "破茧",
+          "artistName": "张韶涵",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 8,
+          "title": "快乐崇拜",
+          "artistName": "张韶涵",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 9,
+          "title": "香水百合",
+          "artistName": "张韶涵",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 10,
+          "title": "有形的翅膀",
+          "artistName": "张韶涵",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 11,
+          "title": "暮色回响",
+          "artistName": "张韶涵",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 12,
+          "title": "亲爱的那不是爱情",
+          "artistName": "张韶涵",
+          "isNewlyAdded": false
+        }
+      ],
+      "shareUrl": "https://beforeshow.doublewaterapps.com/s/eyJ2IjoxLCJuIjoi5byg6Z-25ra1IDIwMjcg5beh5Zue5ryU5ZSx5LyaIC0g5Y6m6Zeo56uZIiwiZCI6MTc5OTQyNDAwMCwidCI6MTc5OTQ5MjQwMCwieiI6IkFzaWEvU2hhbmdoYWkiLCJzIjoyODgwMCwiYyI6IuWOpumXqCIsImwiOiLljqbpl6jlpaXmnpfljLnlhYvkvZPogrLkuK3lv4Pnmb3pua3kvZPogrLlnLoiLCJ2YSI6Iue_lOWuieWMuum4v-axn-mBkzk5OOWPtyIsImEiOlsi5byg6Z-25ra1Il0sImFpZCI6InhtLTIwMjctMDEwOSJ9"
+    },
+    {
+      "id": "wh-2027-0123",
+      "region": "华中",
+      "city": "武汉",
+      "name": "陈嘉桦 Ella「It's Me 艾拉主意」巡回演唱会 - 武汉站",
+      "date": "2027-01-23",
+      "startTime": "19:30",
+      "hasExactStartTime": true,
+      "endDate": "2027-01-24",
+      "venueName": "武汉光谷国际网球中心",
+      "venueAddress": "东湖新技术开发区佛祖岭一路2号",
+      "approvalNo": "鄂文旅审〔2026〕1129号",
+      "approvalSourcePlatform": "湖北省文化和旅游厅",
+      "approvalSourceURL": "https://k.sina.com.cn/article_7857201856_1d45362c001908widw.html?from=ent",
+      "approvalType": "new",
+      "amendmentSummary": null,
+      "artists": [
+        "陈嘉桦"
+      ],
+      "setlist": [
+        {
+          "order": 1,
+          "title": "Super Star",
+          "artistName": "陈嘉桦",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 2,
+          "title": "恋人未满",
+          "artistName": "陈嘉桦",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 3,
+          "title": "热带雨林",
+          "artistName": "陈嘉桦",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 4,
+          "title": "中国话",
+          "artistName": "陈嘉桦",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 5,
+          "title": "你被写进我的歌里",
+          "artistName": "陈嘉桦",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 6,
+          "title": "信爱成瘾",
+          "artistName": "陈嘉桦",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 7,
+          "title": "坏女孩",
+          "artistName": "陈嘉桦",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 8,
+          "title": "都几岁了",
+          "artistName": "陈嘉桦",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 9,
+          "title": "来个蹦蹦",
+          "artistName": "陈嘉桦",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 10,
+          "title": "不想长大",
+          "artistName": "陈嘉桦",
+          "isNewlyAdded": false
+        }
+      ],
+      "shareUrl": "https://beforeshow.doublewaterapps.com/s/eyJ2IjoxLCJuIjoi6ZmI5ZiJ5qGmIEVsbGHjgIxJdCdzIE1lIOiJvuaLieS4u-aEj-OAjeW3oeWbnua8lOWUseS8miAtIOatpuaxieermSIsImQiOjE4MDA2MzM2MDAsInQiOjE4MDA3MDM4MDAsImUiOjE4MDA3MjAwMDAsInoiOiJBc2lhL1NoYW5naGFpIiwicyI6Mjg4MDAsImMiOiLmrabmsYkiLCJsIjoi5q2m5rGJ5YWJ6LC35Zu96ZmF572R55CD5Lit5b-DIiwidmEiOiLkuJzmuZbmlrDmioDmnK_lvIDlj5HljLrkvZvnpZblsq3kuIDot68y5Y-3IiwiYSI6WyLpmYjlmInmoaYiXSwiYWlkIjoid2gtMjAyNy0wMTIzIn0"
+    },
+    {
+      "id": "bj-2027-0501",
+      "region": "华北",
+      "city": "北京",
+      "name": "2027 北京超级草莓音乐节",
+      "date": "2027-05-01",
+      "startTime": "14:00",
+      "hasExactStartTime": false,
+      "endDate": "2027-05-03",
+      "venueName": "北京世园公园飞行营地",
+      "venueAddress": "延庆区百康路1号北京世园公园",
+      "approvalNo": "京演〔2026〕0818号",
+      "approvalSourcePlatform": "北京市文化和旅游局",
+      "approvalSourceURL": "https://banshi.whlyj.beijing.gov.cn/cms/web/whj/index.jsp",
+      "approvalType": "new",
+      "amendmentSummary": null,
+      "artists": [
+        "万能青年旅店",
+        "草东没有派对",
+        "新裤子",
+        "重塑雕像的权利",
+        "落日飞车",
+        "痛仰",
+        "蛙池",
+        "声音碎片"
+      ],
+      "setlist": [
+        {
+          "order": 1,
+          "title": "杀死那个石家庄人",
+          "artistName": "万能青年旅店",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 2,
+          "title": "山雀",
+          "artistName": "万能青年旅店",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 3,
+          "title": "大风吹",
+          "artistName": "草东没有派对",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 4,
+          "title": "烂泥",
+          "artistName": "草东没有派对",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 5,
+          "title": "你要跳舞吗",
+          "artistName": "新裤子",
+          "isNewlyAdded": false
+        },
+        {
+          "order": 6,
+          "title": "My Jinji",
+          "artistName": "落日飞车",
+          "isNewlyAdded": false
+        }
+      ],
+      "shareUrl": "https://beforeshow.doublewaterapps.com/s/eyJ2IjoxLCJuIjoiMjAyNyDljJfkuqzotoXnuqfojYnojpPpn7PkuZDoioIiLCJkIjoxODA5MTAwODAwLCJ0IjoxODA5MTUxMjAwLCJlIjoxODA5MjczNjAwLCJ6IjoiQXNpYS9TaGFuZ2hhaSIsInMiOjI4ODAwLCJjIjoi5YyX5LqsIiwibCI6IuWMl-S6rOS4luWbreWFrOWbremjnuihjOiQpeWcsCIsInZhIjoi5bu25bqG5Yy655m-5bq36LevMeWPt-WMl-S6rOS4luWbreWFrOWbrSIsImEiOlsi5LiH6IO96Z2S5bm05peF5bqXIiwi6I2J5Lic5rKh5pyJ5rS-5a-5Iiwi5paw6KOk5a2QIiwi6YeN5aGR6ZuV5YOP55qE5p2D5YipIiwi6JC95pel6aOe6L2mIl0sImFpZCI6ImJqLTIwMjctMDUwMSJ9"
+    }
+  ]
+}

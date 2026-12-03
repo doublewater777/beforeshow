@@ -5,7 +5,12 @@
   "type": "module",
   "scripts": {
     "dev": "next dev --hostname 0.0.0.0",
-    "build": "next build",
+    "build": "node scripts/build-approvals-showcase.mjs && next build",
+    "test": "node --test tests/*.test.mjs",
+    "poster:xhs": "node scripts/poster-renderer/renderPoster.mjs",
+    "publish:pack": "node scripts/poster-renderer/publishPack.mjs",
+    "approvals:build": "node scripts/build-approvals-showcase.mjs",
+    "approvals:serve": "node scripts/serve-approvals-preview.mjs",
     "deploy:pages": "npm run build && npx wrangler pages deploy out --branch main",
     "export:leads": "node scripts/export-leads.mjs",
     "start": "next dev --hostname 0.0.0.0",

@@ -33,6 +33,8 @@ struct ShowDraft: Equatable {
     private var confirmedArtistNamesByID: [String: Set<String>] = [:]
     var coverImageURL: String
     var sourceURL: String? = nil
+    /// 政务批文短 ID（仅在从过审快报码预填时携带，用于保存现场后静默同步报批歌单，不进 SwiftData 表）。
+    var approvalID: String? = nil
     var source: ShowDraftSource
     /// 识别导入成功写入的字段（仅 screenshotOCR / link 来源有意义，手动与编辑流为空）。
     var recognizedFields: Set<ShowDraftField>
@@ -265,6 +267,9 @@ extension ShowDraft {
         coverImageURL = incoming.coverImageURL
         if let newSourceURL = incoming.sourceURL, !newSourceURL.isEmpty {
             sourceURL = newSourceURL
+        }
+        if let incomingApprovalID = incoming.approvalID, !incomingApprovalID.isEmpty {
+            approvalID = incomingApprovalID
         }
         if source == .manual { source = incoming.source }
         recognizedFields.formUnion(incoming.recognizedFields)

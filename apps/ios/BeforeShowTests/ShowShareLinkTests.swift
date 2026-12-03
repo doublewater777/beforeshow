@@ -127,4 +127,22 @@ final class ShowShareLinkTests: XCTestCase {
         let overlongShow = try Show(name: "A", date: start, startTime: start, sourceURL: overlong)
         XCTAssertNil(ShowShareLink.draft(from: ShowShareLink.url(for: overlongShow))?.sourceURL)
     }
+
+    func testApprovalPosterTokenCarriesArtistsAddressAndApprovalID() throws {
+        let json = """
+        {"v":1,"n":"任贤齐「齐迹2026」巡回演唱会 - 上海站","d":1796486400,"t":1796554800,"z":"Asia/Shanghai","s":28800,"c":"上海","l":"梅赛德斯-奔驰文化中心","va":"浦东新区世博大道1200号","a":["任贤齐"],"aid":"sh-2026-6635"}
+        """
+        let token = Data(json.utf8).base64EncodedString()
+            .replacingOccurrences(of: "+", with: "-")
+            .replacingOccurrences(of: "/", with: "_")
+            .replacingOccurrences(of: "=", with: "")
+        let url = try XCTUnwrap(URL(string: "https://beforeshow.doublewaterapps.com/s/\(token)"))
+
+        let draft = try XCTUnwrap(ShowShareLink.draft(from: url))
+        XCTAssertEqual(draft.venueAddress, "浦东新区世博大道1200号")
+        XCTAssertEqual(draft.artists.map(\.name), ["任贤齐"])
+        XCTAssertTrue(draft.recognizedFields.contains(.artist))
+        XCTAssertEqual(draft.approvalID, "sh-2026-6635")
+        XCTAssertNoThrow(try draft.makeShow())
+    }
 }

@@ -1,0 +1,400 @@
+import Foundation
+
+private final class ApprovedShowCatalogBundleToken {}
+
+/// 单场过审演出的跨端传输模型（与 `approved_shows_seed.json` / Web `catalog.json` / CloudBase `getApprovedShow` 对齐）。
+struct ApprovedCatalogShow: Identifiable, Equatable, Codable, Sendable {
+    struct SetlistSong: Equatable, Codable, Sendable {
+        var order: Int?
+        var title: String
+        var artistName: String?
+        var isNewlyAdded: Bool?
+    }
+
+    var id: String
+    var region: String
+    var city: String
+    var name: String
+    var date: String
+    var startTime: String?
+    var hasExactStartTime: Bool?
+    var endDate: String?
+    var venueName: String
+    var venueAddress: String?
+    var approvalNo: String?
+    var approvalSourcePlatform: String?
+    var approvalSourceURL: String?
+    var approvalType: String?
+    var amendmentSummary: String?
+    var artists: [String]
+    var setlist: [SetlistSong]
+    var shareUrl: String?
+
+    var isAmendment: Bool {
+        approvalType == "amendment"
+    }
+
+    var newlyAddedSongCount: Int {
+        setlist.filter { $0.isNewlyAdded == true }.count
+    }
+
+    /// 转换为 `AddShowFlowView` 可直接确认保存的 `ShowDraft`，保留完整阵容与 `approvalID`。
+    func draft() -> ShowDraft {
+        let fullSlots = Show.normalizedArtistSlots(
+            artists
+                .map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
+                .filter { !$0.isEmpty }
+                .map { ArtistSlot(name: $0, avatarURL: nil) }
+        )
+
+        if let shareUrl,
+           let url = URL(string: shareUrl),
+           var decoded = ShowShareLink.draft(from: url) {
+            if fullSlots.count > decoded.artists.count {
+                decoded.artists = fullSlots
+                decoded.recognizedFields.insert(.artist)
+            }
+            if decoded.venueAddress.isEmpty, let venueAddress, !venueAddress.isEmpty {
+                decoded.venueAddress = venueAddress
+            }
+            decoded.sourceURL = shareUrl
+            decoded.approvalID = id
+            return decoded
+        }
+
+        let shanghaiTZ = TimeZone(identifier: "Asia/Shanghai") ?? TimeZone(secondsFromGMT: 8 * 3_600)!
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = shanghaiTZ
+
+        let parsedDay = Self.parseDate(date, calendar: calendar) ?? calendar.startOfDay(for: Date())
+        let parsedStart = Self.parseTime(startTime ?? "19:30", on: parsedDay, calendar: calendar)
+            ?? calendar.date(bySettingHour: 19, minute: 30, second: 0, of: parsedDay)
+        let parsedEndDay = endDate.flatMap { Self.parseDate($0, calendar: calendar) }
+
+        var recognized: Set<ShowDraftField> = [.name, .date, .startTime]
+        if !city.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+            recognized.insert(.city)
+        }
+        if !venueName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+            recognized.insert(.venueName)
+        }
+        if !fullSlots.isEmpty {
+            recognized.insert(.artist)
+        }
+
+        var fallback = ShowDraft(
+            name: name,
+            date: parsedDay,
+            startTime: parsedStart,
+            endDate: parsedEndDay,
+            endTime: nil,
+            timeZoneSecondsFromGMT: 8 * 3_600,
+            timeZoneIdentifier: "Asia/Shanghai",
+            city: city,
+            venueName: venueName,
+            venueAddress: venueAddress ?? "",
+            artists: fullSlots,
+            coverImageURL: "",
+            sourceURL: shareUrl,
+            source: .link,
+            recognizedFields: recognized
+        )
+        fallback.approvalID = id
+        return fallback
+    }
+
+    private static func parseDate(_ raw: String, calendar: Calendar) -> Date? {
+        let parts = raw.split(separator: "-").compactMap { Int($0) }
+        guard parts.count == 3 else { return nil }
+        return DateComponents(
+            calendar: calendar,
+            timeZone: calendar.timeZone,
+            year: parts[0],
+            month: parts[1],
+            day: parts[2]
+        ).date
+    }
+
+    private static func parseTime(_ raw: String, on day: Date, calendar: Calendar) -> Date? {
+        let parts = raw.split(separator: ":").compactMap { Int($0) }
+        guard parts.count == 2, (0...23).contains(parts[0]), (0...59).contains(parts[1]) else {
+            return nil
+        }
+        return calendar.date(bySettingHour: parts[0], minute: parts[1], second: 0, of: day)
+    }
+}
+
+/// 线程安全内存缓存：让离线种子与远端刷新结果在选秀与保存后歌单同步之间零延迟共享。
+final class ApprovedShowCatalogMemoryCache: @unchecked Sendable {
+    static let shared = ApprovedShowCatalogMemoryCache()
+
+    private let lock = NSLock()
+    private var byID: [String: ApprovedCatalogShow] = [:]
+
+    func store(_ items: [ApprovedCatalogShow]) {
+        lock.lock()
+        defer { lock.unlock() }
+        for item in items {
+            byID[item.id] = item
+        }
+    }
+
+    func show(id: String) -> ApprovedCatalogShow? {
+        lock.lock()
+        defer { lock.unlock() }
+        return byID[id]
+    }
+}
+
+/// 开场前自有全国过审演出库服务：包内离线种子 0ms 秒开 + 后台增量拉取官网与云函数最新批次。
+struct ApprovedShowCatalogService: Sendable {
+    static let regionOrder = ["华东", "华南", "华北", "西南", "华中", "西北", "东北"]
+
+    var webHost: String
+    var cloudRootURL: URL
+    var session: URLSessionProtocol
+
+    init(
+        webHost: String = ShowShareLink.host,
+        cloudRootURL: URL = BeforeShowCloudClient.productionRootURL,
+        session: URLSessionProtocol = URLSession.shared
+    ) {
+        self.webHost = webHost
+        self.cloudRootURL = cloudRootURL
+        self.session = session
+    }
+
+    static let live = ApprovedShowCatalogService()
+
+    struct Summary: Equatable, Sendable {
+        let showCount: Int
+        let cityCount: Int
+        let regionNames: [String]
+    }
+
+    static func bundledSummary() -> Summary {
+        let shows = bundledShows()
+        let cities = Set(shows.map(\.city).filter { !$0.isEmpty })
+        let presentRegions = Set(shows.map(\.region))
+        let ordered = regionOrder.filter { presentRegions.contains($0) }
+        return Summary(showCount: shows.count, cityCount: cities.count, regionNames: ordered)
+    }
+
+    static func bundledShows() -> [ApprovedCatalogShow] {
+        let bundles = [Bundle.main, Bundle(for: ApprovedShowCatalogBundleToken.self)]
+        for bundle in bundles {
+            if let url = bundle.url(forResource: "approved_shows_seed", withExtension: "json"),
+               let data = try? Data(contentsOf: url),
+               let decoded = try? JSONDecoder().decode(SeedEnvelope.self, from: data),
+               !decoded.shows.isEmpty {
+                ApprovedShowCatalogMemoryCache.shared.store(decoded.shows)
+                return sortShows(decoded.shows)
+            }
+        }
+        return []
+    }
+
+    static func cachedOrBundledShow(id: String) -> ApprovedCatalogShow? {
+        if let cached = ApprovedShowCatalogMemoryCache.shared.show(id: id) {
+            return cached
+        }
+        return bundledShows().first { $0.id == id }
+    }
+
+    static func stage(_ show: ApprovedCatalogShow) {
+        ApprovedShowCatalogMemoryCache.shared.store([show])
+    }
+
+    func loadShows() async -> [ApprovedCatalogShow] {
+        var mergedByID = Dictionary(
+            uniqueKeysWithValues: Self.bundledShows().map { ($0.id, $0) }
+        )
+
+        async let webShows = fetchWebCatalog()
+        async let cloudShows = fetchCloudRecentShows()
+
+        for item in await webShows {
+            mergedByID[item.id] = item
+        }
+        for item in await cloudShows {
+            mergedByID[item.id] = item
+        }
+
+        let sorted = Self.sortShows(Array(mergedByID.values))
+        ApprovedShowCatalogMemoryCache.shared.store(sorted)
+        return sorted
+    }
+
+    static func filter(
+        _ shows: [ApprovedCatalogShow],
+        region: String?,
+        city: String?,
+        query: String
+    ) -> [ApprovedCatalogShow] {
+        let trimmedQuery = query.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+        return shows.filter { item in
+            if let region, !region.isEmpty, item.region != region {
+                return false
+            }
+            if let city, !city.isEmpty, item.city != city {
+                return false
+            }
+            guard !trimmedQuery.isEmpty else { return true }
+            let haystack = [
+                item.name,
+                item.region,
+                item.city,
+                item.venueName,
+                item.approvalNo ?? "",
+                item.artists.joined(separator: " "),
+                item.setlist.map(\.title).joined(separator: " ")
+            ]
+            .joined(separator: " ")
+            .lowercased()
+            return haystack.contains(trimmedQuery)
+        }
+    }
+
+    private static func sortShows(_ shows: [ApprovedCatalogShow]) -> [ApprovedCatalogShow] {
+        shows.sorted { lhs, rhs in
+            if lhs.date != rhs.date {
+                return lhs.date < rhs.date
+            }
+            return lhs.id < rhs.id
+        }
+    }
+
+    private func fetchWebCatalog() async -> [ApprovedCatalogShow] {
+        var components = URLComponents()
+        components.scheme = "https"
+        components.host = webHost
+        components.path = "/approvals/catalog.json"
+        guard let url = components.url else { return [] }
+
+        var request = URLRequest(url: url)
+        request.httpMethod = "GET"
+        request.setValue("application/json", forHTTPHeaderField: "Accept")
+        request.timeoutInterval = 8
+
+        guard let (data, response) = try? await session.data(for: request),
+              let http = response as? HTTPURLResponse,
+              (200..<300).contains(http.statusCode),
+              let decoded = try? JSONDecoder().decode(SeedEnvelope.self, from: data),
+              decoded.ok else {
+            return []
+        }
+        return decoded.shows
+    }
+
+    private func fetchCloudRecentShows() async -> [ApprovedCatalogShow] {
+        guard var components = URLComponents(
+            url: cloudRootURL.appendingPathComponent("getApprovedShow"),
+            resolvingAgainstBaseURL: false
+        ) else {
+            return []
+        }
+        components.queryItems = [
+            URLQueryItem(name: "list", value: "recent"),
+            URLQueryItem(name: "status", value: "approved"),
+            URLQueryItem(name: "limit", value: "60")
+        ]
+        guard let url = components.url else { return [] }
+
+        var request = URLRequest(url: url)
+        request.httpMethod = "GET"
+        request.setValue("application/json", forHTTPHeaderField: "Accept")
+        request.timeoutInterval = 8
+
+        guard let (data, response) = try? await session.data(for: request),
+              let http = response as? HTTPURLResponse,
+              (200..<300).contains(http.statusCode),
+              let decoded = try? JSONDecoder().decode(CloudListEnvelope.self, from: data),
+              decoded.ok else {
+            return []
+        }
+        return decoded.shows.map { $0.toCatalogShow() }
+    }
+}
+
+private struct SeedEnvelope: Decodable {
+    let ok: Bool
+    let shows: [ApprovedCatalogShow]
+}
+
+private struct CloudListEnvelope: Decodable {
+    struct CloudArtist: Decodable {
+        let name: String
+    }
+
+    struct CloudItem: Decodable {
+        let _id: String
+        let region: String?
+        let city: String
+        let name: String
+        let date: String
+        let startTime: String?
+        let hasExactStartTime: Bool?
+        let endDate: String?
+        let venueName: String
+        let venueAddress: String?
+        let approvalNo: String?
+        let approvalSourcePlatform: String?
+        let approvalSourceURL: String?
+        let approvalType: String?
+        let amendmentSummary: String?
+        let artists: [CloudArtist]?
+        let setlist: [ApprovedCatalogShow.SetlistSong]?
+        let shareUrl: String?
+
+        func toCatalogShow() -> ApprovedCatalogShow {
+            ApprovedCatalogShow(
+                id: _id,
+                region: region ?? Self.inferRegion(for: city),
+                city: city,
+                name: name,
+                date: date,
+                startTime: startTime,
+                hasExactStartTime: hasExactStartTime,
+                endDate: endDate,
+                venueName: venueName,
+                venueAddress: venueAddress,
+                approvalNo: approvalNo,
+                approvalSourcePlatform: approvalSourcePlatform,
+                approvalSourceURL: approvalSourceURL,
+                approvalType: approvalType,
+                amendmentSummary: amendmentSummary,
+                artists: (artists ?? []).map(\.name),
+                setlist: setlist ?? [],
+                shareUrl: shareUrl
+            )
+        }
+
+        private static func inferRegion(for city: String) -> String {
+            if ["上海", "杭州", "苏州", "南京", "宁波", "合肥", "厦门", "福州", "济南", "青岛"].contains(where: city.contains) {
+                return "华东"
+            }
+            if ["广州", "深圳", "佛山", "东莞", "清远", "南宁", "海口"].contains(where: city.contains) {
+                return "华南"
+            }
+            if ["北京", "天津", "石家庄", "太原", "呼和浩特"].contains(where: city.contains) {
+                return "华北"
+            }
+            if ["成都", "重庆", "昆明", "贵阳"].contains(where: city.contains) {
+                return "西南"
+            }
+            if ["武汉", "长沙", "郑州", "南昌"].contains(where: city.contains) {
+                return "华中"
+            }
+            if ["西安", "兰州", "银川", "乌鲁木齐"].contains(where: city.contains) {
+                return "西北"
+            }
+            if ["沈阳", "大连", "哈尔滨", "长春"].contains(where: city.contains) {
+                return "东北"
+            }
+            return "全国"
+        }
+    }
+
+    let ok: Bool
+    let shows: [CloudItem]
+}

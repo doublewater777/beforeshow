@@ -1,0 +1,1027 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>全国演出过审快报 — 开场前 BeforeShow</title>
+  <meta name="description" content="覆盖华东、华南、华北、西南、华中、西北主要城市近期获批演唱会与音乐节官方报批歌单，提前预习打勾，一键加入《开场前》锁屏倒计时。" />
+  <link rel="icon" href="../app-icon.png" type="image/png" />
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #07070b;
+      --surface: rgba(245, 241, 233, 0.06);
+      --border: rgba(245, 241, 233, 0.13);
+      --text: #f5f1e9;
+      --text-soft: #b2adb8;
+      --text-faint: #7d7885;
+      --paper: #fffdf9;
+      --paper-sand: #f4efe4;
+      --paper-ink: #191715;
+      --paper-soft: #5c5549;
+      --paper-faint: #8a8173;
+      --crimson: #d92b3a;
+      --crimson-soft: #fff0f2;
+      --highlighter: #ffe169;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    [hidden] { display: none !important; }
+
+    body {
+      min-height: 100dvh;
+      background:
+        radial-gradient(ellipse 75% 42% at 50% 0%, rgba(217, 43, 58, 0.14), rgba(255, 179, 107, 0.07) 45%, transparent 72%),
+        var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.55;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; }
+
+    .page { width: min(1140px, 100%); margin: 0 auto; padding: 28px 20px 88px; }
+
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 16px; flex-wrap: wrap; margin-bottom: 32px;
+    }
+    .brand { display: inline-flex; align-items: center; gap: 12px; font-weight: 750; font-size: 16px; }
+    .brand img { width: 36px; height: 36px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.16); }
+    .brand-tag {
+      padding: 2px 9px; border-radius: 999px;
+      background: rgba(217, 43, 58, 0.18); border: 1px solid rgba(217, 43, 58, 0.42);
+      color: #ff8a95; font-size: 12px; font-weight: 700;
+    }
+
+    .top-controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .seg { display: inline-flex; padding: 3px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); }
+    .seg button {
+      padding: 6px 14px; border: 0; border-radius: 999px; background: transparent;
+      color: var(--text-soft); font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+    .seg button.active { background: var(--paper); color: var(--paper-ink); }
+
+    .hero { margin-bottom: 22px; }
+    .hero h1 { font-size: clamp(30px, 5vw, 44px); font-weight: 850; letter-spacing: -0.03em; line-height: 1.12; }
+    .hero p { margin-top: 10px; color: var(--text-soft); font-size: 15.5px; max-width: 680px; }
+
+    .filter-stack { display: flex; flex-direction: column; gap: 12px; margin-bottom: 24px; }
+    .toolbar { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+    .regions, .cities { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    .region-pill {
+      padding: 7px 15px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--text-soft); font-size: 13.5px; font-weight: 700; cursor: pointer;
+    }
+    .region-pill.active { background: var(--paper); border-color: var(--paper); color: var(--paper-ink); }
+
+    .city-pill {
+      padding: 5px 13px; border-radius: 999px; border: 1px solid var(--border);
+      background: rgba(255,255,255,0.03); color: var(--text-soft); font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+    .city-pill.active { background: var(--crimson); border-color: var(--crimson); color: #fff; }
+
+    .search-box { position: relative; flex: 1; min-width: 240px; max-width: 340px; }
+    .search-box input {
+      width: 100%; padding: 9px 16px 9px 36px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 14px; outline: none;
+    }
+    .search-box input:focus { border-color: rgba(255, 225, 105, 0.55); }
+    .search-icon { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: var(--text-faint); font-size: 14px; pointer-events: none; }
+
+    .ticket-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(336px, 1fr)); gap: 20px; }
+    .ticket-card {
+      background: var(--paper); color: var(--paper-ink); border-radius: 24px; border: 2px solid var(--paper-ink);
+      box-shadow: 0 18px 40px rgba(0,0,0,0.42); overflow: hidden; display: flex; flex-direction: column;
+      cursor: pointer; transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .ticket-card:hover { transform: translateY(-3px); box-shadow: 0 24px 52px rgba(0,0,0,0.58); }
+    .tc-ribbon { height: 8px; background: var(--crimson); }
+    .tc-body { padding: 18px 20px 14px; display: flex; flex-direction: column; gap: 11px; flex: 1; }
+    .tc-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .tc-badge { padding: 3px 10px; border-radius: 7px; background: var(--crimson); color: #fff; font-size: 12px; font-weight: 800; }
+    .tc-countdown {
+      padding: 3px 10px; border-radius: 999px; background: var(--highlighter); border: 1.5px solid var(--paper-ink);
+      color: var(--paper-ink); font-size: 12px; font-weight: 800; font-variant-numeric: tabular-nums;
+    }
+    .tc-title { font-size: 20px; font-weight: 900; line-height: 1.28; letter-spacing: -0.015em; }
+    .tc-meta {
+      padding: 10px 12px; border-radius: 12px; background: var(--paper-sand);
+      font-size: 13px; color: var(--paper-soft); display: flex; flex-direction: column; gap: 3px;
+    }
+    .tc-meta strong { color: var(--paper-ink); font-weight: 800; }
+    .tc-songs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+    .tc-song { padding: 3px 9px; border-radius: 8px; background: #f3ede0; font-size: 12.5px; font-weight: 650; color: var(--paper-ink); }
+    .tc-song.is-new { background: var(--crimson-soft); color: var(--crimson); border: 1px solid rgba(217,43,58,0.3); font-weight: 800; }
+    .tc-perf { position: relative; height: 18px; display: flex; align-items: center; }
+    .tc-perf::before, .tc-perf::after {
+      content: ""; position: absolute; width: 18px; height: 18px; border-radius: 50%;
+      background: var(--bg); border: 2px solid var(--paper-ink); top: 0;
+    }
+    .tc-perf::before { left: -11px; }
+    .tc-perf::after { right: -11px; }
+    .tc-perf-line { width: 100%; margin: 0 14px; border-top: 1.5px dashed #c8bfb0; }
+    .tc-foot { padding: 8px 20px 16px; display: flex; align-items: center; justify-content: space-between; font-size: 12.5px; color: var(--paper-faint); }
+    .tc-cta { font-weight: 800; color: var(--crimson); }
+
+    .xhs-shell { background: #f4f4f6; color: #1c1c1e; border-radius: 28px; padding: 24px 20px 32px; box-shadow: 0 24px 64px rgba(0,0,0,0.55); }
+    .xhs-feed-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 0 6px 18px; border-bottom: 1px solid rgba(0,0,0,0.07); margin-bottom: 20px; }
+    .xhs-acct { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 15px; }
+    .xhs-acct img { width: 34px; height: 34px; border-radius: 50%; }
+    .xhs-hint { font-size: 13px; color: #666; }
+    .xhs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(236px, 1fr)); gap: 16px; }
+    .xhs-card { background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 14px rgba(0,0,0,0.06); cursor: pointer; display: flex; flex-direction: column; transition: transform 0.16s ease; }
+    .xhs-card:hover { transform: translateY(-3px); }
+    .xhs-cover-wrap { position: relative; width: 100%; aspect-ratio: 3 / 4; background: #eae3d5; overflow: hidden; }
+    .xhs-cover-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .xhs-count-badge { position: absolute; top: 10px; right: 10px; padding: 3px 9px; border-radius: 999px; background: rgba(0,0,0,0.58); color: #fff; font-size: 11.5px; font-weight: 700; }
+    .xhs-card-body { padding: 11px 12px 13px; display: flex; flex-direction: column; gap: 8px; }
+    .xhs-card-title { font-size: 14.5px; font-weight: 750; line-height: 1.38; color: #181818; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .xhs-card-meta { display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: #777; }
+    .xhs-author { display: inline-flex; align-items: center; gap: 6px; }
+    .xhs-author img { width: 18px; height: 18px; border-radius: 50%; }
+
+    .backdrop {
+      position: fixed; inset: 0; z-index: 50; background: rgba(5,5,8,0.82);
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      display: flex; align-items: center; justify-content: center; padding: 18px;
+    }
+    .sheet-modal {
+      width: min(980px, 100%); max-height: min(88dvh, 820px); background: var(--paper); color: var(--paper-ink);
+      border-radius: 28px; border: 2px solid var(--paper-ink); box-shadow: 0 32px 90px rgba(0,0,0,0.72);
+      display: grid; grid-template-columns: 400px 1fr; overflow: hidden; position: relative;
+    }
+    .modal-close {
+      position: absolute; top: 14px; right: 14px; z-index: 5; width: 34px; height: 34px; border-radius: 50%;
+      border: 1.5px solid rgba(25,23,21,0.16); background: rgba(255,253,249,0.92); color: var(--paper-ink);
+      font-size: 18px; font-weight: 700; cursor: pointer; display: grid; place-items: center;
+    }
+    .poster-pane { background: #eae3d5; border-right: 1.5px solid #dfd8c8; padding: 18px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 12px; }
+    .poster-mode-bar { display: flex; gap: 6px; background: rgba(25,23,21,0.08); padding: 3px; border-radius: 999px; }
+    .poster-mode-bar button { padding: 4px 12px; border-radius: 999px; border: 0; font-size: 12px; font-weight: 700; background: transparent; color: var(--paper-soft); cursor: pointer; }
+    .poster-mode-bar button.active { background: var(--paper-ink); color: var(--paper); }
+    .poster-stage { position: relative; width: 100%; max-width: 356px; aspect-ratio: 3 / 4; border-radius: 16px; overflow: hidden; box-shadow: 0 12px 30px rgba(25,23,21,0.16); background: var(--paper); }
+    .poster-stage img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .slide-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 34px; height: 34px; border-radius: 50%; border: 0; background: rgba(25,23,21,0.68); color: #fff; font-size: 16px; font-weight: 800; cursor: pointer; display: grid; place-items: center; }
+    .slide-prev { left: 10px; }
+    .slide-next { right: 10px; }
+    .poster-foot-bar { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 12.5px; font-weight: 700; color: var(--paper-soft); }
+    .dl-link { padding: 6px 13px; border-radius: 999px; background: var(--paper-ink); color: var(--paper); font-size: 12px; font-weight: 700; }
+
+    .detail-pane { padding: 24px 26px 22px; overflow-y: auto; display: flex; flex-direction: column; gap: 16px; }
+    .dp-kicker { display: inline-flex; align-self: flex-start; padding: 4px 11px; border-radius: 7px; background: var(--crimson); color: #fff; font-size: 12px; font-weight: 800; }
+    .dp-title { font-size: 23px; font-weight: 900; line-height: 1.25; padding-right: 34px; }
+    .dp-info { padding: 12px 14px; border-radius: 14px; background: var(--paper-sand); font-size: 13.5px; color: var(--paper-soft); display: flex; flex-direction: column; gap: 4px; }
+    .dp-info strong { color: var(--paper-ink); }
+    .dp-source-link { color: var(--crimson); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+    .setlist-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .setlist-prog { font-size: 13.5px; font-weight: 800; color: var(--paper-ink); }
+    .inline-btn { padding: 6px 13px; border-radius: 999px; border: 1.5px solid var(--paper-ink); background: var(--highlighter); color: var(--paper-ink); font-size: 12.5px; font-weight: 800; cursor: pointer; }
+    .song-checklist { display: flex; flex-direction: column; gap: 6px; }
+    .song-item { display: flex; align-items: center; gap: 11px; padding: 9px 12px; border-radius: 11px; background: #faf6ec; border: 1px solid #e6dfd0; cursor: pointer; user-select: none; }
+    .song-item.is-new { background: var(--crimson-soft); border-color: rgba(217,43,58,0.28); }
+    .song-item.checked { background: #eef7f0; border-color: rgba(46,133,75,0.35); }
+    .song-box { width: 20px; height: 20px; border-radius: 6px; border: 2px solid #9e9484; display: grid; place-items: center; font-size: 12px; font-weight: 900; flex-shrink: 0; background: #fff; }
+    .song-item.checked .song-box { background: #227a43; border-color: #227a43; color: #fff; }
+    .song-num { font-size: 12.5px; font-weight: 800; color: var(--paper-faint); font-variant-numeric: tabular-nums; min-width: 22px; }
+    .song-label { flex: 1; font-size: 14.5px; font-weight: 700; color: var(--paper-ink); }
+    .song-new-pill { padding: 2px 8px; border-radius: 999px; background: var(--crimson); color: #fff; font-size: 11px; font-weight: 800; }
+    .primary-actions { margin-top: auto; padding-top: 12px; border-top: 1px solid #e6dfd0; display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn-open-app { flex: 1; min-width: 210px; padding: 13px 18px; border-radius: 14px; background: var(--paper-ink); color: var(--paper); font-size: 14.5px; font-weight: 800; text-align: center; }
+    .btn-guide { padding: 13px 16px; border-radius: 14px; border: 1.5px solid var(--paper-ink); background: transparent; color: var(--paper-ink); font-size: 13.5px; font-weight: 750; }
+
+    .copy-card { padding: 13px 15px; border-radius: 14px; background: #f7f3ea; border: 1px solid #e3dccb; display: flex; flex-direction: column; gap: 8px; }
+    .copy-head { display: flex; align-items: center; justify-content: space-between; font-size: 12.5px; font-weight: 800; color: var(--paper-soft); }
+    .copy-btn { padding: 3px 10px; border-radius: 999px; border: 1px solid var(--paper-ink); background: #fff; color: var(--paper-ink); font-size: 12px; font-weight: 750; cursor: pointer; }
+    .copy-pre { white-space: pre-wrap; font-size: 13.5px; line-height: 1.6; color: var(--paper-ink); font-family: inherit; }
+    .title-choice { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 7px 10px; border-radius: 9px; background: #fff; font-size: 13.5px; font-weight: 750; }
+    .empty-state { padding: 56px 20px; text-align: center; color: var(--text-soft); border: 1px dashed var(--border); border-radius: 22px; }
+
+    @media (max-width: 820px) {
+      .sheet-modal { grid-template-columns: 1fr; max-height: 92dvh; overflow-y: auto; }
+      .poster-pane { border-right: 0; border-bottom: 1.5px solid #dfd8c8; }
+      .detail-pane { overflow-y: visible; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <a class="brand" href="../">
+        <img src="../app-icon.png" alt="开场前" />
+        <span>开场前 · BeforeShow</span>
+        <span class="brand-tag" id="brandBadge">全国过审快报</span>
+      </a>
+
+      <div class="top-controls">
+        <div class="seg" role="tablist" aria-label="View Mode">
+          <button type="button" id="modeFanBtn" class="active">全国过审歌单</button>
+          <button type="button" id="modeXhsBtn">小红书成片实景</button>
+        </div>
+        <div class="seg" aria-label="Language">
+          <button type="button" data-lang="zh-Hans" class="active">简体</button>
+          <button type="button" data-lang="zh-Hant">繁體</button>
+          <button type="button" data-lang="en">EN</button>
+        </div>
+      </div>
+    </header>
+
+    <section class="hero">
+      <h1 id="heroTitle">全国主要城市刚刚过审的现场歌单</h1>
+      <p id="heroSub">覆盖华东、华南、华北、西南、华中、西北各地文旅审批公示与新增曲目。点开任意一场即可预习打勾、保存 3:4 歌单手账图，或一键加进《开场前》锁屏倒计时。</p>
+    </section>
+
+    <section class="filter-stack">
+      <div class="toolbar">
+        <div class="regions" id="regionBar"></div>
+        <div class="search-box">
+          <span class="search-icon">⌕</span>
+          <input type="search" id="searchInput" placeholder="搜歌手、城市或歌名（如 周深 / 心太软 / Dopamine）" />
+        </div>
+      </div>
+      <div class="cities" id="cityBar"></div>
+    </section>
+
+    <main id="fanContainer">
+      <div class="ticket-grid" id="ticketGrid"></div>
+    </main>
+
+    <section id="xhsContainer" hidden>
+      <div class="xhs-shell">
+        <div class="xhs-feed-head">
+          <div class="xhs-acct">
+            <img src="../app-icon.png" alt="" />
+            <span>@开场前 · 全国演出过审快报（小红书双列流实景）</span>
+          </div>
+          <span class="xhs-hint">点击任意笔记可左右翻看全套 3:4 成片，并一键复制标题、正文与置顶首评</span>
+        </div>
+        <div class="xhs-grid" id="xhsGrid"></div>
+      </div>
+    </section>
+  </div>
+
+  <div class="backdrop" id="modalBackdrop" hidden>
+    <div class="sheet-modal" role="dialog" aria-modal="true">
+      <button type="button" class="modal-close" id="modalCloseBtn" aria-label="关闭">×</button>
+
+      <div class="poster-pane">
+        <div class="poster-mode-bar">
+          <button type="button" id="posterXhsBtn" class="active">小红书无码套图</button>
+          <button type="button" id="posterQrBtn">微信群扫码图</button>
+        </div>
+
+        <div class="poster-stage">
+          <img id="posterImg" src="" alt="过审快报海报" />
+          <button type="button" class="slide-nav slide-prev" id="slidePrevBtn" aria-label="上一张">‹</button>
+          <button type="button" class="slide-nav slide-next" id="slideNextBtn" aria-label="下一张">›</button>
+        </div>
+
+        <div class="poster-foot-bar">
+          <span id="slideCounter">1 / 2</span>
+          <a id="downloadPosterLink" class="dl-link" href="#" download>保存当前高清图</a>
+        </div>
+      </div>
+
+      <div class="detail-pane" id="detailPane"></div>
+    </div>
+  </div>
+
+  <script src="./catalog.js"></script>
+  <script>
+    (function () {
+      var SHOWS = Array.isArray(window.__BS_APPROVALS_CATALOG__) ? window.__BS_APPROVALS_CATALOG__ : [];
+      var REGION_ORDER = ["华东", "华南", "华北", "西南", "华中", "西北"];
+      var posterCache = {};
+
+      var I18N = {
+        "zh-Hans": {
+          badge: "全国过审快报",
+          modeFan: "全国过审歌单",
+          modeXhs: "小红书成片实景",
+          heroTitle: "全国主要城市刚刚过审的现场歌单",
+          heroSub: "覆盖华东、华南、华北、西南、华中、西北各地文旅审批公示与新增曲目。点开任意一场即可预习打勾、保存 3:4 歌单手账图，或一键加进《开场前》锁屏倒计时。",
+          searchPh: "搜歌手、城市或歌名（如 周深 / 心太软 / Dopamine）",
+          allRegions: "全国",
+          allCities: "全部城市",
+          amendTag: "批文变更",
+          newTag: "准予许可",
+          openCta: "查看完整歌单 & 手账图 →",
+          daysLeft: function (d) { return d === 0 ? "今天开演" : d > 0 ? (d + " 天后开唱") : "近期场次"; },
+          copyPlaylist: "复制歌单去音乐 App 导入",
+          copiedPlaylist: function (n) { return "✓ 已复制 " + n + " 首，去音乐 App 粘贴"; },
+          addApp: "在《开场前》打开 · 设锁屏倒计时",
+          importGuide: "音乐 App 导入教程",
+          verifySource: "查看官方公示来源 ↗",
+          progText: function (done, total) { return "报批预习歌单（已打卡 " + done + " / " + total + " 首，点击曲目打勾）"; },
+          empty: "当前筛选下暂无匹配的过审演出。"
+        },
+        "zh-Hant": {
+          badge: "全國過審快報",
+          modeFan: "全國過審歌單",
+          modeXhs: "小紅書成片實景",
+          heroTitle: "全國主要城市剛剛過審的現場歌單",
+          heroSub: "涵蓋華東、華南、華北、西南、華中、西北各地文旅審批公示與新增曲目。點開任一場即可預習打勾、儲存 3:4 歌單手帳圖，或一鍵加入《開場前》鎖定畫面倒數。",
+          searchPh: "搜歌手、城市或歌名（如 周深 / 心太軟 / Dopamine）",
+          allRegions: "全國",
+          allCities: "全部城市",
+          amendTag: "批文變更",
+          newTag: "准予許可",
+          openCta: "查看完整歌單 & 手帳圖 →",
+          daysLeft: function (d) { return d === 0 ? "今天開演" : d > 0 ? (d + " 天後開唱") : "近期場次"; },
+          copyPlaylist: "複製歌單去音樂 App 導入",
+          copiedPlaylist: function (n) { return "✓ 已複製 " + n + " 首，去音樂 App 貼上"; },
+          addApp: "在《開場前》打開 · 設鎖定畫面倒數",
+          importGuide: "音樂 App 導入教學",
+          verifySource: "查看官方公示來源 ↗",
+          progText: function (done, total) { return "報批預習歌單（已打卡 " + done + " / " + total + " 首，點擊曲目打勾）"; },
+          empty: "目前篩選下暫無符合的過審演出。"
+        },
+        en: {
+          badge: "China Approved Setlists",
+          modeFan: "Nationwide Setlists",
+          modeXhs: "Social Feed Preview",
+          heroTitle: "Newly Approved Concert Setlists Across China",
+          heroSub: "Official concert permits across East, South, North, Southwest, Central & Northwest China. Check off pre-show setlists, download 3:4 zine posters, or add Lock Screen countdowns in BeforeShow.",
+          searchPh: "Search artist, city, or song title...",
+          allRegions: "All China",
+          allCities: "All Cities",
+          amendTag: "Permit Update",
+          newTag: "Approved",
+          openCta: "Full Setlist & Posters →",
+          daysLeft: function (d) { return d === 0 ? "Tonight" : d > 0 ? ("In " + d + " days") : "Approved"; },
+          copyPlaylist: "Copy Setlist for Music App",
+          copiedPlaylist: function (n) { return "✓ Copied " + n + " songs"; },
+          addApp: "Open in BeforeShow · Countdown",
+          importGuide: "Import Guide",
+          verifySource: "Official Filing Source ↗",
+          progText: function (done, total) { return "Approved Setlist (" + done + " / " + total + " checked)"; },
+          empty: "No matching approved shows found."
+        }
+      };
+
+      var state = {
+        lang: "zh-Hans",
+        viewMode: "fan",
+        region: "ALL",
+        city: "ALL",
+        query: "",
+        activeShow: null,
+        posterChannel: "xhs",
+        slideIdx: 0,
+        checkedSongs: loadCheckedMap()
+      };
+
+      function loadCheckedMap() {
+        try { return JSON.parse(localStorage.getItem("bs-approved-checked") || "{}") || {}; } catch (e) { return {}; }
+      }
+      function saveCheckedMap() {
+        try { localStorage.setItem("bs-approved-checked", JSON.stringify(state.checkedSongs)); } catch (e) {}
+      }
+      function esc(str) {
+        return String(str || "").replace(/[&<>"']/g, function (c) {
+          return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+        });
+      }
+      function daysUntil(dateStr) {
+        var now = new Date();
+        var today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+        var parts = String(dateStr || "").split("-");
+        if (parts.length !== 3) return -1;
+        return Math.round((Date.UTC(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2])) - today) / 86400000);
+      }
+      function formatSongName(song) {
+        var title = String(song.title || "");
+        var raw = String(song.rawTitle || "");
+        if (/^[\x20-\x7E]+$/.test(title)) {
+          var m = raw.match(/[（(]([^()（）]*[\u4e00-\u9fff][^()（）]*)[)）]/);
+          if (m && m[1]) return title + " · " + m[1];
+        }
+        return title;
+      }
+
+      // ── Browser-Native 1080x1440 Warm-Paper Editorial Poster Canvas Engine (Zero PNG Repo Bloat!) ──
+      function roundRectPath(ctx, x, y, w, h, r) {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.arcTo(x + w, y, x + w, y + h, r);
+        ctx.arcTo(x + w, y + h, x, y + h, r);
+        ctx.arcTo(x, y + h, x, y, r);
+        ctx.arcTo(x, y, x + w, y, r);
+        ctx.closePath();
+      }
+
+      function fitText(ctx, text, maxW) {
+        var s = String(text || "");
+        if (ctx.measureText(s).width <= maxW) return s;
+        while (s.length > 1 && ctx.measureText(s + "…").width > maxW) s = s.slice(0, -1);
+        return s + "…";
+      }
+
+      function renderCanvasPoster(show, pageIdx, mode) {
+        var key = show._id + ":" + pageIdx + ":" + mode;
+        if (posterCache[key]) return posterCache[key];
+
+        var W = 1080, H = 1440;
+        var canvas = document.createElement("canvas");
+        canvas.width = W; canvas.height = H;
+        var ctx = canvas.getContext("2d");
+        var fontSans = '-apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif';
+        var pm = show.posterMeta || {};
+        var hero = pm.hero || { kicker: "✦ 文旅审批通过", heroLine1: show.name, heroLine2: "" };
+        var totalSetlistPages = Math.max(1, Math.ceil((show.setlist || []).length / 15));
+        var totalDocPages = 1 + totalSetlistPages;
+        var isCover = pageIdx === 0;
+
+        // 1. Paper backdrop + dot grid
+        ctx.fillStyle = "#EAE3D5";
+        ctx.fillRect(0, 0, W, H);
+        ctx.fillStyle = "rgba(25,23,21,0.055)";
+        for (var gx = 16; gx < W; gx += 24) {
+          for (var gy = 16; gy < H; gy += 24) {
+            ctx.beginPath(); ctx.arc(gx, gy, 1.2, 0, Math.PI * 2); ctx.fill();
+          }
+        }
+
+        // 2. Ticket Sheet
+        ctx.save();
+        ctx.shadowColor = "rgba(28,24,18,0.14)"; ctx.shadowBlur = 32; ctx.shadowOffsetY = 14;
+        roundRectPath(ctx, 44, 38, 992, 1364, 32);
+        ctx.fillStyle = "#FFFDF9"; ctx.fill();
+        ctx.restore();
+
+        ctx.save();
+        roundRectPath(ctx, 44, 38, 992, 1364, 32);
+        ctx.clip();
+
+        ctx.fillStyle = "#D92B3A";
+        ctx.fillRect(44, 38, 992, 14);
+
+        // Masthead
+        ctx.fillStyle = "#D92B3A";
+        ctx.fillRect(88, 78, 15, 15);
+        ctx.fillStyle = "#191715";
+        ctx.font = "800 21px " + fontSans;
+        ctx.textBaseline = "top";
+        var mastL = isCover ? "开场前快报 · BEFORESHOW EXPRESS" : ("官方报批歌单手账 · SETLIST 0" + pageIdx + " / 0" + totalSetlistPages);
+        ctx.fillText(mastL, 114, 73);
+
+        var mastR = isCover
+          ? ("1 / " + totalDocPages + " · 左滑看全歌单 ➔")
+          : ((pageIdx + 1) + " / " + totalDocPages + " · 共 " + (show.setlist || []).length + " 首可存图打勾");
+        ctx.font = "700 19px " + fontSans;
+        var pillW = ctx.measureText(mastR).width + 40;
+        roundRectPath(ctx, 992 - pillW, 66, pillW, 38, 19);
+        ctx.fillStyle = "#191715"; ctx.fill();
+        ctx.fillStyle = "#FFFDF9"; ctx.fillText(mastR, 992 - pillW + 20, 75);
+
+        ctx.fillStyle = "#191715";
+        ctx.fillRect(88, 118, 904, 2.5);
+        ctx.fillRect(88, 124, 904, 1);
+
+        var ripY = 1196;
+
+        if (isCover) {
+          ctx.font = "800 23px " + fontSans;
+          var kw = Math.min(680, ctx.measureText(hero.kicker).width + 40);
+          roundRectPath(ctx, 88, 148, kw, 46, 11);
+          ctx.fillStyle = "#D92B3A"; ctx.fill();
+          ctx.fillStyle = "#FFFFFF"; ctx.fillText(hero.kicker, 108, 159);
+
+          var h1Size = hero.heroLine1.length > 8 ? 70 : 82;
+          ctx.font = "900 " + h1Size + "px " + fontSans;
+          while (ctx.measureText(hero.heroLine1).width > 685 && h1Size > 52) {
+            h1Size -= 4; ctx.font = "900 " + h1Size + "px " + fontSans;
+          }
+          ctx.fillStyle = "#191715";
+          ctx.fillText(hero.heroLine1, 88, 214);
+
+          // Rotated Official Seal
+          ctx.save();
+          ctx.translate(896, 238); ctx.rotate(-12 * Math.PI / 180);
+          ctx.beginPath(); ctx.arc(0, 0, 84, 0, Math.PI * 2);
+          ctx.fillStyle = "rgba(255,253,249,0.85)"; ctx.fill();
+          ctx.lineWidth = 4; ctx.strokeStyle = "rgba(208,38,54,0.86)"; ctx.stroke();
+          ctx.save(); ctx.setLineDash([6, 4]); ctx.lineWidth = 1.8;
+          ctx.beginPath(); ctx.arc(0, 0, 73, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
+          ctx.fillStyle = "rgba(208,38,54,0.88)"; ctx.textAlign = "center";
+          ctx.font = "900 26px " + fontSans; ctx.fillText("★", 0, -62);
+          ctx.font = "800 16px " + fontSans; ctx.fillText("文旅审批公示", 0, -30);
+          ctx.font = "900 29px serif"; ctx.fillText("准予许可", 0, -4);
+          ctx.font = "700 16px " + fontSans; ctx.fillText((show.city || "官方") + "核验", 0, 34);
+          ctx.restore();
+
+          var h2Size = hero.heroLine2.length > 14 ? 48 : 56;
+          ctx.font = "900 " + h2Size + "px " + fontSans;
+          var h2W = Math.min(900, ctx.measureText(hero.heroLine2).width + 24);
+          roundRectPath(ctx, 84, 346, h2W, 34, 7);
+          ctx.fillStyle = "#FFE169"; ctx.fill();
+          ctx.fillStyle = "#191715"; ctx.fillText(hero.heroLine2, 88, 320);
+
+          ctx.font = "600 22px " + fontSans; ctx.fillStyle = "#5C5549";
+          var subLine = show.approvalType === "amendment" && show.amendmentSummary ? (show.name + "（" + show.amendmentSummary + "）") : show.name;
+          ctx.fillText(fitText(ctx, subLine, 900), 88, 404);
+
+          // Date & Venue Strip
+          ctx.fillStyle = "#F7F2E7"; ctx.fillRect(88, 452, 904, 144);
+          ctx.fillStyle = "#191715";
+          ctx.fillRect(88, 452, 904, 2); ctx.fillRect(88, 594, 904, 2); ctx.fillRect(506, 452, 2, 144);
+
+          ctx.font = "800 18px " + fontSans; ctx.fillStyle = "#8A8173";
+          ctx.fillText("DATE · 演出排期", 110, 472);
+          ctx.fillText("VENUE · 审批场馆", 530, 472);
+
+          ctx.font = "800 29px " + fontSans; ctx.fillStyle = "#191715";
+          ctx.fillText(fitText(ctx, pm.dateDisplay || show.date, 380), 110, 504);
+          ctx.fillText(fitText(ctx, pm.venueDisplay || show.venueName, 444), 530, 504);
+
+          ctx.font = "500 19px " + fontSans; ctx.fillStyle = "#5C5549";
+          ctx.fillText("批文公示：" + (show.approvalDate || "近期公示"), 110, 550);
+          if (show.venueAddress) ctx.fillText(fitText(ctx, show.venueAddress, 444), 530, 550);
+
+          var isFest = show.eventCategory === "festival" || (show.artists || []).length >= 3;
+          roundRectPath(ctx, 88, 620, 138, 36, 7);
+          ctx.fillStyle = "#FFE169"; ctx.fill(); ctx.lineWidth = 1.5; ctx.strokeStyle = "#191715"; ctx.stroke();
+          ctx.font = "800 18px " + fontSans; ctx.fillStyle = "#191715";
+          ctx.fillText(isFest ? "★ 阵容划重点" : "★ 歌单划重点", 100, 628);
+
+          if (isFest) {
+            ctx.font = "800 23px " + fontSans;
+            ctx.fillText("过审参演乐队与艺人（共 " + (show.artists || []).length + " 组）", 240, 625);
+            var t1 = (show.artists || []).filter(function (a) { return a.tier === "headliner"; }).map(function (a) { return a.name; }).join("  ·  ");
+            var t2 = (show.artists || []).filter(function (a) { return a.tier === "main"; }).map(function (a) { return a.name; }).join("  /  ");
+            var t3 = (show.artists || []).filter(function (a) { return a.tier !== "headliner" && a.tier !== "main"; }).map(function (a) { return a.name; }).join("  ·  ");
+            var fy = 676;
+            [[t1, "HEADLINER · 压轴阵容", "#FFF7D6", "#D92B3A", 40, 124], [t2, "MAIN STAGE · 核心阵容", "#F7F2E7", "#191715", 30, 110], [t3, "APPROVED LINEUP · 同批过审", "#F7F2E7", "#5C5549", 25, 102]].forEach(function (tier) {
+              if (!tier[0]) return;
+              roundRectPath(ctx, 88, fy, 904, tier[5], 16);
+              ctx.fillStyle = tier[2]; ctx.fill();
+              ctx.strokeStyle = "#DFD8C8"; ctx.lineWidth = 1.5; ctx.stroke();
+              ctx.fillStyle = tier[3]; ctx.fillRect(88, fy + 10, 9, tier[5] - 20);
+              ctx.font = "800 18px " + fontSans; ctx.fillText(tier[1], 118, fy + 18);
+              ctx.font = "800 " + tier[4] + "px " + fontSans; ctx.fillStyle = "#191715";
+              ctx.fillText(fitText(ctx, tier[0], 846), 118, fy + 52);
+              fy += tier[5] + 16;
+            });
+          } else {
+            var featured = pm.featuredSongs || [];
+            ctx.font = "800 23px " + fontSans;
+            ctx.fillText("报批主打与新增曲目速览（精选 " + featured.length + " 首 / 全场 " + (show.setlist || []).length + " 首）", 240, 625);
+            featured.slice(0, 10).forEach(function (song, idx) {
+              var col = idx % 2, row = Math.floor(idx / 2);
+              var cx = col === 0 ? 88 : 554, cy = 678 + row * 80, cw = 438, ch = 66;
+              if (song.isNewlyAdded) {
+                roundRectPath(ctx, cx, cy, cw, ch, 12);
+                ctx.fillStyle = "#FFF0F2"; ctx.fill();
+                ctx.strokeStyle = "rgba(217,43,58,0.32)"; ctx.lineWidth = 1.5; ctx.stroke();
+              } else {
+                ctx.save(); ctx.setLineDash([6, 5]); ctx.strokeStyle = "#DFD8C8"; ctx.lineWidth = 1.5;
+                ctx.beginPath(); ctx.moveTo(cx, cy + ch); ctx.lineTo(cx + cw, cy + ch); ctx.stroke(); ctx.restore();
+              }
+              ctx.font = "800 20px " + fontSans; ctx.fillStyle = "#8A8173";
+              ctx.fillText(String(song.order).padStart(2, "0"), cx + 12, cy + 22);
+              ctx.font = "700 25px " + fontSans; ctx.fillStyle = "#191715";
+              ctx.fillText(fitText(ctx, song.displayTitle, song.isNewlyAdded ? 292 : 370), cx + 52, cy + 19);
+              if (song.isNewlyAdded) {
+                roundRectPath(ctx, cx + cw - 82, cy + 18, 70, 30, 15);
+                ctx.fillStyle = "#D92B3A"; ctx.fill();
+                ctx.font = "800 17px " + fontSans; ctx.fillStyle = "#FFF"; ctx.fillText("+新增", cx + cw - 70, cy + 23);
+              }
+            });
+            roundRectPath(ctx, 88, 1104, 904, 60, 14);
+            ctx.fillStyle = "#F7F2E7"; ctx.fill(); ctx.strokeStyle = "#DFD8C8"; ctx.lineWidth = 1.5; ctx.stroke();
+            ctx.font = "700 20px " + fontSans; ctx.fillStyle = "#5C5549";
+            ctx.fillText("👈 左滑看完整 " + (show.setlist || []).length + " 首官方报批歌单（每页 15 首，可存图打勾）", 112, 1123);
+            ctx.fillStyle = "#D92B3A"; ctx.font = "800 20px " + fontSans;
+            ctx.fillText(totalDocPages > 2 ? ("全歌单 P2-" + totalDocPages + " ➔") : "全歌单见 P2 ➔", 815, 1123);
+          }
+        } else {
+          // Setlist Sheet Page
+          var songs = (show.setlist || []).slice((pageIdx - 1) * 15, pageIdx * 15);
+          ctx.font = "800 19px " + fontSans; ctx.fillStyle = "#D92B3A";
+          ctx.fillText((show.city || "全国") + "站 · 报批曲目手账清单（每页 15 首）", 88, 148);
+          ctx.font = "900 31px " + fontSans; ctx.fillStyle = "#191715";
+          ctx.fillText(fitText(ctx, show.name, 680), 88, 180);
+          ctx.textAlign = "right";
+          ctx.font = "900 32px " + fontSans; ctx.fillText("P0" + pageIdx + "/0" + totalSetlistPages, 992, 148);
+          ctx.font = "600 18px " + fontSans; ctx.fillStyle = "#5C5549"; ctx.fillText("建议收藏存图预习", 992, 190);
+          ctx.textAlign = "left";
+          ctx.fillStyle = "#191715"; ctx.fillRect(88, 230, 904, 2);
+
+          var sy = 248;
+          songs.forEach(function (song, idx) {
+            if (song.isNewlyAdded) {
+              roundRectPath(ctx, 88, sy, 904, 56, 12);
+              ctx.fillStyle = "#FFF0F2"; ctx.fill(); ctx.strokeStyle = "rgba(217,43,58,0.35)"; ctx.lineWidth = 1.5; ctx.stroke();
+            } else if (idx % 2 === 0) {
+              roundRectPath(ctx, 88, sy, 904, 56, 12);
+              ctx.fillStyle = "rgba(247,242,231,0.7)"; ctx.fill();
+            }
+            roundRectPath(ctx, 108, sy + 16, 24, 24, 6);
+            if (song.isNewlyAdded) {
+              ctx.fillStyle = "#D92B3A"; ctx.fill();
+              ctx.font = "900 15px " + fontSans; ctx.fillStyle = "#FFF"; ctx.fillText("★", 112, sy + 19);
+            } else {
+              ctx.fillStyle = "#FFFDF9"; ctx.fill(); ctx.strokeStyle = "#9E9484"; ctx.lineWidth = 2; ctx.stroke();
+            }
+            ctx.font = "800 21px " + fontSans; ctx.fillStyle = "#8A8173";
+            ctx.fillText(String(song.order).padStart(2, "0"), 148, sy + 17);
+            ctx.font = "700 26px " + fontSans; ctx.fillStyle = "#191715";
+            ctx.fillText(fitText(ctx, formatSongName(song), song.isNewlyAdded ? 650 : 760), 200, sy + 14);
+            if (song.isNewlyAdded) {
+              roundRectPath(ctx, 878, sy + 13, 96, 30, 15);
+              ctx.fillStyle = "#D92B3A"; ctx.fill();
+              ctx.font = "800 17px " + fontSans; ctx.fillStyle = "#FFF"; ctx.fillText("本次新增", 892, sy + 19);
+            }
+            sy += 61;
+          });
+
+          if (songs.length <= 10) {
+            var noteY = Math.max(sy + 28, 922), noteH = 1168 - noteY;
+            roundRectPath(ctx, 88, noteY, 904, noteH, 18);
+            ctx.fillStyle = "#F7F2E7"; ctx.fill(); ctx.strokeStyle = "#DFD8C8"; ctx.lineWidth = 1.5; ctx.stroke();
+            roundRectPath(ctx, 112, noteY + 20, 162, 32, 6);
+            ctx.fillStyle = "#FFE169"; ctx.fill(); ctx.strokeStyle = "#191715"; ctx.stroke();
+            ctx.font = "800 17px " + fontSans; ctx.fillStyle = "#191715"; ctx.fillText("★ 观演前必查清单", 122, noteY + 26);
+            ctx.font = "600 20px " + fontSans;
+            ["□ 身份证原件（强实名入场核验必带）", "□ 提前试听本页重点及新增报批曲目", "□ 满电充电宝 / 便携纸巾 / 润喉糖", "□ 提前查好散场地铁末班车与网约车点"].forEach(function (it, i) {
+              ctx.fillText(it, i % 2 === 0 ? 114 : 548, noteY + 76 + Math.floor(i / 2) * 44);
+            });
+          }
+        }
+
+        // Tear-off Footer
+        ctx.save(); ctx.setLineDash([10, 8]); ctx.strokeStyle = "#C5BCAE"; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(78, ripY); ctx.lineTo(1002, ripY); ctx.stroke(); ctx.restore();
+
+        roundRectPath(ctx, 88, ripY + 28, 86, 34, 8);
+        ctx.fillStyle = "#D92B3A"; ctx.fill();
+        ctx.font = "800 19px " + fontSans; ctx.fillStyle = "#FFF"; ctx.fillText("开场前", 102, ripY + 34);
+        ctx.font = "800 24px " + fontSans; ctx.fillStyle = "#191715";
+        ctx.fillText("BeforeShow · 现场歌单预习与散场票根", 188, ripY + 32);
+        ctx.font = "500 20px " + fontSans; ctx.fillStyle = "#5C5549";
+        ctx.fillText(mode === "wechat" ? "长按扫码一键加入锁屏倒计时 · 同步整场报批歌单" : "免绑音乐会员试听整场报批曲目 · 演出当晚可打勾记录歌单", 88, ripY + 78);
+        ctx.font = "400 17px " + fontSans; ctx.fillStyle = "#8A8173";
+        ctx.fillText(fitText(ctx, "来源：" + (show.approvalSourcePlatform || "文旅公示") + " · " + (show.approvalNo || "") + " · 以现场为准", mode === "wechat" ? 700 : 560), 88, ripY + 116);
+
+        if (mode === "wechat" && pm.qrSize && pm.qrBits) {
+          var qSide = 156, qPad = 10, mod = (qSide - qPad * 2) / pm.qrSize;
+          var qx = 992 - qSide, qy = ripY + 18;
+          roundRectPath(ctx, qx, qy, qSide, qSide, 14);
+          ctx.fillStyle = "#FFF"; ctx.fill(); ctx.strokeStyle = "#191715"; ctx.lineWidth = 2; ctx.stroke();
+          ctx.fillStyle = "#191715";
+          for (var r = 0; r < pm.qrSize; r++) {
+            for (var c = 0; c < pm.qrSize; c++) {
+              if (pm.qrBits.charCodeAt(r * pm.qrSize + c) === 49) {
+                ctx.fillRect(qx + qPad + c * mod, qy + qPad + r * mod, mod + 0.25, mod + 0.25);
+              }
+            }
+          }
+        } else {
+          roundRectPath(ctx, 672, ripY + 26, 320, 114, 22);
+          ctx.fillStyle = "#191715"; ctx.fill();
+          ctx.textAlign = "center";
+          ctx.font = "800 23px " + fontSans; ctx.fillStyle = "#FFE169"; ctx.fillText("App Store 搜「开场前」", 832, ripY + 50);
+          ctx.font = "600 18px " + fontSans; ctx.fillStyle = "#EAE3D5"; ctx.fillText("领同款歌单 · 锁屏倒计时 ➔", 832, ripY + 90);
+          ctx.textAlign = "left";
+        }
+
+        ctx.restore();
+        roundRectPath(ctx, 44, 38, 992, 1364, 32);
+        ctx.strokeStyle = "#191715"; ctx.lineWidth = 2.5; ctx.stroke();
+
+        var dataUrl = canvas.toDataURL("image/png");
+        posterCache[key] = dataUrl;
+        return dataUrl;
+      }
+
+      function getSlidesFor(show, channel) {
+        if (show.posterAssets) {
+          return channel === "wechat" ? [show.posterAssets.wechatQr] : show.posterAssets.xhs;
+        }
+        if (channel === "wechat") return [renderCanvasPoster(show, 0, "wechat")];
+        var total = show.pageCount || (1 + Math.ceil((show.setlist || []).length / 15));
+        var arr = [];
+        for (var i = 0; i < total; i++) arr.push(renderCanvasPoster(show, i, "xhs"));
+        return arr;
+      }
+
+      function filteredShows() {
+        var q = state.query.trim().toLowerCase();
+        return SHOWS.filter(function (s) {
+          if (state.region !== "ALL" && s.region !== state.region) return false;
+          if (state.city !== "ALL" && s.city !== state.city) return false;
+          if (!q) return true;
+          var hay = [
+            s.name, s.region, s.city, s.venueName, s.approvalNo,
+            (s.artists || []).map(function (a) { return a.name; }).join(" "),
+            (s.setlist || []).map(function (song) { return song.title + " " + (song.rawTitle || ""); }).join(" ")
+          ].join(" ").toLowerCase();
+          return hay.indexOf(q) !== -1;
+        });
+      }
+
+      function renderFilters() {
+        var t = I18N[state.lang];
+        var regCounts = {};
+        SHOWS.forEach(function (s) { regCounts[s.region] = (regCounts[s.region] || 0) + 1; });
+        var regHtml = '<button type="button" class="region-pill ' + (state.region === "ALL" ? "active" : "") + '" data-reg="ALL">' + esc(t.allRegions) + " " + SHOWS.length + "</button>";
+        REGION_ORDER.forEach(function (r) {
+          if (!regCounts[r]) return;
+          regHtml += '<button type="button" class="region-pill ' + (state.region === r ? "active" : "") + '" data-reg="' + esc(r) + '">' + esc(r) + " " + regCounts[r] + "</button>";
+        });
+        var regBar = document.getElementById("regionBar");
+        regBar.innerHTML = regHtml;
+        regBar.querySelectorAll("[data-reg]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            state.region = btn.getAttribute("data-reg");
+            state.city = "ALL";
+            renderAll();
+          });
+        });
+
+        var cityCounts = {};
+        SHOWS.forEach(function (s) {
+          if (state.region !== "ALL" && s.region !== state.region) return;
+          cityCounts[s.city] = (cityCounts[s.city] || 0) + 1;
+        });
+        var cities = Object.keys(cityCounts);
+        var cityHtml = '<button type="button" class="city-pill ' + (state.city === "ALL" ? "active" : "") + '" data-city="ALL">' + esc(t.allCities) + "</button>";
+        cities.forEach(function (c) {
+          cityHtml += '<button type="button" class="city-pill ' + (state.city === c ? "active" : "") + '" data-city="' + esc(c) + '">' + esc(c) + " " + cityCounts[c] + "</button>";
+        });
+        var cityBar = document.getElementById("cityBar");
+        cityBar.innerHTML = cityHtml;
+        cityBar.querySelectorAll("[data-city]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            state.city = btn.getAttribute("data-city");
+            renderAll();
+          });
+        });
+      }
+
+      function renderFanGrid(list) {
+        var t = I18N[state.lang];
+        var grid = document.getElementById("ticketGrid");
+        if (!list.length) {
+          grid.innerHTML = '<div class="empty-state" style="grid-column: 1 / -1;">' + esc(t.empty) + "</div>";
+          return;
+        }
+        grid.innerHTML = list.map(function (s) {
+          var isAmend = s.approvalType === "amendment";
+          var dLeft = daysUntil(s.date);
+          var badge = isAmend ? ("🔥 " + (s.amendmentSummary || t.amendTag)) : ("✦ " + t.newTag);
+          var dateLine = (s.posterMeta && s.posterMeta.dateDisplay) || s.date;
+          var newSongs = (s.setlist || []).filter(function (x) { return x.isNewlyAdded; });
+          var regularSongs = (s.setlist || []).filter(function (x) { return !x.isNewlyAdded; });
+          var preview = newSongs.concat(regularSongs).slice(0, 5);
+
+          return (
+            '<article class="ticket-card" data-open-id="' + esc(s._id) + '">' +
+              '<div class="tc-ribbon"></div>' +
+              '<div class="tc-body">' +
+                '<div class="tc-top">' +
+                  '<span class="tc-badge">' + esc(badge) + '</span>' +
+                  '<span class="tc-countdown">' + esc(t.daysLeft(dLeft)) + '</span>' +
+                '</div>' +
+                '<h2 class="tc-title">' + esc(s.name) + '</h2>' +
+                '<div class="tc-meta">' +
+                  '<strong>📅 ' + esc(dateLine) + '</strong>' +
+                  '<span>📍 ' + esc((s.region ? s.region + " · " : "") + s.city + " · " + s.venueName) + '</span>' +
+                '</div>' +
+                '<div class="tc-songs">' +
+                  preview.map(function (song) {
+                    return '<span class="tc-song ' + (song.isNewlyAdded ? "is-new" : "") + '">《' + esc(song.title) + '》' + (song.isNewlyAdded ? " +" : "") + '</span>';
+                  }).join("") +
+                  ((s.setlist || []).length > 5 ? '<span class="tc-song">共 ' + s.setlist.length + ' 首</span>' : '') +
+                '</div>' +
+              '</div>' +
+              '<div class="tc-perf"><div class="tc-perf-line"></div></div>' +
+              '<div class="tc-foot">' +
+                '<span>' + esc(s.approvalSourcePlatform + " · " + s.approvalNo) + '</span>' +
+                '<span class="tc-cta">' + esc(t.openCta) + '</span>' +
+              '</div>' +
+            '</article>'
+          );
+        }).join("");
+
+        grid.querySelectorAll("[data-open-id]").forEach(function (card) {
+          card.addEventListener("click", function () { openModal(card.getAttribute("data-open-id")); });
+        });
+      }
+
+      function renderXhsGrid(list) {
+        var grid = document.getElementById("xhsGrid");
+        grid.innerHTML = list.map(function (s, idx) {
+          var slides = getSlidesFor(s, "xhs");
+          var coverUrl = slides[0] || "";
+          var recTitle = (s.copyPack && s.copyPack.xiaohongshu && s.copyPack.xiaohongshu.titles[0]) || s.name;
+          var likes = [328, 612, 245, 489, 890, 521, 376, 704][idx % 8];
+          return (
+            '<article class="xhs-card" data-xhs-id="' + esc(s._id) + '">' +
+              '<div class="xhs-cover-wrap">' +
+                '<img src="' + esc(coverUrl) + '" alt="' + esc(recTitle) + '" loading="lazy" />' +
+                '<span class="xhs-count-badge">1/' + slides.length + ' 图</span>' +
+              '</div>' +
+              '<div class="xhs-card-body">' +
+                '<div class="xhs-card-title">' + esc(recTitle) + '</div>' +
+                '<div class="xhs-card-meta">' +
+                  '<span class="xhs-author"><img src="../app-icon.png" alt="" />开场前快报</span>' +
+                  '<span>☆ ' + likes + '</span>' +
+                '</div>' +
+              '</div>' +
+            '</article>'
+          );
+        }).join("");
+
+        grid.querySelectorAll("[data-xhs-id]").forEach(function (card) {
+          card.addEventListener("click", function () { openModal(card.getAttribute("data-xhs-id")); });
+        });
+      }
+
+      function copyWithFeedback(btn, text, doneLabel) {
+        var orig = btn.textContent;
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text);
+        btn.textContent = doneLabel || "✓ 已复制";
+        setTimeout(function () { btn.textContent = orig; }, 1800);
+      }
+
+      function updatePosterViewer() {
+        var s = state.activeShow;
+        if (!s) return;
+        var slides = getSlidesFor(s, state.posterChannel);
+        if (state.slideIdx >= slides.length) state.slideIdx = 0;
+        var currentUrl = slides[state.slideIdx] || "";
+        document.getElementById("posterImg").src = currentUrl;
+        document.getElementById("posterXhsBtn").classList.toggle("active", state.posterChannel === "xhs");
+        document.getElementById("posterQrBtn").classList.toggle("active", state.posterChannel === "wechat");
+        document.getElementById("slidePrevBtn").hidden = slides.length <= 1;
+        document.getElementById("slideNextBtn").hidden = slides.length <= 1;
+        document.getElementById("slideCounter").textContent = (state.slideIdx + 1) + " / " + slides.length;
+
+        var dl = document.getElementById("downloadPosterLink");
+        dl.href = currentUrl;
+        dl.setAttribute("download", s._id + "-p" + (state.slideIdx + 1) + "-" + state.posterChannel + ".png");
+      }
+
+      function renderModalRightPane() {
+        var s = state.activeShow;
+        if (!s) return;
+        var t = I18N[state.lang];
+        var pane = document.getElementById("detailPane");
+
+        if (state.viewMode === "xhs" && s.copyPack) {
+          var xhs = s.copyPack.xiaohongshu;
+          pane.innerHTML =
+            '<span class="dp-kicker">小红书成片发帖台 · 防限流配置</span>' +
+            '<h2 class="dp-title">' + esc(s.name) + '</h2>' +
+            '<div class="copy-card">' +
+              '<div class="copy-head"><span>备选爆款标题（均 ≤ 20 字上限）</span></div>' +
+              xhs.titles.map(function (title, i) {
+                return '<div class="title-choice"><span>' + (i + 1) + '. ' + esc(title) + '</span><button type="button" class="copy-btn" data-copy-text="' + esc(title) + '">复制标题</button></div>';
+              }).join("") +
+            '</div>' +
+            '<div class="copy-card">' +
+              '<div class="copy-head"><span>正文文案（零外链纯干货，直接粘贴）</span><button type="button" class="copy-btn" data-copy-text="' + esc(xhs.body) + '">复制正文</button></div>' +
+              '<pre class="copy-pre">' + esc(xhs.body) + '</pre>' +
+            '</div>' +
+            '<div class="copy-card" style="background:#fff7d6;border-color:#e8d382;">' +
+              '<div class="copy-head"><span style="color:#191715;">★ 发布后作者自己发「置顶首评」（引导搜 App 转化）</span><button type="button" class="copy-btn" data-copy-text="' + esc(xhs.pinnedComment) + '">复制首评</button></div>' +
+              '<pre class="copy-pre">' + esc(xhs.pinnedComment) + '</pre>' +
+            '</div>' +
+            '<div class="primary-actions">' +
+              '<a class="btn-open-app" href="' + esc(s.sharePageHref || ('/s/' + s.shareToken)) + '">体验粉丝扫码/点链落地页 →</a>' +
+            '</div>';
+
+          pane.querySelectorAll("[data-copy-text]").forEach(function (btn) {
+            btn.addEventListener("click", function () { copyWithFeedback(btn, btn.getAttribute("data-copy-text"), "✓ 已复制"); });
+          });
+          return;
+        }
+
+        var checkedForShow = state.checkedSongs[s._id] || {};
+        var doneCount = (s.setlist || []).filter(function (song) { return Boolean(checkedForShow[song.order]); }).length;
+        var dateLine = (s.posterMeta && s.posterMeta.dateDisplay) || s.date;
+
+        pane.innerHTML =
+          '<span class="dp-kicker">' + esc(s.approvalType === "amendment" ? (s.amendmentSummary || t.amendTag) : t.newTag) + '</span>' +
+          '<h2 class="dp-title">' + esc(s.name) + '</h2>' +
+          '<div class="dp-info">' +
+            '<div><strong>演出时间：</strong>' + esc(dateLine) + '　<strong>场馆：</strong>' + esc(s.city + " · " + s.venueName) + '</div>' +
+            '<div><strong>审批文号：</strong>' + esc(s.approvalSourcePlatform + " · " + s.approvalNo) + (s.approvalSourceURL ? ' · <a class="dp-source-link" href="' + esc(s.approvalSourceURL) + '" target="_blank" rel="noopener noreferrer">' + esc(t.verifySource) + '</a>' : '') + '</div>' +
+          '</div>' +
+          '<div class="setlist-toolbar">' +
+            '<span class="setlist-prog">' + esc(t.progText(doneCount, s.setlist.length)) + '</span>' +
+            '<button type="button" class="inline-btn" id="copyPlaylistBtn">' + esc(t.copyPlaylist) + '</button>' +
+          '</div>' +
+          '<div class="song-checklist">' +
+            (s.setlist || []).map(function (song) {
+              var isChecked = Boolean(checkedForShow[song.order]);
+              return (
+                '<div class="song-item ' + (song.isNewlyAdded ? "is-new " : "") + (isChecked ? "checked" : "") + '" data-order="' + song.order + '">' +
+                  '<span class="song-box">' + (isChecked ? "✓" : "") + '</span>' +
+                  '<span class="song-num">' + String(song.order).padStart(2, "0") + '</span>' +
+                  '<span class="song-label">' + esc(formatSongName(song)) + '</span>' +
+                  (song.isNewlyAdded ? '<span class="song-new-pill">+新增</span>' : '') +
+                '</div>'
+              );
+            }).join("") +
+          '</div>' +
+          '<div class="primary-actions">' +
+            '<a class="btn-open-app" href="' + esc(s.sharePageHref || ('/s/' + s.shareToken)) + '">' + esc(t.addApp) + '</a>' +
+            '<a class="btn-guide" href="' + esc(s.guideHref || '../playlist-guide/index.html') + '">' + esc(t.importGuide) + '</a>' +
+          '</div>';
+
+        document.getElementById("copyPlaylistBtn").addEventListener("click", function (e) {
+          var lines = (s.setlist || []).map(function (song) {
+            return song.title + " - " + (song.artistName || (s.artists[0] && s.artists[0].name) || "");
+          }).join("\n");
+          copyWithFeedback(e.currentTarget, lines, t.copiedPlaylist(s.setlist.length));
+        });
+
+        pane.querySelectorAll("[data-order]").forEach(function (row) {
+          row.addEventListener("click", function () {
+            var ord = row.getAttribute("data-order");
+            if (!state.checkedSongs[s._id]) state.checkedSongs[s._id] = {};
+            state.checkedSongs[s._id][ord] = !state.checkedSongs[s._id][ord];
+            saveCheckedMap();
+            renderModalRightPane();
+          });
+        });
+      }
+
+      function openModal(id) {
+        var found = SHOWS.find(function (x) { return x._id === id; });
+        if (!found) return;
+        state.activeShow = found;
+        state.posterChannel = "xhs";
+        state.slideIdx = 0;
+        document.getElementById("modalBackdrop").hidden = false;
+        document.body.style.overflow = "hidden";
+        updatePosterViewer();
+        renderModalRightPane();
+      }
+
+      function closeModal() {
+        state.activeShow = null;
+        document.getElementById("modalBackdrop").hidden = true;
+        document.body.style.overflow = "";
+      }
+
+      function renderAll() {
+        var t = I18N[state.lang];
+        document.getElementById("brandBadge").textContent = t.badge;
+        document.getElementById("modeFanBtn").textContent = t.modeFan;
+        document.getElementById("modeXhsBtn").textContent = t.modeXhs;
+        document.getElementById("heroTitle").textContent = t.heroTitle;
+        document.getElementById("heroSub").textContent = t.heroSub;
+        document.getElementById("searchInput").placeholder = t.searchPh;
+
+        document.getElementById("modeFanBtn").classList.toggle("active", state.viewMode === "fan");
+        document.getElementById("modeXhsBtn").classList.toggle("active", state.viewMode === "xhs");
+        document.getElementById("fanContainer").hidden = state.viewMode !== "fan";
+        document.getElementById("xhsContainer").hidden = state.viewMode !== "xhs";
+
+        document.querySelectorAll("[data-lang]").forEach(function (b) {
+          b.classList.toggle("active", b.getAttribute("data-lang") === state.lang);
+        });
+
+        renderFilters();
+        var list = filteredShows();
+        if (state.viewMode === "fan") renderFanGrid(list);
+        else renderXhsGrid(list);
+
+        if (state.activeShow) renderModalRightPane();
+      }
+
+      document.getElementById("modeFanBtn").addEventListener("click", function () { state.viewMode = "fan"; renderAll(); });
+      document.getElementById("modeXhsBtn").addEventListener("click", function () { state.viewMode = "xhs"; renderAll(); });
+      document.querySelectorAll("[data-lang]").forEach(function (btn) {
+        btn.addEventListener("click", function () { state.lang = btn.getAttribute("data-lang"); renderAll(); });
+      });
+      document.getElementById("searchInput").addEventListener("input", function (e) { state.query = e.target.value || ""; renderAll(); });
+      document.getElementById("modalCloseBtn").addEventListener("click", closeModal);
+      document.getElementById("modalBackdrop").addEventListener("click", function (e) { if (e.target === e.currentTarget) closeModal(); });
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape" && state.activeShow) closeModal(); });
+      document.getElementById("posterXhsBtn").addEventListener("click", function () { state.posterChannel = "xhs"; state.slideIdx = 0; updatePosterViewer(); });
+      document.getElementById("posterQrBtn").addEventListener("click", function () { state.posterChannel = "wechat"; state.slideIdx = 0; updatePosterViewer(); });
+      document.getElementById("slidePrevBtn").addEventListener("click", function () {
+        if (!state.activeShow) return;
+        var slides = getSlidesFor(state.activeShow, state.posterChannel);
+        state.slideIdx = (state.slideIdx - 1 + slides.length) % slides.length;
+        updatePosterViewer();
+      });
+      document.getElementById("slideNextBtn").addEventListener("click", function () {
+        if (!state.activeShow) return;
+        var slides = getSlidesFor(state.activeShow, state.posterChannel);
+        state.slideIdx = (state.slideIdx + 1) % slides.length;
+        updatePosterViewer();
+      });
+
+      renderAll();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,145 @@
+import Foundation
+import SwiftData
+
+/// 保存带 `approvalID` 的过审现场后，后台静默拉取完整报批歌单与完整阵容写入本机；离线或未上云时自动兜底读取包内/内存过审库。
+struct ApprovedShowSetlistSyncService: Sendable {
+    var rootURL: URL
+    var session: URLSessionProtocol
+
+    init(
+        rootURL: URL = BeforeShowCloudClient.productionRootURL,
+        session: URLSessionProtocol = URLSession.shared
+    ) {
+        self.rootURL = rootURL
+        self.session = session
+    }
+
+    static let live = ApprovedShowSetlistSyncService()
+
+    @MainActor
+    func syncIfNeeded(
+        approvalID: String?,
+        showID: UUID,
+        in modelContext: ModelContext
+    ) async {
+        guard let rawID = approvalID?.trimmingCharacters(in: .whitespacesAndNewlines),
+              rawID.range(of: "^[a-z0-9-]{3,64}$", options: .regularExpression) != nil else {
+            return
+        }
+
+        if let remoteShow = await fetchRemoteShow(id: rawID) {
+            apply(remoteShow, to: showID, in: modelContext)
+            return
+        }
+
+        if let localShow = ApprovedShowCatalogService.cachedOrBundledShow(id: rawID) {
+            let adapted = RemoteApprovedShow(
+                artists: localShow.artists.map { RemoteApprovedShow.ArtistEntry(name: $0) },
+                setlist: localShow.setlist.map {
+                    RemoteApprovedShow.SetlistEntry(
+                        order: $0.order,
+                        title: $0.title,
+                        artistName: $0.artistName,
+                        isNewlyAdded: $0.isNewlyAdded
+                    )
+                }
+            )
+            apply(adapted, to: showID, in: modelContext)
+        }
+    }
+
+    private func fetchRemoteShow(id: String) async -> RemoteApprovedShow? {
+        guard var components = URLComponents(
+            url: rootURL.appendingPathComponent("getApprovedShow"),
+            resolvingAgainstBaseURL: false
+        ) else {
+            return nil
+        }
+        components.queryItems = [URLQueryItem(name: "id", value: id)]
+        guard let url = components.url else { return nil }
+
+        var request = URLRequest(url: url)
+        request.httpMethod = "GET"
+        request.setValue("application/json", forHTTPHeaderField: "Accept")
+        request.timeoutInterval = 12
+
+        guard let (data, response) = try? await session.data(for: request),
+              let httpResponse = response as? HTTPURLResponse,
+              (200..<300).contains(httpResponse.statusCode),
+              let decoded = try? JSONDecoder().decode(ApprovedShowEnvelope.self, from: data),
+              decoded.ok else {
+            return nil
+        }
+        return decoded.show
+    }
+
+    @MainActor
+    private func apply(
+        _ remoteShow: RemoteApprovedShow,
+        to showID: UUID,
+        in modelContext: ModelContext
+    ) {
+        let descriptor = FetchDescriptor<Show>(predicate: #Predicate { $0.id == showID })
+        guard let persistedShow = try? modelContext.fetch(descriptor).first else { return }
+
+        // 若二维码只带了前 5 个音乐节艺人，用完整阵容补齐剩余艺人。
+        let remoteArtists = (remoteShow.artists ?? [])
+            .map { $0.name.trimmingCharacters(in: .whitespacesAndNewlines) }
+            .filter { !$0.isEmpty }
+        if !remoteArtists.isEmpty {
+            let existingLower = Set(persistedShow.artists.map { $0.name.lowercased() })
+            var updatedSlots = persistedShow.artists
+            for name in remoteArtists where !existingLower.contains(name.lowercased()) {
+                updatedSlots.append(ArtistSlot(name: name, avatarURL: nil))
+            }
+            if updatedSlots.count > persistedShow.artists.count {
+                persistedShow.artists = Show.normalizedArtistSlots(updatedSlots)
+                try? ShowMutationCoordinator.reconcileListening(in: modelContext)
+            }
+        }
+
+        let defaultArtist = persistedShow.artistNames.first ?? remoteArtists.first ?? ""
+        let sortedSongs = (remoteShow.setlist ?? []).sorted {
+            ($0.order ?? .max) < ($1.order ?? .max)
+        }
+        for (idx, item) in sortedSongs.enumerated() {
+            let title = item.title.trimmingCharacters(in: .whitespacesAndNewlines)
+            guard !title.isEmpty else { continue }
+            let artistName = (item.artistName?.trimmingCharacters(in: .whitespacesAndNewlines)).flatMap {
+                $0.isEmpty ? nil : $0
+            } ?? defaultArtist
+            try? ShowSetlistRecording.addManual(
+                title: title,
+                artistName: artistName,
+                showID: showID,
+                in: modelContext,
+                wasPlayed: false,
+                isMostSurprising: item.isNewlyAdded ?? false,
+                order: item.order ?? (idx + 1)
+            )
+        }
+
+        try? modelContext.save()
+    }
+}
+
+private struct ApprovedShowEnvelope: Decodable {
+    let ok: Bool
+    let show: RemoteApprovedShow?
+}
+
+private struct RemoteApprovedShow: Decodable {
+    struct ArtistEntry: Decodable {
+        let name: String
+    }
+
+    struct SetlistEntry: Decodable {
+        let order: Int?
+        let title: String
+        let artistName: String?
+        let isNewlyAdded: Bool?
+    }
+
+    let artists: [ArtistEntry]?
+    let setlist: [SetlistEntry]?
+}

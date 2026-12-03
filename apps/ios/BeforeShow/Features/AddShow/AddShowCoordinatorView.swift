@@ -17,6 +17,7 @@ struct AddShowCoordinatorSheet: View {
     var prefilledDraft: ShowDraft? = nil
     var onShowAdded: (UUID) -> Void = { _ in }
 
+    @Environment(\.modelContext) private var modelContext
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {

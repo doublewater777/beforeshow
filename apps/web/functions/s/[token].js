@@ -1,5 +1,6 @@
 // A show shared from the app's countdown card. The show travels inside the token (see ShowShareLink.swift);
 // where the app is installed the link opens it, so this page is for everyone else.
+import { APPROVED_SHOWS_FALLBACK } from "../_shared/approvedCatalog.js";
 
 const APP_STORE_URL = "https://apps.apple.com/app/id6780078298";
 const SITE = "https://beforeshow.doublewaterapps.com";
@@ -18,6 +19,36 @@ function isOptionalText(value, limit) {
   return value == null || isText(value, limit);
 }
 
+function sanitizeOptionalText(value, limit) {
+  if (typeof value !== "string") return null;
+  const trimmed = value.trim();
+  if (!trimmed || trimmed.length > limit) return null;
+  return trimmed;
+}
+
+function sanitizeArtists(value) {
+  if (!Array.isArray(value)) return [];
+  const seen = new Set();
+  const list = [];
+  for (const item of value) {
+    if (typeof item !== "string") continue;
+    const trimmed = item.trim();
+    if (!trimmed) continue;
+    const clipped = trimmed.slice(0, 80);
+    if (seen.has(clipped)) continue;
+    seen.add(clipped);
+    list.push(clipped);
+    if (list.length >= 10) break;
+  }
+  return list;
+}
+
+function sanitizeApprovalId(value) {
+  if (typeof value !== "string") return null;
+  const trimmed = value.trim();
+  return /^[a-z0-9-]{3,64}$/.test(trimmed) ? trimmed : null;
+}
+
 export function showFromToken(token) {
   if (typeof token !== "string" || !/^[A-Za-z0-9_-]{1,4095}$/.test(token)) return null;
   let show;
@@ -30,6 +61,7 @@ export function showFromToken(token) {
   if (!show || show.v !== 1 || !isText(show.n, 200)
     || !Number.isSafeInteger(show.d) || !Number.isSafeInteger(show.t)
     || (show.e != null && !Number.isSafeInteger(show.e))
+    || (show.f != null && !Number.isSafeInteger(show.f))
     || (show.s != null && (!Number.isInteger(show.s) || Math.abs(show.s) > 64800))
     || !isOptionalText(show.z, 64) || !isOptionalText(show.c, 200) || !isOptionalText(show.l, 200)) {
     return null;
@@ -42,6 +74,9 @@ export function showFromToken(token) {
       show.p = null;
     }
   }
+  show.va = sanitizeOptionalText(show.va, 200);
+  show.a = sanitizeArtists(show.a);
+  show.aid = sanitizeApprovalId(show.aid);
   return show;
 }
 
@@ -51,6 +86,9 @@ function localeFor(request) {
   if (!language || /^zh/i.test(language)) return "zh-Hans";
   return "en";
 }
+
+const DEFAULT_API_BASE = "https://beforeshow-d2g0gv0zz4cc249dc-1312569550.ap-shanghai.app.tcloudbase.com";
+const APPROVAL_FETCH_TIMEOUT_MS = 1800;
 
 const WORDS = {
   "zh-Hans": {
@@ -64,6 +102,11 @@ const WORDS = {
     invalidTitle: "打不开这场现场",
     invalidMessage: "链接不完整。下载开场前，自己添加这场现场。",
     home: "返回首页",
+    amendmentPrefix: "批文变更",
+    setlistTitle: "报批歌单预览",
+    newSongBadge: "新增",
+    setlistMore: count => `共 ${count} 首报批曲目 · 添加至开场前一键预习歌单并开启锁屏倒计时`,
+    moreArtists: count => `等 ${count} 组音乐人`,
   },
   "zh-Hant": {
     app: "開場前",
@@ -76,6 +119,11 @@ const WORDS = {
     invalidTitle: "無法開啟這場現場",
     invalidMessage: "連結不完整。下載開場前，自己加入這場現場。",
     home: "返回首頁",
+    amendmentPrefix: "批文變更",
+    setlistTitle: "報批歌單預覽",
+    newSongBadge: "新增",
+    setlistMore: count => `共 ${count} 首報批曲目 · 加入開場前一鍵預習歌單並開啟鎖定畫面倒數`,
+    moreArtists: count => `等 ${count} 組音樂人`,
   },
   en: {
     app: "BeforeShow",
@@ -88,6 +136,11 @@ const WORDS = {
     invalidTitle: "Show unavailable",
     invalidMessage: "This link is incomplete. Download BeforeShow to add the show yourself.",
     home: "Back to home",
+    amendmentPrefix: "Approval Update",
+    setlistTitle: "Approved Setlist Preview",
+    newSongBadge: "NEW",
+    setlistMore: count => `${count} approved songs in total · Add to BeforeShow for setlist preview & countdown`,
+    moreArtists: count => `& ${count} artists`,
   },
 };
 
@@ -137,21 +190,82 @@ a { display: block; margin-top: 28px; padding: 13px 20px; border-radius: 14px; b
   });
 }
 
-export function onRequestGet({ request, params }) {
-  const locale = localeFor(request);
-  const words = WORDS[locale];
-  const token = params.token;
-  const show = showFromToken(token);
-  if (!show) return invalidResponse(words, locale);
+async function defaultLoadApproval(aid, env) {
+  if (!aid || typeof globalThis.fetch !== "function") return null;
+  const base = String(env?.BEFORESHOW_API_BASE || DEFAULT_API_BASE).replace(/\/$/, "");
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), APPROVAL_FETCH_TIMEOUT_MS);
+  try {
+    const endpoint = [base, "getApprovedShow"].join("/") + "?id=" + encodeURIComponent(aid);
+    const response = await globalThis.fetch(endpoint, {
+      headers: { Accept: "application/json" },
+      signal: controller.signal,
+    });
+    if (!response?.ok) return null;
+    const body = await response.json();
+    return body?.ok && body?.show && typeof body.show === "object" ? body.show : null;
+  } catch {
+    return null;
+  } finally {
+    clearTimeout(timer);
+  }
+}
 
+function renderShowResponse({ request, token, show, words, locale, approval }) {
   const canonical = `${SITE}/s/${token}`;
   const deepLink = `beforeshow://s/${token}`;
   const when = whenText(show, locale);
   const place = [show.l?.trim(), show.c?.trim()].filter(Boolean).filter((part, index, parts) => index === 0 || !parts[0].includes(part)).join(" · ");
-  const description = [when, place].filter(Boolean).join(" · ");
+  const address = show.va && (!place || !place.includes(show.va)) ? show.va : null;
+  const description = [when, place, address].filter(Boolean).join(" · ");
   const cover = show.p?.trim();
   const isWechat = /MicroMessenger/i.test(request.headers.get("User-Agent") || "");
   const openHref = isWechat ? "#wechat-guide" : deepLink;
+
+  const approvalArtists = Array.isArray(approval?.artists)
+    ? approval.artists.map(item => (typeof item?.name === "string" ? item.name.trim() : "")).filter(Boolean)
+    : [];
+  const allArtists = approvalArtists.length > show.a.length ? approvalArtists : show.a;
+  const displayedArtists = allArtists.slice(0, 5);
+  const hasMoreArtists = allArtists.length > displayedArtists.length;
+
+  const amendmentSummary = typeof approval?.amendmentSummary === "string" && approval.amendmentSummary.trim()
+    ? approval.amendmentSummary.trim().slice(0, 120)
+    : null;
+
+  const rawSetlist = Array.isArray(approval?.setlist) ? approval.setlist : [];
+  const validSetlist = rawSetlist
+    .filter(item => item && typeof item.title === "string" && item.title.trim())
+    .map((item, idx) => ({
+      order: Number.isInteger(item.order) ? item.order : idx + 1,
+      title: item.title.trim().slice(0, 120),
+      isNewlyAdded: Boolean(item.isNewlyAdded),
+    }));
+  const previewSongs = validSetlist.slice(0, 6);
+
+  const artistsHTML = displayedArtists.length ? `
+      <div class="artists" aria-label="artists">
+        ${displayedArtists.map(name => `<span class="artist-chip">${escapeHTML(name)}</span>`).join("")}
+        ${hasMoreArtists ? `<span class="artist-more">${escapeHTML(words.moreArtists(allArtists.length))}</span>` : ""}
+      </div>` : "";
+
+  const amendmentHTML = amendmentSummary ? `
+      <div class="amendment-badge">
+        <span class="amendment-dot"></span>
+        <span>${escapeHTML(words.amendmentPrefix)} · ${escapeHTML(amendmentSummary)}</span>
+      </div>` : "";
+
+  const setlistHTML = previewSongs.length ? `
+      <section class="setlist-box">
+        <div class="setlist-head">
+          <span class="setlist-title">${escapeHTML(words.setlistTitle)}</span>
+          <span class="setlist-count">${validSetlist.length}</span>
+        </div>
+        <ol class="setlist-list">
+          ${previewSongs.map(song => `<li><span class="song-idx">${String(song.order).padStart(2, "0")}</span><span class="song-name">${escapeHTML(song.title)}</span>${song.isNewlyAdded ? `<em class="song-new">${escapeHTML(words.newSongBadge)}</em>` : ""}</li>`).join("")}
+        </ol>
+        <p class="setlist-foot">${escapeHTML(words.setlistMore(validSetlist.length))}</p>
+      </section>` : "";
 
   const html = `<!doctype html>
 <html lang="${locale}">
@@ -172,7 +286,7 @@ export function onRequestGet({ request, params }) {
   <link rel="icon" href="/app-icon.png" type="image/png">
   <link rel="apple-touch-icon" href="/app-icon.png">
   <style>
-    :root { color-scheme: dark; --bg: #050508; --surface: rgba(255,255,255,0.05); --border: rgba(245,241,233,0.12); --text: #F5F1E9; --text-soft: #AAA5AF; --text-faint: #75707C; --accent: #84BFFF; }
+    :root { color-scheme: dark; --bg: #050508; --surface: rgba(255,255,255,0.05); --border: rgba(245,241,233,0.12); --text: #F5F1E9; --text-soft: #AAA5AF; --text-faint: #75707C; --accent: #84BFFF; --warm: #FFB36B; }
     [hidden] { display: none !important; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body { min-height: 100dvh; display: flex; align-items: center; justify-content: center; padding: 20px 16px max(20px, env(safe-area-inset-bottom)); background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
@@ -180,12 +294,27 @@ export function onRequestGet({ request, params }) {
     main { position: relative; width: min(390px, 100%); display: flex; flex-direction: column; gap: 14px; }
     .brand { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 700; }
     .brand img { width: 32px; height: 32px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.15); }
-    .card { border: 1px solid var(--border); border-radius: 26px; background: linear-gradient(175deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02)); box-shadow: 0 24px 64px rgba(0,0,0,0.65); overflow: hidden; padding: 20px 18px 18px; display: flex; flex-direction: column; gap: 16px; }
+    .card { border: 1px solid var(--border); border-radius: 26px; background: linear-gradient(175deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02)); box-shadow: 0 24px 64px rgba(0,0,0,0.65); overflow: hidden; padding: 20px 18px 18px; display: flex; flex-direction: column; gap: 14px; }
     .poster { align-self: center; width: min(180px, 48vw); aspect-ratio: 3 / 4; max-height: 32vh; border-radius: 14px; overflow: hidden; border: 1px solid rgba(255,255,255,0.16); box-shadow: 0 10px 28px rgba(0,0,0,0.65); }
     .poster img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .amendment-badge { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; background: rgba(255,179,107,0.12); border: 1px solid rgba(255,179,107,0.32); color: var(--warm); font-size: 12px; font-weight: 600; line-height: 1.3; }
+    .amendment-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--warm); flex-shrink: 0; }
     h1 { font-size: 21px; font-weight: 750; line-height: 1.32; letter-spacing: -0.015em; }
-    .meta { display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: var(--text-soft); line-height: 1.4; }
+    .artists { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .artist-chip { padding: 3px 9px; border-radius: 999px; background: rgba(132,191,255,0.1); border: 1px solid rgba(132,191,255,0.24); color: var(--accent); font-size: 12px; font-weight: 600; }
+    .artist-more { font-size: 12px; color: var(--text-soft); }
+    .meta { display: flex; flex-direction: column; gap: 5px; font-size: 14px; color: var(--text-soft); line-height: 1.4; }
     .meta strong { color: var(--text); font-weight: 600; }
+    .meta-addr { font-size: 12.5px; color: var(--text-faint); }
+    .setlist-box { border: 1px solid var(--border); border-radius: 16px; background: rgba(255,255,255,0.035); padding: 12px 13px; display: flex; flex-direction: column; gap: 9px; }
+    .setlist-head { display: flex; align-items: center; justify-content: space-between; font-size: 12px; font-weight: 650; color: var(--accent); letter-spacing: 0.02em; }
+    .setlist-count { padding: 1px 7px; border-radius: 999px; background: rgba(132,191,255,0.14); font-variant-numeric: tabular-nums; }
+    .setlist-list { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+    .setlist-list li { display: flex; align-items: center; gap: 8px; font-size: 13.5px; color: var(--text); }
+    .song-idx { font-size: 11.5px; color: var(--text-faint); font-variant-numeric: tabular-nums; min-width: 18px; }
+    .song-name { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .song-new { font-style: normal; font-size: 10.5px; font-weight: 700; color: var(--warm); border: 1px solid rgba(255,179,107,0.35); background: rgba(255,179,107,0.12); padding: 1px 6px; border-radius: 999px; }
+    .setlist-foot { font-size: 11.5px; color: var(--text-soft); line-height: 1.45; border-top: 1px dashed var(--border); padding-top: 8px; }
     .btn { display: flex; align-items: center; justify-content: center; padding: 13px 16px; border-radius: 14px; background: var(--text); color: #050508; font-size: 15px; font-weight: 650; text-decoration: none; }
     .btn:active { transform: scale(0.985); }
     .sublink { display: block; text-align: center; font-size: 13px; color: var(--text-soft); text-decoration: none; padding: 4px; }
@@ -201,11 +330,15 @@ export function onRequestGet({ request, params }) {
     <div class="brand"><img src="${SITE}/app-icon.png" alt="">${escapeHTML(words.app)}</div>
     <article class="card">
       ${cover ? `<div class="poster"><img src="${escapeHTML(cover)}" alt="" referrerpolicy="no-referrer"></div>` : ""}
+      ${amendmentHTML}
       <h1>${escapeHTML(show.n)}</h1>
+      ${artistsHTML}
       <div class="meta">
         <strong>${escapeHTML(when)}</strong>
         ${place ? `<span>${escapeHTML(place)}</span>` : ""}
+        ${address ? `<span class="meta-addr">${escapeHTML(address)}</span>` : ""}
       </div>
+      ${setlistHTML}
       <a id="open" class="btn" href="${escapeHTML(openHref)}">${escapeHTML(isWechat ? words.openInBrowser : words.open)}</a>
       <a class="sublink" href="${isWechat ? "#wechat-guide" : APP_STORE_URL}">${escapeHTML(words.download)}</a>
     </article>
@@ -219,4 +352,29 @@ export function onRequestGet({ request, params }) {
   return new Response(html, {
     headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store", "X-Robots-Tag": "noindex, nofollow" },
   });
+}
+
+export function onRequestGet({ request, params, env, loadApproval = defaultLoadApproval }) {
+  const locale = localeFor(request);
+  const words = WORDS[locale];
+  const token = params.token;
+  const show = showFromToken(token);
+  if (!show) return invalidResponse(words, locale);
+
+  if (!show.aid) {
+    return renderShowResponse({ request, token, show, words, locale, approval: null });
+  }
+
+  const allowStaticFallback = loadApproval === defaultLoadApproval;
+  return Promise.resolve()
+    .then(() => loadApproval(show.aid, env))
+    .catch(() => null)
+    .then(approval => renderShowResponse({
+      request,
+      token,
+      show,
+      words,
+      locale,
+      approval: approval || (allowStaticFallback ? APPROVED_SHOWS_FALLBACK[show.aid] : null) || null,
+    }));
 }

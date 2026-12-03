@@ -22,6 +22,9 @@ struct ShowLinkDraftParser {
     func draft(from urlString: String) async throws -> ShowDraft {
         // 与 UI 来源 chip / 云端 extractShowUrl 一致：无协议先补 https://
         let link = Self.normalizedLink(urlString)
+        if let url = URL(string: link), let shared = ShowShareLink.draft(from: url) {
+            return shared
+        }
         if let service {
             return try await service.parse(link: link)
         }

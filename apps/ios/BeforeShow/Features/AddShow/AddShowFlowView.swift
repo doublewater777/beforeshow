@@ -582,6 +582,7 @@ struct AddShowFlowView: View {
                         calendar: show.timingCalendar()
                     )
                     Task { @MainActor in
+                        await ApprovedShowSetlistSyncService.live.syncIfNeeded(approvalID: draft.approvalID, showID: show.id, in: modelContext)
                         try? await Task.sleep(for: .milliseconds(900))
                         onSaved?(show.id)
                     }

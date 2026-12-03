@@ -30,9 +30,13 @@ enum ShowShareLink {
         /// Time zone identifier, or seconds from GMT.
         var z: String?
         var s: Int?
-        /// City and venue.
+        /// City, venue, and optional street address.
         var c: String?
         var l: String?
+        var va: String?
+        /// Optional lineup names & approval ID carried by official approval posters.
+        var a: [String]?
+        var aid: String?
         /// Cover, only when it is a web address.
         var p: String?
         /// Original source link (e.g. ticketing platform URL).
@@ -96,10 +100,20 @@ enum ShowShareLink {
               let name = nonEmpty(payload.n), name.count <= 200 else { return nil }
 
         let city = nonEmpty(payload.c) ?? "", venue = nonEmpty(payload.l) ?? ""
+        let venueAddress = payload.va.flatMap { nonEmpty($0) }.flatMap { $0.count <= 200 ? $0 : nil } ?? ""
+        let artists = (payload.a ?? [])
+            .compactMap { nonEmpty($0) }
+            .prefix(20)
+            .map { ArtistSlot(name: String($0.prefix(80)), avatarURL: nil) }
+        let approvalID = payload.aid.flatMap { nonEmpty($0) }.flatMap {
+            $0.range(of: "^[a-z0-9-]{3,64}$", options: .regularExpression) != nil ? $0 : nil
+        }
+
         var fields: Set<ShowDraftField> = [.name, .date, .startTime]
         if !city.isEmpty { fields.insert(.city) }
         if !venue.isEmpty { fields.insert(.venueName) }
-        return ShowDraft(
+        if !artists.isEmpty { fields.insert(.artist) }
+        var draft = ShowDraft(
             name: name,
             date: date(payload.d),
             startTime: date(payload.t),
@@ -109,11 +123,15 @@ enum ShowShareLink {
             timeZoneIdentifier: payload.z.flatMap { TimeZone(identifier: $0) == nil ? nil : $0 },
             city: city,
             venueName: venue,
+            venueAddress: venueAddress,
+            artists: artists,
             coverImageURL: webCover(payload.p, limit: 1_024) ?? "",
             sourceURL: webURL(payload.u, limit: 1_024),
             source: .link,
             recognizedFields: fields
         )
+        draft.approvalID = approvalID
+        return draft
     }
 
     private static func webURL(_ stored: String?, limit: Int) -> String? {

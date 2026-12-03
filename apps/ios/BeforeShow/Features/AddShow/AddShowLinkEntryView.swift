@@ -44,6 +44,10 @@ struct AddShowLinkEntryView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: BSSpacing.md) {
+            if !hasText {
+                AddShowApprovedCatalogImportCard(onPick: onCalendarDraft)
+            }
+
             EditShowFormCard(
                 title: BSLocalization.text("粘贴购票链接"),
                 icon: "link",

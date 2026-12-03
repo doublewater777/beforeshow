@@ -77,6 +77,9 @@ struct AddShowLinkGuideView: View {
     private var pickerContent: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: BSSpacing.md) {
+                // 自有数据平台入口（免找票务链接，直接看全国过审歌单与一键导入）
+                officialApprovalsBanner
+
                 // 主动查看教程入口
                 tutorialBanner
 
@@ -164,5 +167,47 @@ struct AddShowLinkGuideView: View {
         }
         .buttonStyle(.plain)
         .accessibilityLabel(BSLocalization.text("查看如何获取链接教程"))
+    }
+
+    private var officialApprovalsBanner: some View {
+        Button {
+            var components = URLComponents()
+            components.scheme = "https"
+            components.host = ShowShareLink.host
+            components.path = "/approvals/"
+            guard let url = components.url else { return }
+            browserPage = BSInAppBrowserPage(url: url)
+        } label: {
+            HStack(spacing: 12) {
+                Image(systemName: "checkmark.seal.fill")
+                    .font(.system(size: 20))
+                    .foregroundStyle(BSColor.Stage.accent)
+
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(BSLocalization.text("开场前 · 全国演出过审快报"))
+                        .font(.system(size: 14, weight: .semibold))
+                        .foregroundStyle(BSColor.textPrimary)
+                    Text(BSLocalization.text("官方数据平台 · 查全国获批歌单并一键加进开场前"))
+                        .font(.system(size: 11))
+                        .foregroundStyle(BSColor.textTertiary)
+                }
+
+                Spacer(minLength: 4)
+
+                Image(systemName: "arrow.up.right")
+                    .font(.system(size: 11, weight: .semibold))
+                    .foregroundStyle(BSColor.Stage.accent)
+            }
+            .padding(.horizontal, 14)
+            .padding(.vertical, 12)
+            .background(BSColor.Stage.accent.opacity(0.10))
+            .clipShape(RoundedRectangle(cornerRadius: BSRadius.md))
+            .overlay(
+                RoundedRectangle(cornerRadius: BSRadius.md)
+                    .stroke(BSColor.Stage.accent.opacity(0.30), lineWidth: 1)
+            )
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(BSLocalization.text("打开开场前全国演出过审快报平台"))
     }
 }
