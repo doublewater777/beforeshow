@@ -217,12 +217,55 @@ final class CatalogLocationAndAvatarTests: XCTestCase {
         )
     }
 
-    func testUnifiedInputClassifierSeparatesLinksFromCatalogSearchQueries() {
-        XCTAssertTrue(AddShowInputClassifier.looksLikeLink("https://m.damai.cn/shows/item.html?itemId=123"))
-        XCTAssertTrue(AddShowInputClassifier.looksLikeLink("【大麦】周杰伦演唱会 https://m.damai.cn/item.htm?id=9"))
-        XCTAssertTrue(AddShowInputClassifier.looksLikeLink("beforeshow://s/abc123"))
-        XCTAssertFalse(AddShowInputClassifier.looksLikeLink("周杰伦"))
-        XCTAssertFalse(AddShowInputClassifier.looksLikeLink("上海 MAO Livehouse"))
-        XCTAssertFalse(AddShowInputClassifier.looksLikeLink("   "))
+    func testCatalogPlaceholderShowUpgradesCleanlyWhenMergedWithTicketLink() throws {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(identifier: "Asia/Shanghai")!
+        let day = calendar.date(from: DateComponents(year: 2026, month: 6, day: 20))!
+        let start = calendar.date(from: DateComponents(year: 2026, month: 6, day: 20, hour: 19, minute: 30))!
+        let end = calendar.date(from: DateComponents(year: 2026, month: 6, day: 20, hour: 21, minute: 30))!
+
+        let existing = try Show(
+            name: "测试音乐节",
+            date: day,
+            startTime: start,
+            endDate: nil,
+            endTime: nil,
+            city: "上海",
+            venueName: "世博公园",
+            artists: [ArtistSlot(name: "落日飞车")],
+            coverImageURL: "https://\(ShowShareLink.host)/approvals/covers/gov-123.png",
+            sourceURL: "https://\(ShowShareLink.host)/s/abc"
+        )
+
+        let ticketDraft = ShowDraft(
+            name: "测试音乐节",
+            date: day,
+            startTime: start,
+            endDate: day,
+            endTime: end,
+            city: "上海",
+            venueName: "世博公园",
+            venueAddress: "浦东新区世博大道",
+            artists: [ArtistSlot(name: "落日飞车"), ArtistSlot(name: "新裤子"), ArtistSlot(name: "痛仰")],
+            coverImageURL: "https://img.alicdn.com/damai-poster.jpg",
+            sourceURL: "https://m.damai.cn/shows/item.html?itemId=999",
+            source: .link,
+            recognizedFields: [.name, .date, .startTime, .city, .venueName, .artist]
+        )
+
+        let merged = ShowDraft.merging(incoming: ticketDraft, into: existing)
+        XCTAssertEqual(merged.startTime, start)
+        XCTAssertEqual(merged.endTime, end)
+        XCTAssertEqual(merged.coverImageURL, "https://img.alicdn.com/damai-poster.jpg")
+        XCTAssertEqual(merged.sourceURL, "https://m.damai.cn/shows/item.html?itemId=999")
+        XCTAssertEqual(merged.artists.map(\.name), ["落日飞车", "新裤子", "痛仰"])
+
+        let incomingShow = try ticketDraft.makeShow()
+        existing.mergeDetails(from: incomingShow)
+        XCTAssertEqual(existing.startTime, start)
+        XCTAssertEqual(existing.endTime, end)
+        XCTAssertEqual(existing.coverImageURL, "https://img.alicdn.com/damai-poster.jpg")
+        XCTAssertEqual(existing.sourceURL, "https://m.damai.cn/shows/item.html?itemId=999")
+        XCTAssertEqual(existing.artistNames, ["落日飞车", "新裤子", "痛仰"])
     }
 }

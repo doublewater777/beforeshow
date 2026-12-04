@@ -112,9 +112,11 @@ extension Show {
         if Self.trimmedNonEmpty(city) == nil { city = Self.trimmedNonEmpty(incoming.city) }
         if Self.trimmedNonEmpty(venueName) == nil { venueName = Self.trimmedNonEmpty(incoming.venueName) }
         if Self.trimmedNonEmpty(venueAddress) == nil { venueAddress = Self.trimmedNonEmpty(incoming.venueAddress) }
-        if Self.trimmedNonEmpty(sourceURL) == nil { sourceURL = Self.trimmedNonEmpty(incoming.sourceURL) }
+        if ShowDraft.shouldUpgradeSourceURL(existing: sourceURL, with: incoming.sourceURL) {
+            sourceURL = Self.trimmedNonEmpty(incoming.sourceURL)
+        }
         if let incomingCover = Self.trimmedNonEmpty(incoming.coverImageURL),
-           preferIncomingCover || Self.trimmedNonEmpty(coverImageURL) == nil {
+           preferIncomingCover || ShowDraft.shouldUpgradeCover(existing: coverImageURL, with: incomingCover) {
             coverImageURL = incomingCover
         }
         artists = ShowDuplicateMatcher.mergedArtistSlots(existing: artists, incoming: incoming.artists)

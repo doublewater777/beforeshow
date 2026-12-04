@@ -19,7 +19,6 @@ struct AddShowFlowView: View {
     private let onSaved: ((UUID) -> Void)?
 
     @State private var draft: ShowDraft
-    @State private var catalog = AddShowCatalogController()
     @State private var selectedScreenshotItem: PhotosPickerItem?
     @State private var linkText = ""
     /// 截图读取 / 识别失败时留在入口页的说明。
@@ -229,7 +228,7 @@ struct AddShowFlowView: View {
     private var hasUnsavedInput: Bool {
         hasImportedDraft
             || !userEditedFields.isEmpty
-            || AddShowInputClassifier.looksLikeLink(linkText)
+            || !linkText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
     }
 
     private var matchingExistingShow: Show? {
@@ -256,18 +255,24 @@ struct AddShowFlowView: View {
         if !shouldShowDraftFields && isRecognizingScreenshot {
             AddShowScreenshotProgressCard(activeStep: ocrActiveStep)
         } else if !shouldShowDraftFields {
-            AddShowUnifiedEntryView(
-                linkText: $linkText,
-                selectedScreenshotItem: $selectedScreenshotItem,
-                catalog: catalog,
-                isParsingLink: isParsingLink,
-                isImportingDraft: isImportingDraft,
-                failure: linkFailure,
-                onParse: startParsingLink,
-                onRetry: { if !isParsingLink { linkFailure = nil } },
-                onManual: switchToManual,
-                onPickDraft: { applyLinkImport($0, sourceURL: $0.sourceURL, note: nil) }
-            )
+            if !hasImportedDraft {
+                AddShowLinkEntryView(
+                    linkText: $linkText, isParsingLink: isParsingLink, failure: linkFailure,
+                    onParse: startParsingLink, onRetry: { if !isParsingLink { linkFailure = nil } },
+                    onManual: switchToManual, onCalendarDraft: { applyLinkImport($0, sourceURL: $0.sourceURL, note: nil) }
+                )
+            }
+            HStack(spacing: BSSpacing.compact) {
+                PhotosPicker(selection: $selectedScreenshotItem, matching: .images) {
+                    Label(BSLocalization.text("截图识别"), systemImage: "photo")
+                }
+                .buttonStyle(BSSecondaryButtonStyle())
+                Button(action: switchToManual) {
+                    Label(BSLocalization.text("手动填写"), systemImage: "square.and.pencil")
+                }
+                .buttonStyle(BSSecondaryButtonStyle())
+            }
+            .disabled(isImportingDraft)
         }
     }
 
@@ -550,6 +555,7 @@ struct AddShowFlowView: View {
         var committedShowID = show.id
         let previousExistingCover = matchingExistingShow?.coverImageURL
         let prefersIncomingCover = coverLifecycle.hasTemporaryCover
+            || ShowDraft.shouldUpgradeCover(existing: previousExistingCover, with: draft.coverImageURL)
         do {
             _ = try await AddShowPersistenceCoordinator.persist(
                 show,

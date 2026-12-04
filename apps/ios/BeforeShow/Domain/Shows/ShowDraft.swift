@@ -276,7 +276,34 @@ extension ShowDraft {
         recognizedFields.subtract(userEdited)
     }
 
-    /// 将新导入草稿与已有同一场现场合并：保留原现场已填写信息，补齐缺失的封面、地址、排期、链接并合并阵容，同时保留新导入的 `approvalID`。
+    static func shouldUpgradeCover(existing: String?, with incoming: String?) -> Bool {
+        guard let next = incoming?.trimmingCharacters(in: .whitespacesAndNewlines), !next.isEmpty else {
+            return false
+        }
+        guard let current = existing?.trimmingCharacters(in: .whitespacesAndNewlines), !current.isEmpty else {
+            return true
+        }
+        return ApprovedShowCatalogService.isGeneratedApprovalCoverURL(current)
+            && !ApprovedShowCatalogService.isGeneratedApprovalCoverURL(next)
+    }
+
+    static func shouldUpgradeSourceURL(existing: String?, with incoming: String?) -> Bool {
+        guard let next = incoming?.trimmingCharacters(in: .whitespacesAndNewlines), !next.isEmpty else {
+            return false
+        }
+        guard let current = existing?.trimmingCharacters(in: .whitespacesAndNewlines), !current.isEmpty else {
+            return true
+        }
+        return isInternalShareURL(current) && !isInternalShareURL(next)
+    }
+
+    private static func isInternalShareURL(_ raw: String) -> Bool {
+        guard let url = URL(string: raw) else { return false }
+        if url.scheme?.lowercased() == ShowShareLink.scheme { return true }
+        return url.host()?.lowercased() == ShowShareLink.host
+    }
+
+    /// 将新导入草稿与已有同一场现场合并：保留原现场已填写信息，补齐缺失的结束时间、封面、地址、链接并合并阵容，同时保留 `approvalID`。
     static func merging(incoming: ShowDraft, into existing: Show) -> ShowDraft {
         var merged = ShowDraft(show: existing)
         if merged.endDate == nil { merged.endDate = incoming.endDate }
@@ -288,11 +315,15 @@ extension ShowDraft {
         if merged.city.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty { merged.city = incoming.city }
         if merged.venueName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty { merged.venueName = incoming.venueName }
         if merged.venueAddress.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty { merged.venueAddress = incoming.venueAddress }
-        if merged.coverImageURL.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty { merged.coverImageURL = incoming.coverImageURL }
-        if merged.sourceURL?.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ?? true { merged.sourceURL = incoming.sourceURL }
+        if shouldUpgradeCover(existing: merged.coverImageURL, with: incoming.coverImageURL) {
+            merged.coverImageURL = incoming.coverImageURL
+        }
+        if shouldUpgradeSourceURL(existing: merged.sourceURL, with: incoming.sourceURL) {
+            merged.sourceURL = incoming.sourceURL
+        }
         merged.artists = ShowDuplicateMatcher.mergedArtistSlots(existing: existing.artists, incoming: incoming.artists)
         merged.confirmedArtistNamesByID.merge(incoming.confirmedArtistNamesByID) { existingName, _ in existingName }
-        merged.approvalID = incoming.approvalID
+        merged.approvalID = incoming.approvalID ?? merged.approvalID
         merged.source = incoming.source
         merged.recognizedFields = incoming.recognizedFields
         return merged
