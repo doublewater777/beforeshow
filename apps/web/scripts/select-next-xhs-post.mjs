@@ -1,20 +1,31 @@
 #!/usr/bin/env node
-// Selects the next unpublished (showId, persona) Xiaohongshu note for BeforeShow ("开场前"),
-// renders 1080x1440 3:4 anti-QR posters, and outputs ready-to-post copy & image paths.
+// Selects the next unpublished (showId, persona) social post for BeforeShow ("开场前"),
+// renders 1080x1440 3:4 anti-QR posters, and outputs ready-to-post Xiaohongshu & Weibo payloads.
 //
 // Usage:
 //   node scripts/select-next-xhs-post.mjs [--show <id>] [--persona lineup|guide|ticket|stage|photo|postshow]
 //   node scripts/select-next-xhs-post.mjs --mark-posted --show <id> --persona <persona> [--note-id <xhsNoteId>]
 
+import { existsSync } from "node:fs";
 import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { GOV_APPROVED_SHOWS } from "./data/gov-approved-shows.mjs";
-import { generatePersonaCopyPacks, XHS_AUDIENCE_PERSONAS, xhsTitleUnits } from "./poster-renderer/copywriter.mjs";
+import {
+  generatePersonaCopyPacks,
+  generateSocialCopyPack,
+  XHS_AUDIENCE_PERSONAS,
+  xhsTitleUnits,
+} from "./poster-renderer/copywriter.mjs";
 import { renderApprovedShowPosters } from "./poster-renderer/renderPoster.mjs";
 
-const STATE_ROOT = process.env.BEFORESHOW_XHS_HOME || path.join(os.homedir(), ".beforeshow-xhs");
+const SHARED_LOCAL_SHARE = "/Users/yangpan/.local/share";
+const DEFAULT_STATE_ROOT = existsSync(SHARED_LOCAL_SHARE)
+  ? path.join(SHARED_LOCAL_SHARE, "beforeshow-social")
+  : path.join(os.homedir(), ".beforeshow-xhs");
+
+const STATE_ROOT = process.env.BEFORESHOW_XHS_HOME || DEFAULT_STATE_ROOT;
 const LEDGER_PATH = path.join(STATE_ROOT, "publish-ledger.json");
 const STAGING_DIR = path.join(STATE_ROOT, "staging");
 
@@ -141,13 +152,13 @@ if (isMain) {
       publishedAt: new Date().toISOString(),
     });
     await writeLedger(ledger);
-    console.log(JSON.stringify({ ok: true, recorded: ledger.history.at(-1), totalPosted: ledger.history.length }, null, 2));
+    console.log(JSON.stringify({ ok: true, ledgerPath: LEDGER_PATH, recorded: ledger.history.at(-1), totalPosted: ledger.history.length }, null, 2));
     process.exit(0);
   }
 
   const candidate = selectNextCandidate(GOV_APPROVED_SHOWS, ledger, { forcedShowId, forcedPersona });
   if (!candidate) {
-    console.log(JSON.stringify({ ok: false, reason: "queue_exhausted" }, null, 2));
+    console.log(JSON.stringify({ ok: false, reason: "queue_exhausted", ledgerPath: LEDGER_PATH }, null, 2));
     process.exit(0);
   }
 
@@ -169,6 +180,7 @@ if (isMain) {
 
   const [rendered] = await renderApprovedShowPosters(show, { outputDir: outDir, mode: "xhs" });
   const packs = generatePersonaCopyPacks(show);
+  const socialPack = generateSocialCopyPack(show);
   const selectedCopy = packs[persona] || packs.lineup;
 
   if (xhsTitleUnits(selectedCopy.title) > 20) {
@@ -177,19 +189,23 @@ if (isMain) {
 
   const bodyFilePath = path.join(outDir, "body.txt");
   const commentFilePath = path.join(outDir, "pinned-comment.txt");
+  const weiboFilePath = path.join(outDir, "weibo.txt");
   await fs.writeFile(bodyFilePath, selectedCopy.body, "utf8");
   await fs.writeFile(commentFilePath, selectedCopy.pinnedComment, "utf8");
+  await fs.writeFile(weiboFilePath, socialPack.weibo.text, "utf8");
 
   console.log(
     JSON.stringify(
       {
         ok: true,
         reason,
+        ledgerPath: LEDGER_PATH,
         showId: show._id,
         showName: show.name,
         city: show.city,
         date: show.date,
         approvalNo: show.approvalNo,
+        shareUrl: socialPack.shareUrl,
         persona,
         personaLabel: selectedCopy.personaLabel,
         title: selectedCopy.title,
@@ -197,6 +213,8 @@ if (isMain) {
         bodyFilePath,
         pinnedComment: selectedCopy.pinnedComment,
         commentFilePath,
+        weiboText: socialPack.weibo.text,
+        weiboFilePath,
         imageFiles: rendered.files,
       },
       null,

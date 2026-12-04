@@ -65,6 +65,10 @@ Default Matt Pocock triage vocabulary. See `docs/agents/triage-labels.md`.
 
 Single-context: `GLOSSARY.md` + `docs/adr/`. See `docs/agents/domain.md`.
 
+### Approved shows & social auto-publishing
+
+Pure `*.gov.cn` commercial performance approvals sync, 5-persona Xiaohongshu/Weibo copy & 3:4 poster pipeline, and local `agy` + `ego-browser` (`ego lite`) publishing runbook: see `docs/specs/approved-shows/social-auto-publish.md` and `.agents/skills/beforeshow-social-publisher/SKILL.md`.
+
 ### Anti-rot loop
 
 - Feature delivery: `to-spec` → `tdd` / `implement` → `code-review` → `pr`
