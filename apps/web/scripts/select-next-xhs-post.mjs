@@ -12,6 +12,7 @@ import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { GOV_APPROVED_SHOWS } from "./data/gov-approved-shows.mjs";
+import { loadArtistArtworkCache } from "./poster-renderer/fetchArtistArtwork.mjs";
 import {
   generatePersonaCopyPacks,
   generateSocialCopyPack,
@@ -19,6 +20,9 @@ import {
   xhsTitleUnits,
 } from "./poster-renderer/copywriter.mjs";
 import { renderApprovedShowPosters } from "./poster-renderer/renderPoster.mjs";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const CRAWLED_DATA_PATH = path.join(__dirname, "data/gov-crawled-shows.json");
 
 const SHARED_LOCAL_SHARE = "/Users/yangpan/.local/share";
 const DEFAULT_STATE_ROOT = existsSync(SHARED_LOCAL_SHARE)
@@ -127,6 +131,37 @@ export function selectNextCandidate(shows, ledger, { forcedShowId = null, forced
   return null;
 }
 
+async function loadAllApprovedShows() {
+  let crawled = [];
+  try {
+    const raw = JSON.parse(await fs.readFile(CRAWLED_DATA_PATH, "utf8"));
+    if (Array.isArray(raw?.shows)) crawled = raw.shows;
+  } catch {}
+
+  const artworkCache = await loadArtistArtworkCache();
+  const merged = [];
+  const seenIds = new Set();
+  const seenCityDateArtist = new Set();
+
+  for (const item of [...GOV_APPROVED_SHOWS, ...crawled]) {
+    if (!item?._id || seenIds.has(item._id)) continue;
+    const primaryArtist = item.artists?.[0]?.name?.trim() || "";
+    const artistKey = primaryArtist ? `${item.city}|${item.date}|${primaryArtist.toLowerCase()}` : "";
+    if (artistKey && seenCityDateArtist.has(artistKey)) continue;
+
+    seenIds.add(item._id);
+    if (artistKey) seenCityDateArtist.add(artistKey);
+    const artworkEntry = primaryArtist ? artworkCache[primaryArtist] : null;
+    const artistAvatarURL =
+      item.artistAvatarURL ||
+      (typeof artworkEntry?.photoURL === "string" && /^https?:\/\//i.test(artworkEntry.photoURL)
+        ? artworkEntry.photoURL
+        : null);
+    merged.push({ ...item, artistAvatarURL });
+  }
+  return merged;
+}
+
 const isMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
 if (isMain) {
   const args = process.argv.slice(2);
@@ -156,7 +191,8 @@ if (isMain) {
     process.exit(0);
   }
 
-  const candidate = selectNextCandidate(GOV_APPROVED_SHOWS, ledger, { forcedShowId, forcedPersona });
+  const allShows = await loadAllApprovedShows();
+  const candidate = selectNextCandidate(allShows, ledger, { forcedShowId, forcedPersona });
   if (!candidate) {
     console.log(JSON.stringify({ ok: false, reason: "queue_exhausted", ledgerPath: LEDGER_PATH }, null, 2));
     process.exit(0);
