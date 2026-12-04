@@ -1,0 +1,82 @@
+name: Scheduled sync of official approvals
+
+on:
+  schedule:
+    # Daily at 08:00 and 20:00 Asia/Shanghai (00:00 and 12:00 UTC)
+    - cron: "0 0,12 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: sync-official-approvals
+  cancel-in-progress: false
+
+jobs:
+  sync-and-deploy:
+    runs-on: macos-latest
+    permissions:
+      contents: write
+      deployments: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Crawl latest official *.gov.cn approvals
+        working-directory: apps/web
+        run: npm run approvals:crawl
+
+      - name: Rebuild approvals catalog, dark-stage covers, and iOS seed
+        working-directory: apps/web
+        run: npm run approvals:build
+
+      - name: Run web tests
+        working-directory: apps/web
+        run: npm test
+
+      - name: Build web production bundle
+        run: npm run build:web
+
+      - name: Commit and push updated approvals if changed
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          VERSION=$(grep -m1 'MARKETING_VERSION:' apps/ios/project.yml | awk '{print $2}' | tr -d '"'\''')
+          VERSION=${VERSION:-1.1.4}
+          TODAY=$(TZ=Asia/Shanghai date +%Y-%m-%d)
+          COUNT=$(node -e 'const d=JSON.parse(require("fs").readFileSync("apps/web/public/approvals/catalog.json","utf8")); console.log(d.shows.length)')
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add apps/web/scripts/data/gov-crawled-shows.json \
+                  apps/web/public/approvals/catalog.json \
+                  apps/web/public/approvals/catalog.js \
+                  apps/web/public/approvals/covers \
+                  apps/web/functions/_shared/approvedCatalog.js \
+                  apps/ios/BeforeShow/Resources/approved_shows_seed.json
+          if git diff --cached --quiet; then
+            echo "No staged approval data changes."
+            exit 0
+          fi
+          git commit -m "${VERSION}: 定时同步官方演出报批数据（${TODAY}，${COUNT}场）"
+          git pull --rebase origin main
+          git push origin main
+
+      - name: Deploy updated web to Cloudflare Pages
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: apps/web
+          command: pages deploy out --project-name beforeshow --branch main
+          wranglerVersion: "4.142.0"

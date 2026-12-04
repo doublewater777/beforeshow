@@ -488,6 +488,12 @@ async function main() {
     return a._id.localeCompare(b._id);
   });
 
+  if (merged.length < 10) {
+    throw new Error(
+      `[SAFETY GUARD] Crawled only ${merged.length} shows (mct=${mctShows.length}, gz=${gzShows.length}); refusing to overwrite ${OUT_FILE}`
+    );
+  }
+
   const cityCounts = {};
   for (const s of merged) {
     cityCounts[s.city] = (cityCounts[s.city] || 0) + 1;
