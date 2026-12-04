@@ -101,16 +101,21 @@ enum ShowShareLink {
 
         let city = nonEmpty(payload.c) ?? "", venue = nonEmpty(payload.l) ?? ""
         let venueAddress = payload.va.flatMap { nonEmpty($0) }.flatMap { $0.count <= 200 ? $0 : nil } ?? ""
-        let artists = (payload.a ?? [])
-            .compactMap { nonEmpty($0) }
-            .prefix(20)
-            .map { ArtistSlot(name: String($0.prefix(80)), avatarURL: nil) }
         let approvalID = payload.aid.flatMap { nonEmpty($0) }.flatMap {
             $0.range(of: "^[a-z0-9-]{3,64}$", options: .regularExpression) != nil ? $0 : nil
         }
+        let cachedApproval = approvalID.flatMap { ApprovedShowCatalogService.cachedOrBundledShow(id: $0) }
+        let primaryAvatar = nonEmpty(cachedApproval?.artistAvatarURL)
+        let artists = (payload.a ?? [])
+            .compactMap { nonEmpty($0) }
+            .prefix(20)
+            .enumerated()
+            .map { idx, name in
+                ArtistSlot(name: String(name.prefix(80)), avatarURL: idx == 0 ? primaryAvatar : nil)
+            }
 
         let resolvedCover = webCover(payload.p, limit: 1_024)
-            ?? approvalID.flatMap { ApprovedShowCatalogService.cachedOrBundledShow(id: $0)?.resolvedCoverImageURL }
+            ?? cachedApproval?.resolvedCoverImageURL
             ?? approvalID.map { ApprovedShowCatalogService.defaultCoverURLString(for: $0) }
             ?? ""
 

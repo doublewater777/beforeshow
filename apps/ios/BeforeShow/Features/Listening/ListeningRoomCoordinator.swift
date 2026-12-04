@@ -79,7 +79,7 @@ private let listeningPerformanceLog = OSLog(subsystem: "com.doublewaterapps.befo
     @ObservationIgnored private var projectedShowInputs: ListeningShowInputs?
     @ObservationIgnored private var runtimeRevision = 0
     @ObservationIgnored private var projectedRuntimeRevision = -1
-    @ObservationIgnored private var projectedShowDay: Date?
+    @ObservationIgnored private var projectedShowDay: Date?; @ObservationIgnored private var projectedSetlistSignature: [String] = []
     private(set) var lineupNow = Date()
     @ObservationIgnored private var runtimeFetchedAt: [String: Date] = [:]
     @ObservationIgnored private var matchedArtistInputs: [Int: ListeningShowInputs.ArtistIdentity] = [:]
@@ -222,7 +222,8 @@ private let listeningPerformanceLog = OSLog(subsystem: "com.doublewaterapps.befo
         return String(format: "%02d:%02d", time / 60, time % 60)
     }
     func capability(for track: ListeningDiscTrack?) -> ListeningMusicCapability {
-        ListeningMusicCapabilityResolver.resolve(access: access, hasPreviewAsset: track?.previewURL != nil, hasCatalogMetadata: track != nil)
+        if let track, ListeningSetlistDiscBuilder.isUnmatchedTrack(track) { return .metadataOnly }
+        return ListeningMusicCapabilityResolver.resolve(access: access, hasPreviewAsset: track?.previewURL != nil, hasCatalogMetadata: track != nil)
     }
 
     /// The source a song would play from now. An established full-catalog
@@ -776,8 +777,8 @@ private let listeningPerformanceLog = OSLog(subsystem: "com.doublewaterapps.befo
         openingTiers = try context.fetch(FetchDescriptor<ShowOpeningArtistTier>(predicate: #Predicate { $0.showID == showID }))
         let catalogChanged = try catalogProjection.refresh(artistIDs: currentCatalogArtistIDs)
         let inputs = ListeningShowInputs(show), showDay = show.timingCalendar().startOfDay(for: now)
-        guard catalogChanged || inputs != projectedShowInputs || runtimeRevision != projectedRuntimeRevision
-                || previousExcludedArtistIDs != excludedArtistIDs || showDay != projectedShowDay else {
+        let setlistMemories = (try? ShowSetlistRecording.memories(showID: showID, in: context)) ?? []; let setlistSig = ListeningSetlistDiscBuilder.signature(for: setlistMemories)
+        guard catalogChanged || inputs != projectedShowInputs || runtimeRevision != projectedRuntimeRevision || previousExcludedArtistIDs != excludedArtistIDs || showDay != projectedShowDay || setlistSig != projectedSetlistSignature else {
             try refreshEvidence()
             recentListening = try context.fetch(FetchDescriptor<ShowRecentListening>(predicate: #Predicate { $0.showID == showID })).first
             return
@@ -830,22 +831,20 @@ private let listeningPerformanceLog = OSLog(subsystem: "com.doublewaterapps.befo
                 releaseDates[song.appleMusicSongID] = date
             }
         }
-        let showCoverURL = ShowCoverReference.url(show.coverImageURL)
-            ?? show.artists.compactMap { $0.avatarURL.flatMap(URL.init(string:)) }.first
-        compilationDiscs = ListeningCompilationAssembler.discs(
-            showID: show.id,
-            coverURL: showCoverURL,
-            releaseDates: releaseDates,
+        let showCoverURL = ShowStageArtworkPolicy.lightSourceURL(for: show) ?? show.artists.compactMap { $0.avatarURL.flatMap(URL.init(string:)) }.first
+        let assembled = ListeningCompilationAssembler.discs(
+            showID: show.id, coverURL: showCoverURL, releaseDates: releaseDates,
             livePrograms: ListeningCompilationAssembler.livePrograms(for: show, topTracks: topTracks, now: now),
             artistTracks: ListeningShowPlaylistOrdering.artistTracks(show: show, browseArtists: browseArtists, topTracks: topTracks, now: now)
         )
+        compilationDiscs = ListeningSetlistDiscBuilder.prependIfPresent(to: assembled, show: show, memories: setlistMemories, catalogSongs: catalogSongs, coverURL: showCoverURL)
         var discIDs = Set<String>()
         discs = (compilationDiscs + browseArtists.flatMap(\.albums)).filter { discIDs.insert($0.id).inserted }
         let validArtistIDs = Set(browseArtists.map(\.id))
         browser.reconcile(validArtistIDs: validArtistIDs)
         try refreshEvidence()
         recentListening = try context.fetch(FetchDescriptor<ShowRecentListening>(predicate: #Predicate { $0.showID == showID })).first
-        projectedShowInputs = inputs; projectedRuntimeRevision = runtimeRevision; projectedShowDay = showDay
+        projectedShowInputs = inputs; projectedRuntimeRevision = runtimeRevision; projectedShowDay = showDay; projectedSetlistSignature = setlistSig
         LocalNotificationCenter.shared.listeningDataDidChange(in: context.container)
     }
     private func refreshEvidence() throws {

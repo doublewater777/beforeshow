@@ -53,6 +53,7 @@ struct ApprovedShowSetlistSyncService: Sendable {
     private static func adapt(_ localShow: ApprovedCatalogShow) -> RemoteApprovedShow {
         RemoteApprovedShow(
             coverImageURL: localShow.resolvedCoverImageURL,
+            artistAvatarURL: localShow.artistAvatarURL,
             artists: localShow.artists.map { RemoteApprovedShow.ArtistEntry(name: $0) },
             setlist: localShow.setlist.map {
                 RemoteApprovedShow.SetlistEntry(
@@ -133,16 +134,25 @@ struct ApprovedShowSetlistSyncService: Sendable {
         let remoteArtists = (remoteShow.artists ?? [])
             .map { $0.name.trimmingCharacters(in: .whitespacesAndNewlines) }
             .filter { !$0.isEmpty }
+        let primaryAvatar = remoteShow.artistAvatarURL?.trimmingCharacters(in: .whitespacesAndNewlines)
+        var updatedSlots = persistedShow.artists
+        var artistsChanged = false
         if !remoteArtists.isEmpty {
-            let existingLower = Set(persistedShow.artists.map { $0.name.lowercased() })
-            var updatedSlots = persistedShow.artists
+            let existingLower = Set(updatedSlots.map { $0.name.lowercased() })
             for name in remoteArtists where !existingLower.contains(name.lowercased()) {
                 updatedSlots.append(ArtistSlot(name: name, avatarURL: nil))
+                artistsChanged = true
             }
-            if updatedSlots.count > persistedShow.artists.count {
-                persistedShow.artists = Show.normalizedArtistSlots(updatedSlots)
-                try? ShowMutationCoordinator.reconcileListening(in: modelContext)
-            }
+        }
+        if let primaryAvatar, !primaryAvatar.isEmpty,
+           !updatedSlots.isEmpty,
+           updatedSlots[0].avatarURL?.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ?? true {
+            updatedSlots[0].avatarURL = primaryAvatar
+            artistsChanged = true
+        }
+        if artistsChanged {
+            persistedShow.artists = Show.normalizedArtistSlots(updatedSlots)
+            try? ShowMutationCoordinator.reconcileListening(in: modelContext)
         }
 
         let defaultArtist = persistedShow.artistNames.first ?? remoteArtists.first ?? ""
@@ -193,6 +203,7 @@ private struct RemoteApprovedShow: Decodable {
     }
 
     let coverImageURL: String?
+    let artistAvatarURL: String?
     let artists: [ArtistEntry]?
     let setlist: [SetlistEntry]?
 }

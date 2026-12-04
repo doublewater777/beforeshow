@@ -29,6 +29,7 @@ struct ApprovedCatalogShow: Identifiable, Equatable, Codable, Sendable {
     var artists: [String]
     var setlist: [SetlistSong]
     var coverImageURL: String? = nil
+    var artistAvatarURL: String? = nil
     var shareUrl: String?
 
     var resolvedCoverImageURL: String {
@@ -49,11 +50,16 @@ struct ApprovedCatalogShow: Identifiable, Equatable, Codable, Sendable {
 
     /// 转换为 `AddShowFlowView` 可直接确认保存的 `ShowDraft`，保留完整阵容与 `approvalID`。
     func draft() -> ShowDraft {
+        let trimmedAvatar = artistAvatarURL?.trimmingCharacters(in: .whitespacesAndNewlines)
+        let primaryAvatar = trimmedAvatar?.isEmpty == false ? trimmedAvatar : nil
         let fullSlots = Show.normalizedArtistSlots(
             artists
                 .map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
                 .filter { !$0.isEmpty }
-                .map { ArtistSlot(name: $0, avatarURL: nil) }
+                .enumerated()
+                .map { index, name in
+                    ArtistSlot(name: name, avatarURL: index == 0 ? primaryAvatar : nil)
+                }
         )
 
         if let shareUrl,
@@ -62,6 +68,8 @@ struct ApprovedCatalogShow: Identifiable, Equatable, Codable, Sendable {
             if fullSlots.count > decoded.artists.count {
                 decoded.artists = fullSlots
                 decoded.recognizedFields.insert(.artist)
+            } else if let primaryAvatar, !decoded.artists.isEmpty, decoded.artists[0].avatarURL == nil {
+                decoded.artists[0].avatarURL = primaryAvatar
             }
             if decoded.venueAddress.isEmpty, let venueAddress, !venueAddress.isEmpty {
                 decoded.venueAddress = venueAddress
@@ -164,6 +172,15 @@ struct ApprovedShowCatalogService: Sendable {
 
     static func defaultCoverURLString(for id: String, host: String = ShowShareLink.host) -> String {
         "https://\(host)/approvals/covers/\(id).jpg"
+    }
+
+    static func isGeneratedApprovalCoverURL(_ raw: String?) -> Bool {
+        guard let raw = raw?.trimmingCharacters(in: .whitespacesAndNewlines),
+              let url = URL(string: raw),
+              url.path.hasPrefix("/approvals/covers/") else {
+            return false
+        }
+        return true
     }
 
     var webHost: String
@@ -390,6 +407,7 @@ private struct CloudListEnvelope: Decodable {
         let artists: [CloudArtist]?
         let setlist: [ApprovedCatalogShow.SetlistSong]?
         let coverImageURL: String?
+        let artistAvatarURL: String?
         let shareUrl: String?
 
         func toCatalogShow() -> ApprovedCatalogShow {
@@ -412,6 +430,7 @@ private struct CloudListEnvelope: Decodable {
                 artists: (artists ?? []).map(\.name),
                 setlist: setlist ?? [],
                 coverImageURL: coverImageURL,
+                artistAvatarURL: artistAvatarURL,
                 shareUrl: shareUrl
             )
         }

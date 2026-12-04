@@ -314,13 +314,8 @@ enum ListeningDisplayProjector {
         for track: ListeningDiscTrack,
         access: ListeningMusicAccess
     ) -> ListeningTrackPresentation {
-        ListeningTrackPresentation(
-            capability: ListeningMusicCapabilityResolver.resolve(
-                access: access,
-                hasPreviewAsset: track.previewURL != nil,
-                hasCatalogMetadata: true
-            )
-        )
+        if ListeningSetlistDiscBuilder.isUnmatchedTrack(track) { return ListeningTrackPresentation(capability: .metadataOnly) }
+        return ListeningTrackPresentation(capability: ListeningMusicCapabilityResolver.resolve(access: access, hasPreviewAsset: track.previewURL != nil, hasCatalogMetadata: true))
     }
 
     static func discPresentation(

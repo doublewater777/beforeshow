@@ -45,7 +45,7 @@ struct ListeningPosterLayout: View {
     var expandable = false
     @State private var isExpanded = false
 
-    private var coverURL: URL? { ShowCoverReference.url(show.coverImageURL) ?? fallbackCoverURL }
+    private var coverURL: URL? { ShowStageArtworkPolicy.lightSourceURL(for: show) ?? fallbackCoverURL }
 
     var body: some View {
         let tiers = ListeningPosterTiers(names, expanded: isExpanded)

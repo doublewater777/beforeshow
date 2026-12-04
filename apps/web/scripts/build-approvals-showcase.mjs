@@ -4,6 +4,7 @@ import { fileURLToPath } from "node:url";
 import { GOV_APPROVED_SHOWS } from "./data/gov-approved-shows.mjs";
 import { generateSocialCopyPack } from "./poster-renderer/copywriter.mjs";
 import { buildPublishPacks } from "./poster-renderer/publishPack.mjs";
+import { loadArtistArtworkCache } from "./poster-renderer/fetchArtistArtwork.mjs";
 import { encodeQrMatrix } from "./poster-renderer/qrcodeSvg.mjs";
 import { renderApprovedShowCovers } from "./poster-renderer/renderPoster.mjs";
 import { encodeApprovedShowShareUrl } from "./poster-renderer/shareLink.mjs";
@@ -67,10 +68,18 @@ const RAW_SHOWS = [...GOV_APPROVED_SHOWS].sort((a, b) => {
   return a._id.localeCompare(b._id);
 });
 
+const artistArtworkCache = await loadArtistArtworkCache();
+
 const enrichedShows = RAW_SHOWS.map(show => {
   const startDayUnix = unixAtShanghai(show.date, "00:00");
   const startTimeUnix = unixAtShanghai(show.date, show.startTime || "19:30");
   const endDayUnix = show.endDate ? unixAtShanghai(show.endDate, "00:00") : null;
+  const primaryArtistName = show.artists?.[0]?.name?.trim();
+  const artworkEntry = primaryArtistName ? artistArtworkCache[primaryArtistName] : null;
+  const artistAvatarURL =
+    typeof artworkEntry?.photoURL === "string" && /^https?:\/\//i.test(artworkEntry.photoURL)
+      ? artworkEntry.photoURL
+      : null;
   const customCoverURL =
     typeof show.coverImageURL === "string" && /^https?:\/\//i.test(show.coverImageURL.trim())
       ? show.coverImageURL.trim()
@@ -78,6 +87,7 @@ const enrichedShows = RAW_SHOWS.map(show => {
   const coverImageURL = customCoverURL || `${SITE_ORIGIN}/approvals/covers/${show._id}.jpg`;
   const withTimes = {
     ...show,
+    artistAvatarURL,
     coverImageURL: customCoverURL,
     startDayUnix,
     startTimeUnix,
@@ -173,6 +183,7 @@ const iosSeedItems = enrichedShows.map(s => ({
     isNewlyAdded: song.isNewlyAdded,
   })),
   coverImageURL: s.coverImageURL,
+  artistAvatarURL: s.artistAvatarURL,
   shareUrl: s.shareUrl,
 }));
 

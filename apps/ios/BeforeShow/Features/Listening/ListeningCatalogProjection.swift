@@ -30,7 +30,7 @@ final class ListeningCatalogProjection {
                 let changed = self.source.insertedModelsArray + self.source.changedModelsArray
                     + self.source.deletedModelsArray
                 if changed.contains(where: {
-                    $0 is CatalogSong || $0 is CatalogAlbum || $0 is ArtistCatalogSnapshot
+                    $0 is CatalogSong || $0 is CatalogAlbum || $0 is ArtistCatalogSnapshot || $0 is ShowSetlistMemory
                 }) { self.invalidate() }
             }
         })

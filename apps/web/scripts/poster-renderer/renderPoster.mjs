@@ -64,6 +64,7 @@ struct PosterSpec: Decodable {
     let qrBits: String
     let outputFormat: String?
     let outputScale: CGFloat?
+    let artistAvatarPath: String?
 }
 
 func color(_ r: CGFloat, _ g: CGFloat, _ b: CGFloat, _ a: CGFloat = 1.0) -> NSColor {
@@ -181,6 +182,159 @@ func drawOfficialSeal(_ cg: CGContext, center: CGPoint, city: String) {
     cg.restoreGState()
 }
 
+func drawAspectFillImage(_ image: NSImage, in rect: CGRect, cg: CGContext, topBias: CGFloat = 0.22) {
+    let imgSize = image.size
+    guard imgSize.width > 0, imgSize.height > 0 else { return }
+    let scaleX = rect.width / imgSize.width
+    let scaleY = rect.height / imgSize.height
+    let fillScale = max(scaleX, scaleY)
+    let drawW = imgSize.width * fillScale
+    let drawH = imgSize.height * fillScale
+    let drawX = rect.minX + (rect.width - drawW) * 0.5
+    let drawY = rect.minY + (rect.height - drawH) * topBias
+    cg.saveGState()
+    cg.clip(to: rect)
+    image.draw(in: CGRect(x: drawX, y: drawY, width: drawW, height: drawH), from: .zero, operation: .sourceOver, fraction: 1.0, respectFlipped: true, hints: [.interpolation: NSImageInterpolation.high])
+    cg.restoreGState()
+}
+
+func drawCircularAvatar(_ path: String?, center: CGPoint, radius: CGFloat, cg: CGContext, ringColor: NSColor, strokeColor: NSColor) -> Bool {
+    guard let path, !path.isEmpty, let image = NSImage(contentsOfFile: path) else { return false }
+    let rect = CGRect(x: center.x - radius, y: center.y - radius, width: radius * 2, height: radius * 2)
+    cg.saveGState()
+    cg.setShadow(offset: CGSize(width: 0, height: 8), blur: 18, color: NSColor(calibratedWhite: 0, alpha: 0.24).cgColor)
+    ringColor.setFill()
+    NSBezierPath(ovalIn: rect.insetBy(dx: -5, dy: -5)).fill()
+    cg.restoreGState()
+
+    cg.saveGState()
+    NSBezierPath(ovalIn: rect).addClip()
+    drawAspectFillImage(image, in: rect, cg: cg, topBias: 0.18)
+    cg.restoreGState()
+
+    strokeColor.setStroke()
+    let border = NSBezierPath(ovalIn: rect.insetBy(dx: -5, dy: -5))
+    border.lineWidth = 2.5
+    border.stroke()
+    return true
+}
+
+func renderDarkStageCover(_ spec: PosterSpec, cg: CGContext, baseWidth: CGFloat, baseHeight: CGFloat) {
+    let fullRect = CGRect(x: 0, y: 0, width: baseWidth, height: baseHeight)
+    let space = CGColorSpaceCreateDeviceRGB()
+
+    // Deterministic rich concert palette when artist portrait is absent
+    let palettes: [(NSColor, NSColor, NSColor)] = [
+        (color(26, 44, 92), color(12, 16, 32), color(126, 178, 255)),
+        (color(92, 24, 42), color(16, 10, 18), color(255, 134, 150)),
+        (color(88, 52, 22), color(16, 12, 10), color(255, 198, 122)),
+        (color(56, 28, 86), color(14, 10, 24), color(206, 152, 255)),
+        (color(20, 68, 74), color(10, 18, 22), color(120, 228, 224))
+    ]
+    let hashVal = (spec.city + spec.heroLine1).unicodeScalars.reduce(0) { ($0 &* 31 &+ Int($1.value)) & 0x7fffffff }
+    let pal = palettes[hashVal % palettes.count]
+
+    color(8, 8, 13).setFill()
+    cg.fill(fullRect)
+
+    let hasAvatar: Bool
+    if let avatarPath = spec.artistAvatarPath, !avatarPath.isEmpty, let img = NSImage(contentsOfFile: avatarPath) {
+        hasAvatar = true
+        // Full-bleed artist portrait in upper/main canvas
+        drawAspectFillImage(img, in: CGRect(x: 0, y: 0, width: baseWidth, height: baseHeight * 0.88), cg: cg, topBias: 0.14)
+
+        // Subtle top vignette for crisp pill contrast
+        let topGradColors = [color(6, 6, 10, 0.56).cgColor, color(6, 6, 10, 0.0).cgColor] as CFArray
+        if let g = CGGradient(colorsSpace: space, colors: topGradColors, locations: [0, 1]) {
+            cg.drawLinearGradient(g, start: CGPoint(x: 0, y: 0), end: CGPoint(x: 0, y: 260), options: [])
+        }
+        // Deep cinema bottom fade for editorial typography & dark stage harmony
+        let botGradColors = [
+            color(7, 7, 12, 0.0).cgColor,
+            color(7, 7, 12, 0.42).cgColor,
+            color(7, 7, 12, 0.88).cgColor,
+            color(7, 7, 12, 0.98).cgColor,
+            color(7, 7, 12, 1.0).cgColor
+        ] as CFArray
+        if let g = CGGradient(colorsSpace: space, colors: botGradColors, locations: [0.0, 0.36, 0.64, 0.82, 1.0]) {
+            cg.drawLinearGradient(g, start: CGPoint(x: 0, y: 420), end: CGPoint(x: 0, y: baseHeight), options: [.drawsAfterEndLocation])
+        }
+    } else {
+        hasAvatar = false
+        let bgColors = [pal.0.cgColor, pal.1.cgColor, color(7, 7, 12).cgColor] as CFArray
+        if let g = CGGradient(colorsSpace: space, colors: bgColors, locations: [0.0, 0.58, 1.0]) {
+            cg.drawLinearGradient(g, start: CGPoint(x: baseWidth * 0.5, y: 0), end: CGPoint(x: baseWidth * 0.5, y: baseHeight), options: [])
+        }
+        // Stage spotlight radial bloom
+        let glowColors = [pal.2.withAlphaComponent(0.32).cgColor, pal.2.withAlphaComponent(0.0).cgColor] as CFArray
+        if let rg = CGGradient(colorsSpace: space, colors: glowColors, locations: [0, 1]) {
+            cg.drawRadialGradient(rg, startCenter: CGPoint(x: baseWidth * 0.5, y: 310), startRadius: 0, endCenter: CGPoint(x: baseWidth * 0.5, y: 360), endRadius: 560, options: [.drawsBeforeStartLocation])
+        }
+        // Vinyl / stage ring geometric accent
+        cg.saveGState()
+        for r in [180.0, 260.0, 340.0] {
+            let circle = NSBezierPath(ovalIn: CGRect(x: baseWidth * 0.5 - r, y: 420 - r, width: r * 2, height: r * 2))
+            NSColor.white.withAlphaComponent(0.06).setStroke()
+            circle.lineWidth = 2.0
+            circle.stroke()
+        }
+        cg.restoreGState()
+    }
+
+    let accentRed = color(232, 53, 70)
+    let warmGold = color(255, 224, 118)
+    let textPrimary = color(248, 245, 238)
+    let textSoft = color(200, 196, 206)
+
+    // Top-left frosted official badge
+    let badgeText = spec.totalSongs > 0
+        ? "官方过审 · 报批 \\(spec.totalSongs) 首"
+        : "文旅过审 · \\(spec.city)"
+    let badgeFont = sysFont(24, weight: .bold)
+    let badgeW = min(560, measureWidth(badgeText, font: badgeFont, kern: 0.4) + 64)
+    let badgeRect = CGRect(x: 64, y: 64, width: badgeW, height: 54)
+    fillRounded(badgeRect, radius: 27, fill: color(10, 10, 16, 0.62), stroke: NSColor.white.withAlphaComponent(0.18), lineWidth: 1.5)
+    (spec.totalSongs > 0 ? warmGold : accentRed).setFill()
+    cg.fillEllipse(in: CGRect(x: 88, y: 84, width: 14, height: 14))
+    drawText(badgeText, rect: CGRect(x: 112, y: 76, width: badgeW - 60, height: 32), font: badgeFont, color: textPrimary, kern: 0.4)
+
+    // Bottom editorial typography block
+    let accentBar = CGRect(x: 68, y: 942, width: 64, height: 6)
+    fillRounded(accentBar, radius: 3, fill: spec.totalSongs > 0 ? warmGold : (hasAvatar ? accentRed : pal.2))
+
+    // Bold Artist / Main Title
+    var titleSize: CGFloat = spec.heroLine1.count > 8 ? 72 : 88
+    var titleFont = sysFont(titleSize, weight: .black)
+    while measureWidth(spec.heroLine1, font: titleFont, kern: -1.2) > 944 && titleSize > 52 {
+        titleSize -= 4
+        titleFont = sysFont(titleSize, weight: .black)
+    }
+    cg.saveGState()
+    cg.setShadow(offset: CGSize(width: 0, height: 6), blur: 18, color: NSColor(calibratedWhite: 0, alpha: 0.55).cgColor)
+    drawText(spec.heroLine1, rect: CGRect(x: 64, y: 966, width: 952, height: 118), font: titleFont, color: textPrimary, kern: -1.2)
+    cg.restoreGState()
+
+    // Full tour line subtitle
+    drawText(spec.fullShowLine, rect: CGRect(x: 68, y: 1094, width: 944, height: 76), font: sysFont(30, weight: .semibold), color: textSoft, lineBreak: .byWordWrapping, lineSpacing: 6)
+
+    // Hairline divider
+    NSColor.white.withAlphaComponent(0.14).setFill()
+    cg.fill(CGRect(x: 68, y: 1200, width: 944, height: 1.5))
+
+    // Date & Venue footer
+    drawText(spec.dateText, rect: CGRect(x: 68, y: 1226, width: 944, height: 42), font: monoDigitFont(34, weight: .heavy), color: warmGold)
+    drawText(spec.venueLine, rect: CGRect(x: 68, y: 1280, width: 944, height: 38), font: sysFont(28, weight: .semibold), color: textPrimary.withAlphaComponent(0.88))
+    if spec.totalSongs > 0 {
+        let previewLine = spec.songs.prefix(4).map { "《\\($0.displayTitle)》" }.joined(separator: "  ")
+        drawText(previewLine, rect: CGRect(x: 68, y: 1334, width: 944, height: 34), font: sysFont(23, weight: .medium), color: textSoft.withAlphaComponent(0.82))
+    } else {
+        let cleanSrc = spec.approvalMeta
+            .replacingOccurrences(of: "来源：", with: "")
+            .replacingOccurrences(of: " · 以现场为准", with: "")
+        drawText(cleanSrc, rect: CGRect(x: 68, y: 1334, width: 944, height: 34), font: sysFont(22, weight: .medium), color: textSoft.withAlphaComponent(0.68))
+    }
+}
+
 func renderSpec(_ spec: PosterSpec) throws {
     let baseWidth: CGFloat = 1080
     let baseHeight: CGFloat = 1440
@@ -207,6 +361,22 @@ func renderSpec(_ spec: PosterSpec) throws {
     cg.translateBy(x: 0, y: CGFloat(height))
     cg.scaleBy(x: scale, y: -scale)
     NSGraphicsContext.current = NSGraphicsContext(cgContext: cg, flipped: true)
+
+    if spec.mode == "cover" {
+        renderDarkStageCover(spec, cg: cg, baseWidth: baseWidth, baseHeight: baseHeight)
+        NSGraphicsContext.restoreGraphicsState()
+        let encodedData: Data?
+        if spec.outputFormat == "jpeg" {
+            encodedData = rep.representation(using: .jpeg, properties: [.compressionFactor: 0.84])
+        } else {
+            encodedData = rep.representation(using: .png, properties: [:])
+        }
+        guard let outData = encodedData else {
+            throw NSError(domain: "PosterRenderer", code: 2)
+        }
+        try outData.write(to: URL(fileURLWithPath: spec.outPath))
+        return
+    }
 
     let paperBg = color(234, 227, 213)      // #EAE3D5 warm archival paper
     let sheetBg = color(255, 253, 249)      // #FFFDF9 crisp zine sheet
@@ -270,15 +440,24 @@ func renderSpec(_ spec: PosterSpec) throws {
         fillRounded(kickerRect, radius: 11, fill: crimson)
         drawText(spec.kicker, rect: CGRect(x: 108, y: 157, width: kickerW - 36, height: 30), font: kickerFont, color: .white, kern: 0.4)
 
+        let hasPosterAvatar = drawCircularAvatar(
+            spec.artistAvatarPath,
+            center: CGPoint(x: 754, y: 238),
+            radius: 56,
+            cg: cg,
+            ringColor: sheetBg,
+            strokeColor: ink
+        )
+        let h1MaxW: CGFloat = hasPosterAvatar ? 580 : 685
         var h1Size: CGFloat = spec.heroLine1.count > 8 ? 72 : 84
         var h1Font = sysFont(h1Size, weight: .black)
-        while measureWidth(spec.heroLine1, font: h1Font, kern: -1.5) > 685 && h1Size > 54 {
+        while measureWidth(spec.heroLine1, font: h1Font, kern: -1.5) > h1MaxW && h1Size > 48 {
             h1Size -= 4
             h1Font = sysFont(h1Size, weight: .black)
         }
-        drawText(spec.heroLine1, rect: CGRect(x: 88, y: 208, width: 695, height: 104), font: h1Font, color: ink, kern: -1.5)
+        drawText(spec.heroLine1, rect: CGRect(x: 88, y: 208, width: h1MaxW + 10, height: 104), font: h1Font, color: ink, kern: -1.5)
 
-        drawOfficialSeal(cg, center: CGPoint(x: 896, y: 238), city: spec.city)
+        drawOfficialSeal(cg, center: CGPoint(x: hasPosterAvatar ? 906 : 896, y: 238), city: spec.city)
 
         var h2Size: CGFloat = spec.heroLine2.count > 14 ? 50 : 58
         var h2Font = sysFont(h2Size, weight: .black)
@@ -634,7 +813,52 @@ async function renderViaPlaywright(chromium, shows, { outputDir, mode }) {
   return results;
 }
 
+const AVATAR_CACHE_DIR = path.join(os.tmpdir(), "beforeshow-artist-avatars");
+
+async function ensureLocalAvatarFiles(shows) {
+  await fs.mkdir(AVATAR_CACHE_DIR, { recursive: true });
+  const urls = Array.from(
+    new Set(
+      shows
+        .map(s => (typeof s.artistAvatarURL === "string" ? s.artistAvatarURL.trim() : ""))
+        .filter(u => /^https?:\/\//i.test(u))
+    )
+  );
+  const pathByUrl = new Map();
+  let idx = 0;
+  async function worker() {
+    while (idx < urls.length) {
+      const url = urls[idx++];
+      const key = Buffer.from(url).toString("base64url").slice(-40);
+      const localPath = path.join(AVATAR_CACHE_DIR, `${key}.jpg`);
+      try {
+        await fs.access(localPath);
+        pathByUrl.set(url, localPath);
+        continue;
+      } catch {}
+      try {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 8000);
+        const res = await fetch(url, { signal: controller.signal });
+        clearTimeout(timer);
+        if (res.ok) {
+          const buf = Buffer.from(await res.arrayBuffer());
+          if (buf.length > 1000) {
+            await fs.writeFile(localPath, buf);
+            pathByUrl.set(url, localPath);
+          }
+        }
+      } catch {
+        // fallback cleanly to non-avatar rendering
+      }
+    }
+  }
+  await Promise.all(Array.from({ length: Math.min(8, Math.max(1, urls.length)) }, worker));
+  return pathByUrl;
+}
+
 async function renderViaMacCoreGraphics(shows, { outputDir, mode }) {
+  const avatarPathByUrl = await ensureLocalAvatarFiles(shows);
   const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), "bs-cg-poster-"));
   const swiftPath = path.join(tmpDir, "render.swift");
   const specsPath = path.join(tmpDir, "specs.json");
@@ -710,6 +934,7 @@ async function renderViaMacCoreGraphics(shows, { outputDir, mode }) {
         qrBits,
         outputFormat: "png",
         outputScale: 1.0,
+        artistAvatarPath: (show.artistAvatarURL && avatarPathByUrl.get(show.artistAvatarURL)) || null,
       });
     }
 
@@ -747,6 +972,7 @@ export async function renderApprovedShowCovers(
   }
   const shows = Array.isArray(showsInput) ? showsInput : [showsInput];
   await fs.mkdir(outputDir, { recursive: true });
+  const avatarPathByUrl = await ensureLocalAvatarFiles(shows);
 
   const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), "bs-cg-cover-"));
   const swiftPath = path.join(tmpDir, "render.swift");
@@ -805,6 +1031,7 @@ export async function renderApprovedShowCovers(
       qrBits: "",
       outputFormat: "jpeg",
       outputScale: scale,
+      artistAvatarPath: (show.artistAvatarURL && avatarPathByUrl.get(show.artistAvatarURL)) || null,
     });
     results.push({ id: show._id, outPath });
   }

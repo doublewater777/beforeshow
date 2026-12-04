@@ -47,12 +47,9 @@ struct HomeHeroStage: View {
     }
 
     private func heroVisual(width: CGFloat, height: CGFloat) -> some View {
-        ShowCoverImageView(
-            urlString: show.coverImageURL,
-            aspectRatio: 3.0 / 4.0,
-            contentMode: .fill,
+        ShowStageArtworkView(
+            show: show,
             alignment: .center,
-            enforcesAspectRatio: false,
             cornerRadius: cornerRadius,
             restoresPersistedImageOnFirstFrame: true
         )

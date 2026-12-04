@@ -34,7 +34,7 @@ struct ShowDetailStageHero: View {
                 .padding(.top, 14)
         }
         .sheet(item: $artistSheet) { ArtistProfileSheet(reference: $0, show: show) }
-        .task(id: show.coverImageURL) {
+        .task(id: "\(show.coverImageURL ?? "")|\(ArtistAvatarResolver.shared.revision)") {
             await sampleLights()
             withAnimation(reduceMotion ? nil : .easeIn(duration: 0.08).delay(0.25)) { powered = true }
         }
@@ -55,12 +55,9 @@ struct ShowDetailStageHero: View {
 
     private var ledWall: some View {
         Button(action: onOpenCover) {
-            ShowCoverImageView(
-                urlString: show.coverImageURL,
-                aspectRatio: 3.0 / 4.0,
-                contentMode: .fill,
+            ShowStageArtworkView(
+                show: show,
                 alignment: .top,
-                enforcesAspectRatio: false,
                 cornerRadius: 0
             )
             .frame(width: 168, height: 224)
@@ -233,7 +230,7 @@ struct ShowDetailStageHero: View {
     }
 
     private func sampleLights() async {
-        guard let url = ShowCoverReference.url(show.coverImageURL),
+        guard let url = ShowStageArtworkPolicy.lightSourceURL(for: show),
               let image = await ShowCoverImageCache.shared.image(from: url) else { return }
         let picked = await BSStageLights.sampled(from: image)
         withAnimation(.easeInOut(duration: 0.6)) { lights = picked }

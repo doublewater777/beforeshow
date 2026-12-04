@@ -58,11 +58,12 @@ struct HomeStageHero: View {
     private static let coverWidth: CGFloat = 156
 
     private var lightSource: URL? {
+        _ = ArtistAvatarResolver.shared.revision
         if let screens, let timetable, let avatars {
             let perf = screens.main.performance
             return ArtistAvatarResolver.shared.displayURL(performanceID: perf.id, in: timetable, unlinked: avatars.url(for: perf.artistName))
         }
-        return ShowCoverReference.url(show.coverImageURL)
+        return ShowStageArtworkPolicy.lightSourceURL(for: show)
     }
 
     private var lighting: BSStageLighting {

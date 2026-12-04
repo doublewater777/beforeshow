@@ -20,10 +20,10 @@ SOURCE_ROOTS = ("BeforeShow", "BeforeShowWidgets", "Shared")
 TEST_ROOTS = ("BeforeShowTests", "BeforeShowUITests")
 
 OVERSIZE_LINE_PINS = {
-    "BeforeShow/Features/Listening/ListeningRoomCoordinator.swift": 1202,
+    "BeforeShow/Features/Listening/ListeningRoomCoordinator.swift": 1201,
     "BeforeShowTests/ShowDraftTests.swift": 1_020,
     "BeforeShowTests/TimetableImportTests.swift": 1_033,
-    "BeforeShow/Features/Listening/ListeningDisplayProjection.swift": 697,
+    "BeforeShow/Features/Listening/ListeningDisplayProjection.swift": 692,
     "BeforeShow/Features/Timetable/TimetablePerformanceInspectorSheet.swift": 778,
     "BeforeShow/Supporting/Debug/LiveAndWidgetShowcaseView.swift": 725,
     "BeforeShow/Features/Timetable/TimetableSheet.swift": 688,

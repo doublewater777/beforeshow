@@ -137,6 +137,27 @@ final class ApprovedShowSetlistSyncTests: XCTestCase {
         let planned = PlayedSongs.resolvePlanned(memories, catalog: [])
         XCTAssertEqual(planned.map(\.title), ["High Alone", "Made Me a Man"])
         XCTAssertEqual(planned.map(\.isMostSurprising), [false, true])
+
+        let catalogSong = CatalogSong(
+            appleMusicSongID: "am-song-1",
+            title: "High Alone",
+            artistName: "Jackson Wang",
+            previewURL: "https://example.com/preview.m4a"
+        )
+        let listeningDisc = try XCTUnwrap(
+            ListeningSetlistDiscBuilder.disc(
+                for: show,
+                memories: memories,
+                catalogSongs: [catalogSong],
+                coverURL: nil
+            )
+        )
+        XCTAssertEqual(listeningDisc.title, "报批歌单")
+        XCTAssertEqual(listeningDisc.tracks.count, 2)
+        XCTAssertEqual(listeningDisc.tracks[0].id, "am-song-1")
+        XCTAssertFalse(ListeningSetlistDiscBuilder.isUnmatchedTrack(listeningDisc.tracks[0]))
+        XCTAssertTrue(ListeningSetlistDiscBuilder.isUnmatchedTrack(listeningDisc.tracks[1]))
+        XCTAssertEqual(listeningDisc.tracks[1].title, "Made Me a Man")
     }
 
     func testCatalogFilteringAndBeforeShowLinkRecognition() async throws {
@@ -169,5 +190,30 @@ final class ApprovedShowSetlistSyncTests: XCTestCase {
                 XCTAssertEqual(parsed.coverImageURL, first.resolvedCoverImageURL)
             }
         }
+        let customShow = try Show(
+            name: "自定义海报",
+            date: Date(),
+            startTime: Date(),
+            artists: [ArtistSlot(name: "任贤齐", avatarURL: "https://example.com/artist.jpg")],
+            coverImageURL: "https://example.com/custom-poster.jpg"
+        )
+        XCTAssertTrue(ShowStageArtworkPolicy.hasCustomPoster(customShow))
+        XCTAssertEqual(
+            ShowStageArtworkPolicy.lightSourceURL(for: customShow)?.absoluteString,
+            "https://example.com/custom-poster.jpg"
+        )
+
+        let approvalShow = try Show(
+            name: "任贤齐上海站",
+            date: Date(),
+            startTime: Date(),
+            artists: [ArtistSlot(name: "任贤齐", avatarURL: "https://example.com/artist.jpg")],
+            coverImageURL: "https://beforeshow.doublewaterapps.com/approvals/covers/sh-2026-6635.jpg"
+        )
+        XCTAssertFalse(ShowStageArtworkPolicy.hasCustomPoster(approvalShow))
+        XCTAssertEqual(
+            ShowStageArtworkPolicy.lightSourceURL(for: approvalShow)?.absoluteString,
+            "https://example.com/artist.jpg"
+        )
     }
 }
