@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "updatedAt": "2026-12-04",
+  "updatedAt": "2026-12-05",
   "shows": [
     {
       "id": "sh-2026-6635",
@@ -387,85 +387,7 @@
       "shareUrl": "https://beforeshow.doublewaterapps.com/s/eyJ2IjoxLCJuIjoi5a2Z54eV5ae_44CK5bCx5Zyo5pel6JC95Lul5ZCO44CL5beh5Zue5ryU5ZSx5LyaIC0g5bm_5bee56uZIiwiZCI6MTc5NTcwODgwMCwidCI6MTc5NTc3OTAwMCwiZSI6MTc5NjQ4NjQwMCwieiI6IkFzaWEvU2hhbmdoYWkiLCJzIjoyODgwMCwiYyI6IuW5v-W3niIsImwiOiLlub_kuJznnIHlpaXmnpfljLnlhYvkvZPogrLkuK3lv4PkvZPogrLlnLoiLCJhIjpbIuWtmeeHleWnvyJdLCJhaWQiOiJnei0yMDI2LXN1bnlhbnppIn0"
     },
     {
-      "id": "mct-267b675b74a2",
-      "region": "西南",
-      "city": "成都",
-      "name": "2026谭咏麟巡回演唱会-成都站",
-      "date": "2026-12-04",
-      "startTime": "19:30",
-      "hasExactStartTime": false,
-      "endDate": "2026-12-05",
-      "venueName": "成都五粮液文化体育中心综合体育馆",
-      "venueAddress": null,
-      "approvalNo": "510100522026000883",
-      "approvalSourcePlatform": "成都市文化广电旅游局",
-      "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=267b675b74a26494a22aa775b9ea35b1",
-      "approvalType": "new",
-      "amendmentSummary": null,
-      "artists": [
-        "谭咏麟"
-      ],
-      "setlist": [],
-      "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-267b675b74a2.jpg",
-      "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Features125/v4/52/d9/c1/52d9c1da-5c6e-7a03-46e0-fcf2bc735b1a/mzl.ylfjourh.jpg/800x800cc.jpg",
-      "artistAvatars": {
-        "谭咏麟": "https://is1-ssl.mzstatic.com/image/thumb/Features125/v4/52/d9/c1/52d9c1da-5c6e-7a03-46e0-fcf2bc735b1a/mzl.ylfjourh.jpg/800x800cc.jpg"
-      },
-      "shareUrl": "https://beforeshow.doublewaterapps.com/s/eyJ2IjoxLCJuIjoiMjAyNuiwreWSj-m6n-W3oeWbnua8lOWUseS8mi3miJDpg73nq5kiLCJkIjoxNzk2MzEzNjAwLCJ0IjoxNzk2MzgzODAwLCJlIjoxNzk2NDAwMDAwLCJ6IjoiQXNpYS9TaGFuZ2hhaSIsInMiOjI4ODAwLCJjIjoi5oiQ6YO9IiwibCI6IuaIkOmDveS6lOeyrua2suaWh-WMluS9k-iCsuS4reW_g-e7vOWQiOS9k-iCsummhiIsImEiOlsi6LCt5ZKP6bqfIl0sImFpZCI6Im1jdC0yNjdiNjc1Yjc0YTIifQ"
-    },
-    {
-      "id": "mct-283f3a7923ef",
-      "region": "华东",
-      "city": "上海",
-      "name": "“Wo Shi”Jon Steingard（“我是”乔恩·斯坦格德） 2026年 上海演唱会",
-      "date": "2026-12-04",
-      "startTime": "19:30",
-      "hasExactStartTime": false,
-      "endDate": null,
-      "venueName": "上海嘉洋娱乐有限公司MAO Livehouse 上海",
-      "venueAddress": null,
-      "approvalNo": "沪文旅许[2026]2653号",
-      "approvalSourcePlatform": "上海市文化和旅游局",
-      "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=283f3a7923ef02bab4ba9f87ee1285ea",
-      "approvalType": "new",
-      "amendmentSummary": null,
-      "artists": [
-        "Jon Steingard"
-      ],
-      "setlist": [],
-      "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-283f3a7923ef.jpg",
-      "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/31/ca/79/31ca7920-6ec5-ce4a-1998-edb6ae02bcb3/cover.jpg/800x800cc.jpg",
-      "artistAvatars": {
-        "Jon Steingard": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/31/ca/79/31ca7920-6ec5-ce4a-1998-edb6ae02bcb3/cover.jpg/800x800cc.jpg"
-      },
-      "shareUrl": "https://beforeshow.doublewaterapps.com/s/eyJ2IjoxLCJuIjoi4oCcV28gU2hp4oCdSm9uIFN0ZWluZ2FyZO-8iOKAnOaIkeaYr-KAneS5lOaBqcK35pav5Z2m5qC85b6377yJIDIwMjblubQg5LiK5rW35ryU5ZSx5LyaIiwiZCI6MTc5NjMxMzYwMCwidCI6MTc5NjM4MzgwMCwieiI6IkFzaWEvU2hhbmdoYWkiLCJzIjoyODgwMCwiYyI6IuS4iua1tyIsImwiOiLkuIrmtbflmInmtIvlqLHkuZDmnInpmZDlhazlj7hNQU8gTGl2ZWhvdXNlIOS4iua1tyIsImEiOlsiSm9uIFN0ZWluZ2FyZCJdLCJhaWQiOiJtY3QtMjgzZjNhNzkyM2VmIn0"
-    },
-    {
-      "id": "mct-3fb86830e60b",
-      "region": "华东",
-      "city": "青岛",
-      "name": "马斯特罗姆巡演 青岛站",
-      "date": "2026-12-04",
-      "startTime": "19:30",
-      "hasExactStartTime": false,
-      "endDate": null,
-      "venueName": "青岛渡梦舱文化传媒有限公司",
-      "venueAddress": null,
-      "approvalNo": "370000522026000851",
-      "approvalSourcePlatform": "山东省文化和旅游厅",
-      "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=3fb86830e60bc5613600635fffa82d1c",
-      "approvalType": "new",
-      "amendmentSummary": null,
-      "artists": [
-        "马斯特罗姆"
-      ],
-      "setlist": [],
-      "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-3fb86830e60b.jpg",
-      "artistAvatarURL": null,
-      "shareUrl": "https://beforeshow.doublewaterapps.com/s/eyJ2IjoxLCJuIjoi6ams5pav54m5572X5aeG5beh5ryUIOmdkuWym-ermSIsImQiOjE3OTYzMTM2MDAsInQiOjE3OTYzODM4MDAsInoiOiJBc2lhL1NoYW5naGFpIiwicyI6Mjg4MDAsImMiOiLpnZLlspsiLCJsIjoi6Z2S5bKb5rih5qKm6Iix5paH5YyW5Lyg5aqS5pyJ6ZmQ5YWs5Y-4IiwiYSI6WyLpqazmlq_nibnnvZflp4YiXSwiYWlkIjoibWN0LTNmYjg2ODMwZTYwYiJ9"
-    },
-    {
-      "id": "mct-72c1b9af256a",
+      "id": "gz-2026001845",
       "region": "华南",
       "city": "广州",
       "name": "时光机广州嘉年华2026周杰伦世界巡回演唱会",
@@ -475,178 +397,21 @@
       "endDate": "2026-12-06",
       "venueName": "广州天河体育中心",
       "venueAddress": null,
-      "approvalNo": "440100522026001941",
+      "approvalNo": "440100522026001845",
       "approvalSourcePlatform": "广州市文化广电旅游局",
-      "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=72c1b9af256a45428c69e3607368cf87",
-      "approvalType": "new",
-      "amendmentSummary": null,
+      "approvalSourceURL": "http://wglj.gz.gov.cn/xxgk/bmwj/ywxx/wgl/content/post_11122016.html",
+      "approvalType": "amendment",
+      "amendmentSummary": "官方批文变更公示",
       "artists": [
         "周杰伦"
       ],
       "setlist": [],
-      "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-72c1b9af256a.jpg",
+      "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/gz-2026001845.jpg",
       "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages211/v4/6d/53/0e/6d530e69-ce17-1c15-7605-b267ef760ea1/ami-identity-8cbee1395c1dbfa4daf6d4c572503010-2026-03-24T12-21-24.021Z_cropped.png/800x800cc.jpg",
       "artistAvatars": {
         "周杰伦": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages211/v4/6d/53/0e/6d530e69-ce17-1c15-7605-b267ef760ea1/ami-identity-8cbee1395c1dbfa4daf6d4c572503010-2026-03-24T12-21-24.021Z_cropped.png/800x800cc.jpg"
       },
-      "shareUrl": "https://beforeshow.doublewaterapps.com/s/eyJ2IjoxLCJuIjoi5pe25YWJ5py65bm_5bee5ZiJ5bm05Y2OMjAyNuWRqOadsOS8puS4lueVjOW3oeWbnua8lOWUseS8miIsImQiOjE3OTYzMTM2MDAsInQiOjE3OTYzODM4MDAsImUiOjE3OTY0ODY0MDAsInoiOiJBc2lhL1NoYW5naGFpIiwicyI6Mjg4MDAsImMiOiLlub_lt54iLCJsIjoi5bm_5bee5aSp5rKz5L2T6IKy5Lit5b-DIiwiYSI6WyLlkajmnbDkvKYiXSwiYWlkIjoibWN0LTcyYzFiOWFmMjU2YSJ9"
-    },
-    {
-      "id": "mct-8a76488c7b38",
-      "region": "华东",
-      "city": "杭州",
-      "name": "吴卓玲巡演杭州站",
-      "date": "2026-12-04",
-      "startTime": "19:30",
-      "hasExactStartTime": false,
-      "endDate": null,
-      "venueName": "杭州芜思文化艺术策划有限公司",
-      "venueAddress": null,
-      "approvalNo": "330000522026002337",
-      "approvalSourcePlatform": "浙江省文化广电和旅游厅",
-      "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=8a76488c7b3819e7f1ffacf05ce88b97",
-      "approvalType": "new",
-      "amendmentSummary": null,
-      "artists": [
-        "吴卓玲"
-      ],
-      "setlist": [],
-      "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-8a76488c7b38.jpg",
-      "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Features118/v4/8c/e2/6f/8ce26f41-b963-5807-c9a5-d8f50b62f7a9/mzl.qoalivju.jpg/800x800cc.jpg",
-      "artistAvatars": {
-        "吴卓玲": "https://is1-ssl.mzstatic.com/image/thumb/Features118/v4/8c/e2/6f/8ce26f41-b963-5807-c9a5-d8f50b62f7a9/mzl.qoalivju.jpg/800x800cc.jpg"
-      },
-      "shareUrl": "https://beforeshow.doublewaterapps.com/s/eyJ2IjoxLCJuIjoi5ZC05Y2T546y5beh5ryU5p2t5bee56uZIiwiZCI6MTc5NjMxMzYwMCwidCI6MTc5NjM4MzgwMCwieiI6IkFzaWEvU2hhbmdoYWkiLCJzIjoyODgwMCwiYyI6IuadreW3niIsImwiOiLmna3lt57oipzmgJ3mlofljJboibrmnK_nrZbliJLmnInpmZDlhazlj7giLCJhIjpbIuWQtOWNk-eOsiJdLCJhaWQiOiJtY3QtOGE3NjQ4OGM3YjM4In0"
-    },
-    {
-      "id": "mct-a607cef3a191",
-      "region": "华北",
-      "city": "北京",
-      "name": "2026 vaultboy 《ARE YOU EVER COMING BACK？》（跳跃男孩《你还会回来吗？》）专辑北京专场演出",
-      "date": "2026-12-04",
-      "startTime": "19:30",
-      "hasExactStartTime": false,
-      "endDate": null,
-      "venueName": "北京云霄豪肆文化传播有限公司（东三LIVE乐游园）",
-      "venueAddress": null,
-      "approvalNo": "110000522026000670",
-      "approvalSourcePlatform": "北京市文化和旅游局",
-      "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=a607cef3a191c6395bb08a0592e42838",
-      "approvalType": "new",
-      "amendmentSummary": null,
-      "artists": [
-        "vaultboy"
-      ],
-      "setlist": [],
-      "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-a607cef3a191.jpg",
-      "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages221/v4/7d/2d/2d/7d2d2da3-ca61-3cea-6478-fddbc1a92f6d/49a6d979-37fe-4612-9ce0-4dbd71b4bd43_file_cropped.png/800x800cc.jpg",
-      "artistAvatars": {
-        "vaultboy": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages221/v4/7d/2d/2d/7d2d2da3-ca61-3cea-6478-fddbc1a92f6d/49a6d979-37fe-4612-9ce0-4dbd71b4bd43_file_cropped.png/800x800cc.jpg"
-      },
-      "shareUrl": "https://beforeshow.doublewaterapps.com/s/eyJ2IjoxLCJuIjoiMjAyNiB2YXVsdGJveSDjgIpBUkUgWU9VIEVWRVIgQ09NSU5HIEJBQ0vvvJ_jgIvvvIjot7Pot4PnlLflranjgIrkvaDov5jkvJrlm57mnaXlkJfvvJ_jgIvvvInkuJPovpHljJfkuqzkuJPlnLrmvJTlh7oiLCJkIjoxNzk2MzEzNjAwLCJ0IjoxNzk2MzgzODAwLCJ6IjoiQXNpYS9TaGFuZ2hhaSIsInMiOjI4ODAwLCJjIjoi5YyX5LqsIiwibCI6IuWMl-S6rOS6kemchOixquiChuaWh-WMluS8oOaSreaciemZkOWFrOWPuO-8iOS4nOS4iUxJVkXkuZDmuLjlm63vvIkiLCJhIjpbInZhdWx0Ym95Il0sImFpZCI6Im1jdC1hNjA3Y2VmM2ExOTEifQ"
-    },
-    {
-      "id": "mct-a85ba66f25a5",
-      "region": "华东",
-      "city": "赣州",
-      "name": "薛之谦“万兽之王”巡回演唱会-赣州站",
-      "date": "2026-12-04",
-      "startTime": "19:30",
-      "hasExactStartTime": false,
-      "endDate": "2026-12-06",
-      "venueName": "赣州市全民健身中心体育场",
-      "venueAddress": null,
-      "approvalNo": "360000522026000302",
-      "approvalSourcePlatform": "江西省文化和旅游厅",
-      "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=a85ba66f25a5f448e0b978f4c03b05d9",
-      "approvalType": "new",
-      "amendmentSummary": null,
-      "artists": [
-        "薛之谦"
-      ],
-      "setlist": [],
-      "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-a85ba66f25a5.jpg",
-      "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Features211/v4/09/70/0a/09700ae8-6360-cf09-fd2a-d08d5847e74d/mzl.uusgipnq.jpg/800x800cc.jpg",
-      "artistAvatars": {
-        "薛之谦": "https://is1-ssl.mzstatic.com/image/thumb/Features211/v4/09/70/0a/09700ae8-6360-cf09-fd2a-d08d5847e74d/mzl.uusgipnq.jpg/800x800cc.jpg"
-      },
-      "shareUrl": "https://beforeshow.doublewaterapps.com/s/eyJ2IjoxLCJuIjoi6Jab5LmL6LCm4oCc5LiH5YW95LmL546L4oCd5beh5Zue5ryU5ZSx5LyaLei1o-W3nuermSIsImQiOjE3OTYzMTM2MDAsInQiOjE3OTYzODM4MDAsImUiOjE3OTY0ODY0MDAsInoiOiJBc2lhL1NoYW5naGFpIiwicyI6Mjg4MDAsImMiOiLotaPlt54iLCJsIjoi6LWj5bee5biC5YWo5rCR5YGl6Lqr5Lit5b-D5L2T6IKy5Zy6IiwiYSI6WyLolpvkuYvosKYiXSwiYWlkIjoibWN0LWE4NWJhNjZmMjVhNSJ9"
-    },
-    {
-      "id": "mct-b6a25dc41c46",
-      "region": "华东",
-      "city": "温州",
-      "name": "王力宏「最好的地方II」巡回演唱会-温州站",
-      "date": "2026-12-04",
-      "startTime": "19:30",
-      "hasExactStartTime": false,
-      "endDate": "2026-12-06",
-      "venueName": "温州奥体中心体育场",
-      "venueAddress": null,
-      "approvalNo": "330000522026002332",
-      "approvalSourcePlatform": "浙江省文化广电和旅游厅",
-      "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=b6a25dc41c4647205f0b58412d2812ef",
-      "approvalType": "new",
-      "amendmentSummary": null,
-      "artists": [
-        "王力宏"
-      ],
-      "setlist": [],
-      "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-b6a25dc41c46.jpg",
-      "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages221/v4/fb/a2/b3/fba2b351-f088-518c-2538-9bb6b6a4facc/ami-identity-8abd0f0121cd5145c755c2619cb008d2-2025-11-04T16-44-07.070Z_cropped.png/800x800cc.jpg",
-      "artistAvatars": {
-        "王力宏": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages221/v4/fb/a2/b3/fba2b351-f088-518c-2538-9bb6b6a4facc/ami-identity-8abd0f0121cd5145c755c2619cb008d2-2025-11-04T16-44-07.070Z_cropped.png/800x800cc.jpg"
-      },
-      "shareUrl": "https://beforeshow.doublewaterapps.com/s/eyJ2IjoxLCJuIjoi546L5Yqb5a6P44CM5pyA5aW955qE5Zyw5pa5SUnjgI3lt6Hlm57mvJTllLHkvJot5rip5bee56uZIiwiZCI6MTc5NjMxMzYwMCwidCI6MTc5NjM4MzgwMCwiZSI6MTc5NjQ4NjQwMCwieiI6IkFzaWEvU2hhbmdoYWkiLCJzIjoyODgwMCwiYyI6Iua4qeW3niIsImwiOiLmuKnlt57lpaXkvZPkuK3lv4PkvZPogrLlnLoiLCJhIjpbIueOi-WKm-WujyJdLCJhaWQiOiJtY3QtYjZhMjVkYzQxYzQ2In0"
-    },
-    {
-      "id": "mct-d172d88a21cc",
-      "region": "华东",
-      "city": "济南",
-      "name": "徐良“时间折叠”巡回演唱会—济南站",
-      "date": "2026-12-04",
-      "startTime": "19:30",
-      "hasExactStartTime": false,
-      "endDate": "2026-12-06",
-      "venueName": "济南奥林匹克体育中心体育馆",
-      "venueAddress": null,
-      "approvalNo": "370000522026000927",
-      "approvalSourcePlatform": "山东省文化和旅游厅",
-      "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=d172d88a21cc566d8767cfb0f97f44a5",
-      "approvalType": "new",
-      "amendmentSummary": null,
-      "artists": [
-        "徐良"
-      ],
-      "setlist": [],
-      "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-d172d88a21cc.jpg",
-      "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/ba/54/1f/ba541fc1-e70b-e9fe-85f7-567483e1e4b2/8445281043223.jpg/800x800cc.jpg",
-      "artistAvatars": {
-        "徐良": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/ba/54/1f/ba541fc1-e70b-e9fe-85f7-567483e1e4b2/8445281043223.jpg/800x800cc.jpg"
-      },
-      "shareUrl": "https://beforeshow.doublewaterapps.com/s/eyJ2IjoxLCJuIjoi5b6Q6Imv4oCc5pe26Ze05oqY5Y-g4oCd5beh5Zue5ryU5ZSx5Lya4oCU5rWO5Y2X56uZIiwiZCI6MTc5NjMxMzYwMCwidCI6MTc5NjM4MzgwMCwiZSI6MTc5NjQ4NjQwMCwieiI6IkFzaWEvU2hhbmdoYWkiLCJzIjoyODgwMCwiYyI6Iua1juWNlyIsImwiOiLmtY7ljZflpaXmnpfljLnlhYvkvZPogrLkuK3lv4PkvZPogrLppoYiLCJhIjpbIuW-kOiJryJdLCJhaWQiOiJtY3QtZDE3MmQ4OGEyMWNjIn0"
-    },
-    {
-      "id": "mct-f0a8e36a43e3",
-      "region": "华南",
-      "city": "广州",
-      "name": "俄罗斯籍KHARKOVENKO DMITRII等一行11人【俄罗斯暴风乐团(俄罗斯莫斯科艺术剧院ООО \"РУССКИЙ МОСКОВСКИЙ АРТ ТЕАТР\")】到广东艺术剧院的演出Storm Live·《魔法的世界》经典幻想电影音乐会【俄罗斯暴风乐团】",
-      "date": "2026-12-04",
-      "startTime": "19:30",
-      "hasExactStartTime": false,
-      "endDate": null,
-      "venueName": "广东艺术剧院有限公司",
-      "venueAddress": null,
-      "approvalNo": "440100522026001526",
-      "approvalSourcePlatform": "广州市文化广电旅游局",
-      "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=f0a8e36a43e3c34dfac2226245878b0d",
-      "approvalType": "new",
-      "amendmentSummary": null,
-      "artists": [],
-      "setlist": [],
-      "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-f0a8e36a43e3.jpg",
-      "artistAvatarURL": null,
-      "shareUrl": "https://beforeshow.doublewaterapps.com/s/eyJ2IjoxLCJuIjoi5L-E572X5pav57GNS0hBUktPVkVOS08gRE1JVFJJSeetieS4gOihjDEx5Lq644CQ5L-E572X5pav5pq06aOO5LmQ5ZuiKOS_hOe9l-aWr-iOq-aWr-enkeiJuuacr-WJp-mZotCe0J7QniBcItCg0KPQodCh0JrQmNCZINCc0J7QoSIsImQiOjE3OTYzMTM2MDAsInQiOjE3OTYzODM4MDAsInoiOiJBc2lhL1NoYW5naGFpIiwicyI6Mjg4MDAsImMiOiLlub_lt54iLCJsIjoi5bm_5Lic6Im65pyv5Ymn6Zmi5pyJ6ZmQ5YWs5Y-4IiwiYWlkIjoibWN0LWYwYThlMzZhNDNlMyJ9"
+      "shareUrl": "https://beforeshow.doublewaterapps.com/s/eyJ2IjoxLCJuIjoi5pe25YWJ5py65bm_5bee5ZiJ5bm05Y2OMjAyNuWRqOadsOS8puS4lueVjOW3oeWbnua8lOWUseS8miIsImQiOjE3OTYzMTM2MDAsInQiOjE3OTYzODM4MDAsImUiOjE3OTY0ODY0MDAsInoiOiJBc2lhL1NoYW5naGFpIiwicyI6Mjg4MDAsImMiOiLlub_lt54iLCJsIjoi5bm_5bee5aSp5rKz5L2T6IKy5Lit5b-DIiwiYSI6WyLlkajmnbDkvKYiXSwiYWlkIjoiZ3otMjAyNjAwMTg0NSJ9"
     },
     {
       "id": "bj-2026-0313",
@@ -6695,6 +6460,33 @@
       "shareUrl": "https://beforeshow.doublewaterapps.com/s/eyJ2IjoxLCJuIjoi5Yqg5pyo44CM6ZqP5py65pKt5pS-44CNMjAyNiDlt6HmvJQgLSDlub_lt57nq5kiLCJkIjoxNzk4ODE5MjAwLCJ0IjoxNzk4ODg5NDAwLCJ6IjoiQXNpYS9TaGFuZ2hhaSIsInMiOjI4ODAwLCJjIjoi5bm_5beeIiwibCI6IuW5v-W3nuWkp-WtpuWfjsK35Lit5YWz5p2R6Z2S5Yib5rGH5Zut5Yy6MS0zMTPlrqQiLCJhIjpbIuWKoOacqCJdLCJhaWQiOiJnei0yMDI2LTAyNjUifQ"
     },
     {
+      "id": "mct-078697339e28",
+      "region": "华东",
+      "city": "绍兴",
+      "name": "安溥2026 to ebb \"潮水箴言\"演唱会-绍兴站",
+      "date": "2027-01-02",
+      "startTime": "19:30",
+      "hasExactStartTime": false,
+      "endDate": "2027-01-03",
+      "venueName": "诸暨市西施篮球中心体育馆",
+      "venueAddress": null,
+      "approvalNo": "330000522026002500",
+      "approvalSourcePlatform": "浙江省文化广电和旅游厅",
+      "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=078697339e284a79ef4a68b77933b821",
+      "approvalType": "new",
+      "amendmentSummary": null,
+      "artists": [
+        "安溥"
+      ],
+      "setlist": [],
+      "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-078697339e28.jpg",
+      "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages126/v4/48/00/1e/48001e04-d527-930e-c4e7-c9982a7ea1c4/9c0cc408-3ad5-4c25-9847-b478bfc51a10_ami-identity-fbabf6915a106cf4dafe586e4fdf09f9-2023-07-14T05-01-42.692Z_cropped.png/800x800cc.jpg",
+      "artistAvatars": {
+        "安溥": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages126/v4/48/00/1e/48001e04-d527-930e-c4e7-c9982a7ea1c4/9c0cc408-3ad5-4c25-9847-b478bfc51a10_ami-identity-fbabf6915a106cf4dafe586e4fdf09f9-2023-07-14T05-01-42.692Z_cropped.png/800x800cc.jpg"
+      },
+      "shareUrl": "https://beforeshow.doublewaterapps.com/s/eyJ2IjoxLCJuIjoi5a6J5rqlMjAyNiB0byBlYmIgXCLmva7msLTnrrToqIBcIua8lOWUseS8mi3nu43lhbTnq5kiLCJkIjoxNzk4ODE5MjAwLCJ0IjoxNzk4ODg5NDAwLCJlIjoxNzk4OTA1NjAwLCJ6IjoiQXNpYS9TaGFuZ2hhaSIsInMiOjI4ODAwLCJjIjoi57uN5YW0IiwibCI6IuivuOaaqOW4guilv-aWveevrueQg-S4reW_g-S9k-iCsummhiIsImEiOlsi5a6J5rqlIl0sImFpZCI6Im1jdC0wNzg2OTczMzllMjgifQ"
+    },
+    {
       "id": "mct-4d61b9c069f1",
       "region": "西南",
       "city": "成都",
@@ -7938,6 +7730,33 @@
         "林志炫ONEtake3.0": "https://is1-ssl.mzstatic.com/image/thumb/Features211/v4/2d/17/37/2d17373c-2a2a-0348-0e32-450616058c9a/mzl.zjykqpep.jpg/800x800cc.jpg"
       },
       "shareUrl": "https://beforeshow.doublewaterapps.com/s/eyJ2IjoxLCJuIjoi5p6X5b-X54KrT05FdGFrZTMuMOOAiuiAs-mhukdvbGRlbiBZZWFyc-OAi-W3oeWbnua8lOWUseS8mi3ml6DplKHnq5kiLCJkIjoxODAwMDI4ODAwLCJ0IjoxODAwMDk5MDAwLCJ6IjoiQXNpYS9TaGFuZ2hhaSIsInMiOjI4ODAwLCJjIjoi5peg6ZShIiwibCI6IuaXoOmUoeWlpeael-WMueWFi-S9k-iCsuS4reW_g-S9k-iCsummhiIsImEiOlsi5p6X5b-X54KrT05FdGFrZTMuMCJdLCJhaWQiOiJtY3QtYTgyNTA5YmIyMGJiIn0"
+    },
+    {
+      "id": "mct-ae02fd924ab3",
+      "region": "华东",
+      "city": "上海",
+      "name": "The Seven Ups（七喜）2027巡演 上海站",
+      "date": "2027-01-16",
+      "startTime": "19:30",
+      "hasExactStartTime": false,
+      "endDate": null,
+      "venueName": "上海大音远升文化传播有限公司",
+      "venueAddress": null,
+      "approvalNo": "沪文旅许[2026]6961号",
+      "approvalSourcePlatform": "上海市文化和旅游局",
+      "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=ae02fd924ab3bdd02241d7071cc27433",
+      "approvalType": "new",
+      "amendmentSummary": null,
+      "artists": [
+        "The Seven Ups"
+      ],
+      "setlist": [],
+      "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-ae02fd924ab3.jpg",
+      "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages211/v4/63/b3/86/63b3863c-fe73-4ffa-c35f-51d19a8f4830/ami-identity-db8dc09c43e79d70046044e5d8e70a16-2025-07-25T05-20-30.466Z_cropped.png/800x800cc.jpg",
+      "artistAvatars": {
+        "The Seven Ups": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages211/v4/63/b3/86/63b3863c-fe73-4ffa-c35f-51d19a8f4830/ami-identity-db8dc09c43e79d70046044e5d8e70a16-2025-07-25T05-20-30.466Z_cropped.png/800x800cc.jpg"
+      },
+      "shareUrl": "https://beforeshow.doublewaterapps.com/s/eyJ2IjoxLCJuIjoiVGhlIFNldmVuIFVwc--8iOS4g-WWnO-8iTIwMjflt6HmvJQg5LiK5rW356uZIiwiZCI6MTgwMDAyODgwMCwidCI6MTgwMDA5OTAwMCwieiI6IkFzaWEvU2hhbmdoYWkiLCJzIjoyODgwMCwiYyI6IuS4iua1tyIsImwiOiLkuIrmtbflpKfpn7Pov5zljYfmlofljJbkvKDmkq3mnInpmZDlhazlj7giLCJhIjpbIlRoZSBTZXZlbiBVcHMiXSwiYWlkIjoibWN0LWFlMDJmZDkyNGFiMyJ9"
     },
     {
       "id": "mct-c1477e013a39",

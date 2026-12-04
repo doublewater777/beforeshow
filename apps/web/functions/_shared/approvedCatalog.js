@@ -362,49 +362,10 @@ export const APPROVED_SHOWS_FALLBACK = {
     ],
     "setlist": []
   },
-  "mct-267b675b74a2": {
-    "_id": "mct-267b675b74a2",
-    "approvalType": "new",
-    "amendmentSummary": null,
-    "artists": [
-      {
-        "name": "谭咏麟",
-        "tier": "headliner",
-        "isNewlyAdded": false
-      }
-    ],
-    "setlist": []
-  },
-  "mct-283f3a7923ef": {
-    "_id": "mct-283f3a7923ef",
-    "approvalType": "new",
-    "amendmentSummary": null,
-    "artists": [
-      {
-        "name": "Jon Steingard",
-        "tier": "headliner",
-        "isNewlyAdded": false
-      }
-    ],
-    "setlist": []
-  },
-  "mct-3fb86830e60b": {
-    "_id": "mct-3fb86830e60b",
-    "approvalType": "new",
-    "amendmentSummary": null,
-    "artists": [
-      {
-        "name": "马斯特罗姆",
-        "tier": "headliner",
-        "isNewlyAdded": false
-      }
-    ],
-    "setlist": []
-  },
-  "mct-72c1b9af256a": {
-    "_id": "mct-72c1b9af256a",
-    "approvalType": "new",
-    "amendmentSummary": null,
+  "gz-2026001845": {
+    "_id": "gz-2026001845",
+    "approvalType": "amendment",
+    "amendmentSummary": "官方批文变更公示",
     "artists": [
       {
         "name": "周杰伦",
@@ -412,78 +373,6 @@ export const APPROVED_SHOWS_FALLBACK = {
         "isNewlyAdded": false
       }
     ],
-    "setlist": []
-  },
-  "mct-8a76488c7b38": {
-    "_id": "mct-8a76488c7b38",
-    "approvalType": "new",
-    "amendmentSummary": null,
-    "artists": [
-      {
-        "name": "吴卓玲",
-        "tier": "headliner",
-        "isNewlyAdded": false
-      }
-    ],
-    "setlist": []
-  },
-  "mct-a607cef3a191": {
-    "_id": "mct-a607cef3a191",
-    "approvalType": "new",
-    "amendmentSummary": null,
-    "artists": [
-      {
-        "name": "vaultboy",
-        "tier": "headliner",
-        "isNewlyAdded": false
-      }
-    ],
-    "setlist": []
-  },
-  "mct-a85ba66f25a5": {
-    "_id": "mct-a85ba66f25a5",
-    "approvalType": "new",
-    "amendmentSummary": null,
-    "artists": [
-      {
-        "name": "薛之谦",
-        "tier": "headliner",
-        "isNewlyAdded": false
-      }
-    ],
-    "setlist": []
-  },
-  "mct-b6a25dc41c46": {
-    "_id": "mct-b6a25dc41c46",
-    "approvalType": "new",
-    "amendmentSummary": null,
-    "artists": [
-      {
-        "name": "王力宏",
-        "tier": "headliner",
-        "isNewlyAdded": false
-      }
-    ],
-    "setlist": []
-  },
-  "mct-d172d88a21cc": {
-    "_id": "mct-d172d88a21cc",
-    "approvalType": "new",
-    "amendmentSummary": null,
-    "artists": [
-      {
-        "name": "徐良",
-        "tier": "headliner",
-        "isNewlyAdded": false
-      }
-    ],
-    "setlist": []
-  },
-  "mct-f0a8e36a43e3": {
-    "_id": "mct-f0a8e36a43e3",
-    "approvalType": "new",
-    "amendmentSummary": null,
-    "artists": [],
     "setlist": []
   },
   "bj-2026-0313": {
@@ -3437,6 +3326,19 @@ export const APPROVED_SHOWS_FALLBACK = {
     ],
     "setlist": []
   },
+  "mct-078697339e28": {
+    "_id": "mct-078697339e28",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "安溥",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
   "mct-4d61b9c069f1": {
     "_id": "mct-4d61b9c069f1",
     "approvalType": "new",
@@ -4037,6 +3939,19 @@ export const APPROVED_SHOWS_FALLBACK = {
     "artists": [
       {
         "name": "林志炫ONEtake3.0",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-ae02fd924ab3": {
+    "_id": "mct-ae02fd924ab3",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "The Seven Ups",
         "tier": "headliner",
         "isNewlyAdded": false
       }
