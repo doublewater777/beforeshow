@@ -28,7 +28,19 @@ enum ListeningSetlistDiscBuilder {
         guard !ordered.isEmpty else { return nil }
 
         let byID = Dictionary(catalogSongs.map { ($0.appleMusicSongID, $0) }, uniquingKeysWith: { first, _ in first })
-        let isSingleArtistShow = show.artistNames.count <= 1
+        let artistNames = show.artistNames
+        let manualTitles = Set(ordered.compactMap { memory -> String? in
+            if let id = memory.catalogSongID, byID[id] != nil { return nil }
+            let title = normalizedKey(memory.manualTitle)
+            return title.isEmpty ? nil : title
+        })
+        var songsByTitle: [String: [CatalogSong]] = [:]
+        if !manualTitles.isEmpty {
+            for song in catalogSongs {
+                let title = normalizedKey(song.title)
+                if manualTitles.contains(title) { songsByTitle[title, default: []].append(song) }
+            }
+        }
         var seenSongIDs = Set<String>()
         var tracks: [ListeningDiscTrack] = []
 
@@ -36,8 +48,8 @@ enum ListeningSetlistDiscBuilder {
             if let matched = matchCatalogSong(
                 for: memory,
                 byID: byID,
-                catalogSongs: catalogSongs,
-                allowTitleOnlyMatch: isSingleArtistShow
+                songsByTitle: songsByTitle,
+                allowTitleOnlyMatch: artistNames.count <= 1
             ) {
                 guard seenSongIDs.insert(matched.appleMusicSongID).inserted else { continue }
                 tracks.append(ListeningDiscTrack(matched))
@@ -49,7 +61,7 @@ enum ListeningSetlistDiscBuilder {
                     ListeningDiscTrack(
                         id: key,
                         title: title,
-                        artistName: artist.isEmpty ? (show.artistNames.first ?? "") : artist,
+                        artistName: artist.isEmpty ? (artistNames.first ?? "") : artist,
                         artworkURL: nil,
                         duration: nil,
                         previewURL: nil
@@ -71,7 +83,7 @@ enum ListeningSetlistDiscBuilder {
             title: title,
             artworkURL: coverURL,
             tracks: tracks,
-            artistNames: show.artistNames,
+            artistNames: artistNames,
             origin: .compilation(showID: show.id, number: 0)
         )
     }
@@ -101,28 +113,23 @@ enum ListeningSetlistDiscBuilder {
     private static func matchCatalogSong(
         for memory: ShowSetlistMemory,
         byID: [String: CatalogSong],
-        catalogSongs: [CatalogSong],
+        songsByTitle: [String: [CatalogSong]],
         allowTitleOnlyMatch: Bool
     ) -> CatalogSong? {
         if let id = memory.catalogSongID, let exact = byID[id] {
             return exact
         }
-        let targetTitle = normalizedKey(memory.manualTitle)
-        guard !targetTitle.isEmpty else { return nil }
+        guard let candidates = songsByTitle[normalizedKey(memory.manualTitle)] else { return nil }
         let targetArtist = normalizedKey(memory.manualArtistName)
 
         if !targetArtist.isEmpty,
-           let artistMatched = catalogSongs.first(where: { song in
-               guard normalizedKey(song.title) == targetTitle else { return false }
+           let artistMatched = candidates.first(where: { song in
                let songArtist = normalizedKey(song.artistName)
                return songArtist == targetArtist || songArtist.contains(targetArtist) || targetArtist.contains(songArtist)
            }) {
             return artistMatched
         }
-        if allowTitleOnlyMatch {
-            return catalogSongs.first { normalizedKey($0.title) == targetTitle }
-        }
-        return nil
+        return allowTitleOnlyMatch ? candidates.first : nil
     }
 
     private static func normalizedKey(_ raw: String?) -> String {

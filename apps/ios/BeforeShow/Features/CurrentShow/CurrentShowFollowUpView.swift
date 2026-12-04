@@ -83,7 +83,7 @@ struct CurrentShowFollowUpSummary: View {
     private func followUpRow(_ show: Show) -> some View {
         HStack(spacing: 11) {
             ShowCoverImageView(
-                urlString: show.coverImageURL,
+                urlString: ShowArtworkPolicy.coverURL(for: show)?.absoluteString,
                 aspectRatio: 3.0 / 4.0,
                 contentMode: .fill,
                 cornerRadius: 10

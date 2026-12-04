@@ -102,6 +102,35 @@ final class ListeningDeckTests: XCTestCase {
 
     // MARK: - Navigation stays inside the loaded queue
 
+    func testApprovalSetlistOnlyQueuesMatchedTracksAndSkipsUnmatchedRows() async throws {
+        let factory = PlayerFactory()
+        let deck = ListeningDeck(makeEngine: factory.make)
+        let unmatched = ListeningSetlistDiscBuilder.unmatchedTrackIDPrefix
+        let disc = compilation(UUID(), number: 0, songs: [
+            unmatched + "first", "a1", unmatched + "middle", "a2", unmatched + "last"
+        ])
+        deck.load([disc], cursor: unmatched + "first", resumeAt: 15)
+        XCTAssertEqual(deck.cursorSongID, "a1")
+        XCTAssertEqual(deck.time, 0)
+        XCTAssertEqual(deck.currentDisc?.tracks.count, 5)
+
+        deck.prefetch(source: .fullCatalog)
+        try await waitUntil { !factory.last.prefetchedSongIDs.isEmpty }
+        XCTAssertEqual(factory.last.prefetchedSongIDs, ["a1", "a2"])
+        deck.play(source: .fullCatalog)
+        try await waitUntil { deck.isPlaying }
+        XCTAssertEqual(factory.last.loadedSongIDs, ["a1", "a2"])
+
+        deck.pause()
+        deck.skip(by: 1, source: .fullCatalog)
+        try await waitUntil { factory.last.currentSongID == "a2" }
+        XCTAssertEqual(deck.phase, .paused)
+        XCTAssertEqual(factory.last.loadCount, 1)
+        XCTAssertNil(deck.adjacentSongID(1))
+        deck.stop()
+        XCTAssertEqual(deck.cursorSongID, "a1")
+    }
+
     func testSelectingAnotherSongJumpsInsideTheLoadedQueue() async throws {
         let factory = PlayerFactory()
         let deck = ListeningDeck(makeEngine: factory.make)

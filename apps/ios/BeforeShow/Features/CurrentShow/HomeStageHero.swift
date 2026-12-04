@@ -63,7 +63,7 @@ struct HomeStageHero: View {
             let perf = screens.main.performance
             return ArtistAvatarResolver.shared.displayURL(performanceID: perf.id, in: timetable, unlinked: avatars.url(for: perf.artistName))
         }
-        return ShowStageArtworkPolicy.lightSourceURL(for: show)
+        return ShowArtworkPolicy.coverURL(for: show)
     }
 
     private var lighting: BSStageLighting {

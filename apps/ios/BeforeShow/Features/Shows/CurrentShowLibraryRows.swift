@@ -12,7 +12,7 @@ struct CurrentShowLibraryUpcomingRow: View {
     var body: some View {
         Button(action: onOpen) {
             HStack(spacing: BSSpacing.compact) {
-                ShowCoverImageView(urlString: show.coverImageURL, aspectRatio: 3.0 / 4.0, contentMode: .fill, cornerRadius: 10)
+                ShowCoverImageView(urlString: ShowArtworkPolicy.coverURL(for: show)?.absoluteString, aspectRatio: 3.0 / 4.0, contentMode: .fill, cornerRadius: 10)
                     .frame(width: 54, height: 72)
                     .clipShape(RoundedRectangle(cornerRadius: 10))
                 VStack(alignment: .leading, spacing: 5) {
@@ -83,7 +83,7 @@ struct CurrentShowLibraryArchiveTile: View {
                     .aspectRatio(3.0 / 4.0, contentMode: .fit)
                     .overlay {
                         ShowCoverImageView(
-                            urlString: show.coverImageURL,
+                            urlString: ShowArtworkPolicy.coverURL(for: show)?.absoluteString,
                             aspectRatio: 3.0 / 4.0,
                             contentMode: .fill,
                             enforcesAspectRatio: false,

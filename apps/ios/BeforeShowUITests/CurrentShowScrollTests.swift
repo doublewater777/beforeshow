@@ -1,6 +1,47 @@
 import XCTest
 
 @MainActor final class CurrentShowScrollTests: XCTestCase {
+    func testLongPressReordersThePreShowSetlistAndSavesIt() {
+        guard #available(iOS 27, *) else { return }
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        app.launchArguments = ["--seed-no-cover", "-AppleLanguages", "(zh-Hans)", "-AppleLocale", "zh_CN"]
+        app.launch()
+
+        let card = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "歌单")).firstMatch
+        XCTAssertTrue(card.waitForExistence(timeout: 20))
+        let homeScroll = app.scrollViews.firstMatch
+        for _ in 0..<6 where !card.isHittable { homeScroll.swipeUp() }
+        card.tap()
+
+        let suffix = UUID().uuidString.prefix(4)
+        let titles = ["Opener \(suffix)", "Middle \(suffix)", "Closer \(suffix)"]
+        let input = app.textFields["加一首"]
+        XCTAssertTrue(input.waitForExistence(timeout: 5))
+        for title in titles {
+            input.tap()
+            input.typeText(title + "\n")
+        }
+        let scroll = app.scrollViews["show.setlist.scroll"]
+        let rows = scroll.staticTexts.matching(identifier: "show.setlist.song")
+        let first = rows.matching(NSPredicate(format: "label == %@", titles[0])).firstMatch
+        let last = rows.matching(NSPredicate(format: "label == %@", titles[2])).firstMatch
+        for _ in 0..<6 where !last.isHittable { scroll.swipeUp() }
+        XCTAssertTrue(first.isHittable && last.isHittable)
+        let start = first.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+        let destination = last.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.9))
+        start.press(forDuration: 0.65, thenDragTo: destination, withVelocity: .slow, thenHoldForDuration: 0.3)
+        XCTAssertGreaterThan(first.frame.midY, last.frame.midY)
+
+        app.buttons["完成"].tap()
+        XCTAssertTrue(scroll.waitForNonExistence(timeout: 5))
+        card.tap()
+        XCTAssertTrue(scroll.waitForExistence(timeout: 5))
+        for _ in 0..<6 where !first.isHittable { scroll.swipeUp() }
+        XCTAssertTrue(first.isHittable && last.isHittable)
+        XCTAssertGreaterThan(first.frame.midY, last.frame.midY)
+    }
+
     func testFollowUpRowAllowsVerticalScrollingAndHorizontalReveal() throws {
         continueAfterFailure = false
         let app = XCUIApplication()

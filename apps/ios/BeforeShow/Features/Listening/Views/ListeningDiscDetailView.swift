@@ -289,24 +289,21 @@ struct ListeningDiscDetailView: View {
             }
             .padding(.bottom, BSSpacing.sm)
 
-            VStack(spacing: 0) {
+            LazyVStack(spacing: 0) {
                 ForEach(indexedTracks) { item in
-                    trackRow(
-                        index: item.index,
-                        track: item.track,
-                        player: player,
-                        currentTrackID: currentTrackID,
-                        isLoadedDisc: isLoadedDisc
-                    )
-                    .id(item.track.id)
-                    .background(item.track.id == focusTrackID ? BSColor.Stage.foreground.opacity(0.08) : .clear, in: RoundedRectangle(cornerRadius: 10))
-
-                    if item.index < indexedTracks.count - 1 {
-                        Rectangle()
-                            .fill(BSColor.Stage.border)
-                            .frame(height: BSListeningTokens.hairline)
-                            .padding(.leading, BSListeningTokens.rowDividerInset)
-                            .accessibilityHidden(true)
+                    VStack(spacing: 0) {
+                        trackRow(
+                            index: item.index, track: item.track, player: player,
+                            currentTrackID: currentTrackID, isLoadedDisc: isLoadedDisc
+                        )
+                        .background(item.track.id == focusTrackID ? BSColor.Stage.foreground.opacity(0.08) : .clear, in: RoundedRectangle(cornerRadius: 10))
+                        if item.index < indexedTracks.count - 1 {
+                            Rectangle()
+                                .fill(BSColor.Stage.border)
+                                .frame(height: BSListeningTokens.hairline)
+                                .padding(.leading, BSListeningTokens.rowDividerInset)
+                                .accessibilityHidden(true)
+                        }
                     }
                 }
             }

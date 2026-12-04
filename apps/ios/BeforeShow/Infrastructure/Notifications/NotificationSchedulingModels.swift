@@ -26,41 +26,6 @@ extension NotificationAuthorizationState {
     }
 }
 
-struct NotificationPermissionPolicy {
-    func shouldRequestPermission(
-        hasAddedShow: Bool,
-        authorizationState: NotificationAuthorizationState,
-        hasRequestedPermissionAfterFirstShow: Bool
-    ) -> Bool {
-        hasAddedShow
-            && authorizationState == .notDetermined
-            && !hasRequestedPermissionAfterFirstShow
-    }
-
-    func shouldRequestOnCurrentShow(
-        authorizationState: NotificationAuthorizationState,
-        hasRequestedPermissionAfterFirstShow: Bool,
-        currentShowKind: CurrentShowTimeKind,
-        isCurrentShowVisible: Bool
-    ) -> Bool {
-        guard isCurrentShowVisible,
-              shouldRequestPermission(
-                hasAddedShow: true,
-                authorizationState: authorizationState,
-                hasRequestedPermissionAfterFirstShow: hasRequestedPermissionAfterFirstShow
-              ) else {
-            return false
-        }
-
-        switch currentShowKind {
-        case .before, .today, .dayEnded:
-            return true
-        case .postShow, .ended, .canceled, .postponed:
-            return false
-        }
-    }
-}
-
 enum ShowNotificationMilestone: String, CaseIterable, Codable, Equatable {
     case listeningReminder
     case sevenDaysBefore
@@ -122,12 +87,15 @@ enum ShowFlavor {
     case concert
 
     static func inferred(from show: Show) -> ShowFlavor {
-        let haystack = [show.name, show.venueName ?? ""]
+        inferred(name: show.name, venue: show.venueName)
+    }
+
+    static func inferred(name: String, venue: String?) -> ShowFlavor {
+        let haystack = [name, venue ?? ""]
             .joined(separator: " ")
             .lowercased()
 
-        if haystack.contains("音乐节") || haystack.contains("festival")
-            || haystack.contains("live house 音乐节") {
+        if haystack.contains("音乐节") || haystack.contains("音樂節") || haystack.contains("festival") {
             return .festival
         }
         if haystack.contains("livehouse") || haystack.contains("live house")
@@ -216,8 +184,4 @@ final class NotificationSchedulingState {
         self.updatedAt = updatedAt
     }
 
-    func recordPermissionRequest() {
-        hasRequestedPermissionAfterFirstShow = true
-        updatedAt = Date()
-    }
 }

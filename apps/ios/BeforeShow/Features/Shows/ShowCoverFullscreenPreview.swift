@@ -16,8 +16,7 @@ struct ShowCoverFullscreenPreview: View {
                 ShowCoverImageView(
                     urlString: nil,
                     aspectRatio: 3.0 / 4.0,
-                    contentMode: .fit,
-                    enforcesAspectRatio: false
+                    contentMode: .fit
                 )
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
                 .padding(.vertical, BSSpacing.roomy)

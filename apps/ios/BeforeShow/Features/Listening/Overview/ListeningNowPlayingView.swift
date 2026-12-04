@@ -4,18 +4,20 @@ struct ListeningNowPlayingView: View {
     @Bindable var room: ListeningRoomCoordinator
     let show: Show
     @Environment(\.dismiss) private var dismiss
-
-    private var disc: ListeningDisc? { room.deck.currentDisc }
+    @State private var blurredArtwork: UIImage?
 
     var body: some View {
+        let disc = room.deck.currentDisc
+        let track = room.track
+        let artworkURL = track?.artworkURL ?? disc?.artworkURL
         NavigationStack {
             ScrollView(showsIndicators: false) {
                 VStack(spacing: BSSpacing.lg) {
-                    if let track = room.track {
+                    if let track {
                         Color.clear
                             .aspectRatio(1, contentMode: .fit)
                             .overlay {
-                                ListeningArtwork(url: track.artworkURL ?? disc?.artworkURL, title: track.title)
+                                ListeningArtwork(url: artworkURL, title: track.title)
                             }
                             .clipShape(RoundedRectangle(cornerRadius: BSRadius.md, style: .continuous))
                             .shadow(color: .black.opacity(0.5), radius: 30, y: 20)
@@ -30,7 +32,7 @@ struct ListeningNowPlayingView: View {
                         controls
                     }
                     if let disc, disc.tracks.count > 1 {
-                        trackList(disc)
+                        trackList(disc, currentTrack: track)
                     }
                 }
                 .padding(.horizontal, BSSpacing.roomy)
@@ -40,9 +42,12 @@ struct ListeningNowPlayingView: View {
             .background {
                 BSColor.Stage.background
                     .overlay {
-                        ListeningArtwork(url: room.track?.artworkURL ?? disc?.artworkURL, title: "")
-                            .blur(radius: 70)
-                            .opacity(0.45)
+                        if let blurredArtwork {
+                            Image(uiImage: blurredArtwork)
+                                .resizable()
+                                .scaledToFill()
+                                .opacity(0.45)
+                        }
                     }
                     .clipped()
                     .ignoresSafeArea()
@@ -51,6 +56,14 @@ struct ListeningNowPlayingView: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 BSChromeToolbarCloseButton { dismiss() }
+            }
+            .task(id: artworkURL) {
+                let image: UIImage? = if let artworkURL {
+                    await ListeningArtworkBlur.image(for: artworkURL)
+                } else {
+                    nil
+                }
+                if !Task.isCancelled { blurredArtwork = image }
             }
         }
         .foregroundStyle(BSColor.Stage.foreground)
@@ -105,17 +118,20 @@ struct ListeningNowPlayingView: View {
     }
 
     private var controls: some View {
-        HStack(spacing: BSSpacing.xl) {
+        let showsPause = room.display.player.showsPauseControl
+        return HStack(spacing: BSSpacing.xl) {
             Button { room.skip(-1) } label: {
                 Image(systemName: "backward.fill").font(.system(size: 24)).frame(width: 56, height: 56)
             }
             Button { room.playPause() } label: {
-                Image(systemName: room.display.player.showsPauseControl ? "pause.fill" : "play.fill")
+                Image(systemName: showsPause ? "pause.fill" : "play.fill")
                     .font(.system(size: 28, weight: .bold))
                     .foregroundStyle(BSColor.Stage.background)
                     .frame(width: 72, height: 72)
                     .background(Circle().fill(BSColor.Stage.foreground))
             }
+            .accessibilityLabel(BSLocalization.text(showsPause ? "暂停" : "播放"))
+            .accessibilityIdentifier("listening.nowPlaying.playPause")
             Button { room.skip(1) } label: {
                 Image(systemName: "forward.fill").font(.system(size: 24)).frame(width: 56, height: 56)
             }
@@ -123,10 +139,10 @@ struct ListeningNowPlayingView: View {
         .buttonStyle(.plain)
     }
 
-    private func trackList(_ disc: ListeningDisc) -> some View {
-        VStack(spacing: 0) {
+    private func trackList(_ disc: ListeningDisc, currentTrack: ListeningDiscTrack?) -> some View {
+        LazyVStack(spacing: 0) {
             ForEach(Array(disc.tracks.enumerated()), id: \.element.id) { index, song in
-                let isCurrent = song.id == room.track?.id
+                let isCurrent = song.id == currentTrack?.id
                 let isUnmatched = ListeningSetlistDiscBuilder.isUnmatchedTrack(song)
                 let rowContent = HStack(spacing: BSSpacing.compact) {
                     Group {
@@ -146,7 +162,7 @@ struct ListeningNowPlayingView: View {
                                     (isUnmatched ? BSColor.Stage.muted : BSColor.Stage.foreground)
                             )
                             .lineLimit(1)
-                        if song.artistName != room.track?.artistName || disc.origin != .album {
+                        if song.artistName != currentTrack?.artistName || disc.origin != .album {
                             Text(song.artistName).font(BSListeningTokens.caption)
                                 .foregroundStyle(BSColor.Stage.muted).lineLimit(1)
                         }

@@ -54,17 +54,21 @@ struct ListeningDiscBackdrop: View {
 }
 
 @MainActor enum ListeningArtworkBlur {
-    private static var cache: [URL: UIImage] = [:]
+    private static let cache: NSCache<NSURL, UIImage> = {
+        let cache = NSCache<NSURL, UIImage>()
+        cache.countLimit = 64
+        return cache
+    }()
 
     static func cached(_ url: URL?) -> UIImage? {
-        url.flatMap { cache[$0] }
+        url.flatMap { cache.object(forKey: $0 as NSURL) }
     }
 
     static func image(for url: URL) async -> UIImage? {
-        if let hit = cache[url] { return hit }
+        if let hit = cached(url) { return hit }
         guard let artwork = await ShowCoverImageCache.shared.image(from: url) else { return nil }
         let blurred = await Task.detached(priority: .userInitiated) { blur(artwork) }.value
-        if let blurred { cache[url] = blurred }
+        if let blurred { cache.setObject(blurred, forKey: url as NSURL) }
         return blurred
     }
 

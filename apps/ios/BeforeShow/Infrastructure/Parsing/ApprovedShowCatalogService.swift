@@ -32,6 +32,16 @@ struct ApprovedCatalogShow: Identifiable, Equatable, Codable, Sendable {
     var artistAvatarURL: String? = nil
     var shareUrl: String?
 
+    var confirmedStartTime: String? {
+        guard hasExactStartTime != false, let startTime, !startTime.isEmpty else { return nil }
+        return startTime
+    }
+
+    var dateSummary: String {
+        let days = endDate.flatMap { $0.isEmpty || $0 == date ? nil : "\(date) – \($0)" } ?? date
+        return [days, confirmedStartTime].compactMap { $0 }.joined(separator: " · ")
+    }
+
     var resolvedCoverImageURL: String {
         if let cover = coverImageURL?.trimmingCharacters(in: .whitespacesAndNewlines),
            !cover.isEmpty {
@@ -74,8 +84,14 @@ struct ApprovedCatalogShow: Identifiable, Equatable, Codable, Sendable {
             if decoded.venueAddress.isEmpty, let venueAddress, !venueAddress.isEmpty {
                 decoded.venueAddress = venueAddress
             }
-            if decoded.coverImageURL.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+            if decoded.coverImageURL.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+                || (ApprovedShowCatalogService.isGeneratedApprovalCoverURL(decoded.coverImageURL)
+                    && !ApprovedShowCatalogService.isGeneratedApprovalCoverURL(resolvedCoverImageURL)) {
                 decoded.coverImageURL = resolvedCoverImageURL
+            }
+            if confirmedStartTime == nil {
+                decoded.startTime = nil
+                decoded.recognizedFields.remove(.startTime)
             }
             decoded.sourceURL = shareUrl
             decoded.approvalID = id
@@ -87,11 +103,11 @@ struct ApprovedCatalogShow: Identifiable, Equatable, Codable, Sendable {
         calendar.timeZone = shanghaiTZ
 
         let parsedDay = Self.parseDate(date, calendar: calendar) ?? calendar.startOfDay(for: Date())
-        let parsedStart = Self.parseTime(startTime ?? "19:30", on: parsedDay, calendar: calendar)
-            ?? calendar.date(bySettingHour: 19, minute: 30, second: 0, of: parsedDay)
+        let parsedStart = confirmedStartTime.flatMap { Self.parseTime($0, on: parsedDay, calendar: calendar) }
         let parsedEndDay = endDate.flatMap { Self.parseDate($0, calendar: calendar) }
 
-        var recognized: Set<ShowDraftField> = [.name, .date, .startTime]
+        var recognized: Set<ShowDraftField> = [.name, .date]
+        if parsedStart != nil { recognized.insert(.startTime) }
         if !city.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
             recognized.insert(.city)
         }
@@ -164,6 +180,12 @@ final class ApprovedShowCatalogMemoryCache: @unchecked Sendable {
         defer { lock.unlock() }
         return byID[id]
     }
+
+    func snapshot() -> [String: ApprovedCatalogShow] {
+        lock.lock()
+        defer { lock.unlock() }
+        return byID
+    }
 }
 
 /// 开场前自有全国过审演出库服务：包内离线种子 0ms 秒开 + 后台增量拉取官网与云函数最新批次。
@@ -199,39 +221,33 @@ struct ApprovedShowCatalogService: Sendable {
 
     static let live = ApprovedShowCatalogService()
 
-    struct Summary: Equatable, Sendable {
-        let showCount: Int
-        let cityCount: Int
-        let regionNames: [String]
-    }
-
-    static func bundledSummary() -> Summary {
-        let shows = bundledShows()
-        let cities = Set(shows.map(\.city).filter { !$0.isEmpty })
-        let presentRegions = Set(shows.map(\.region))
-        let ordered = regionOrder.filter { presentRegions.contains($0) }
-        return Summary(showCount: shows.count, cityCount: cities.count, regionNames: ordered)
-    }
-
-    static func bundledShows() -> [ApprovedCatalogShow] {
+    private static let bundledShowsByID: [String: ApprovedCatalogShow] = {
         let bundles = [Bundle.main, Bundle(for: ApprovedShowCatalogBundleToken.self)]
         for bundle in bundles {
             if let url = bundle.url(forResource: "approved_shows_seed", withExtension: "json"),
                let data = try? Data(contentsOf: url),
                let decoded = try? JSONDecoder().decode(SeedEnvelope.self, from: data),
                !decoded.shows.isEmpty {
-                ApprovedShowCatalogMemoryCache.shared.store(decoded.shows)
-                return sortShows(decoded.shows)
+                return Dictionary(decoded.shows.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
             }
         }
-        return []
+        return [:]
+    }()
+
+    static func bundledShows() -> [ApprovedCatalogShow] {
+        sortShows(Array(bundledShowsByID.values))
+    }
+
+    private static var cachedAndBundledShowsByID: [String: ApprovedCatalogShow] {
+        bundledShowsByID.merging(ApprovedShowCatalogMemoryCache.shared.snapshot()) { _, cached in cached }
+    }
+
+    static func cachedOrBundledShows() -> [ApprovedCatalogShow] {
+        sortShows(Array(cachedAndBundledShowsByID.values))
     }
 
     static func cachedOrBundledShow(id: String) -> ApprovedCatalogShow? {
-        if let cached = ApprovedShowCatalogMemoryCache.shared.show(id: id) {
-            return cached
-        }
-        return bundledShows().first { $0.id == id }
+        ApprovedShowCatalogMemoryCache.shared.show(id: id) ?? bundledShowsByID[id]
     }
 
     static func stage(_ show: ApprovedCatalogShow) {
@@ -249,23 +265,36 @@ struct ApprovedShowCatalogService: Sendable {
     }
 
     func loadShows() async -> [ApprovedCatalogShow] {
-        var mergedByID = Dictionary(
-            uniqueKeysWithValues: Self.bundledShows().map { ($0.id, $0) }
-        )
-
         async let webShows = fetchWebCatalog()
         async let cloudShows = fetchCloudRecentShows()
+        let updates = await webShows + cloudShows
+        var mergedByID = Self.cachedAndBundledShowsByID
 
-        for item in await webShows {
+        for var item in updates {
+            if let previous = mergedByID[item.id] {
+                if item.artists.isEmpty { item.artists = previous.artists }
+                if item.setlist.isEmpty { item.setlist = previous.setlist }
+                if item.date == previous.date {
+                    item.endDate = item.endDate ?? previous.endDate
+                    if item.startTime == nil && item.hasExactStartTime == nil {
+                        item.startTime = previous.startTime
+                        item.hasExactStartTime = previous.hasExactStartTime
+                    }
+                }
+                if let name = item.artists.first, let previousName = previous.artists.first,
+                   ArtistNameMatching.normalized(name) == ArtistNameMatching.normalized(previousName) {
+                    item.artistAvatarURL = item.artistAvatarURL ?? previous.artistAvatarURL
+                }
+                if item.coverImageURL == nil || (Self.isGeneratedApprovalCoverURL(item.coverImageURL)
+                    && !Self.isGeneratedApprovalCoverURL(previous.coverImageURL)) {
+                    item.coverImageURL = previous.coverImageURL ?? item.coverImageURL
+                }
+            }
             mergedByID[item.id] = item
         }
-        for item in await cloudShows {
-            mergedByID[item.id] = item
-        }
 
-        let sorted = Self.sortShows(Array(mergedByID.values))
-        ApprovedShowCatalogMemoryCache.shared.store(sorted)
-        return sorted
+        ApprovedShowCatalogMemoryCache.shared.store(updates.compactMap { mergedByID[$0.id] })
+        return Self.sortShows(Array(mergedByID.values))
     }
 
     static func filter(
@@ -298,13 +327,13 @@ struct ApprovedShowCatalogService: Sendable {
         }
     }
 
-    private static func sortShows(_ shows: [ApprovedCatalogShow]) -> [ApprovedCatalogShow] {
+    static func sortShows(_ shows: [ApprovedCatalogShow], now: Date = .now) -> [ApprovedCatalogShow] {
         let formatter = DateFormatter()
         formatter.calendar = Calendar(identifier: .gregorian)
         formatter.locale = Locale(identifier: "en_US_POSIX")
         formatter.timeZone = TimeZone(identifier: "Asia/Shanghai") ?? TimeZone(secondsFromGMT: 8 * 3_600)
         formatter.dateFormat = "yyyy-MM-dd"
-        let today = formatter.string(from: Date())
+        let today = formatter.string(from: now)
 
         return shows.sorted { lhs, rhs in
             let lhsEffective = (lhs.endDate?.isEmpty == false ? lhs.endDate! : lhs.date)
@@ -314,13 +343,11 @@ struct ApprovedShowCatalogService: Sendable {
             if lhsUpcoming != rhsUpcoming {
                 return lhsUpcoming && !rhsUpcoming
             }
-            let lhsHasSetlist = !lhs.setlist.isEmpty
-            let rhsHasSetlist = !rhs.setlist.isEmpty
-            if lhsHasSetlist != rhsHasSetlist {
-                return lhsHasSetlist && !rhsHasSetlist
-            }
             if lhs.date != rhs.date {
                 return lhsUpcoming ? (lhs.date < rhs.date) : (lhs.date > rhs.date)
+            }
+            if lhs.confirmedStartTime != rhs.confirmedStartTime {
+                return (lhs.confirmedStartTime ?? "~") < (rhs.confirmedStartTime ?? "~")
             }
             return lhs.id < rhs.id
         }

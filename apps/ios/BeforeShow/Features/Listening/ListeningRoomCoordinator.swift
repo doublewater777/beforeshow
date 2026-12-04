@@ -229,8 +229,8 @@ private let listeningPerformanceLog = OSLog(subsystem: "com.doublewaterapps.befo
     /// The source a song would play from now. An established full-catalog
     /// session keeps serving its queue while access cannot be re-confirmed.
     func playbackSource(for track: ListeningDiscTrack) -> ListeningPlaybackSource? {
-        let established = deck.isFinished || !deck.tracks.contains(where: { $0.id == track.id })
-            ? nil : deck.source
+        let established: ListeningPlaybackSource? = access.catalogPlaybackAccess == .accessCheckFailed && deck.source == .fullCatalog
+            && !deck.isFinished && deck.tracks.contains(where: { $0.id == track.id }) ? .fullCatalog : nil
         return ListeningPlaybackSourceResolver.resolve(
             capability: capability(for: track),
             access: access,
@@ -831,7 +831,7 @@ private let listeningPerformanceLog = OSLog(subsystem: "com.doublewaterapps.befo
                 releaseDates[song.appleMusicSongID] = date
             }
         }
-        let showCoverURL = ShowStageArtworkPolicy.lightSourceURL(for: show) ?? show.artists.compactMap { $0.avatarURL.flatMap(URL.init(string:)) }.first
+        let showCoverURL = ShowArtworkPolicy.coverURL(for: show) ?? show.artists.compactMap { $0.avatarURL.flatMap(URL.init(string:)) }.first
         let assembled = ListeningCompilationAssembler.discs(
             showID: show.id, coverURL: showCoverURL, releaseDates: releaseDates,
             livePrograms: ListeningCompilationAssembler.livePrograms(for: show, topTracks: topTracks, now: now),

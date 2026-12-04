@@ -606,7 +606,8 @@ enum ListeningCopy {
 
 extension ListeningRoomCoordinator {
     var display: ListeningDisplayProjection {
-        ListeningDisplayProjector.make(
+        let source = deck.source
+        return ListeningDisplayProjector.make(
             page: presentation,
             access: access,
             isAuthorizing: isAuthorizing || !accessResolved,
@@ -616,9 +617,9 @@ extension ListeningRoomCoordinator {
             currentTrack: track,
             transport: ListeningPlayerTransport(
                 phase: deck.phase,
-                source: deck.source,
-                time: deck.time,
-                duration: deck.duration
+                source: source,
+                time: source == .preview ? deck.time : 0,
+                duration: source == .preview ? deck.duration : nil
             ),
             playbackError: playbackError,
             browsingArtist: browsingArtist,
@@ -628,7 +629,6 @@ extension ListeningRoomCoordinator {
     }
 
     var hasLoadedDisc: Bool { loadedDisc != nil }
-
     func disc(id: String) -> ListeningDisc? {
         if loadedDisc?.id == id { return loadedDisc }
         return discs.first { $0.id == id }

@@ -23,14 +23,13 @@ struct ShowSetlistSheet: View {
     @State private var debugPhase: HomeShowPhase? = nil
     @State private var isExporting = false
 
-    struct SetlistSongItem: Identifiable, Hashable {
+    private struct SetlistSongItem: Identifiable {
         let id: UUID
         var catalogSongID: String?
         var title: String
         var artistName: String
         var wasPlayed: Bool
         var isExtra: Bool
-        var order: Int
     }
 
     private var phase: HomeShowPhase {
@@ -98,6 +97,7 @@ struct ShowSetlistSheet: View {
                 .padding(.bottom, 90)
             }
             .scrollDismissesKeyboard(.interactively)
+            .accessibilityIdentifier("show.setlist.scroll")
             .safeAreaInset(edge: .bottom) {
                 bottomBar
                     .padding(.horizontal, 16)
@@ -194,64 +194,137 @@ struct ShowSetlistSheet: View {
             }
             .frame(maxWidth: .infinity, minHeight: 120)
         } else {
-            VStack(spacing: 0) {
-                ForEach(Array(rows.enumerated()), id: \.element.id) { index, row in
-                    if index > 0 {
-                        Divider().overlay(Color.white.opacity(0.10)).padding(.leading, 16)
-                    }
-                    songRow(row, index: index + 1)
-                }
-            }
+            songRows(rows)
             .background(Color.white.opacity(0.07), in: RoundedRectangle(cornerRadius: 24, style: .continuous))
             .overlay(RoundedRectangle(cornerRadius: 24, style: .continuous).stroke(Color.white.opacity(0.16), lineWidth: 0.5))
         }
     }
 
-    private func songRow(_ row: SetlistSongItem, index: Int) -> some View {
-        Button {
-            toggleRow(row)
-        } label: {
-            HStack(spacing: 12) {
-                Text("\(index)")
-                    .font(.system(size: 12, design: .monospaced))
-                    .foregroundStyle(BSColor.Stage.muted)
-                    .frame(width: 24, alignment: .leading)
+    private var canReorder: Bool { isBefore && items.count > 1 }
 
-                Text(row.title)
-                    .font(.system(size: 15, weight: row.wasPlayed && isLive ? .semibold : .regular))
-                    .foregroundStyle(rowTextColor(row))
-                    .lineLimit(1)
-
-                Spacer(minLength: 8)
-
-                if isBefore, row.isExtra {
-                    Text(BSLocalization.text("+新增"))
-                        .font(.system(size: 10.5, weight: .bold))
-                        .foregroundStyle(BSColor.Stage.accent)
-                        .padding(.horizontal, 7)
-                        .padding(.vertical, 2)
-                        .background(BSColor.Stage.accent.opacity(0.14), in: Capsule())
-                }
-
-                if !isBefore {
-                    ZStack {
-                        if row.wasPlayed {
-                            Circle().fill(Color.white)
-                            Image(systemName: "checkmark")
-                                .font(.system(size: 11, weight: .heavy))
-                                .foregroundStyle(Color(red: 11/255, green: 13/255, blue: 18/255))
-                        } else {
-                            Circle().strokeBorder(Color.white.opacity(0.25), lineWidth: 1.5)
-                        }
-                    }
-                    .frame(width: 24, height: 24)
+    @ViewBuilder
+    private func songRows(_ rows: [SetlistSongItem]) -> some View {
+        if #available(iOS 27, *), canReorder {
+            LazyVStack(spacing: 0) {
+                songEntries(rows).reorderable()
+            }
+            .reorderContainer(for: SetlistSongItem.self) { difference in
+                switch difference.destination.position {
+                case .before(let id): moveSongs(difference.sources, before: id)
+                case .end: moveSongs(difference.sources, before: nil)
                 }
             }
-            .padding(.horizontal, 16)
-            .frame(minHeight: 50)
-            .contentShape(Rectangle())
+        } else {
+            LazyVStack(spacing: 0) { songEntries(rows) }
         }
-        .buttonStyle(.plain)
+    }
+
+    private func songEntries(_ rows: [SetlistSongItem]) -> some DynamicViewContent {
+        let positions = Dictionary(uniqueKeysWithValues: rows.enumerated().map { ($0.element.id, $0.offset) })
+        return ForEach(rows) { row in
+            let index = positions[row.id, default: 0]
+            VStack(spacing: 0) {
+                if index > 0 {
+                    Divider().overlay(Color.white.opacity(0.10)).padding(.leading, 16)
+                }
+                editableSongRow(row, index: index)
+            }
+        }
+    }
+
+    @ViewBuilder
+    private func editableSongRow(_ row: SetlistSongItem, index: Int) -> some View {
+        if isLive {
+            Button { toggleRow(row) } label: { songRow(row, index: index + 1) }
+                .buttonStyle(.plain)
+        } else if #available(iOS 27, *) {
+            songRow(row, index: index + 1)
+        } else if canReorder {
+            songRow(row, index: index + 1)
+                .contextMenu {
+                    if index > 0 {
+                        Button {
+                            moveSongs([row.id], before: items[index - 1].id)
+                        } label: {
+                            Label(BSLocalization.text("上移"), systemImage: "arrow.up")
+                        }
+                    }
+                    if index < items.count - 1 {
+                        Button {
+                            moveSongs([row.id], before: items.dropFirst(index + 2).first?.id)
+                        } label: {
+                            Label(BSLocalization.text("下移"), systemImage: "arrow.down")
+                        }
+                    }
+                }
+        } else {
+            songRow(row, index: index + 1)
+        }
+    }
+
+    private func moveSongs(_ ids: [UUID], before destination: UUID?) {
+        guard canReorder else { return }
+        let movedIDs = Set(ids)
+        let moved = items.filter { movedIDs.contains($0.id) }
+        guard !moved.isEmpty else { return }
+        var remaining = items.filter { !movedIDs.contains($0.id) }
+        if let destination {
+            guard let index = remaining.firstIndex(where: { $0.id == destination }) else { return }
+            remaining.insert(contentsOf: moved, at: index)
+        } else {
+            remaining.append(contentsOf: moved)
+        }
+        guard remaining.map(\.id) != items.map(\.id) else { return }
+        items = remaining
+        toggles += 1
+    }
+
+    private func songRow(_ row: SetlistSongItem, index: Int) -> some View {
+        HStack(spacing: 12) {
+            Text("\(index)")
+                .font(.system(size: 12, design: .monospaced))
+                .foregroundStyle(BSColor.Stage.muted)
+                .frame(width: 24, alignment: .leading)
+
+            Text(row.title)
+                .font(.system(size: 15, weight: row.wasPlayed && isLive ? .semibold : .regular))
+                .foregroundStyle(rowTextColor(row))
+                .lineLimit(1)
+                .accessibilityIdentifier("show.setlist.song")
+
+            Spacer(minLength: 8)
+
+            if isBefore, row.isExtra {
+                Text(BSLocalization.text("+新增"))
+                    .font(.system(size: 10.5, weight: .bold))
+                    .foregroundStyle(BSColor.Stage.accent)
+                    .padding(.horizontal, 7)
+                    .padding(.vertical, 2)
+                    .background(BSColor.Stage.accent.opacity(0.14), in: Capsule())
+            }
+
+            if canReorder {
+                Image(systemName: "line.3.horizontal")
+                    .font(.system(size: 14, weight: .medium))
+                    .foregroundStyle(BSColor.Stage.muted)
+                    .accessibilityHidden(true)
+            } else if !isBefore {
+                ZStack {
+                    if row.wasPlayed {
+                        Circle().fill(Color.white)
+                        Image(systemName: "checkmark")
+                            .font(.system(size: 11, weight: .heavy))
+                            .foregroundStyle(Color(red: 11/255, green: 13/255, blue: 18/255))
+                    } else {
+                        Circle().strokeBorder(Color.white.opacity(0.25), lineWidth: 1.5)
+                    }
+                }
+                .frame(width: 24, height: 24)
+            }
+        }
+        .padding(.horizontal, 16)
+        .frame(minHeight: 50)
+        .contentShape(Rectangle())
     }
 
     private func rowTextColor(_ row: SetlistSongItem) -> Color {
@@ -328,8 +401,7 @@ struct ShowSetlistSheet: View {
             title: title,
             artistName: artist,
             wasPlayed: wasPlayed,
-            isExtra: isExtra,
-            order: items.count + 1
+            isExtra: isExtra
         )
         items.append(newItem)
         draft = ""
@@ -345,8 +417,7 @@ struct ShowSetlistSheet: View {
                     title: song.title,
                     artistName: song.artistName,
                     wasPlayed: !isBefore,
-                    isExtra: false,
-                    order: items.count + 1
+                    isExtra: false
                 ))
             }
         }
@@ -368,8 +439,7 @@ struct ShowSetlistSheet: View {
                         title: title,
                         artistName: artist,
                         wasPlayed: !isBefore,
-                        isExtra: false,
-                        order: items.count + 1
+                        isExtra: false
                     ))
                 }
             }
@@ -397,7 +467,7 @@ struct ShowSetlistSheet: View {
 
     private func load() {
         let memories = (try? ShowSetlistRecording.memories(showID: show.id, in: modelContext)) ?? []
-        items = memories.enumerated().map { index, mem in
+        items = ShowSetlistRecording.ordered(memories).map { mem in
             let isPlayedDefault = mem.wasPlayed ?? true
             return SetlistSongItem(
                 id: mem.id,
@@ -405,21 +475,25 @@ struct ShowSetlistSheet: View {
                 title: mem.manualTitle ?? "",
                 artistName: mem.manualArtistName ?? "",
                 wasPlayed: mem.wasPlayed ?? (isBefore ? false : isPlayedDefault),
-                isExtra: mem.isMostSurprising,
-                order: mem.order ?? (index + 1)
+                isExtra: mem.isMostSurprising
             )
         }
         .filter { !$0.title.isEmpty }
-        .sorted { $0.order < $1.order }
     }
 
     private func commit() {
         do {
-            let existing = (try? ShowSetlistRecording.memories(showID: show.id, in: modelContext)) ?? []
-            for mem in existing {
-                modelContext.delete(mem)
-            }
+            let existing = try ShowSetlistRecording.memories(showID: show.id, in: modelContext)
+            var byID = Dictionary(uniqueKeysWithValues: existing.map { ($0.id, $0) })
             for (index, item) in items.enumerated() {
+                if let memory = byID.removeValue(forKey: item.id) {
+                    if memory.order != index + 1 || memory.isPlayed != item.wasPlayed {
+                        memory.order = index + 1
+                        if memory.isPlayed != item.wasPlayed { memory.wasPlayed = item.wasPlayed }
+                        memory.updatedAt = .now
+                    }
+                    continue
+                }
                 let memory = ShowSetlistMemory(
                     id: item.id,
                     showID: show.id,
@@ -431,6 +505,11 @@ struct ShowSetlistSheet: View {
                     order: index + 1
                 )
                 modelContext.insert(memory)
+            }
+            let remaining = ShowSetlistRecording.ordered(existing.filter { byID[$0.id] != nil })
+            for (index, memory) in remaining.enumerated() where memory.order != items.count + index + 1 {
+                memory.order = items.count + index + 1
+                memory.updatedAt = .now
             }
             try modelContext.save()
             dismiss()

@@ -28,7 +28,7 @@ struct ListeningPickCatalogProgress: Equatable {
 
     /// Any disc on the deck counts, including artist releases outside the show's own shelf.
     func isOnDeckAndPlaying(_ disc: ListeningDisc) -> Bool {
-        display.player.isPlaybackActive && loadedDisc?.id == disc.id
+        loadedDisc?.id == disc.id && display.player.isPlaybackActive
     }
 
     func pickCandidates() -> [ListeningDisc] {

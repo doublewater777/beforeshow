@@ -23,28 +23,15 @@ final class ShowDraftTests: XCTestCase {
             contentsOf: root.appendingPathComponent("Features/CurrentShow/CurrentShowHomeView.swift"),
             encoding: .utf8
         )
-        let primer = root.appendingPathComponent("Features/Settings/NotificationPermissionPrimerView.swift")
+        let settings = try String(
+            contentsOf: root.appendingPathComponent("Features/Settings/SettingsView.swift"),
+            encoding: .utf8
+        )
 
-        XCTAssertFalse(addShow.contains("NotificationPermissionPrimerView"))
         XCTAssertFalse(addShow.contains("requestAuthorization()"))
-        XCTAssertFalse(addShow.contains("LocalNotificationCenter.shared.reconcilePortfolio("))
-        XCTAssertTrue(addShow.contains("onSaved?(show.id)"))
-
-        XCTAssertTrue(currentShow.contains("requestNotificationPermissionIfEligible()"))
-        XCTAssertTrue(currentShow.contains(".onChange(of: isPlaybackActive, initial: true)"))
-        XCTAssertTrue(currentShow.contains("await requestNotificationPermissionIfEligible()"))
-        XCTAssertFalse(
-            currentShow.contains(
-                "homeArrivalLifecycle.observeCurrentShow(newShowID)\n                Task { await requestNotificationPermissionIfEligible() }"
-            )
-        )
-        XCTAssertFalse(
-            currentShow.contains(
-                "beginPreparedHomeArrivalIfPossible()\n                Task { await requestNotificationPermissionIfEligible() }"
-            )
-        )
-        XCTAssertTrue(currentShow.contains("await center.requestAuthorization()"))
-        XCTAssertFalse(FileManager.default.fileExists(atPath: primer.path))
+        XCTAssertTrue(addShow.contains("onSaved?(targetID)"))
+        XCTAssertFalse(currentShow.contains("requestAuthorization()"))
+        XCTAssertTrue(settings.contains("await LocalNotificationCenter.shared.requestAuthorization()"))
     }
 
     func testDraftSavesUserEditedValuesAfterConfirmation() throws {

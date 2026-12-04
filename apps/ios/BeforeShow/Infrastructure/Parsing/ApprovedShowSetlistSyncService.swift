@@ -124,10 +124,16 @@ struct ApprovedShowSetlistSyncService: Sendable {
         guard let persistedShow = try? modelContext.fetch(descriptor).first else { return }
 
         let currentCover = persistedShow.coverImageURL?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        let candidateCover = remoteShow.coverImageURL?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
         if currentCover.isEmpty {
-            let candidateCover = remoteShow.coverImageURL?.trimmingCharacters(in: .whitespacesAndNewlines)
-            persistedShow.coverImageURL = (candidateCover?.isEmpty == false ? candidateCover : nil)
-                ?? ApprovedShowCatalogService.defaultCoverURLString(for: approvalID, host: webHost)
+            persistedShow.coverImageURL = candidateCover.isEmpty
+                ? ApprovedShowCatalogService.defaultCoverURLString(for: approvalID, host: webHost)
+                : candidateCover
+            persistedShow.touch()
+        } else if ApprovedShowCatalogService.isGeneratedApprovalCoverURL(currentCover),
+                  !candidateCover.isEmpty, !ApprovedShowCatalogService.isGeneratedApprovalCoverURL(candidateCover) {
+            persistedShow.coverImageURL = candidateCover
+            persistedShow.touch()
         }
 
         // 若二维码只带了前 5 个音乐节艺人，用完整阵容补齐剩余艺人。
@@ -138,45 +144,93 @@ struct ApprovedShowSetlistSyncService: Sendable {
         var updatedSlots = persistedShow.artists
         var artistsChanged = false
         if !remoteArtists.isEmpty {
-            let existingLower = Set(updatedSlots.map { $0.name.lowercased() })
-            for name in remoteArtists where !existingLower.contains(name.lowercased()) {
+            var existingNames = Set(updatedSlots.map { ArtistNameMatching.normalized($0.name) })
+            for name in remoteArtists where existingNames.insert(ArtistNameMatching.normalized(name)).inserted {
                 updatedSlots.append(ArtistSlot(name: name, avatarURL: nil))
                 artistsChanged = true
             }
         }
         if let primaryAvatar, !primaryAvatar.isEmpty,
-           !updatedSlots.isEmpty,
-           updatedSlots[0].avatarURL?.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ?? true {
-            updatedSlots[0].avatarURL = primaryAvatar
+           let name = remoteArtists.first,
+           let index = updatedSlots.firstIndex(where: { ArtistNameMatching.normalized($0.name) == ArtistNameMatching.normalized(name) }),
+           updatedSlots[index].avatarURL?.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ?? true {
+            updatedSlots[index].avatarURL = primaryAvatar
             artistsChanged = true
         }
         if artistsChanged {
             persistedShow.artists = Show.normalizedArtistSlots(updatedSlots)
+            persistedShow.touch()
             try? ShowMutationCoordinator.reconcileListening(in: modelContext)
         }
 
-        let defaultArtist = persistedShow.artistNames.first ?? remoteArtists.first ?? ""
-        let sortedSongs = (remoteShow.setlist ?? []).sorted {
-            ($0.order ?? .max) < ($1.order ?? .max)
-        }
-        for (idx, item) in sortedSongs.enumerated() {
-            let title = item.title.trimmingCharacters(in: .whitespacesAndNewlines)
-            guard !title.isEmpty else { continue }
-            let artistName = (item.artistName?.trimmingCharacters(in: .whitespacesAndNewlines)).flatMap {
-                $0.isEmpty ? nil : $0
-            } ?? defaultArtist
-            try? ShowSetlistRecording.addManual(
-                title: title,
-                artistName: artistName,
-                showID: showID,
-                in: modelContext,
-                wasPlayed: false,
-                isMostSurprising: item.isNewlyAdded ?? false,
-                order: item.order ?? (idx + 1)
-            )
+        if let songs = remoteShow.setlist, !songs.isEmpty,
+           let existing = try? ShowSetlistRecording.memories(showID: showID, in: modelContext) {
+            mergeSetlist(songs, existing: existing, showID: showID,
+                         defaultArtist: persistedShow.artistNames.first ?? remoteArtists.first ?? "", in: modelContext)
         }
 
         try? modelContext.save()
+    }
+
+    @MainActor
+    private func mergeSetlist(
+        _ songs: [RemoteApprovedShow.SetlistEntry],
+        existing: [ShowSetlistMemory],
+        showID: UUID,
+        defaultArtist: String,
+        in modelContext: ModelContext
+    ) {
+        let ordered = ShowSetlistRecording.ordered(existing)
+        var byKey = Dictionary(ordered.compactMap { memory -> (ShowSetlistRecording.Song, ShowSetlistMemory)? in
+            guard memory.catalogSongID == nil, let title = memory.manualTitle else { return nil }
+            return (Self.songKey(title: title, artist: memory.manualArtistName ?? ""), memory)
+        }, uniquingKeysWith: { first, _ in first })
+        var nextOrder = ordered.count + 1
+        let sortedSongs = songs.enumerated().sorted {
+            let left = $0.element.order ?? .max
+            let right = $1.element.order ?? .max
+            return left == right ? $0.offset < $1.offset : left < right
+        }
+        let now = Date()
+        for (_, item) in sortedSongs {
+            let title = item.title.trimmingCharacters(in: .whitespacesAndNewlines)
+            guard !title.isEmpty else { continue }
+            let artist = item.artistName.flatMap {
+                let name = $0.trimmingCharacters(in: .whitespacesAndNewlines)
+                return name.isEmpty ? nil : name
+            } ?? defaultArtist
+            let key = Self.songKey(title: title, artist: artist)
+            if let match = byKey[key] {
+                if item.isNewlyAdded == true, !match.isMostSurprising {
+                    match.isMostSurprising = true
+                    match.updatedAt = now
+                }
+                continue
+            }
+            // Preserve the visible order, including older rows without an order.
+            if nextOrder == ordered.count + 1 {
+                for (index, memory) in ordered.enumerated() where memory.order != index + 1 {
+                    memory.order = index + 1
+                    memory.updatedAt = now
+                }
+            }
+            let memory = ShowSetlistMemory(
+                showID: showID, manualTitle: title, manualArtistName: artist,
+                isMostSurprising: item.isNewlyAdded == true, wasPlayed: false, order: nextOrder,
+                createdAt: now, updatedAt: now
+            )
+            modelContext.insert(memory)
+            byKey[key] = memory
+            nextOrder += 1
+        }
+    }
+
+    private static func songKey(title: String, artist: String) -> ShowSetlistRecording.Song {
+        ShowSetlistRecording.Song(
+            catalogSongID: nil,
+            title: ArtistNameMatching.normalized(title),
+            artistName: ArtistNameMatching.normalized(artist)
+        )
     }
 }
 

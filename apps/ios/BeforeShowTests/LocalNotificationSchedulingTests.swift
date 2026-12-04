@@ -13,84 +13,6 @@ final class LocalNotificationSchedulingTests: XCTestCase {
         now = makeDate(year: 2026, month: 6, day: 15, hour: 10)
     }
 
-    func testPermissionIsRequestedOnlyAfterUserHasAddedShow() {
-        let policy = NotificationPermissionPolicy()
-
-        XCTAssertFalse(policy.shouldRequestPermission(
-            hasAddedShow: false,
-            authorizationState: .notDetermined,
-            hasRequestedPermissionAfterFirstShow: false
-        ))
-        XCTAssertTrue(policy.shouldRequestPermission(
-            hasAddedShow: true,
-            authorizationState: .notDetermined,
-            hasRequestedPermissionAfterFirstShow: false
-        ))
-        XCTAssertFalse(policy.shouldRequestPermission(
-            hasAddedShow: true,
-            authorizationState: .authorized,
-            hasRequestedPermissionAfterFirstShow: false
-        ))
-        XCTAssertFalse(policy.shouldRequestPermission(
-            hasAddedShow: true,
-            authorizationState: .notDetermined,
-            hasRequestedPermissionAfterFirstShow: true
-        ))
-    }
-
-    func testPermissionRequestWaitsForVisibleCurrentShowWithFutureReminderValue() {
-        let policy = NotificationPermissionPolicy()
-
-        for kind in [CurrentShowTimeKind.before, .today, .dayEnded] {
-            XCTAssertTrue(policy.shouldRequestOnCurrentShow(
-                authorizationState: .notDetermined,
-                hasRequestedPermissionAfterFirstShow: false,
-                currentShowKind: kind,
-                isCurrentShowVisible: true
-            ))
-        }
-
-        for kind in [CurrentShowTimeKind.postShow, .ended, .canceled, .postponed] {
-            XCTAssertFalse(policy.shouldRequestOnCurrentShow(
-                authorizationState: .notDetermined,
-                hasRequestedPermissionAfterFirstShow: false,
-                currentShowKind: kind,
-                isCurrentShowVisible: true
-            ))
-        }
-
-        XCTAssertFalse(policy.shouldRequestOnCurrentShow(
-            authorizationState: .notDetermined,
-            hasRequestedPermissionAfterFirstShow: false,
-            currentShowKind: .before,
-            isCurrentShowVisible: false
-        ))
-        XCTAssertFalse(policy.shouldRequestOnCurrentShow(
-            authorizationState: .denied,
-            hasRequestedPermissionAfterFirstShow: false,
-            currentShowKind: .before,
-            isCurrentShowVisible: true
-        ))
-        XCTAssertFalse(policy.shouldRequestOnCurrentShow(
-            authorizationState: .authorized,
-            hasRequestedPermissionAfterFirstShow: false,
-            currentShowKind: .before,
-            isCurrentShowVisible: true
-        ))
-        XCTAssertFalse(policy.shouldRequestOnCurrentShow(
-            authorizationState: .provisional,
-            hasRequestedPermissionAfterFirstShow: false,
-            currentShowKind: .before,
-            isCurrentShowVisible: true
-        ))
-        XCTAssertFalse(policy.shouldRequestOnCurrentShow(
-            authorizationState: .notDetermined,
-            hasRequestedPermissionAfterFirstShow: true,
-            currentShowKind: .before,
-            isCurrentShowVisible: true
-        ))
-    }
-
     func testMissedMilestonesAreNotBackfilledWhenShowIsAddedLate() throws {
         let show = try Show(
             name: "夏夜演唱会",
@@ -185,8 +107,7 @@ final class LocalNotificationSchedulingTests: XCTestCase {
     @MainActor
     func testNotificationSchedulingStateCanBeStoredLocally() throws {
         let showID = UUID()
-        let state = NotificationSchedulingState()
-        state.recordPermissionRequest()
+        let state = NotificationSchedulingState(hasRequestedPermissionAfterFirstShow: true)
         let record = ShowNotificationScheduleRecord(
             showID: showID,
             milestone: .showDay,

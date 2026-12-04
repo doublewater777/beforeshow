@@ -30,8 +30,9 @@ struct AddShowApprovedSetlistCard: View {
         Group {
             if !sortedSongs.isEmpty {
                 setlistCard
-            } else if let show = catalogShow {
-                permitOnlyCard(show)
+            }
+            if let show = catalogShow {
+                sourceCard(show)
             } else if isLoading {
                 loadingCard
             }
@@ -43,7 +44,7 @@ struct AddShowApprovedSetlistCard: View {
 
     private var setlistCard: some View {
         EditShowFormCard(
-            title: BSLocalization.text("官方报批歌单"),
+            title: BSLocalization.text("报批歌单"),
             icon: "music.note.list",
             tint: BSColor.Stage.accent,
             pillText: BSLocalization.format("共 %lld 首", sortedSongs.count),
@@ -130,13 +131,11 @@ struct AddShowApprovedSetlistCard: View {
         }
     }
 
-    private func permitOnlyCard(_ show: ApprovedCatalogShow) -> some View {
+    private func sourceCard(_ show: ApprovedCatalogShow) -> some View {
         EditShowFormCard(
-            title: BSLocalization.text("官方过审批文"),
-            icon: "checkmark.seal.fill",
-            tint: BSColor.Accent.prepare,
-            pillText: BSLocalization.text("文旅核验"),
-            pillTint: BSColor.Accent.prepare
+            title: BSLocalization.text("演出来源"),
+            icon: "doc.text",
+            tint: BSColor.Stage.muted
         ) {
             let permitLine = [show.approvalSourcePlatform, show.approvalNo]
                 .compactMap { $0 }
@@ -147,27 +146,22 @@ struct AddShowApprovedSetlistCard: View {
                     .font(.system(size: 13, weight: .semibold))
                     .foregroundStyle(BSColor.Stage.foreground)
             }
-            Text(BSLocalization.text("本批次政府双公示原件未附曲目单；保存后可在歌单页手动添加或截图识别。"))
-                .font(BSFont.caption)
-                .foregroundStyle(BSColor.Stage.muted)
-                .fixedSize(horizontal: false, vertical: true)
+            if let source = show.approvalSourceURL.flatMap(URL.init(string:)) {
+                Link(BSLocalization.text("查看来源"), destination: source)
+                    .font(BSFont.caption)
+            }
         }
     }
 
     private var loadingCard: some View {
         EditShowFormCard(
-            title: BSLocalization.text("官方报批歌单"),
+            title: BSLocalization.text("报批歌单"),
             icon: "music.note.list",
             tint: BSColor.Stage.accent
         ) {
-            HStack(spacing: 8) {
-                ProgressView()
-                    .controlSize(.small)
-                    .tint(BSColor.Stage.accent)
-                Text(BSLocalization.text("正在同步官方过审批文与曲目单…"))
-                    .font(BSFont.caption)
-                    .foregroundStyle(BSColor.Stage.muted)
-            }
+            ProgressView()
+                .controlSize(.small)
+                .tint(BSColor.Stage.accent)
         }
     }
 

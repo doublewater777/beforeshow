@@ -1,6 +1,41 @@
 import XCTest
 
 @MainActor
+final class ListeningApprovalSetlistFlowTests: XCTestCase {
+    func testCanPlayPauseAndScrollAnApprovalSetlistWithUnmatchedTracks() {
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        app.launchArguments = ["--listen-fixture", "approval-setlist", "--listen-open-detail",
+                               "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+        app.launch()
+
+        let load = app.buttons["listening.loadDisc"]
+        XCTAssertTrue(load.waitForExistence(timeout: 20))
+        load.tap()
+
+        let miniPlayer = app.buttons.matching(identifier: "listening.miniPlayer.openListen").firstMatch
+        XCTAssertTrue(miniPlayer.waitForExistence(timeout: 10))
+        miniPlayer.tap()
+
+        let playPause = app.buttons["listening.nowPlaying.playPause"]
+        XCTAssertTrue(playPause.waitForExistence(timeout: 5))
+        expectation(for: NSPredicate(format: "label == %@", "Pause"), evaluatedWith: playPause)
+        waitForExpectations(timeout: 5)
+        playPause.tap()
+        expectation(for: NSPredicate(format: "label == %@", "Play"), evaluatedWith: playPause)
+        waitForExpectations(timeout: 5)
+        playPause.tap()
+        expectation(for: NSPredicate(format: "label == %@", "Pause"), evaluatedWith: playPause)
+        waitForExpectations(timeout: 5)
+
+        let lastTrack = app.staticTexts["Approval-only track 25"]
+        for _ in 0..<6 where !lastTrack.isHittable { app.swipeUp() }
+        XCTAssertTrue(lastTrack.isHittable)
+        XCTAssertFalse(app.buttons["Approval-only track 25"].exists)
+    }
+}
+
+@MainActor
 final class ListeningSearchFlowTests: XCTestCase {
     func testResultPushesDetailAndBackKeepsTheQuery() throws {
         continueAfterFailure = false

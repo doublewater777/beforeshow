@@ -45,7 +45,6 @@ struct CurrentShowHomeView: View {
     @State private var ceremonyLightsOutShowID: UUID?
     @State private var ceremonySheetShowID: UUID?
     @State private var isManagementPresentationActive = false
-    @State private var isRequestingNotificationPermission = false
     @State private var homeArrivalLifecycle = CurrentShowHomeArrivalLifecycle()
     @State private var currentWeather: ShowWeatherDTO?
     @State private var homeRoute: CurrentShowHomeRoute?
@@ -186,10 +185,6 @@ struct CurrentShowHomeView: View {
                 guard canStart else { return }
                 beginPreparedHomeArrivalIfPossible()
             }
-            .onChange(of: isPlaybackActive, initial: true) { _, isActive in
-                guard isActive else { return }
-                Task { await requestNotificationPermissionIfEligible() }
-            }
             .onChange(of: scenePhase) {
                 if scenePhase == .active {
                     WidgetDataSync.sync(shows: liveShows, manualSelection: CurrentShowSelectionStore.canonical(in: selections))
@@ -197,7 +192,6 @@ struct CurrentShowHomeView: View {
                         await refreshAutomaticCurrentShowIfNeeded()
                         await endCurrentShowAutomaticallyIfNeeded()
                         await reconcileNotificationPortfolio()
-                        await requestNotificationPermissionIfEligible()
                     }
                 }
             }
@@ -311,65 +305,6 @@ struct CurrentShowHomeView: View {
         await LocalNotificationCenter.shared.reconcilePortfolio(
             in: ModelContext(modelContext.container)
         )
-    }
-
-    /// 系统通知权限只在用户自然进入 Current 或 App 下一次回到前台时自动询问一次。
-    /// 主事务（Add Show / 同行邀请 / 其他 presentation）关闭本身不触发权限请求，
-    /// 避免完成一个主要动作后立刻出现第二次确认。
-    @MainActor
-    private func requestNotificationPermissionIfEligible() async {
-        guard !isRequestingNotificationPermission,
-              canStartHomeArrival,
-              let show = currentShow else {
-            return
-        }
-
-        await Task.yield()
-
-        guard !isRequestingNotificationPermission,
-              canStartHomeArrival,
-              currentShow?.id == show.id else {
-            return
-        }
-
-        // Serialize overlapping identity/visibility triggers before the first await.
-        isRequestingNotificationPermission = true
-        defer { isRequestingNotificationPermission = false }
-
-        let center = LocalNotificationCenter.shared
-        let authorizationState = await center.authorizationState()
-
-        let schedulingState: NotificationSchedulingState
-        do {
-            schedulingState = try NotificationSchedulingStateStore.canonicalize(in: modelContext)
-        } catch {
-            return
-        }
-
-        let timeKind = CurrentShowTimeState(
-            show: show,
-            calendar: show.timingCalendar()
-        ).kind
-        guard NotificationPermissionPolicy().shouldRequestOnCurrentShow(
-            authorizationState: authorizationState,
-            hasRequestedPermissionAfterFirstShow: schedulingState.hasRequestedPermissionAfterFirstShow,
-            currentShowKind: timeKind,
-            isCurrentShowVisible: canStartHomeArrival
-        ) else {
-            return
-        }
-
-        // 系统弹窗一旦触发就视为已经自动询问过；允许/拒绝都不再自动重复。
-        schedulingState.recordPermissionRequest()
-        do {
-            try modelContext.save()
-        } catch {
-            modelContext.rollback()
-            return
-        }
-
-        _ = await center.requestAuthorization()
-        await reconcileNotificationPortfolio()
     }
 
     private func handleHomeArrivalPrepared(_ showID: UUID) {

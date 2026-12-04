@@ -12,7 +12,10 @@ final class ListeningDeck {
     }
 
     /// Loaded records in play order. A show compilation spans its volumes.
-    private(set) var discs: [ListeningDisc] = []
+    private(set) var discs: [ListeningDisc] = [] {
+        didSet { tracks = discs.flatMap { $0.tracks.filter(Self.isQueueTrack) } }
+    }
+    private(set) var tracks: [ListeningDiscTrack] = []
     private(set) var cursorSongID: String?
     /// Where the next cold start resumes, e.g. a disc restored after relaunch.
     private(set) var resumeTime: TimeInterval = 0
@@ -53,10 +56,12 @@ final class ListeningDeck {
 
     // MARK: - State
 
-    var tracks: [ListeningDiscTrack] { discs.flatMap(\.tracks) }
+    private nonisolated static func isQueueTrack(_ track: ListeningDiscTrack) -> Bool {
+        !ListeningSetlistDiscBuilder.isUnmatchedTrack(track)
+    }
 
-    private var playbackItems: [ListeningPlaybackItem] {
-        discs.flatMap { disc in disc.tracks.map { $0.playbackItem(on: disc) } }
+    private func playbackItems(on disc: ListeningDisc) -> [ListeningPlaybackItem] {
+        disc.tracks.filter(Self.isQueueTrack).map { $0.playbackItem(on: disc) }
     }
 
     var currentTrack: ListeningDiscTrack? {
@@ -124,23 +129,19 @@ final class ListeningDeck {
 
     /// Next or previous song in the loaded records' track order.
     func adjacentSongID(_ delta: Int) -> String? {
-        guard delta != 0, let cursorSongID else { return nil }
-        let order = tracks.map(\.id)
-        guard let index = order.firstIndex(of: cursorSongID),
-              order.indices.contains(index + delta) else { return nil }
-        return order[index + delta]
+        guard delta != 0, let cursorSongID, let index = tracks.firstIndex(where: { $0.id == cursorSongID }),
+              tracks.indices.contains(index + delta) else { return nil }
+        return tracks[index + delta].id
     }
 
     // MARK: - Loading
 
     /// Puts records in the tray. Playing anything else stops first.
     func load(_ discs: [ListeningDisc], cursor songID: String?, resumeAt time: TimeInterval = 0) {
-        let tracks = discs.flatMap(\.tracks)
-        let cursor = songID.flatMap { id in tracks.contains { $0.id == id } ? id : nil } ?? tracks.first?.id
         unloadQueue()
         self.discs = discs
-        cursorSongID = cursor
-        resumeTime = time.isFinite ? max(0, time) : 0
+        cursorSongID = songID.flatMap { id in tracks.first { $0.id == id }?.id } ?? tracks.first?.id
+        resumeTime = time.isFinite && (songID == nil || songID == cursorSongID) ? max(0, time) : 0
         failed = false
         command = nil
     }
@@ -167,7 +168,7 @@ final class ListeningDeck {
     func prefetch(source: ListeningPlaybackSource) {
         guard !isQueueLoaded, command == nil, !tracks.isEmpty else { return }
         let engine = engine(for: source)
-        let items = playbackItems
+        let items = discs.flatMap { playbackItems(on: $0) }
         prefetchTask?.cancel()
         prefetchTask = Task { await engine.prefetch(items) }
     }
@@ -177,7 +178,7 @@ final class ListeningDeck {
     func prefetchUpcoming(_ disc: ListeningDisc, source: ListeningPlaybackSource) {
         if let engine, engine.source != source { return }
         let engine = engine(for: source)
-        let items = disc.tracks.map { $0.playbackItem(on: disc) }
+        let items = playbackItems(on: disc)
         upcomingPrefetchTask?.cancel()
         upcomingPrefetchTask = Task { await engine.prefetch(items) }
     }
@@ -191,7 +192,7 @@ final class ListeningDeck {
         let engine = engine(for: source)
         let needsLoad = !isQueueLoaded || engine.hasEnded || engine.failure != nil
         let resume = isQueueLoaded ? 0 : resumeTime
-        let items = playbackItems
+        let items = needsLoad ? discs.flatMap { playbackItems(on: $0) } : []
         failed = false
         command = .play
         if needsLoad {
@@ -312,7 +313,7 @@ final class ListeningDeck {
     }
 
     private func returnToFirstTrack() {
-        let first = currentDisc?.tracks.first?.id
+        let first = currentDisc?.tracks.first(where: Self.isQueueTrack)?.id
         unloadQueue()
         command = nil
         failed = false

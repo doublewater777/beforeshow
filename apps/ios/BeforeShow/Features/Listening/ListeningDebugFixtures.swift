@@ -9,6 +9,7 @@ enum ListeningFixtureScenario: String, CaseIterable {
     case previewOnly = "preview-only", metadataOnly = "metadata-only", cachedError = "cached-error", endedCurrent = "ended-current"
     case coldLoading = "cold-loading", authorizationFlow = "authorization-flow"
     case coldProgressive = "cold-progressive"
+    case approvalSetlist = "approval-setlist"
     case authorizationDenied = "authorization-denied", catalogFailure = "catalog-failure"
     var startsWithoutCatalog: Bool {
         [.coldLoading, .coldProgressive, .authorizationFlow, .authorizationDenied, .catalogFailure].contains(self)
@@ -118,6 +119,15 @@ enum ListeningFixtureScenario: String, CaseIterable {
         }
         context.insert(show)
         context.insert(CurrentShowSelection(selectedShowID: show.id))
+        if scenario == .approvalSetlist {
+            for order in 1...25 {
+                let catalogID = order == 1 ? "fixture-song-0-0" : order == 3 ? "fixture-song-0-1" : nil
+                context.insert(ShowSetlistMemory(
+                    showID: show.id, catalogSongID: catalogID, manualTitle: "Approval-only track \(order)",
+                    isMostSurprising: order == 2, wasPlayed: false, order: order
+                ))
+            }
+        }
         for index in artistNames.indices where !scenario.startsWithoutCatalog {
             let artistID = "fixture-artist-\(index)"
             let songIDs = (0..<4).map { "fixture-song-\(index)-\($0)" }

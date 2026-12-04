@@ -21,7 +21,7 @@ TEST_ROOTS = ("BeforeShowTests", "BeforeShowUITests")
 
 OVERSIZE_LINE_PINS = {
     "BeforeShow/Features/Listening/ListeningRoomCoordinator.swift": 1201,
-    "BeforeShowTests/ShowDraftTests.swift": 1_020,
+    "BeforeShowTests/ShowDraftTests.swift": 1_007,
     "BeforeShowTests/TimetableImportTests.swift": 1_033,
     "BeforeShow/Features/Listening/ListeningDisplayProjection.swift": 692,
     "BeforeShow/Features/Timetable/TimetablePerformanceInspectorSheet.swift": 778,

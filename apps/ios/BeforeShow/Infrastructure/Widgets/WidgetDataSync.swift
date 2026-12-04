@@ -124,7 +124,7 @@ extension WidgetShowSnapshot {
             name: show.name,
             city: show.city,
             venueName: show.venueName,
-            coverImageURL: show.coverImageURL,
+            coverImageURL: ShowArtworkPolicy.coverURL(for: show)?.absoluteString,
             timing: show.timingFields,
             generatedAt: generatedAt,
             timetable: timetableSnapshot

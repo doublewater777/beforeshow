@@ -280,8 +280,8 @@ struct ShowDraftFormFields: View {
                 icon: "photo",
                 tint: BSColor.Stage.foreground
             ) {
-                if !draft.coverImageURL.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-                    ShowDraftCoverPreview(urlString: draft.coverImageURL)
+                if let url = ShowArtworkPolicy.coverURL(for: draft) {
+                    ShowDraftCoverPreview(urlString: url.absoluteString)
                 } else if coverEmptyPlaceholder {
                     HStack(spacing: 10) {
                         Image(systemName: "photo")
@@ -322,10 +322,6 @@ struct ShowDraftFormFields: View {
                 }
             }
 
-            if let approvalID = draft.approvalID?.trimmingCharacters(in: .whitespacesAndNewlines),
-               !approvalID.isEmpty {
-                AddShowApprovedSetlistCard(approvalID: approvalID)
-            }
         }
     }
 

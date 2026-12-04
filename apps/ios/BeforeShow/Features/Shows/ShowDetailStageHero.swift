@@ -230,7 +230,7 @@ struct ShowDetailStageHero: View {
     }
 
     private func sampleLights() async {
-        guard let url = ShowStageArtworkPolicy.lightSourceURL(for: show),
+        guard let url = ShowArtworkPolicy.coverURL(for: show),
               let image = await ShowCoverImageCache.shared.image(from: url) else { return }
         let picked = await BSStageLights.sampled(from: image)
         withAnimation(.easeInOut(duration: 0.6)) { lights = picked }

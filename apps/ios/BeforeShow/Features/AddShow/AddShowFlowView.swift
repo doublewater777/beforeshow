@@ -89,26 +89,24 @@ struct AddShowFlowView: View {
                     VStack(alignment: .leading, spacing: BSSpacing.lg) {
                         methodContent
 
-                        if hasImportedDraft && !isPrefilled {
+                        if hasImportedDraft && !isPrefilled && draft.approvalID == nil {
                             AddShowImportedBanner(source: sheet)
                         }
 
                         if shouldShowDraftFields {
-                            ShowDraftFormFields(
-                                draft: $draft,
-                                recognizedHighlight: hasImportedDraft,
-                                coverEmptyPlaceholder: true,
-                                requiresDateConfirmation: needsDateConfirmation,
-                                onConfirmFallbackDate: {
-                                    fallbackDateConfirmed = true
-                                },
-                                onCoverImported: { coverLifecycle.register(previous: $0, new: $1) },
-                                artistSearch: artistSearch,
-                                userEditedFields: $userEditedFields
-                            )
-                            // 重新导入时重建表单，清空 startTime / hasEndTime 等内部影子状态
+                            AddShowCatalogReview(draft: draft) {
+                                ShowDraftFormFields(
+                                    draft: $draft,
+                                    recognizedHighlight: hasImportedDraft && draft.approvalID == nil,
+                                    coverEmptyPlaceholder: true,
+                                    requiresDateConfirmation: needsDateConfirmation,
+                                    onConfirmFallbackDate: { fallbackDateConfirmed = true },
+                                    onCoverImported: { coverLifecycle.register(previous: $0, new: $1) },
+                                    artistSearch: artistSearch,
+                                    userEditedFields: $userEditedFields
+                                )
+                            }
                             .id(importRevision)
-                            // 重新识别期间锁定旧表单，避免编辑后被新 draft 整表覆盖
                             .disabled(isImportingDraft)
                             .opacity(isImportingDraft ? 0.55 : 1)
                             .animation(.easeInOut(duration: 0.18), value: isImportingDraft)
@@ -154,6 +152,11 @@ struct AddShowFlowView: View {
                         sheet = .link
                         hasImportedDraft = false
                         importNote = nil
+                        if draft.approvalID != nil {
+                            coverLifecycle.cancel()
+                            draft = ShowDraft(source: .link)
+                            userEditedFields = []
+                        }
                     }
                     .disabled(isSaving || isImportingDraft || savedTitle != nil)
                 }
@@ -246,41 +249,32 @@ struct AddShowFlowView: View {
 
     @ViewBuilder
     private var methodContent: some View {
-        if !shouldShowDraftFields {
-            if isRecognizingScreenshot {
-                screenshotContent
-            } else {
-                if !hasImportedDraft {
-                    AddShowLinkEntryView(
-                        linkText: $linkText,
-                        isParsingLink: isParsingLink,
-                        failure: linkFailure,
-                        onParse: startParsingLink,
-                        onRetry: { if !isParsingLink { linkFailure = nil } },
-                        onManual: switchToManual,
-                        onCalendarDraft: { applyLinkImport($0, sourceURL: $0.sourceURL, note: nil) }
-                    )
+        if !shouldShowDraftFields && isRecognizingScreenshot {
+            AddShowScreenshotProgressCard(activeStep: ocrActiveStep)
+        } else if !shouldShowDraftFields {
+            AddShowLinkEntryView(
+                linkText: $linkText,
+                isParsingLink: isParsingLink,
+                failure: linkFailure,
+                onParse: startParsingLink,
+                onRetry: { if !isParsingLink { linkFailure = nil } },
+                onManual: switchToManual,
+                onCalendarDraft: { applyLinkImport($0, sourceURL: $0.sourceURL, note: nil) }
+            )
+            HStack(spacing: BSSpacing.compact) {
+                PhotosPicker(selection: $selectedScreenshotItem, matching: .images) {
+                    Label(BSLocalization.text("截图识别"), systemImage: "photo")
                 }
-                HStack(spacing: BSSpacing.compact) {
-                    PhotosPicker(selection: $selectedScreenshotItem, matching: .images) {
-                        Label(BSLocalization.text("截图识别"), systemImage: "photo")
-                    }
-                    .buttonStyle(BSSecondaryButtonStyle())
-
-                    Button {
-                        switchToManual()
-                    } label: {
-                        Label(BSLocalization.text("手动填写"), systemImage: "square.and.pencil")
-                    }
-                    .buttonStyle(BSSecondaryButtonStyle())
+                .buttonStyle(BSSecondaryButtonStyle())
+                Button {
+                    switchToManual()
+                } label: {
+                    Label(BSLocalization.text("手动填写"), systemImage: "square.and.pencil")
                 }
-                .disabled(isImportingDraft)
+                .buttonStyle(BSSecondaryButtonStyle())
             }
+            .disabled(isImportingDraft)
         }
-    }
-
-    private var screenshotContent: some View {
-        AddShowScreenshotProgressCard(activeStep: ocrActiveStep)
     }
 
     private func switchToManual() {
@@ -458,7 +452,12 @@ struct AddShowFlowView: View {
     private func applyLinkImport(_ parsed: ShowDraft, sourceURL: String?, note: String?) {
         let prepared = ShowDuplicateMatcher.firstDuplicate(matching: parsed, in: shows)
             .map { ShowDraft.merging(incoming: parsed, into: $0) } ?? parsed
-        draft.mergeRespectingUserEdits(from: prepared, userEdited: userEditedFields)
+        if parsed.approvalID != nil {
+            coverLifecycle.cancel()
+            draft = prepared
+        } else {
+            draft.mergeRespectingUserEdits(from: prepared, userEdited: userEditedFields)
+        }
         if let sourceURL, !sourceURL.isEmpty, draft.sourceURL?.isEmpty ?? true { draft.sourceURL = sourceURL }
         userEditedFields = []
         hasImportedDraft = true
@@ -472,7 +471,7 @@ struct AddShowFlowView: View {
         guard let sourceURL = draft.sourceURL, !sourceURL.isEmpty, draft.artists.isEmpty else { return }
         do {
             let parsed = try await linkParser.draft(from: sourceURL)
-            guard !Task.isCancelled, !userEditedFields.contains(.artist),
+            guard !Task.isCancelled, sourceURL == draft.sourceURL, !userEditedFields.contains(.artist),
                   draft.artists.isEmpty, !parsed.artists.isEmpty else { return }
             withAnimation(.snappy) {
                 draft.enrichArtists(from: parsed)
@@ -584,8 +583,10 @@ struct AddShowFlowView: View {
                     isSaving = false
                     savedTitle = AddShowSavedFeedback.title(for: outcome, showDate: show.date, calendar: show.timingCalendar())
                     let targetID = committedShowID
+                    Task { @MainActor [approvalID = draft.approvalID] in
+                        await ApprovedShowSetlistSyncService.live.syncIfNeeded(approvalID: approvalID, showID: targetID, in: modelContext)
+                    }
                     Task { @MainActor in
-                        await ApprovedShowSetlistSyncService.live.syncIfNeeded(approvalID: draft.approvalID, showID: targetID, in: modelContext)
                         try? await Task.sleep(for: .milliseconds(900))
                         onSaved?(targetID)
                     }

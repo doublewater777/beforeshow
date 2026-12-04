@@ -213,7 +213,7 @@ struct ShowDetailView: View {
             }
         }
         .fullScreenCover(isPresented: $isShowingCoverPreview) {
-            ShowCoverFullscreenPreview(urlString: show.coverImageURL)
+            ShowCoverFullscreenPreview(urlString: ShowArtworkPolicy.coverURL(for: show)?.absoluteString)
                 .bsNavigationZoom(sourceID: "cover", in: coverTransition)
         }
         .alert(

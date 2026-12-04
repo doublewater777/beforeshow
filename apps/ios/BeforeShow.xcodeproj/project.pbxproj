@@ -629,6 +629,7 @@
 		CCEC11CAC80F6EF000172B2C /* ShowTimingFields.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA3B00DAA4DCAC5C577BB3A9 /* ShowTimingFields.swift */; };
 		CD1170A46BD466321A4A46D9 /* ListeningCatalogAssemblyPolicy.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7FA6F3C96F4FD2907F7FE1FD /* ListeningCatalogAssemblyPolicy.swift */; };
 		CD2AB94968CCFEF1E39B21B9 /* ShowTimingFields.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA3B00DAA4DCAC5C577BB3A9 /* ShowTimingFields.swift */; };
+		CD5B51C292D10F59986D7A4D /* ShowArtworkPolicy.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C3E024C98A01FA6033B4B81 /* ShowArtworkPolicy.swift */; };
 		CE2C6AE694B390816BF7F220 /* ListeningArtistMatchingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75FF683E6949F16103EDADFF /* ListeningArtistMatchingTests.swift */; };
 		CE436D7E5B40A83E714375CC /* LocalNotificationScheduler.swift in Sources */ = {isa = PBXBuildFile; fileRef = A50F4BE8E24B01A3E0482585 /* LocalNotificationScheduler.swift */; };
 		CE487AE74BF5295D1E7EE974 /* ShowSetlistRecording.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE233FFD6023F3742B514EC0 /* ShowSetlistRecording.swift */; };
@@ -913,6 +914,7 @@
 		1A63E4DCC9DD1D52BAEA1548 /* ListeningDiscCover.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ListeningDiscCover.swift; sourceTree = "<group>"; };
 		1B40307197FB63E23967B651 /* ListeningShowLifecycleCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ListeningShowLifecycleCoordinator.swift; sourceTree = "<group>"; };
 		1C330343D921831CA852B83B /* PlaylistExportSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlaylistExportSheet.swift; sourceTree = "<group>"; };
+		1C3E024C98A01FA6033B4B81 /* ShowArtworkPolicy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShowArtworkPolicy.swift; sourceTree = "<group>"; };
 		1CDAFFFF478D277E6B2F922D /* FootprintCityArchiveViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FootprintCityArchiveViews.swift; sourceTree = "<group>"; };
 		1CE3907BDB4E36A956335898 /* ShowCreationOriginMigration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShowCreationOriginMigration.swift; sourceTree = "<group>"; };
 		1D19DF55DD364144FFFC2304 /* FootprintYearPosterGridTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FootprintYearPosterGridTests.swift; sourceTree = "<group>"; };
@@ -1818,6 +1820,7 @@
 				6BF9845CCB8B5F7FBB2ECD36 /* MemoryFragmentMediaStaging.swift */,
 				91C7C70D8A4FF38179DA5CB9 /* MemoryFragmentMediaStore.swift */,
 				7D25A5D60F9FF8B6A4FED413 /* MemoryFragmentMediaTypes.swift */,
+				1C3E024C98A01FA6033B4B81 /* ShowArtworkPolicy.swift */,
 				D203B4A349DDA82CE893F020 /* ShowAssetCleanupRetry.swift */,
 				05D8C44154D039C7E858FC8A /* ShowAssetMediaStore.swift */,
 				41804FFB100F9991A832700D /* ShowCoverDiskCache.swift */,
@@ -3533,6 +3536,7 @@
 				7E0D424946C8DD16CE7DB85A /* SharedShowImport.swift in Sources */,
 				4A2D87B380278F65A35FD718 /* Show.swift in Sources */,
 				DF832CB022AF3E221C998636 /* ShowArtistListeningPreference.swift in Sources */,
+				CD5B51C292D10F59986D7A4D /* ShowArtworkPolicy.swift in Sources */,
 				7AA5C464F3C8CDF98AC19407 /* ShowAsset.swift in Sources */,
 				BAE533CB3937E54A93C7869F /* ShowAssetCleanupRetry.swift in Sources */,
 				B4E6E7532C41C03FA1E9D823 /* ShowAssetMediaStore.swift in Sources */,
@@ -3954,7 +3958,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 107;
+				CURRENT_PROJECT_VERSION = 108;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_LANGUAGE = "zh-Hans";
 				DEVELOPMENT_TEAM = 29C8MS76CZ;
@@ -4019,7 +4023,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 107;
+				CURRENT_PROJECT_VERSION = 108;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				DEVELOPMENT_LANGUAGE = "zh-Hans";
 				DEVELOPMENT_TEAM = 29C8MS76CZ;
