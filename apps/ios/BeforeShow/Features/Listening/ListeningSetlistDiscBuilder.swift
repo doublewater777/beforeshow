@@ -76,7 +76,8 @@ enum ListeningSetlistDiscBuilder {
         )
     }
 
-    /// 供 `ListeningRoomCoordinator` 一行拼装：若本场有报批/预习歌单，置顶放在「本场歌单」第一位。
+    /// 供 `ListeningRoomCoordinator` 一行拼装：若本场有报批/预习歌单，置顶放在「本场歌单」第一位，
+    /// 同时移除自动生成的「彩排」歌单，避免与真实报批/预习歌单重复。
     static func prependIfPresent(
         to baseDiscs: [ListeningDisc],
         show: Show,
@@ -87,7 +88,14 @@ enum ListeningSetlistDiscBuilder {
         guard let setlistDisc = disc(for: show, memories: memories, catalogSongs: catalogSongs, coverURL: coverURL) else {
             return baseDiscs
         }
-        return [setlistDisc] + baseDiscs
+        let filtered = baseDiscs.filter { !isRehearsalDisc($0, showID: show.id) }
+        return [setlistDisc] + filtered
+    }
+
+    private static func isRehearsalDisc(_ disc: ListeningDisc, showID: UUID) -> Bool {
+        if disc.id == "compilation-\(showID)-rehearsal" { return true }
+        if case .compilation = disc.origin, disc.title == ListeningCopy.text("彩排") { return true }
+        return false
     }
 
     private static func matchCatalogSong(

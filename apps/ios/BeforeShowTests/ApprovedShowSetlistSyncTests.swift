@@ -215,5 +215,30 @@ final class ApprovedShowSetlistSyncTests: XCTestCase {
             ShowStageArtworkPolicy.lightSourceURL(for: approvalShow)?.absoluteString,
             "https://example.com/artist.jpg"
         )
+
+        let memory = ShowSetlistMemory(showID: approvalShow.id, manualTitle: "心太软", manualArtistName: "任贤齐", order: 1)
+        let dummyTrack = ListeningDiscTrack(id: "t1", title: "心太软", artistName: "任贤齐", artworkURL: nil, duration: 240, previewURL: nil)
+        let rehearsal = ListeningDisc(
+            id: "compilation-\(approvalShow.id)-rehearsal",
+            title: ListeningCopy.text("彩排"),
+            artworkURL: nil,
+            tracks: [dummyTrack],
+            origin: .compilation(showID: approvalShow.id, number: 1)
+        )
+        let singalong = ListeningDisc(
+            id: "compilation-\(approvalShow.id)-singalong",
+            title: ListeningCopy.text("大合唱"),
+            artworkURL: nil,
+            tracks: [dummyTrack],
+            origin: .compilation(showID: approvalShow.id, number: 2)
+        )
+        let merged = ListeningSetlistDiscBuilder.prependIfPresent(
+            to: [rehearsal, singalong],
+            show: approvalShow,
+            memories: [memory],
+            catalogSongs: [],
+            coverURL: nil
+        )
+        XCTAssertEqual(merged.map(\.title), [BSLocalization.text("报批歌单"), ListeningCopy.text("大合唱")])
     }
 }
