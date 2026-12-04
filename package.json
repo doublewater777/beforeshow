@@ -12,6 +12,9 @@
     "build": "npm run build --workspaces --if-present",
     "build:web": "npm run build --workspace @beforeshow/web",
     "start:web": "npm run start --workspace @beforeshow/web",
-    "start:prod:web": "npm run start:prod --workspace @beforeshow/web"
+    "start:prod:web": "npm run start:prod --workspace @beforeshow/web",
+    "social:worker": "node scripts/agy-social-bridge.mjs watch",
+    "social:enqueue": "node scripts/agy-social-bridge.mjs enqueue",
+    "social:status": "node scripts/agy-social-bridge.mjs status"
   }
 }
