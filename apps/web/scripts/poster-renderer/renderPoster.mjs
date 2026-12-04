@@ -62,6 +62,8 @@ struct PosterSpec: Decodable {
     let totalSetlistPages: Int?
     let qrSize: Int
     let qrBits: String
+    let outputFormat: String?
+    let outputScale: CGFloat?
 }
 
 func color(_ r: CGFloat, _ g: CGFloat, _ b: CGFloat, _ a: CGFloat = 1.0) -> NSColor {
@@ -180,7 +182,11 @@ func drawOfficialSeal(_ cg: CGContext, center: CGPoint, city: String) {
 }
 
 func renderSpec(_ spec: PosterSpec) throws {
-    let width = 1080, height = 1440
+    let baseWidth: CGFloat = 1080
+    let baseHeight: CGFloat = 1440
+    let scale = spec.outputScale ?? 1.0
+    let width = Int((baseWidth * scale).rounded())
+    let height = Int((baseHeight * scale).rounded())
     guard let rep = NSBitmapImageRep(
         bitmapDataPlanes: nil,
         pixelsWide: width,
@@ -199,7 +205,7 @@ func renderSpec(_ spec: PosterSpec) throws {
     NSGraphicsContext.saveGraphicsState()
     let cg = ctx.cgContext
     cg.translateBy(x: 0, y: CGFloat(height))
-    cg.scaleBy(x: 1, y: -1)
+    cg.scaleBy(x: scale, y: -scale)
     NSGraphicsContext.current = NSGraphicsContext(cgContext: cg, flipped: true)
 
     let paperBg = color(234, 227, 213)      // #EAE3D5 warm archival paper
@@ -216,10 +222,10 @@ func renderSpec(_ spec: PosterSpec) throws {
 
     // 1. Outer paper background + subtle tactile dot grid
     paperBg.setFill()
-    cg.fill(CGRect(x: 0, y: 0, width: width, height: height))
+    cg.fill(CGRect(x: 0, y: 0, width: baseWidth, height: baseHeight))
     color(25, 23, 21, 0.055).setFill()
-    for gx in stride(from: 16, to: width, by: 24) {
-        for gy in stride(from: 16, to: height, by: 24) {
+    for gx in stride(from: 16, to: Int(baseWidth), by: 24) {
+        for gy in stride(from: 16, to: Int(baseHeight), by: 24) {
             cg.fillEllipse(in: CGRect(x: CGFloat(gx), y: CGFloat(gy), width: 2.2, height: 2.2))
         }
     }
@@ -383,9 +389,14 @@ func renderSpec(_ spec: PosterSpec) throws {
 
             let barRect = CGRect(x: 88, y: 1104, width: 904, height: 60)
             fillRounded(barRect, radius: 14, fill: tintBg, stroke: rule, lineWidth: 1.5)
-            drawText("👈 左滑看完整 \\(spec.totalSongs) 首官方报批歌单（每页 15 首，可存图打勾）", rect: CGRect(x: 112, y: 1120, width: 690, height: 30), font: sysFont(20, weight: .bold), color: inkSoft)
-            let rightPageHint = spec.totalDocPages > 2 ? "全歌单 P2-\\(spec.totalDocPages) ➔" : "全歌单见 P2 ➔"
-            drawText(rightPageHint, rect: CGRect(x: 780, y: 1120, width: 190, height: 30), font: sysFont(20, weight: .heavy), color: crimson, align: .right)
+            if spec.mode == "cover" {
+                drawText("✦ 官方报批歌单共 \\(spec.totalSongs) 首 · 已收录于《开场前》审批歌单", rect: CGRect(x: 112, y: 1120, width: 690, height: 30), font: sysFont(20, weight: .bold), color: inkSoft)
+                drawText("报批核验 ✓", rect: CGRect(x: 780, y: 1120, width: 190, height: 30), font: sysFont(20, weight: .heavy), color: crimson, align: .right)
+            } else {
+                drawText("👈 左滑看完整 \\(spec.totalSongs) 首官方报批歌单（每页 15 首，可存图打勾）", rect: CGRect(x: 112, y: 1120, width: 690, height: 30), font: sysFont(20, weight: .bold), color: inkSoft)
+                let rightPageHint = spec.totalDocPages > 2 ? "全歌单 P2-\\(spec.totalDocPages) ➔" : "全歌单见 P2 ➔"
+                drawText(rightPageHint, rect: CGRect(x: 780, y: 1120, width: 190, height: 30), font: sysFont(20, weight: .heavy), color: crimson, align: .right)
+            }
         } else {
             fillRounded(CGRect(x: 88, y: 620, width: 156, height: 36), radius: 7, fill: highlighter, stroke: ink, lineWidth: 1.5)
             drawText("★ 政务许可摘要", rect: CGRect(x: 88, y: 625, width: 156, height: 26), font: sysFont(18, weight: .heavy), color: ink, align: .center)
@@ -506,11 +517,19 @@ func renderSpec(_ spec: PosterSpec) throws {
     drawText("开场前", rect: CGRect(x: 88, y: ripY + 32, width: 86, height: 26), font: sysFont(19, weight: .heavy), color: .white, align: .center)
 
     let maxLeftW: CGFloat = spec.mode == "wechat" ? 710 : 566
-    drawText("BeforeShow · 现场歌单预习与散场票根", rect: CGRect(x: 188, y: ripY + 30, width: maxLeftW - 100, height: 32), font: sysFont(24, weight: .heavy), color: ink)
+    let footerTitle = spec.mode == "cover" ? "BeforeShow · 官方过审演出封面" : "BeforeShow · 现场歌单预习与散场票根"
+    drawText(footerTitle, rect: CGRect(x: 188, y: ripY + 30, width: maxLeftW - 100, height: 32), font: sysFont(24, weight: .heavy), color: ink)
 
-    let subHook = spec.mode == "wechat"
-        ? "长按扫码一键加入锁屏/灵动岛倒计时 · 同步整场报批歌单"
-        : "免绑音乐会员试听整场报批曲目 · 演出当晚可打勾记录现场歌单"
+    let subHook: String
+    if spec.mode == "wechat" {
+        subHook = "长按扫码一键加入锁屏/灵动岛倒计时 · 同步整场报批歌单"
+    } else if spec.mode == "cover" {
+        subHook = spec.totalSongs > 0
+            ? "文旅官方行政许可公示 · 含 \\(spec.totalSongs) 首报批曲目单"
+            : "文旅官方行政许可双公示 · 排期与审批场馆同步核验"
+    } else {
+        subHook = "免绑音乐会员试听整场报批曲目 · 演出当晚可打勾记录现场歌单"
+    }
     drawText(subHook, rect: CGRect(x: 88, y: ripY + 76, width: maxLeftW, height: 28), font: sysFont(20, weight: .medium), color: inkSoft)
     drawText(spec.approvalMeta, rect: CGRect(x: 88, y: ripY + 114, width: maxLeftW, height: 26), font: sysFont(17, weight: .regular), color: inkFaint)
 
@@ -532,6 +551,12 @@ func renderSpec(_ spec: PosterSpec) throws {
                 }
             }
         }
+    } else if spec.mode == "cover" {
+        let badgeRect = CGRect(x: 684, y: ripY + 26, width: 308, height: 114)
+        fillRounded(badgeRect, radius: 22, fill: ink)
+        drawText("官方过审 · 核验", rect: CGRect(x: 700, y: ripY + 48, width: 276, height: 32), font: sysFont(24, weight: .heavy), color: highlighter, align: .center)
+        let subBadge = spec.totalSongs > 0 ? "含 \\(spec.totalSongs) 首报批歌单" : "\\(spec.city) · 文旅公示"
+        drawText(subBadge, rect: CGRect(x: 700, y: ripY + 88, width: 276, height: 26), font: sysFont(19, weight: .semibold), color: paperBg, align: .center)
     } else {
         let ctaRect = CGRect(x: 672, y: ripY + 26, width: 320, height: 114)
         fillRounded(ctaRect, radius: 22, fill: ink)
@@ -555,10 +580,16 @@ func renderSpec(_ spec: PosterSpec) throws {
 
     NSGraphicsContext.restoreGraphicsState()
 
-    guard let pngData = rep.representation(using: .png, properties: [:]) else {
+    let encodedData: Data?
+    if spec.outputFormat == "jpeg" {
+        encodedData = rep.representation(using: .jpeg, properties: [.compressionFactor: 0.82])
+    } else {
+        encodedData = rep.representation(using: .png, properties: [:])
+    }
+    guard let outData = encodedData else {
         throw NSError(domain: "PosterRenderer", code: 2)
     }
-    try pngData.write(to: URL(fileURLWithPath: spec.outPath))
+    try outData.write(to: URL(fileURLWithPath: spec.outPath))
 }
 
 let specPath = CommandLine.arguments[1]
@@ -677,6 +708,8 @@ async function renderViaMacCoreGraphics(shows, { outputDir, mode }) {
         totalSetlistPages: isCover ? null : totalSetlistPages,
         qrSize: qr.size,
         qrBits,
+        outputFormat: "png",
+        outputScale: 1.0,
       });
     }
 
@@ -687,6 +720,93 @@ async function renderViaMacCoreGraphics(shows, { outputDir, mode }) {
       pageCount: pages.length,
       files,
     });
+  }
+
+  try {
+    await fs.writeFile(swiftPath, MACOS_COREGRAPHICS_RENDERER_SWIFT, "utf8");
+    await fs.writeFile(specsPath, JSON.stringify(specs), "utf8");
+    await execFileAsync("/usr/bin/swift", [swiftPath, specsPath], {
+      env: {
+        ...process.env,
+        CLANG_MODULE_CACHE_PATH: path.join(os.tmpdir(), "bs-clang-cache"),
+      },
+    });
+  } finally {
+    await fs.rm(tmpDir, { recursive: true, force: true });
+  }
+
+  return results;
+}
+
+export async function renderApprovedShowCovers(
+  showsInput,
+  { outputDir, scale = 2 / 3 } = {}
+) {
+  if (process.platform !== "darwin") {
+    throw new Error("renderApprovedShowCovers requires macOS CoreGraphics.");
+  }
+  const shows = Array.isArray(showsInput) ? showsInput : [showsInput];
+  await fs.mkdir(outputDir, { recursive: true });
+
+  const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), "bs-cg-cover-"));
+  const swiftPath = path.join(tmpDir, "render.swift");
+  const specsPath = path.join(tmpDir, "specs.json");
+
+  const specs = [];
+  const results = [];
+
+  for (const show of shows) {
+    const isAmendment = show.approvalType === "amendment";
+    const isFestival = show.eventCategory === "festival" || (show.artists?.length ?? 0) >= 3;
+    const totalSongs = Array.isArray(show.setlist) ? show.setlist.length : 0;
+    const featuredSongs = selectFeaturedSongs(show.setlist || [], 10);
+    const { kicker, heroLine1, heroLine2 } = deriveCoverHero(show);
+    const sampleFestivalSongs = isFestival && Array.isArray(show.setlist) && show.setlist.length > 0
+      ? `${show.setlist.slice(0, 5).map(s => `《${s.title}》`).join(" ")}${show.setlist.length > 5 ? ` 等 ${show.setlist.length} 首` : ""}`
+      : null;
+
+    const mapSong = s => ({
+      order: s.order ?? null,
+      displayTitle: formatDisplaySongTitle(s),
+      artistName: s.artistName || null,
+      isNewlyAdded: Boolean(s.isNewlyAdded),
+    });
+
+    const outPath = path.join(outputDir, `${show._id}.jpg`);
+    specs.push({
+      kind: "cover",
+      mode: "cover",
+      outPath,
+      mastheadLeft: "开场前快报 · BEFORESHOW EXPRESS",
+      mastheadRight: `${show.city || "全国"} · 文旅核验`,
+      kicker,
+      heroLine1,
+      heroLine2,
+      fullShowLine: isAmendment && show.amendmentSummary
+        ? `${show.name}（${show.amendmentSummary}）`
+        : show.name,
+      city: show.city || "全国",
+      dateText: formatDateRange(show),
+      approvalDate: show.approvalDate || "近期公示",
+      venueLine: formatVenueDisplay(show),
+      venueAddress: show.venueAddress || null,
+      approvalMeta: `来源：${show.approvalSourcePlatform || "文旅审批公示"} · ${show.approvalNo || ""} · 以现场为准`,
+      isAmendment,
+      isFestival,
+      showArtistOnRow: (show.artists?.length ?? 0) > 1,
+      artists: show.artists || [],
+      songs: featuredSongs.map(mapSong),
+      sampleFestivalSongs,
+      totalSongs,
+      totalDocPages: 1,
+      pageNumber: null,
+      totalSetlistPages: null,
+      qrSize: 0,
+      qrBits: "",
+      outputFormat: "jpeg",
+      outputScale: scale,
+    });
+    results.push({ id: show._id, outPath });
   }
 
   try {

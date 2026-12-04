@@ -5,6 +5,7 @@ import { GOV_APPROVED_SHOWS } from "./data/gov-approved-shows.mjs";
 import { generateSocialCopyPack } from "./poster-renderer/copywriter.mjs";
 import { buildPublishPacks } from "./poster-renderer/publishPack.mjs";
 import { encodeQrMatrix } from "./poster-renderer/qrcodeSvg.mjs";
+import { renderApprovedShowCovers } from "./poster-renderer/renderPoster.mjs";
 import { encodeApprovedShowShareUrl } from "./poster-renderer/shareLink.mjs";
 import {
   deriveCoverHero,
@@ -17,6 +18,8 @@ import {
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PUBLIC_DIR = path.resolve(__dirname, "../public");
 const PUBLIC_APPROVALS_DIR = path.join(PUBLIC_DIR, "approvals");
+const PUBLIC_COVERS_DIR = path.join(PUBLIC_APPROVALS_DIR, "covers");
+const SITE_ORIGIN = "https://beforeshow.doublewaterapps.com";
 const SHARED_FN_DIR = path.resolve(__dirname, "../functions/_shared");
 const IOS_RESOURCES_DIR = path.resolve(__dirname, "../../ios/BeforeShow/Resources");
 const PACK_OUT_DIR = "/tmp/beforeshow-publish-pack";
@@ -55,6 +58,9 @@ const RAW_SHOWS = [...GOV_APPROVED_SHOWS].sort((a, b) => {
   const aUpcoming = aEffective >= TODAY_CUTOFF;
   const bUpcoming = bEffective >= TODAY_CUTOFF;
   if (aUpcoming !== bUpcoming) return aUpcoming ? -1 : 1;
+  const aHasSetlist = Array.isArray(a.setlist) && a.setlist.length > 0;
+  const bHasSetlist = Array.isArray(b.setlist) && b.setlist.length > 0;
+  if (aHasSetlist !== bHasSetlist) return aHasSetlist ? -1 : 1;
   if (a.date !== b.date) {
     return aUpcoming ? a.date.localeCompare(b.date) : b.date.localeCompare(a.date);
   }
@@ -65,14 +71,21 @@ const enrichedShows = RAW_SHOWS.map(show => {
   const startDayUnix = unixAtShanghai(show.date, "00:00");
   const startTimeUnix = unixAtShanghai(show.date, show.startTime || "19:30");
   const endDayUnix = show.endDate ? unixAtShanghai(show.endDate, "00:00") : null;
+  const customCoverURL =
+    typeof show.coverImageURL === "string" && /^https?:\/\//i.test(show.coverImageURL.trim())
+      ? show.coverImageURL.trim()
+      : null;
+  const coverImageURL = customCoverURL || `${SITE_ORIGIN}/approvals/covers/${show._id}.jpg`;
   const withTimes = {
     ...show,
+    coverImageURL: customCoverURL,
     startDayUnix,
     startTimeUnix,
     endDayUnix,
     endTimeUnix: null,
   };
   const shareUrl = encodeApprovedShowShareUrl(withTimes);
+  withTimes.coverImageURL = coverImageURL;
   const shareToken = shareUrl.split("/s/")[1];
   const qr = encodeQrMatrix(shareUrl);
   const qrBits = qr.modules.map(row => Array.from(row).join("")).join("");
@@ -159,6 +172,7 @@ const iosSeedItems = enrichedShows.map(s => ({
     artistName: song.artistName,
     isNewlyAdded: song.isNewlyAdded,
   })),
+  coverImageURL: s.coverImageURL,
   shareUrl: s.shareUrl,
 }));
 
@@ -176,8 +190,10 @@ await fs.writeFile(
   "utf8"
 );
 
-// 4. Build local standalone finished app + featured PNG publish packs on macOS
+// 4. Build web/app cover JPGs + local standalone finished app + featured PNG publish packs on macOS
 if (process.platform === "darwin" && !process.argv.includes("--web-only")) {
+  await renderApprovedShowCovers(enrichedShows, { outputDir: PUBLIC_COVERS_DIR });
+
   const { onRequestGet: renderSharePage } = await import("../functions/s/[token].js");
   const featuredPackShows = [
     ...enrichedShows.filter(s => (s.setlist?.length || 0) > 0),
@@ -202,6 +218,7 @@ if (process.platform === "darwin" && !process.argv.includes("--web-only")) {
     .replace(/href="\/app-icon\.png"/g, 'href="../app-icon.png"');
   await fs.writeFile(path.join(STANDALONE_APP_DIR, "playlist-guide/index.html"), guideHtml, "utf8");
   await fs.cp(PACK_OUT_DIR, path.join(STANDALONE_APP_DIR, "posters"), { recursive: true });
+  await fs.cp(PUBLIC_COVERS_DIR, path.join(STANDALONE_APP_DIR, "approvals/covers"), { recursive: true });
 
   for (const show of enrichedShows) {
     const response = await Promise.resolve(
@@ -215,6 +232,7 @@ if (process.platform === "darwin" && !process.argv.includes("--web-only")) {
     let shareHtml = await response.text();
     shareHtml = shareHtml
       .replace(/https?:\/\/[^/]+\/app-icon\.png/g, "../app-icon.png")
+      .replace(/https?:\/\/[^/]+\/approvals\/covers\//g, "../approvals/covers/")
       .replace(/href="\/app-icon\.png"/g, 'href="../app-icon.png"')
       .replace(
         "<body>",

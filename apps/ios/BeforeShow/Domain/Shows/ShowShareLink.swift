@@ -109,6 +109,11 @@ enum ShowShareLink {
             $0.range(of: "^[a-z0-9-]{3,64}$", options: .regularExpression) != nil ? $0 : nil
         }
 
+        let resolvedCover = webCover(payload.p, limit: 1_024)
+            ?? approvalID.flatMap { ApprovedShowCatalogService.cachedOrBundledShow(id: $0)?.resolvedCoverImageURL }
+            ?? approvalID.map { ApprovedShowCatalogService.defaultCoverURLString(for: $0) }
+            ?? ""
+
         var fields: Set<ShowDraftField> = [.name, .date, .startTime]
         if !city.isEmpty { fields.insert(.city) }
         if !venue.isEmpty { fields.insert(.venueName) }
@@ -125,7 +130,7 @@ enum ShowShareLink {
             venueName: venue,
             venueAddress: venueAddress,
             artists: artists,
-            coverImageURL: webCover(payload.p, limit: 1_024) ?? "",
+            coverImageURL: resolvedCover,
             sourceURL: webURL(payload.u, limit: 1_024),
             source: .link,
             recognizedFields: fields

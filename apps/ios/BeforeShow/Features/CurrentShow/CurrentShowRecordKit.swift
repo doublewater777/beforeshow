@@ -43,12 +43,20 @@ enum CurrentShowRecordKit {
         }
     }
 
-    /// 有东西可看才占整行：散场后听到的歌、拍下的周边、填过的花销。
+    /// 有东西可看才占整行：开场前/演出中已同步的报批或预习歌单、散场后听到的歌、拍下的周边、填过的花销。
     static func width(_ kind: CurrentShowRecordKind, phase: HomeShowPhase, facts: CurrentShowRecordFacts) -> ShowModuleWidth {
         switch kind {
-        case .setlist: (phase == .ended || phase == .inactive) && facts.playedSetlistCount > 0 ? .full : .half
-        case .merch: facts.merchCount > 0 ? .full : .half
-        case .spending: facts.ticketPriceText != nil || facts.travelCostText != nil ? .full : .half
+        case .setlist:
+            switch phase {
+            case .pre, .live:
+                return facts.setlistCount > 0 ? .full : .half
+            case .ended, .inactive:
+                return facts.playedSetlistCount > 0 ? .full : .half
+            }
+        case .merch:
+            return facts.merchCount > 0 ? .full : .half
+        case .spending:
+            return facts.ticketPriceText != nil || facts.travelCostText != nil ? .full : .half
         }
     }
 

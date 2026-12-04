@@ -108,6 +108,7 @@ final class ApprovedShowSetlistSyncTests: XCTestCase {
 
         let draft = staged.draft()
         XCTAssertEqual(draft.approvalID, "cd-2026-0861")
+        XCTAssertEqual(draft.coverImageURL, "https://beforeshow.doublewaterapps.com/approvals/covers/cd-2026-0861.jpg")
         XCTAssertEqual(draft.city, "成都")
         XCTAssertEqual(draft.venueName, "五粮液文化体育中心综合体育馆")
         XCTAssertEqual(draft.artists.map(\.name), ["王嘉尔"])
@@ -132,6 +133,10 @@ final class ApprovedShowSetlistSyncTests: XCTestCase {
         XCTAssertFalse(memories[0].isMostSurprising)
         XCTAssertEqual(memories[1].manualTitle, "Made Me a Man")
         XCTAssertTrue(memories[1].isMostSurprising)
+
+        let planned = PlayedSongs.resolvePlanned(memories, catalog: [])
+        XCTAssertEqual(planned.map(\.title), ["High Alone", "Made Me a Man"])
+        XCTAssertEqual(planned.map(\.isMostSurprising), [false, true])
     }
 
     func testCatalogFilteringAndBeforeShowLinkRecognition() async throws {
@@ -157,10 +162,11 @@ final class ApprovedShowSetlistSyncTests: XCTestCase {
             XCTAssertFalse(southwest.isEmpty)
             XCTAssertTrue(southwest.allSatisfy { $0.region == "西南" })
 
-            if let firstShare = bundled.first?.shareUrl {
+            if let first = bundled.first, let firstShare = first.shareUrl {
                 let parser = ShowLinkDraftParser()
                 let parsed = try await parser.draft(from: firstShare)
-                XCTAssertEqual(parsed.approvalID, bundled.first?.id)
+                XCTAssertEqual(parsed.approvalID, first.id)
+                XCTAssertEqual(parsed.coverImageURL, first.resolvedCoverImageURL)
             }
         }
     }

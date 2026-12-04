@@ -224,6 +224,15 @@ struct ShowSetlistSheet: View {
 
                 Spacer(minLength: 8)
 
+                if isBefore, row.isExtra {
+                    Text(BSLocalization.text("+新增"))
+                        .font(.system(size: 10.5, weight: .bold))
+                        .foregroundStyle(BSColor.Stage.accent)
+                        .padding(.horizontal, 7)
+                        .padding(.vertical, 2)
+                        .background(BSColor.Stage.accent.opacity(0.14), in: Capsule())
+                }
+
                 if !isBefore {
                     ZStack {
                         if row.wasPlayed {

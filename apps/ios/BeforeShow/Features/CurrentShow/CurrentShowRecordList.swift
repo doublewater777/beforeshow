@@ -64,11 +64,11 @@ struct ShowRecordCard: View {
                     Button { isShowingSetlist = true } label: {
                         VStack(alignment: .leading, spacing: 12) {
                             header(row)
-                            PlayedSongsPreview(memories: setlist)
+                            PlayedSongsPreview(memories: setlist, phase: phase)
                         }
                     }
                     .buttonStyle(.plain)
-                    SetlistReplayButton(show: show)
+                    SetlistReplayButton(show: show, phase: phase)
                 }
                 .padding(16)
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -149,37 +149,57 @@ struct PlayedSong: Equatable {
 enum PlayedSongs {
     /// Songs ticked as played, in setlist order, named from the catalog when it has them.
     static func resolve(_ memories: [ShowSetlistMemory], catalog: [CatalogSong]) -> [PlayedSong] {
-        ShowSetlistRecording.played(memories)
-            .map { memory in
-                let song = memory.catalogSongID.flatMap { id in catalog.first { $0.appleMusicSongID == id } }
-                return PlayedSong(
-                    title: song?.title ?? memory.manualTitle ?? BSLocalization.text("现场听到了"),
-                    artist: song?.artistName ?? memory.manualArtistName ?? "",
-                    artworkURL: song?.artworkURL.flatMap(URL.init(string:)),
-                    isMostSurprising: memory.isMostSurprising
-                )
-            }
+        resolveOrdered(ShowSetlistRecording.played(memories), catalog: catalog)
+    }
+
+    /// All planned/approved songs in setlist order (used before show & during live).
+    static func resolvePlanned(_ memories: [ShowSetlistMemory], catalog: [CatalogSong]) -> [PlayedSong] {
+        resolveOrdered(ShowSetlistRecording.ordered(memories), catalog: catalog)
+    }
+
+    private static func resolveOrdered(_ ordered: [ShowSetlistMemory], catalog: [CatalogSong]) -> [PlayedSong] {
+        ordered.map { memory in
+            let song = memory.catalogSongID.flatMap { id in catalog.first { $0.appleMusicSongID == id } }
+            return PlayedSong(
+                title: song?.title ?? memory.manualTitle ?? BSLocalization.text("现场听到了"),
+                artist: song?.artistName ?? memory.manualArtistName ?? "",
+                artworkURL: song?.artworkURL.flatMap(URL.init(string:)),
+                isMostSurprising: memory.isMostSurprising
+            )
+        }
     }
 }
 
-/// 把这场听到的歌放进「听」再听一次；正在放这张时变成暂停。对不上可播放曲目时不出现。
+/// 把这场记下的歌单放进「听」播放：开场前为预习歌单，散场后为再听一次；正在放这张时变成暂停。对不上可播放曲目时不出现。
 private struct SetlistReplayButton: View {
     let show: Show
+    var phase: HomeShowPhase = .ended
     @Environment(\.modelContext) private var modelContext
+
+    private var isPreOrLive: Bool { phase == .pre || phase == .live }
+    private var playbackKind: ShowSetlistPlayback.Kind { isPreOrLive ? .preview : .replay }
 
     private var isPlaying: Bool {
         guard let room = ListeningRoomSessionStore.shared.room else { return false }
-        return room.wantsPlayback && room.loadedDisc?.id == ShowSetlistPlayback.discID(for: show, kind: .replay)
+        return room.wantsPlayback && room.loadedDisc?.id == ShowSetlistPlayback.discID(for: show, kind: playbackKind)
+    }
+
+    private var hasPlayable: Bool {
+        isPreOrLive
+            ? ShowSetlistPlayback.hasPlayablePreviewSongs(for: show, in: modelContext)
+            : ShowSetlistPlayback.hasPlayableSongs(for: show, in: modelContext)
     }
 
     var body: some View {
-        if ShowSetlistPlayback.hasPlayableSongs(for: show, in: modelContext) {
+        if hasPlayable {
             let showsPause = isPlaying
             Button {
                 if showsPause, let room = ListeningRoomSessionStore.shared.room {
                     room.playPause()
                 } else {
-                    let disc = ShowSetlistPlayback.replayDisc(for: show, in: modelContext)
+                    let disc = isPreOrLive
+                        ? ShowSetlistPlayback.previewDisc(for: show, in: modelContext)
+                        : ShowSetlistPlayback.replayDisc(for: show, in: modelContext)
                     Task { await ShowSetlistPlayback.play(disc) }
                 }
             } label: {
@@ -187,7 +207,9 @@ private struct SetlistReplayButton: View {
                     Image(systemName: showsPause ? "pause.fill" : "play.fill")
                         .contentTransition(.symbolEffect(.replace))
                         .frame(width: 14)
-                    Text(showsPause ? BSLocalization.text("暂停") : BSLocalization.text("再听一次"))
+                    Text(showsPause
+                        ? BSLocalization.text("暂停")
+                        : BSLocalization.text(isPreOrLive ? "在「听」里预习" : "再听一次"))
                         .contentTransition(.interpolate)
                 }
                 .font(.system(size: 13, weight: .semibold))
@@ -202,35 +224,59 @@ private struct SetlistReplayButton: View {
     }
 }
 
-/// The first few songs heard, under the 现场听到了 row; the row opens the full list.
+/// The first few songs on the setlist card; pre/live shows planned/approved songs, ended shows played songs.
 private struct PlayedSongsPreview: View {
     let memories: [ShowSetlistMemory]
+    var phase: HomeShowPhase = .ended
     @Query private var catalog: [CatalogSong]
 
-    private static let limit = 3
+    private static let limit = 4
+
+    private var isPreOrLive: Bool { phase == .pre || phase == .live }
 
     var body: some View {
-        let songs = PlayedSongs.resolve(memories, catalog: catalog)
+        let songs = isPreOrLive
+            ? PlayedSongs.resolvePlanned(memories, catalog: catalog)
+            : PlayedSongs.resolve(memories, catalog: catalog)
         VStack(alignment: .leading, spacing: 10) {
-            ForEach(Array(songs.prefix(Self.limit).enumerated()), id: \.offset) { _, song in
+            ForEach(Array(songs.prefix(Self.limit).enumerated()), id: \.offset) { idx, song in
                 HStack(spacing: 10) {
-                    ListeningArtwork(url: song.artworkURL, title: song.title)
-                        .frame(width: 36, height: 36)
+                    if isPreOrLive && song.artworkURL == nil {
+                        Text(String(format: "%02d", idx + 1))
+                            .font(.system(size: 12, weight: .semibold, design: .monospaced))
+                            .foregroundStyle(BSColor.Stage.muted)
+                            .frame(width: 28, height: 28)
+                            .background(Color.white.opacity(0.06), in: RoundedRectangle(cornerRadius: 8))
+                    } else {
+                        ListeningArtwork(url: song.artworkURL, title: song.title)
+                            .frame(width: 36, height: 36)
+                    }
                     VStack(alignment: .leading, spacing: 1) {
                         Text(song.title)
                             .font(.system(size: 14, weight: .medium))
                             .foregroundStyle(BSColor.Stage.foreground)
                             .lineLimit(1)
-                        Text(song.artist)
-                            .font(.system(size: 12))
-                            .foregroundStyle(BSColor.Stage.muted)
-                            .lineLimit(1)
+                        if !song.artist.isEmpty {
+                            Text(song.artist)
+                                .font(.system(size: 12))
+                                .foregroundStyle(BSColor.Stage.muted)
+                                .lineLimit(1)
+                        }
                     }
                     Spacer(minLength: 6)
                     if song.isMostSurprising {
-                        Label(BSLocalization.text("最惊喜"), systemImage: "sparkle")
-                            .font(.system(size: 11, weight: .semibold))
-                            .foregroundStyle(BSColor.Stage.accent)
+                        if isPreOrLive {
+                            Text(BSLocalization.text("+新增"))
+                                .font(.system(size: 10.5, weight: .bold))
+                                .foregroundStyle(BSColor.Stage.accent)
+                                .padding(.horizontal, 7)
+                                .padding(.vertical, 2)
+                                .background(BSColor.Stage.accent.opacity(0.14), in: Capsule())
+                        } else {
+                            Label(BSLocalization.text("最惊喜"), systemImage: "sparkle")
+                                .font(.system(size: 11, weight: .semibold))
+                                .foregroundStyle(BSColor.Stage.accent)
+                        }
                     }
                 }
             }

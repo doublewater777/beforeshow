@@ -103,6 +103,7 @@ struct AddShowApprovedCatalogPicker: View {
     @State private var shows: [ApprovedCatalogShow] = ApprovedShowCatalogService.bundledShows()
     @State private var selectedRegion: String?
     @State private var selectedCity: String? = nil
+    @State private var onlyWithSetlist = false
     @State private var searchText = ""
 
     init(
@@ -130,13 +131,18 @@ struct AddShowApprovedCatalogPicker: View {
         return ordered
     }
 
+    private var setlistShowCount: Int {
+        shows.filter { !$0.setlist.isEmpty }.count
+    }
+
     private var filteredShows: [ApprovedCatalogShow] {
-        ApprovedShowCatalogService.filter(
+        let base = ApprovedShowCatalogService.filter(
             shows,
             region: selectedRegion,
             city: selectedCity,
             query: searchText
         )
+        return onlyWithSetlist ? base.filter { !$0.setlist.isEmpty } : base
     }
 
     var body: some View {
@@ -191,6 +197,15 @@ struct AddShowApprovedCatalogPicker: View {
         VStack(alignment: .leading, spacing: 8) {
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 8) {
+                    if setlistShowCount > 0 {
+                        cityChip(
+                            title: BSLocalization.format("含报批歌单 %lld", setlistShowCount),
+                            isSelected: onlyWithSetlist
+                        ) {
+                            onlyWithSetlist.toggle()
+                        }
+                    }
+
                     filterPill(
                         title: BSLocalization.format("全国 %lld", shows.count),
                         isSelected: selectedRegion == nil
@@ -352,19 +367,32 @@ private struct ApprovedCatalogShowCard: View {
                 }
             }
 
-            Text(item.name)
-                .font(.system(size: 16, weight: .semibold))
-                .foregroundStyle(BSColor.Stage.foreground)
-                .multilineTextAlignment(.leading)
+            HStack(alignment: .top, spacing: 12) {
+                ShowCoverImageView(
+                    urlString: item.resolvedCoverImageURL,
+                    aspectRatio: 3.0 / 4.0,
+                    contentMode: .fill,
+                    cornerRadius: 8
+                )
+                .frame(width: 54, height: 72)
 
-            VStack(alignment: .leading, spacing: 3) {
-                Text(dateSummary)
-                    .font(.system(size: 12.5, weight: .medium))
-                    .foregroundStyle(BSColor.Stage.foreground.opacity(0.88))
-                Text([item.region, item.city, item.venueName].filter { !$0.isEmpty }.joined(separator: " · "))
-                    .font(.system(size: 12))
-                    .foregroundStyle(BSColor.Stage.muted)
-                    .lineLimit(1)
+                VStack(alignment: .leading, spacing: 5) {
+                    Text(item.name)
+                        .font(.system(size: 16, weight: .semibold))
+                        .foregroundStyle(BSColor.Stage.foreground)
+                        .multilineTextAlignment(.leading)
+
+                    VStack(alignment: .leading, spacing: 3) {
+                        Text(dateSummary)
+                            .font(.system(size: 12.5, weight: .medium))
+                            .foregroundStyle(BSColor.Stage.foreground.opacity(0.88))
+                        Text([item.region, item.city, item.venueName].filter { !$0.isEmpty }.joined(separator: " · "))
+                            .font(.system(size: 12))
+                            .foregroundStyle(BSColor.Stage.muted)
+                            .lineLimit(1)
+                    }
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
             }
 
             if !previewSongs.isEmpty {

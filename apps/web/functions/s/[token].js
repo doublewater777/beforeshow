@@ -218,7 +218,9 @@ function renderShowResponse({ request, token, show, words, locale, approval }) {
   const place = [show.l?.trim(), show.c?.trim()].filter(Boolean).filter((part, index, parts) => index === 0 || !parts[0].includes(part)).join(" · ");
   const address = show.va && (!place || !place.includes(show.va)) ? show.va : null;
   const description = [when, place, address].filter(Boolean).join(" · ");
-  const cover = show.p?.trim();
+  const cover = show.p?.trim()
+    || (typeof approval?.coverImageURL === "string" && /^https?:\/\//i.test(approval.coverImageURL.trim()) ? approval.coverImageURL.trim() : null)
+    || (show.aid ? `${SITE}/approvals/covers/${show.aid}.jpg` : null);
   const isWechat = /MicroMessenger/i.test(request.headers.get("User-Agent") || "");
   const openHref = isWechat ? "#wechat-guide" : deepLink;
 

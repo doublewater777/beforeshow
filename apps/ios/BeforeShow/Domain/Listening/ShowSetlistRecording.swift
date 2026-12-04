@@ -17,23 +17,26 @@ enum ShowSetlistRecording {
         ))
     }
 
+    /// 按歌单顺序排列全部曲目（含未唱预习/报批歌单）；旧记录没有 order 时排在有序号之后，按记下的先后。
+    static func ordered(_ memories: [ShowSetlistMemory]) -> [ShowSetlistMemory] {
+        memories.sorted {
+            switch ($0.order, $1.order) {
+            case let (o1?, o2?):
+                if o1 != o2 { return o1 < o2 }
+            case (_?, nil):
+                return true
+            case (nil, _?):
+                return false
+            case (nil, nil):
+                break
+            }
+            return $0.createdAt < $1.createdAt
+        }
+    }
+
     /// 现场唱过的歌（没标没唱的都算），按歌单顺序；旧记录没有 order 时排在有序号之后，按记下的先后。
     static func played(_ memories: [ShowSetlistMemory]) -> [ShowSetlistMemory] {
-        memories
-            .filter(\.isPlayed)
-            .sorted {
-                switch ($0.order, $1.order) {
-                case let (o1?, o2?):
-                    if o1 != o2 { return o1 < o2 }
-                case (_?, nil):
-                    return true
-                case (nil, _?):
-                    return false
-                case (nil, nil):
-                    break
-                }
-                return $0.createdAt < $1.createdAt
-            }
+        ordered(memories.filter(\.isPlayed))
     }
 
     /// 已记 → 移除；未记 → 记下。返回切换后是否已记。

@@ -147,12 +147,14 @@ final class FootprintMoreArchivesTests: XCTestCase {
 
     func testRecordCardsGoFullWidthOnlyWhenThereIsSomethingToLookAt() {
         var facts = CurrentShowRecordFacts()
+        XCTAssertEqual(CurrentShowRecordKit.width(.setlist, phase: .pre, facts: facts), .half)
         XCTAssertEqual(CurrentShowRecordKit.width(.setlist, phase: .ended, facts: facts), .half)
         XCTAssertEqual(CurrentShowRecordKit.width(.merch, phase: .pre, facts: facts), .half)
         XCTAssertEqual(CurrentShowRecordKit.width(.spending, phase: .pre, facts: facts), .half)
         facts.setlistCount = 3
-        // 开场前的歌单只是个数，散场后听到的歌才列出来。
-        XCTAssertEqual(CurrentShowRecordKit.width(.setlist, phase: .pre, facts: facts), .half)
+        // 开场前已同步报批/预习歌单时占整行展示曲目，散场后按已唱曲目展示。
+        XCTAssertEqual(CurrentShowRecordKit.width(.setlist, phase: .pre, facts: facts), .full)
+        XCTAssertEqual(CurrentShowRecordKit.width(.setlist, phase: .ended, facts: facts), .half)
         facts.playedSetlistCount = 2
         XCTAssertEqual(CurrentShowRecordKit.width(.setlist, phase: .ended, facts: facts), .full)
         facts.merchCount = 1

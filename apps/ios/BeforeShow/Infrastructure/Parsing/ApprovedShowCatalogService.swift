@@ -28,7 +28,16 @@ struct ApprovedCatalogShow: Identifiable, Equatable, Codable, Sendable {
     var amendmentSummary: String?
     var artists: [String]
     var setlist: [SetlistSong]
+    var coverImageURL: String? = nil
     var shareUrl: String?
+
+    var resolvedCoverImageURL: String {
+        if let cover = coverImageURL?.trimmingCharacters(in: .whitespacesAndNewlines),
+           !cover.isEmpty {
+            return cover
+        }
+        return ApprovedShowCatalogService.defaultCoverURLString(for: id)
+    }
 
     var isAmendment: Bool {
         approvalType == "amendment"
@@ -56,6 +65,9 @@ struct ApprovedCatalogShow: Identifiable, Equatable, Codable, Sendable {
             }
             if decoded.venueAddress.isEmpty, let venueAddress, !venueAddress.isEmpty {
                 decoded.venueAddress = venueAddress
+            }
+            if decoded.coverImageURL.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+                decoded.coverImageURL = resolvedCoverImageURL
             }
             decoded.sourceURL = shareUrl
             decoded.approvalID = id
@@ -94,7 +106,7 @@ struct ApprovedCatalogShow: Identifiable, Equatable, Codable, Sendable {
             venueName: venueName,
             venueAddress: venueAddress ?? "",
             artists: fullSlots,
-            coverImageURL: "",
+            coverImageURL: resolvedCoverImageURL,
             sourceURL: shareUrl,
             source: .link,
             recognizedFields: recognized
@@ -150,6 +162,10 @@ final class ApprovedShowCatalogMemoryCache: @unchecked Sendable {
 struct ApprovedShowCatalogService: Sendable {
     static let regionOrder = ["华东", "华南", "华北", "西南", "华中", "东北", "西北"]
 
+    static func defaultCoverURLString(for id: String, host: String = ShowShareLink.host) -> String {
+        "https://\(host)/approvals/covers/\(id).jpg"
+    }
+
     var webHost: String
     var cloudRootURL: URL
     var session: URLSessionProtocol
@@ -203,6 +219,16 @@ struct ApprovedShowCatalogService: Sendable {
 
     static func stage(_ show: ApprovedCatalogShow) {
         ApprovedShowCatalogMemoryCache.shared.store([show])
+    }
+
+    func loadShow(id: String) async -> ApprovedCatalogShow? {
+        let trimmed = id.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty else { return nil }
+        if let local = Self.cachedOrBundledShow(id: trimmed), !local.setlist.isEmpty {
+            return local
+        }
+        let refreshed = await loadShows()
+        return refreshed.first { $0.id == trimmed } ?? Self.cachedOrBundledShow(id: trimmed)
     }
 
     func loadShows() async -> [ApprovedCatalogShow] {
@@ -270,6 +296,11 @@ struct ApprovedShowCatalogService: Sendable {
             let rhsUpcoming = rhsEffective >= today
             if lhsUpcoming != rhsUpcoming {
                 return lhsUpcoming && !rhsUpcoming
+            }
+            let lhsHasSetlist = !lhs.setlist.isEmpty
+            let rhsHasSetlist = !rhs.setlist.isEmpty
+            if lhsHasSetlist != rhsHasSetlist {
+                return lhsHasSetlist && !rhsHasSetlist
             }
             if lhs.date != rhs.date {
                 return lhsUpcoming ? (lhs.date < rhs.date) : (lhs.date > rhs.date)
@@ -358,6 +389,7 @@ private struct CloudListEnvelope: Decodable {
         let amendmentSummary: String?
         let artists: [CloudArtist]?
         let setlist: [ApprovedCatalogShow.SetlistSong]?
+        let coverImageURL: String?
         let shareUrl: String?
 
         func toCatalogShow() -> ApprovedCatalogShow {
@@ -379,6 +411,7 @@ private struct CloudListEnvelope: Decodable {
                 amendmentSummary: amendmentSummary,
                 artists: (artists ?? []).map(\.name),
                 setlist: setlist ?? [],
+                coverImageURL: coverImageURL,
                 shareUrl: shareUrl
             )
         }

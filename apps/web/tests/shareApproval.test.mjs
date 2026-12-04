@@ -53,6 +53,7 @@ test("approval page renders amendment summary, address and setlist preview", asy
 
   const html = await response.text();
   assert.equal(response.status, 200);
+  assert.match(html, /approvals\/covers\/sh-2026-6635\.jpg/);
   assert.match(html, /浦东新区世博大道1200号/);
   assert.match(html, /class="artist-chip">任贤齐</);
   assert.match(html, /批文变更 · 新增1名参演人员及6首报批曲目/);

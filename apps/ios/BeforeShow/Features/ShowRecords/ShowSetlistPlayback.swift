@@ -11,6 +11,33 @@ enum ShowSetlistPlayback {
 
     static func discID(for show: Show, kind: Kind) -> String { "setlist-\(kind.rawValue)-\(show.id.uuidString)" }
 
+    /// 开场前的预习/报批歌单，能在「听」目录里对上的才进唱片。
+    static func previewDisc(for show: Show, in context: ModelContext) -> ListeningDisc? {
+        let memories = (try? ShowSetlistRecording.memories(showID: show.id, in: context)) ?? []
+        let songs = ShowSetlistRecording.ordered(memories).map {
+            ShowSetlistRecording.Song(
+                catalogSongID: $0.catalogSongID,
+                title: $0.manualTitle ?? "",
+                artistName: $0.manualArtistName ?? ""
+            )
+        }
+        guard !songs.isEmpty else { return nil }
+        return disc(
+            songs,
+            show: show,
+            kind: .preview,
+            title: BSLocalization.text("预习歌单"),
+            catalog: catalog(for: songs, in: context)
+        )
+    }
+
+    static func hasPlayablePreviewSongs(for show: Show, in context: ModelContext) -> Bool {
+        let memories = (try? ShowSetlistRecording.memories(showID: show.id, in: context)) ?? []
+        guard !memories.isEmpty else { return false }
+        if memories.contains(where: { $0.catalogSongID != nil }) { return true }
+        return previewDisc(for: show, in: context) != nil
+    }
+
     /// 散场后的「今晚唱过」，能在「听」目录里对上的才进唱片。
     static func replayDisc(for show: Show, in context: ModelContext) -> ListeningDisc? {
         let memories = (try? ShowSetlistRecording.memories(showID: show.id, in: context)) ?? []

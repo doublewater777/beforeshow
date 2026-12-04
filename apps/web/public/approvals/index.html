@@ -310,6 +310,7 @@
           searchPh: "搜歌手、城市、文号或歌名（如 周杰伦 / 任贤齐 / 心太软）",
           allRegions: "全国",
           allCities: "全部城市",
+          onlySetlist: "🎵 含报批歌单",
           amendTag: "批文变更",
           newTag: "准予许可",
           openCta: "查看批文详情 & 快报图 →",
@@ -334,6 +335,7 @@
           searchPh: "搜歌手、城市、文號或歌名（如 周杰倫 / 任賢齊 / 心太軟）",
           allRegions: "全國",
           allCities: "全部城市",
+          onlySetlist: "🎵 含報批歌單",
           amendTag: "批文變更",
           newTag: "准予許可",
           openCta: "查看批文詳情 & 快報圖 →",
@@ -358,6 +360,7 @@
           searchPh: "Search artist, city, permit no., or song...",
           allRegions: "All China",
           allCities: "All Cities",
+          onlySetlist: "🎵 With Setlist",
           amendTag: "Permit Update",
           newTag: "Approved",
           openCta: "Permit Details & Poster →",
@@ -380,6 +383,7 @@
         viewMode: "fan",
         region: "ALL",
         city: "ALL",
+        onlySetlist: false,
         query: "",
         activeShow: null,
         posterChannel: "xhs",
@@ -758,6 +762,7 @@
         return SHOWS.filter(function (s) {
           if (state.region !== "ALL" && s.region !== state.region) return false;
           if (state.city !== "ALL" && s.city !== state.city) return false;
+          if (state.onlySetlist && !(s.setlist && s.setlist.length > 0)) return false;
           if (!q) return true;
           var hay = [
             s.name, s.region, s.city, s.venueName, s.approvalNo, s.approvalSourcePlatform,
@@ -777,8 +782,19 @@
           if (!regCounts[r]) return;
           regHtml += '<button type="button" class="region-pill ' + (state.region === r ? "active" : "") + '" data-reg="' + esc(r) + '">' + esc(r) + " " + regCounts[r] + "</button>";
         });
+        var setlistCount = SHOWS.filter(function (s) { return s.setlist && s.setlist.length > 0; }).length;
+        if (setlistCount > 0) {
+          regHtml += '<button type="button" class="city-pill ' + (state.onlySetlist ? "active" : "") + '" id="onlySetlistBtn">' + esc(t.onlySetlist) + " " + setlistCount + "</button>";
+        }
         var regBar = document.getElementById("regionBar");
         regBar.innerHTML = regHtml;
+        var setlistBtn = document.getElementById("onlySetlistBtn");
+        if (setlistBtn) {
+          setlistBtn.addEventListener("click", function () {
+            state.onlySetlist = !state.onlySetlist;
+            renderAll();
+          });
+        }
         regBar.querySelectorAll("[data-reg]").forEach(function (btn) {
           btn.addEventListener("click", function () {
             state.region = btn.getAttribute("data-reg");

@@ -321,6 +321,11 @@ struct ShowDraftFormFields: View {
                     )
                 }
             }
+
+            if let approvalID = draft.approvalID?.trimmingCharacters(in: .whitespacesAndNewlines),
+               !approvalID.isEmpty {
+                AddShowApprovedSetlistCard(approvalID: approvalID)
+            }
         }
     }
 
