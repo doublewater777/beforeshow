@@ -113,7 +113,7 @@ export function selectNextCandidate(shows, ledger, { forcedShowId = null, forced
   for (const persona of personaOrder) {
     for (const show of upcoming) {
       if (postedTodayShows.has(show._id)) continue;
-      if (persona === "lineup" && (show.setlist?.length || 0) === 0 && show.eventCategory !== "festival") continue;
+      if (persona === "lineup" && (show.setlist?.length || 0) === 0 && (show.artists?.length || 0) < 2) continue;
       if (!postedKeys.has(`${show._id}:${persona}`)) {
         return { show, persona, reason: `scheduled_${persona}` };
       }
