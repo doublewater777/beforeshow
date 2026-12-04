@@ -12,11 +12,15 @@ struct ListeningNowPlayingView: View {
             ScrollView(showsIndicators: false) {
                 VStack(spacing: BSSpacing.lg) {
                     if let track = room.track {
-                        ListeningArtwork(url: track.artworkURL ?? disc?.artworkURL, title: track.title)
+                        Color.clear
                             .aspectRatio(1, contentMode: .fit)
+                            .overlay {
+                                ListeningArtwork(url: track.artworkURL ?? disc?.artworkURL, title: track.title)
+                            }
                             .clipShape(RoundedRectangle(cornerRadius: BSRadius.md, style: .continuous))
                             .shadow(color: .black.opacity(0.5), radius: 30, y: 20)
                             .padding(.horizontal, BSSpacing.lg)
+                            .padding(.top, BSSpacing.sm)
                         VStack(alignment: .leading, spacing: BSSpacing.xs) {
                             artistName(track)
                             Text(track.title).font(ListeningOverviewStyle.serif(32)).lineLimit(2)
@@ -31,15 +35,17 @@ struct ListeningNowPlayingView: View {
                 }
                 .padding(.horizontal, BSSpacing.roomy)
                 .padding(.bottom, BSSpacing.xl)
+                .frame(maxWidth: .infinity)
             }
             .background {
-                ZStack {
-                    BSColor.Stage.background
-                    ListeningArtwork(url: room.track?.artworkURL ?? disc?.artworkURL, title: "")
-                        .blur(radius: 70)
-                        .opacity(0.45)
-                }
-                .ignoresSafeArea()
+                BSColor.Stage.background
+                    .overlay {
+                        ListeningArtwork(url: room.track?.artworkURL ?? disc?.artworkURL, title: "")
+                            .blur(radius: 70)
+                            .opacity(0.45)
+                    }
+                    .clipped()
+                    .ignoresSafeArea()
             }
             .navigationTitle(disc?.title ?? "")
             .navigationBarTitleDisplayMode(.inline)
@@ -121,33 +127,43 @@ struct ListeningNowPlayingView: View {
         VStack(spacing: 0) {
             ForEach(Array(disc.tracks.enumerated()), id: \.element.id) { index, song in
                 let isCurrent = song.id == room.track?.id
-                Button { room.playFromSleeve(disc, songID: song.id) } label: {
-                    HStack(spacing: BSSpacing.compact) {
-                        Group {
-                            if isCurrent {
-                                Image(systemName: "waveform").foregroundStyle(BSColor.Stage.accent)
-                            } else {
-                                Text(verbatim: "\(index + 1)").foregroundStyle(BSColor.Stage.muted)
-                            }
+                let isUnmatched = ListeningSetlistDiscBuilder.isUnmatchedTrack(song)
+                let rowContent = HStack(spacing: BSSpacing.compact) {
+                    Group {
+                        if isCurrent {
+                            Image(systemName: "waveform").foregroundStyle(BSColor.Stage.accent)
+                        } else {
+                            Text(verbatim: "\(index + 1)").foregroundStyle(BSColor.Stage.muted)
                         }
-                        .font(BSListeningTokens.rowNumber)
-                        .frame(width: BSListeningTokens.rowAccessory)
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text(song.title)
-                                .font(.system(size: 15, weight: isCurrent ? .semibold : .regular))
-                                .foregroundStyle(isCurrent ? BSColor.Stage.accent : BSColor.Stage.foreground)
-                                .lineLimit(1)
-                            if song.artistName != room.track?.artistName || disc.origin != .album {
-                                Text(song.artistName).font(BSListeningTokens.caption)
-                                    .foregroundStyle(BSColor.Stage.muted).lineLimit(1)
-                            }
-                        }
-                        .frame(maxWidth: .infinity, alignment: .leading)
                     }
-                    .padding(.vertical, BSSpacing.sm)
-                    .contentShape(Rectangle())
+                    .font(BSListeningTokens.rowNumber)
+                    .frame(width: BSListeningTokens.rowAccessory)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(song.title)
+                            .font(.system(size: 15, weight: isCurrent ? .semibold : .regular))
+                            .foregroundStyle(
+                                isCurrent ? BSColor.Stage.accent :
+                                    (isUnmatched ? BSColor.Stage.muted : BSColor.Stage.foreground)
+                            )
+                            .lineLimit(1)
+                        if song.artistName != room.track?.artistName || disc.origin != .album {
+                            Text(song.artistName).font(BSListeningTokens.caption)
+                                .foregroundStyle(BSColor.Stage.muted).lineLimit(1)
+                        }
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
                 }
-                .buttonStyle(.plain)
+                .padding(.vertical, BSSpacing.sm)
+                .contentShape(Rectangle())
+
+                if isUnmatched {
+                    rowContent
+                } else {
+                    Button { room.playFromSleeve(disc, songID: song.id) } label: {
+                        rowContent
+                    }
+                    .buttonStyle(.plain)
+                }
             }
         }
     }
