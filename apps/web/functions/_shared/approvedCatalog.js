@@ -362,17 +362,128 @@ export const APPROVED_SHOWS_FALLBACK = {
     ],
     "setlist": []
   },
-  "bj-2026-0200": {
-    "_id": "bj-2026-0200",
+  "mct-267b675b74a2": {
+    "_id": "mct-267b675b74a2",
     "approvalType": "new",
     "amendmentSummary": null,
     "artists": [
       {
-        "name": "Jon Steingard（乔恩·斯坦格德）",
+        "name": "谭咏麟",
         "tier": "headliner",
         "isNewlyAdded": false
       }
     ],
+    "setlist": []
+  },
+  "mct-283f3a7923ef": {
+    "_id": "mct-283f3a7923ef",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "Jon Steingard",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-3fb86830e60b": {
+    "_id": "mct-3fb86830e60b",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "马斯特罗姆",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-72c1b9af256a": {
+    "_id": "mct-72c1b9af256a",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "周杰伦",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-8a76488c7b38": {
+    "_id": "mct-8a76488c7b38",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "吴卓玲",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-a607cef3a191": {
+    "_id": "mct-a607cef3a191",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "vaultboy",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-a85ba66f25a5": {
+    "_id": "mct-a85ba66f25a5",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "薛之谦",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-b6a25dc41c46": {
+    "_id": "mct-b6a25dc41c46",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "王力宏",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-d172d88a21cc": {
+    "_id": "mct-d172d88a21cc",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "徐良",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-f0a8e36a43e3": {
+    "_id": "mct-f0a8e36a43e3",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [],
     "setlist": []
   },
   "bj-2026-0313": {
@@ -414,6 +525,306 @@ export const APPROVED_SHOWS_FALLBACK = {
     ],
     "setlist": []
   },
+  "mct-04936aef29eb": {
+    "_id": "mct-04936aef29eb",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "Jane Remover",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-082821c25ef9": {
+    "_id": "mct-082821c25ef9",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "维塔斯中国20年",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-0964d9f7b67f": {
+    "_id": "mct-0964d9f7b67f",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "王赫野WINDY",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-17fee79f7adf": {
+    "_id": "mct-17fee79f7adf",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "黎明",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-18ac80c2bb4c": {
+    "_id": "mct-18ac80c2bb4c",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "崔健",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-19b4be6b5728": {
+    "_id": "mct-19b4be6b5728",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "流金岁月群星",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-2193b2f8f88f": {
+    "_id": "mct-2193b2f8f88f",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "声名大造SUPER",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-22ea5954e52c": {
+    "_id": "mct-22ea5954e52c",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "张韶涵",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-244252402834": {
+    "_id": "mct-244252402834",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "黄誉博",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-28c20ed31243": {
+    "_id": "mct-28c20ed31243",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [],
+    "setlist": []
+  },
+  "mct-34b493dd6b1f": {
+    "_id": "mct-34b493dd6b1f",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "亚瑟",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-3bbc7a252e1d": {
+    "_id": "mct-3bbc7a252e1d",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "胡彦斌",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-48376fc12269": {
+    "_id": "mct-48376fc12269",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "林峯",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-50b08b2fc103": {
+    "_id": "mct-50b08b2fc103",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "美国GAG 乐队",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-51bd0deff380": {
+    "_id": "mct-51bd0deff380",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "关心妍",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-562cc7c42f1a": {
+    "_id": "mct-562cc7c42f1a",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "ONER",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-6a410abd7862": {
+    "_id": "mct-6a410abd7862",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [],
+    "setlist": []
+  },
+  "mct-8051418c45c7": {
+    "_id": "mct-8051418c45c7",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "Sofi Tukker",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-c0b421e9128a": {
+    "_id": "mct-c0b421e9128a",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "MALSTROM",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-c63e524d3a3c": {
+    "_id": "mct-c63e524d3a3c",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "Jon Steingard",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-dccdff25a8bd": {
+    "_id": "mct-dccdff25a8bd",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "荔枝超级",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-dd15f9275f38": {
+    "_id": "mct-dd15f9275f38",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "杨丞琳",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-decbf50cb6b9": {
+    "_id": "mct-decbf50cb6b9",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "美国艺人WANG DANIEL",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-e78dc546779a": {
+    "_id": "mct-e78dc546779a",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "王嘉尔",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
   "gz-2026-lw288": {
     "_id": "gz-2026-lw288",
     "approvalType": "new",
@@ -421,6 +832,130 @@ export const APPROVED_SHOWS_FALLBACK = {
     "artists": [
       {
         "name": "苏菲花园",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-3142e7c68152": {
+    "_id": "mct-3142e7c68152",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "vaultboy",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-34c43795bf50": {
+    "_id": "mct-34c43795bf50",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "Jon Steingard 乔恩·斯坦格德",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-6856c656749d": {
+    "_id": "mct-6856c656749d",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "Storm",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-7ee4cc0dcb71": {
+    "_id": "mct-7ee4cc0dcb71",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "王忆灵本能实业上海站",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-a589e75cb9a0": {
+    "_id": "mct-a589e75cb9a0",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [],
+    "setlist": []
+  },
+  "mct-bcc2be0fdaf3": {
+    "_id": "mct-bcc2be0fdaf3",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "下沉广场上海",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-d2327ed9aea6": {
+    "_id": "mct-d2327ed9aea6",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "精品舞蹈",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-e23f178cf2f4": {
+    "_id": "mct-e23f178cf2f4",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "琳谊Ring",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-f6aaa2000de1": {
+    "_id": "mct-f6aaa2000de1",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "Jane Remover",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-59601d9f209e": {
+    "_id": "mct-59601d9f209e",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "维也纳古典乐派",
         "tier": "headliner",
         "isNewlyAdded": false
       }
@@ -440,6 +975,110 @@ export const APPROVED_SHOWS_FALLBACK = {
     ],
     "setlist": []
   },
+  "mct-1675e4357c24": {
+    "_id": "mct-1675e4357c24",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "DOMi 与JD BECK",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-ee01382d5aff": {
+    "_id": "mct-ee01382d5aff",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "malstrom china",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-05e7edd195a5": {
+    "_id": "mct-05e7edd195a5",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "Jon Steingard 乔恩·斯坦格德",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-0e444bb1a1b5": {
+    "_id": "mct-0e444bb1a1b5",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "Storm",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-10e6bcc9f9c9": {
+    "_id": "mct-10e6bcc9f9c9",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "马尔斯特罗姆",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-1d1ab8a96273": {
+    "_id": "mct-1d1ab8a96273",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "Kawa and SIX60上海",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-5dc342ed65a4": {
+    "_id": "mct-5dc342ed65a4",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "24kGoldn",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-e02a1635cc4d": {
+    "_id": "mct-e02a1635cc4d",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "希腊后摇Made By Grey",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
   "wh-2026-0588": {
     "_id": "wh-2026-0588",
     "approvalType": "new",
@@ -453,6 +1092,45 @@ export const APPROVED_SHOWS_FALLBACK = {
     ],
     "setlist": []
   },
+  "mct-18f9c41631be": {
+    "_id": "mct-18f9c41631be",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "Theorem of Joy悦律",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-52c024cc6317": {
+    "_id": "mct-52c024cc6317",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "Jon Steingard乔恩・斯坦格德",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-90565bc90b32": {
+    "_id": "mct-90565bc90b32",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "巴黎当代爵士三重奏 SPIRAL 全新专辑",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
   "cd-2026-0861": {
     "_id": "cd-2026-0861",
     "approvalType": "amendment",
@@ -460,6 +1138,110 @@ export const APPROVED_SHOWS_FALLBACK = {
     "artists": [
       {
         "name": "王嘉尔",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-0f44acdd5cd4": {
+    "_id": "mct-0f44acdd5cd4",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "灰海启声—madebygrey",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-146261d60913": {
+    "_id": "mct-146261d60913",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "HENRY刘宪华",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-2cabe969a333": {
+    "_id": "mct-2cabe969a333",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "Total Chaos",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-66db585e2847": {
+    "_id": "mct-66db585e2847",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "Jon Steingard",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-72f522ce30ff": {
+    "_id": "mct-72f522ce30ff",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "LOFi十周年",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-a42d64b80ce0": {
+    "_id": "mct-a42d64b80ce0",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "特蕾莎",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-ad99b36f2da9": {
+    "_id": "mct-ad99b36f2da9",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "Lover生日场！",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-d7af13d85bfc": {
+    "_id": "mct-d7af13d85bfc",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "澳洲爵士天后Simone Waddell",
         "tier": "headliner",
         "isNewlyAdded": false
       }
@@ -518,6 +1300,260 @@ export const APPROVED_SHOWS_FALLBACK = {
     ],
     "setlist": []
   },
+  "mct-20322e8cc1e4": {
+    "_id": "mct-20322e8cc1e4",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "林志炫ONEtake3 .0 耳顺",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-2dbc0a23ff09": {
+    "_id": "mct-2dbc0a23ff09",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "队长 Young Captain",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-3326426493cd": {
+    "_id": "mct-3326426493cd",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "Theorem of Joy /Feux",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-4a93f5fc3a88": {
+    "_id": "mct-4a93f5fc3a88",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "Capper",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-536baa282871": {
+    "_id": "mct-536baa282871",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "ONER",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-5c7b24e28dd0": {
+    "_id": "mct-5c7b24e28dd0",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "新裤子",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-665f9450639a": {
+    "_id": "mct-665f9450639a",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [],
+    "setlist": []
+  },
+  "mct-7aef41e020c2": {
+    "_id": "mct-7aef41e020c2",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "张韶涵",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-8b9fb56525a3": {
+    "_id": "mct-8b9fb56525a3",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "张栋梁",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-92e283a027e3": {
+    "_id": "mct-92e283a027e3",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "霉霉生日场！",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-a0718b25d5f1": {
+    "_id": "mct-a0718b25d5f1",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "陈小春",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-a1fd2a8b8930": {
+    "_id": "mct-a1fd2a8b8930",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "Lover",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-aa81107c3682": {
+    "_id": "mct-aa81107c3682",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "爵士天后Simone Waddell",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-ab15b43df0c5": {
+    "_id": "mct-ab15b43df0c5",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "ADD",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-ab479e45da38": {
+    "_id": "mct-ab479e45da38",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "｜5566",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-ac1dfba60f6a": {
+    "_id": "mct-ac1dfba60f6a",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "穆罕默德",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-b498f3f7281c": {
+    "_id": "mct-b498f3f7281c",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "庄达菲",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-c91ff7c8bab9": {
+    "_id": "mct-c91ff7c8bab9",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "Dear Jane",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-e6aa3c36ea91": {
+    "_id": "mct-e6aa3c36ea91",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "超级",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-f0a26c707150": {
+    "_id": "mct-f0a26c707150",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "Bika Breezy",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
   "sh-2026-2030": {
     "_id": "sh-2026-2030",
     "approvalType": "new",
@@ -538,6 +1574,19 @@ export const APPROVED_SHOWS_FALLBACK = {
     "artists": [
       {
         "name": "Wolf Alice（狼爱丽丝）",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-10b2c4e50480": {
+    "_id": "mct-10b2c4e50480",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "孔雀眼",
         "tier": "headliner",
         "isNewlyAdded": false
       }
@@ -583,6 +1632,84 @@ export const APPROVED_SHOWS_FALLBACK = {
     ],
     "setlist": []
   },
+  "gz-2026001816": {
+    "_id": "gz-2026001816",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "霞光粤韵--林彩霞个人",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-7f273d32cd84": {
+    "_id": "mct-7f273d32cd84",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "Million Moons",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-97ff2b846bb0": {
+    "_id": "mct-97ff2b846bb0",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "Wolf Alice",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-ac1e247b91e2": {
+    "_id": "mct-ac1e247b91e2",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "total chaos xian",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-c5448080f593": {
+    "_id": "mct-c5448080f593",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "24K Goldn[Goldn Fever]",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-97dd0bba34b1": {
+    "_id": "mct-97dd0bba34b1",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "后摇乐队INSPIRATIVE",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
   "bj-2026-0125": {
     "_id": "bj-2026-0125",
     "approvalType": "new",
@@ -596,6 +1723,32 @@ export const APPROVED_SHOWS_FALLBACK = {
       {
         "name": "Fayzz（菲兹）",
         "tier": "main",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-8359bc9c8fbb": {
+    "_id": "mct-8359bc9c8fbb",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "INSPIRATIVE",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-8c418667301c": {
+    "_id": "mct-8c418667301c",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "24K Goldn",
+        "tier": "headliner",
         "isNewlyAdded": false
       }
     ],
@@ -616,6 +1769,143 @@ export const APPROVED_SHOWS_FALLBACK = {
   },
   "hs-2026-0051": {
     "_id": "hs-2026-0051",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [],
+    "setlist": []
+  },
+  "mct-1c684e953b90": {
+    "_id": "mct-1c684e953b90",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "徐良",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-274ca4125986": {
+    "_id": "mct-274ca4125986",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "虞书欣UandS 心迹",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-296143a441fe": {
+    "_id": "mct-296143a441fe",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "泰国后摇乐队INSPIRATIVE",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-339f9b8ed62e": {
+    "_id": "mct-339f9b8ed62e",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "伊恩",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-4da80719ebd5": {
+    "_id": "mct-4da80719ebd5",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "HENRY刘宪华",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-8c0739981503": {
+    "_id": "mct-8c0739981503",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "澄迈漓岛",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-8d8c4d69ec32": {
+    "_id": "mct-8d8c4d69ec32",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "是我想要的BZ1",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-b16971c0bdd6": {
+    "_id": "mct-b16971c0bdd6",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "周杰伦",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-cff8767d87e7": {
+    "_id": "mct-cff8767d87e7",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "谢霆锋",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-d60cadf5fbd5": {
+    "_id": "mct-d60cadf5fbd5",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "老狼",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-e0439158e871": {
+    "_id": "mct-e0439158e871",
     "approvalType": "new",
     "amendmentSummary": null,
     "artists": [],
@@ -654,6 +1944,306 @@ export const APPROVED_SHOWS_FALLBACK = {
     "artists": [
       {
         "name": "理查德·克莱德曼",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "gz-2026001865": {
+    "_id": "gz-2026001865",
+    "approvalType": "amendment",
+    "amendmentSummary": "官方批文变更公示",
+    "artists": [
+      {
+        "name": "齐豫 风采依旧．在广州",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-0050f3befa40": {
+    "_id": "mct-0050f3befa40",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [],
+    "setlist": []
+  },
+  "mct-0a8ff903b222": {
+    "_id": "mct-0a8ff903b222",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "庄达菲",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-0f272c651d86": {
+    "_id": "mct-0f272c651d86",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "张韶涵",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-14b3597c6b3d": {
+    "_id": "mct-14b3597c6b3d",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "李健",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-2adf1ca0d2ea": {
+    "_id": "mct-2adf1ca0d2ea",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "谭咏麟",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-35f135e8bc5f": {
+    "_id": "mct-35f135e8bc5f",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "薛之谦",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-51569b558d95": {
+    "_id": "mct-51569b558d95",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "战旗SULD",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-663403a2456e": {
+    "_id": "mct-663403a2456e",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [],
+    "setlist": []
+  },
+  "mct-6d2e3dcc375a": {
+    "_id": "mct-6d2e3dcc375a",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "林忆莲",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-876e43576c1b": {
+    "_id": "mct-876e43576c1b",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "鹭卓",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-92a4a9679845": {
+    "_id": "mct-92a4a9679845",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "王嘉尔",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-9341698fe18d": {
+    "_id": "mct-9341698fe18d",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "口味王佛山超级银河左岸",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-a3d31e39622f": {
+    "_id": "mct-a3d31e39622f",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "胡彦斌",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-b0d3ac8d585d": {
+    "_id": "mct-b0d3ac8d585d",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "何浩楠",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-c2fab2a11a9a": {
+    "_id": "mct-c2fab2a11a9a",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "华语天后",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-cb2db0efa313": {
+    "_id": "mct-cb2db0efa313",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "橙势限定派",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-d23370859ebf": {
+    "_id": "mct-d23370859ebf",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "黄凯芹40年来深圳",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-d8ef76b0d5a6": {
+    "_id": "mct-d8ef76b0d5a6",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "陈小春",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-dafc45288866": {
+    "_id": "mct-dafc45288866",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "在雨后醒来 艾志恒Asen",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-ddc789a567b1": {
+    "_id": "mct-ddc789a567b1",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "李昊",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-e43558173275": {
+    "_id": "mct-e43558173275",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "庾澄庆",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-f2101a4d633f": {
+    "_id": "mct-f2101a4d633f",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "声名大造Super",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-fece716a7cd7": {
+    "_id": "mct-fece716a7cd7",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "卓沅",
         "tier": "headliner",
         "isNewlyAdded": false
       }
@@ -699,6 +2289,78 @@ export const APPROVED_SHOWS_FALLBACK = {
     ],
     "setlist": []
   },
+  "mct-551ecd2460df": {
+    "_id": "mct-551ecd2460df",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "24kGoldn[Goldn Fever]",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-7817f1b88960": {
+    "_id": "mct-7817f1b88960",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [],
+    "setlist": []
+  },
+  "mct-91a088ef7008": {
+    "_id": "mct-91a088ef7008",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "狼爱丽丝乐队",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-a1b99363ad75": {
+    "_id": "mct-a1b99363ad75",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "法国Fills Monkey爆笑打击秀",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-ea8724fa4346": {
+    "_id": "mct-ea8724fa4346",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "时光巡礼马鞍山站群星",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-549db030bc25": {
+    "_id": "mct-549db030bc25",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "比利时手碟音乐人科内.莫尔曼青岛",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
   "bj-2026-0512": {
     "_id": "bj-2026-0512",
     "approvalType": "new",
@@ -712,6 +2374,19 @@ export const APPROVED_SHOWS_FALLBACK = {
     ],
     "setlist": []
   },
+  "mct-4de063e4fba6": {
+    "_id": "mct-4de063e4fba6",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "张震岳",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
   "wh-2026-0263": {
     "_id": "wh-2026-0263",
     "approvalType": "new",
@@ -719,6 +2394,84 @@ export const APPROVED_SHOWS_FALLBACK = {
     "artists": [
       {
         "name": "Bad Sweetheart",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-2e4e31c3c453": {
+    "_id": "mct-2e4e31c3c453",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "秀域·欢子",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-47812603fdde": {
+    "_id": "mct-47812603fdde",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "经典影视作品",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-93ac6b0352ee": {
+    "_id": "mct-93ac6b0352ee",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "温岚",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-98a3c2e465ad": {
+    "_id": "mct-98a3c2e465ad",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "尤长靖",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-badc36c88c72": {
+    "_id": "mct-badc36c88c72",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "艾志恒Asen",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-e5b174f884b3": {
+    "_id": "mct-e5b174f884b3",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "徐良",
         "tier": "headliner",
         "isNewlyAdded": false
       }
@@ -803,11 +2556,244 @@ export const APPROVED_SHOWS_FALLBACK = {
     ],
     "setlist": []
   },
+  "gz-2026001870": {
+    "_id": "gz-2026001870",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [],
+    "setlist": []
+  },
   "lz-2026-1226": {
     "_id": "lz-2026-1226",
     "approvalType": "new",
     "amendmentSummary": null,
     "artists": [],
+    "setlist": []
+  },
+  "mct-02a08292748e": {
+    "_id": "mct-02a08292748e",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "初音未来・未来有你",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-12866c2f7cb2": {
+    "_id": "mct-12866c2f7cb2",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "青春风暴超级",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-32fd377c7e0b": {
+    "_id": "mct-32fd377c7e0b",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "A-Lin",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      },
+      {
+        "name": "黄丽玲",
+        "tier": "main",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-360bcad1059b": {
+    "_id": "mct-360bcad1059b",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "生命之血 惊极双",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-43c6db83307f": {
+    "_id": "mct-43c6db83307f",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "动感地带芒果卡",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-60cd285fb5b0": {
+    "_id": "mct-60cd285fb5b0",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "张韶涵",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-79be66bb37db": {
+    "_id": "mct-79be66bb37db",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "张震岳",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-7d83be99eb82": {
+    "_id": "mct-7d83be99eb82",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "盘尼西林深圳特别",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-816c0d26502d": {
+    "_id": "mct-816c0d26502d",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "Z纪元",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-8660747be532": {
+    "_id": "mct-8660747be532",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "声浪·重庆超级",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-a4b63f5a8ecb": {
+    "_id": "mct-a4b63f5a8ecb",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "ONER",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-c4acec1be93f": {
+    "_id": "mct-c4acec1be93f",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "那英",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-f79b9b0b4a17": {
+    "_id": "mct-f79b9b0b4a17",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "徐洁儿成都",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-f97b6b8735e1": {
+    "_id": "mct-f97b6b8735e1",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "张德兰",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-f9ce6206b160": {
+    "_id": "mct-f9ce6206b160",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "安德烈亚",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-fe55b3f1bd8d": {
+    "_id": "mct-fe55b3f1bd8d",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "Tank 吕建忠",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-fe594d60b42f": {
+    "_id": "mct-fe594d60b42f",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "刘雨昕仙那度2.0",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
     "setlist": []
   },
   "sh-2026-6048": {
@@ -817,6 +2803,45 @@ export const APPROVED_SHOWS_FALLBACK = {
     "artists": [
       {
         "name": "KINO电影乐队",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-6e5235d05c41": {
+    "_id": "mct-6e5235d05c41",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "澳洲爵士天后Simone Waddell",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-89cb6e416126": {
+    "_id": "mct-89cb6e416126",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "潘美辰",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-ec16d4900cd5": {
+    "_id": "mct-ec16d4900cd5",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "庄达菲",
         "tier": "headliner",
         "isNewlyAdded": false
       }
@@ -835,6 +2860,19 @@ export const APPROVED_SHOWS_FALLBACK = {
     "approvalType": "new",
     "amendmentSummary": null,
     "artists": [],
+    "setlist": []
+  },
+  "mct-f380c22b62d7": {
+    "_id": "mct-f380c22b62d7",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "张杰",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
     "setlist": []
   },
   "sh-2026-5640": {
@@ -928,6 +2966,299 @@ export const APPROVED_SHOWS_FALLBACK = {
     ],
     "setlist": []
   },
+  "mct-008253487596": {
+    "_id": "mct-008253487596",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "钟嘉欣Remember『记得』",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-0705a9b524f2": {
+    "_id": "mct-0705a9b524f2",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "钟嘉欣Remember[记得]",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-08810ff22616": {
+    "_id": "mct-08810ff22616",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "理查德·克莱德曼钢琴音乐会",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-0db580a8baae": {
+    "_id": "mct-0db580a8baae",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "王赫野WINDY",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-51b0c30c3a60": {
+    "_id": "mct-51b0c30c3a60",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "胡彦斌",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-5244d21d38cd": {
+    "_id": "mct-5244d21d38cd",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "王源",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-5954218dc9fc": {
+    "_id": "mct-5954218dc9fc",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "声音碎片",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-75cfabc9aa55": {
+    "_id": "mct-75cfabc9aa55",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "客韵万绿·星耀河源",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-75e9f38129a5": {
+    "_id": "mct-75e9f38129a5",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "港火之夜星耀酒城跨年",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-8424a71ea322": {
+    "_id": "mct-8424a71ea322",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "胡夏",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-84df9e31aff7": {
+    "_id": "mct-84df9e31aff7",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "致青春·回到那些年跨年",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-8be2e0b80817": {
+    "_id": "mct-8be2e0b80817",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "双钢琴古典音乐会新年",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-92c366c37275": {
+    "_id": "mct-92c366c37275",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "谭咏麟",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-a284e53918ca": {
+    "_id": "mct-a284e53918ca",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "回春丹",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-a2e0fc0c4198": {
+    "_id": "mct-a2e0fc0c4198",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "周深",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-af267967bb5a": {
+    "_id": "mct-af267967bb5a",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "凤凰传奇",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-c457fc124408": {
+    "_id": "mct-c457fc124408",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "熹乐谷",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-cb870c27c497": {
+    "_id": "mct-cb870c27c497",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [],
+    "setlist": []
+  },
+  "mct-ce8582ef7c8f": {
+    "_id": "mct-ce8582ef7c8f",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "港乐经典金曲",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-dbafa4e9f405": {
+    "_id": "mct-dbafa4e9f405",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "陈楚生",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-eb46f4bd02eb": {
+    "_id": "mct-eb46f4bd02eb",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "杨丞琳",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-f323362ed146": {
+    "_id": "mct-f323362ed146",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "欧阳娜娜Playlist嘉年华",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-fc30c3db359d": {
+    "_id": "mct-fc30c3db359d",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "陆虎",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
   "sh-2026-3244": {
     "_id": "sh-2026-3244",
     "approvalType": "new",
@@ -955,6 +3286,123 @@ export const APPROVED_SHOWS_FALLBACK = {
     "artists": [
       {
         "name": "周传雄",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-3494b7122eaf": {
+    "_id": "mct-3494b7122eaf",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "ONER",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-65b54da189c3": {
+    "_id": "mct-65b54da189c3",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "陈小春",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-7153f56deee5": {
+    "_id": "mct-7153f56deee5",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "声声不息·港乐经典金曲",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-82e204ca456a": {
+    "_id": "mct-82e204ca456a",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "潮流音雄",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-97773d0c5477": {
+    "_id": "mct-97773d0c5477",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "蒲熠星",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-bb0ccbf26d27": {
+    "_id": "mct-bb0ccbf26d27",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "MIXWAVE",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-d7ced2ff850d": {
+    "_id": "mct-d7ced2ff850d",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "李健",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-db9dac01801b": {
+    "_id": "mct-db9dac01801b",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "Huun Huur Tu恒哈图乐队",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-f4efcfbcf606": {
+    "_id": "mct-f4efcfbcf606",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "终末回响",
         "tier": "headliner",
         "isNewlyAdded": false
       }
@@ -1013,6 +3461,71 @@ export const APPROVED_SHOWS_FALLBACK = {
     ],
     "setlist": []
   },
+  "mct-4d61b9c069f1": {
+    "_id": "mct-4d61b9c069f1",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "GAI",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-a4998ae9744e": {
+    "_id": "mct-a4998ae9744e",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "姜育恒",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-a8d29a615d89": {
+    "_id": "mct-a8d29a615d89",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "Huun Huur Tu恒哈图乐队",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-b61be92106d9": {
+    "_id": "mct-b61be92106d9",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "张韶涵",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-c7564164c7c0": {
+    "_id": "mct-c7564164c7c0",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "北海银滩·潮声之夜超级",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
   "sh-2026-6490": {
     "_id": "sh-2026-6490",
     "approvalType": "new",
@@ -1026,6 +3539,84 @@ export const APPROVED_SHOWS_FALLBACK = {
     ],
     "setlist": []
   },
+  "mct-022403a9799d": {
+    "_id": "mct-022403a9799d",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "Rentz",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-1ca0dee85bc6": {
+    "_id": "mct-1ca0dee85bc6",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "Huun Huur Tu",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-898c7c642275": {
+    "_id": "mct-898c7c642275",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "华流时代超级",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-bac6916806e6": {
+    "_id": "mct-bac6916806e6",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "Yufu限定",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-c2d9bb643668": {
+    "_id": "mct-c2d9bb643668",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "理查德·克莱德曼钢琴音乐会",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-f9ed1d01ae0a": {
+    "_id": "mct-f9ed1d01ae0a",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "LOOP VERSE",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
   "gz-2026-0243": {
     "_id": "gz-2026-0243",
     "approvalType": "new",
@@ -1033,6 +3624,52 @@ export const APPROVED_SHOWS_FALLBACK = {
     "artists": [
       {
         "name": "椿乐队",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-293b6fc4e8b7": {
+    "_id": "mct-293b6fc4e8b7",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "SOVA 鸮乐队",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-77e746edf4b3": {
+    "_id": "mct-77e746edf4b3",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "薛之谦",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-ee77bee90e55": {
+    "_id": "mct-ee77bee90e55",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [],
+    "setlist": []
+  },
+  "mct-f4dfa6bf4e55": {
+    "_id": "mct-f4dfa6bf4e55",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "庄达菲",
         "tier": "headliner",
         "isNewlyAdded": false
       }
@@ -1078,6 +3715,195 @@ export const APPROVED_SHOWS_FALLBACK = {
     ],
     "setlist": []
   },
+  "gz-2026001730": {
+    "_id": "gz-2026001730",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "农夫嘅",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-011248f3e4ef": {
+    "_id": "mct-011248f3e4ef",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "侧田",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-02354614feca": {
+    "_id": "mct-02354614feca",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "张震岳",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-1c8f5835cb35": {
+    "_id": "mct-1c8f5835cb35",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "魔力sir家族",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-38918469312a": {
+    "_id": "mct-38918469312a",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "Ari Hicks",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-475de9f1731d": {
+    "_id": "mct-475de9f1731d",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [],
+    "setlist": []
+  },
+  "mct-47a0950b887b": {
+    "_id": "mct-47a0950b887b",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "王嘉尔",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-7e33ee094aca": {
+    "_id": "mct-7e33ee094aca",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "虞书欣U&S 心迹",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-b0fb05418b26": {
+    "_id": "mct-b0fb05418b26",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "Sova 鸮乐队 冬季",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-c3834daaed55": {
+    "_id": "mct-c3834daaed55",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "梁咏琪",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-d2ea2b792894": {
+    "_id": "mct-d2ea2b792894",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "张韶涵",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-e0ab3a8387ee": {
+    "_id": "mct-e0ab3a8387ee",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "邱锋泽深圳",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-f8014d2189d9": {
+    "_id": "mct-f8014d2189d9",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "可楼",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-cc628499003d": {
+    "_id": "mct-cc628499003d",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "Against the Current",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-f4028019fb93": {
+    "_id": "mct-f4028019fb93",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "Frost Children",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
   "sh-2026-6188": {
     "_id": "sh-2026-6188",
     "approvalType": "new",
@@ -1091,6 +3917,52 @@ export const APPROVED_SHOWS_FALLBACK = {
     ],
     "setlist": []
   },
+  "mct-d12bc926fd24": {
+    "_id": "mct-d12bc926fd24",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "Son Lux",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-edb3d42e0641": {
+    "_id": "mct-edb3d42e0641",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [],
+    "setlist": []
+  },
+  "mct-f121fef52ed4": {
+    "_id": "mct-f121fef52ed4",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "麦克斯韦",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-fa81e0b3698c": {
+    "_id": "mct-fa81e0b3698c",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "何浩楠",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
   "gz-2026-1808": {
     "_id": "gz-2026-1808",
     "approvalType": "new",
@@ -1098,6 +3970,123 @@ export const APPROVED_SHOWS_FALLBACK = {
     "artists": [
       {
         "name": "王菀之",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-4cd96ec079cc": {
+    "_id": "mct-4cd96ec079cc",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "格奥尔基",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-5d230602e44c": {
+    "_id": "mct-5d230602e44c",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "跨越二次元ACG神级动漫音乐",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-7418fea8ebc8": {
+    "_id": "mct-7418fea8ebc8",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "Nathan East",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-85f2214236c5": {
+    "_id": "mct-85f2214236c5",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "张韶涵",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-8d37005c0fbd": {
+    "_id": "mct-8d37005c0fbd",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "王力宏",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-a65cd983d23b": {
+    "_id": "mct-a65cd983d23b",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "Sova 鸮乐队 冬季",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-a82509bb20bb": {
+    "_id": "mct-a82509bb20bb",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "林志炫ONEtake3.0",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-c1477e013a39": {
+    "_id": "mct-c1477e013a39",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "梁咏琪",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-e9847100390a": {
+    "_id": "mct-e9847100390a",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "JESSICA FANMEETING",
         "tier": "headliner",
         "isNewlyAdded": false
       }
@@ -1143,6 +4132,188 @@ export const APPROVED_SHOWS_FALLBACK = {
     ],
     "setlist": []
   },
+  "mct-5004402c1683": {
+    "_id": "mct-5004402c1683",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "MILLI",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-d054a953a959": {
+    "_id": "mct-d054a953a959",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "逆光声临潮极",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-972d529ce1fe": {
+    "_id": "mct-972d529ce1fe",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "HVOB",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-0ad4f3adfd91": {
+    "_id": "mct-0ad4f3adfd91",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "St. Vincent",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-109b70310ee3": {
+    "_id": "mct-109b70310ee3",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "安娜贝尔",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-340356cdc42e": {
+    "_id": "mct-340356cdc42e",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "January Nostalgia",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-7600192a3138": {
+    "_id": "mct-7600192a3138",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "FisheyeLens",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-675641cf5343": {
+    "_id": "mct-675641cf5343",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "张韶涵",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-8a975772a6c9": {
+    "_id": "mct-8a975772a6c9",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "张德兰",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-c044c858bd14": {
+    "_id": "mct-c044c858bd14",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "January Nostalgia",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-c2d44691af7a": {
+    "_id": "mct-c2d44691af7a",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "谭咏麟",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-d527f9fdda09": {
+    "_id": "mct-d527f9fdda09",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "The Seven Ups",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-3f8fd2b693b7": {
+    "_id": "mct-3f8fd2b693b7",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "赛腾乐队 上海",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-a7a96bef2c44": {
+    "_id": "mct-a7a96bef2c44",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "Tiffany Day",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
   "sh-2026-3730": {
     "_id": "sh-2026-3730",
     "approvalType": "new",
@@ -1176,6 +4347,65 @@ export const APPROVED_SHOWS_FALLBACK = {
     ],
     "setlist": []
   },
+  "mct-37513080ad9c": {
+    "_id": "mct-37513080ad9c",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "王嘉尔",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-4b3e0b9bd1da": {
+    "_id": "mct-4b3e0b9bd1da",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "Ari Hicks",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-5034c16d3e94": {
+    "_id": "mct-5034c16d3e94",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "尤长靖",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-dcb6bb9a6edb": {
+    "_id": "mct-dcb6bb9a6edb",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "蒋敦豪",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-eea5788491df": {
+    "_id": "mct-eea5788491df",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [],
+    "setlist": []
+  },
   "bj-2027-0472": {
     "_id": "bj-2027-0472",
     "approvalType": "new",
@@ -1183,6 +4413,110 @@ export const APPROVED_SHOWS_FALLBACK = {
     "artists": [
       {
         "name": "理查德·克莱德曼",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-c21a02408b5c": {
+    "_id": "mct-c21a02408b5c",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "Tiffany Day",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-6aeaaffb89c3": {
+    "_id": "mct-6aeaaffb89c3",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "刘德华",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-27ef797334f5": {
+    "_id": "mct-27ef797334f5",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "大卫·葛瑞特",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-474b4b378052": {
+    "_id": "mct-474b4b378052",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "Jeff Bernat 杰夫•伯纳特",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-5304f8bba7db": {
+    "_id": "mct-5304f8bba7db",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "New Noise呈现Hubris",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-91e48ec88e3a": {
+    "_id": "mct-91e48ec88e3a",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "LeGrand & RudyWade",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-aea3de58ed6d": {
+    "_id": "mct-aea3de58ed6d",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "德西蕾",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-03108d2e4b29": {
+    "_id": "mct-03108d2e4b29",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "New Noise呈现 Hubris",
         "tier": "headliner",
         "isNewlyAdded": false
       }
@@ -1202,6 +4536,32 @@ export const APPROVED_SHOWS_FALLBACK = {
     ],
     "setlist": []
   },
+  "mct-53c1ff8562a0": {
+    "_id": "mct-53c1ff8562a0",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "Kokomo",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-6ce11053f3c7": {
+    "_id": "mct-6ce11053f3c7",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "刘德华",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
   "gz-2026-1740": {
     "_id": "gz-2026-1740",
     "approvalType": "new",
@@ -1209,6 +4569,91 @@ export const APPROVED_SHOWS_FALLBACK = {
     "artists": [
       {
         "name": "曾沛慈",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-4cada20bc399": {
+    "_id": "mct-4cada20bc399",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "朗嘎拉姆邓丽君经典金曲",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-50d1aef8eaca": {
+    "_id": "mct-50d1aef8eaca",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "杨丞琳",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-7e4294276e75": {
+    "_id": "mct-7e4294276e75",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [],
+    "setlist": []
+  },
+  "mct-e771260e944d": {
+    "_id": "mct-e771260e944d",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "New Noise",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-6e6dde3f23a6": {
+    "_id": "mct-6e6dde3f23a6",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "赞多",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-8946f6e33fa2": {
+    "_id": "mct-8946f6e33fa2",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "林志炫 ONEtake3.0耳顺",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-a24850199a9c": {
+    "_id": "mct-a24850199a9c",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "Marty Friedman",
         "tier": "headliner",
         "isNewlyAdded": false
       }
@@ -1228,6 +4673,32 @@ export const APPROVED_SHOWS_FALLBACK = {
     ],
     "setlist": []
   },
+  "mct-757194a277a1": {
+    "_id": "mct-757194a277a1",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "刘德华",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-cb68dec598b9": {
+    "_id": "mct-cb68dec598b9",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "周华健",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
   "sh-2026-6619": {
     "_id": "sh-2026-6619",
     "approvalType": "new",
@@ -1236,6 +4707,37 @@ export const APPROVED_SHOWS_FALLBACK = {
       {
         "name": "Marty Friedman（马蒂·弗里德曼）",
         "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-577d4c35d29c": {
+    "_id": "mct-577d4c35d29c",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "周杰伦",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-fced48c05fa8": {
+    "_id": "mct-fced48c05fa8",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "Beyond",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      },
+      {
+        "name": "叶世荣",
+        "tier": "main",
         "isNewlyAdded": false
       }
     ],
@@ -1254,6 +4756,104 @@ export const APPROVED_SHOWS_FALLBACK = {
     ],
     "setlist": []
   },
+  "mct-fe86479f37f7": {
+    "_id": "mct-fe86479f37f7",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [],
+    "setlist": []
+  },
+  "mct-df3d5968cf9a": {
+    "_id": "mct-df3d5968cf9a",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "Caspian",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-d210c1bb43d7": {
+    "_id": "mct-d210c1bb43d7",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "梁咏琪",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-1697c8ea9db2": {
+    "_id": "mct-1697c8ea9db2",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "New Noise呈现Caspian",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-13c36a1788d8": {
+    "_id": "mct-13c36a1788d8",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "Beabadoobee",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-b6655b0f00ea": {
+    "_id": "mct-b6655b0f00ea",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "New Noise呈现Caspian",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-393980f17e14": {
+    "_id": "mct-393980f17e14",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "刘德华",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-df4baa81a5d8": {
+    "_id": "mct-df4baa81a5d8",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "The Script",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
   "wh-2027-0370": {
     "_id": "wh-2027-0370",
     "approvalType": "new",
@@ -1261,6 +4861,58 @@ export const APPROVED_SHOWS_FALLBACK = {
     "artists": [
       {
         "name": "周杰伦",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-51eff5850049": {
+    "_id": "mct-51eff5850049",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "Dear Jane",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-b1d932fefd6a": {
+    "_id": "mct-b1d932fefd6a",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "欢乐好声音",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-3aa4c9813bdb": {
+    "_id": "mct-3aa4c9813bdb",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "星期三乐队",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-761517a6bc6c": {
+    "_id": "mct-761517a6bc6c",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "刘德华",
         "tier": "headliner",
         "isNewlyAdded": false
       }
@@ -1293,657 +4945,8 @@ export const APPROVED_SHOWS_FALLBACK = {
     ],
     "setlist": []
   },
-  "cq-2025-sunyanzi": {
-    "_id": "cq-2025-sunyanzi",
-    "approvalType": "new",
-    "amendmentSummary": null,
-    "artists": [
-      {
-        "name": "孙燕姿",
-        "tier": "headliner",
-        "isNewlyAdded": false
-      }
-    ],
-    "setlist": [
-      {
-        "order": 1,
-        "title": "The Moment",
-        "rawTitle": "《The Moment（这一刻）》",
-        "artistName": "孙燕姿",
-        "isNewlyAdded": false
-      }
-    ]
-  },
-  "sh-2026-3722": {
-    "_id": "sh-2026-3722",
-    "approvalType": "new",
-    "amendmentSummary": null,
-    "artists": [
-      {
-        "name": "安德烈亚斯·施泰尔",
-        "tier": "headliner",
-        "isNewlyAdded": false
-      }
-    ],
-    "setlist": []
-  },
-  "bj-2026-0613": {
-    "_id": "bj-2026-0613",
-    "approvalType": "new",
-    "amendmentSummary": null,
-    "artists": [
-      {
-        "name": "熊天平",
-        "tier": "headliner",
-        "isNewlyAdded": false
-      }
-    ],
-    "setlist": []
-  },
-  "fs-2026-0149": {
-    "_id": "fs-2026-0149",
-    "approvalType": "new",
-    "amendmentSummary": null,
-    "artists": [
-      {
-        "name": "吴业坤",
-        "tier": "headliner",
-        "isNewlyAdded": false
-      }
-    ],
-    "setlist": []
-  },
-  "sh-2026-6381": {
-    "_id": "sh-2026-6381",
-    "approvalType": "new",
-    "amendmentSummary": null,
-    "artists": [
-      {
-        "name": "Tlatre特雷西",
-        "tier": "headliner",
-        "isNewlyAdded": false
-      }
-    ],
-    "setlist": []
-  },
-  "zh-2026-1128": {
-    "_id": "zh-2026-1128",
-    "approvalType": "new",
-    "amendmentSummary": null,
-    "artists": [],
-    "setlist": []
-  },
-  "bj-2026-0201": {
-    "_id": "bj-2026-0201",
-    "approvalType": "new",
-    "amendmentSummary": null,
-    "artists": [
-      {
-        "name": "侯明昊",
-        "tier": "headliner",
-        "isNewlyAdded": false
-      }
-    ],
-    "setlist": []
-  },
-  "zz-2026-drogas": {
-    "_id": "zz-2026-drogas",
-    "approvalType": "new",
-    "amendmentSummary": null,
-    "artists": [
-      {
-        "name": "drogas",
-        "tier": "headliner",
-        "isNewlyAdded": false
-      }
-    ],
-    "setlist": []
-  },
-  "sh-2026-6470": {
-    "_id": "sh-2026-6470",
-    "approvalType": "new",
-    "amendmentSummary": null,
-    "artists": [
-      {
-        "name": "维塔斯",
-        "tier": "headliner",
-        "isNewlyAdded": false
-      }
-    ],
-    "setlist": []
-  },
-  "bj-2026-0204": {
-    "_id": "bj-2026-0204",
-    "approvalType": "new",
-    "amendmentSummary": null,
-    "artists": [
-      {
-        "name": "蝎子乐队（Scorpions）",
-        "tier": "headliner",
-        "isNewlyAdded": false
-      }
-    ],
-    "setlist": []
-  },
-  "bj-2026-0676": {
-    "_id": "bj-2026-0676",
-    "approvalType": "new",
-    "amendmentSummary": null,
-    "artists": [
-      {
-        "name": "肖骏",
-        "tier": "headliner",
-        "isNewlyAdded": false
-      }
-    ],
-    "setlist": []
-  },
-  "gy-2026-0294": {
-    "_id": "gy-2026-0294",
-    "approvalType": "new",
-    "amendmentSummary": null,
-    "artists": [
-      {
-        "name": "王力宏",
-        "tier": "headliner",
-        "isNewlyAdded": false
-      }
-    ],
-    "setlist": []
-  },
-  "yx-2026-0045": {
-    "_id": "yx-2026-0045",
-    "approvalType": "new",
-    "amendmentSummary": null,
-    "artists": [],
-    "setlist": []
-  },
-  "wh-2026-0149": {
-    "_id": "wh-2026-0149",
-    "approvalType": "new",
-    "amendmentSummary": null,
-    "artists": [
-      {
-        "name": "徐良",
-        "tier": "headliner",
-        "isNewlyAdded": false
-      }
-    ],
-    "setlist": []
-  },
-  "bj-2026-0184": {
-    "_id": "bj-2026-0184",
-    "approvalType": "new",
-    "amendmentSummary": null,
-    "artists": [
-      {
-        "name": "Blue Foundation（蓝色基地乐队）",
-        "tier": "headliner",
-        "isNewlyAdded": false
-      }
-    ],
-    "setlist": []
-  },
-  "bj-2026-0188": {
-    "_id": "bj-2026-0188",
-    "approvalType": "new",
-    "amendmentSummary": null,
-    "artists": [
-      {
-        "name": "Unprocessed（未加工乐队）",
-        "tier": "headliner",
-        "isNewlyAdded": false
-      }
-    ],
-    "setlist": []
-  },
-  "bj-2026-0186": {
-    "_id": "bj-2026-0186",
-    "approvalType": "new",
-    "amendmentSummary": null,
-    "artists": [],
-    "setlist": []
-  },
-  "bj-2026-0431": {
-    "_id": "bj-2026-0431",
-    "approvalType": "new",
-    "amendmentSummary": null,
-    "artists": [
-      {
-        "name": "动力火车",
-        "tier": "headliner",
-        "isNewlyAdded": false
-      }
-    ],
-    "setlist": []
-  },
-  "wh-2026-0575": {
-    "_id": "wh-2026-0575",
-    "approvalType": "new",
-    "amendmentSummary": null,
-    "artists": [
-      {
-        "name": "胡彦斌",
-        "tier": "headliner",
-        "isNewlyAdded": false
-      }
-    ],
-    "setlist": []
-  },
-  "zj-2026-0683": {
-    "_id": "zj-2026-0683",
-    "approvalType": "new",
-    "amendmentSummary": null,
-    "artists": [
-      {
-        "name": "王源",
-        "tier": "headliner",
-        "isNewlyAdded": false
-      }
-    ],
-    "setlist": []
-  },
-  "cs-2026-1106": {
-    "_id": "cs-2026-1106",
-    "approvalType": "new",
-    "amendmentSummary": null,
-    "artists": [
-      {
-        "name": "孙燕姿",
-        "tier": "headliner",
-        "isNewlyAdded": false
-      }
-    ],
-    "setlist": []
-  },
-  "gz-2026-1534": {
-    "_id": "gz-2026-1534",
-    "approvalType": "new",
-    "amendmentSummary": null,
-    "artists": [
-      {
-        "name": "王力宏",
-        "tier": "headliner",
-        "isNewlyAdded": false
-      }
-    ],
-    "setlist": []
-  },
-  "bj-2026-0169": {
-    "_id": "bj-2026-0169",
-    "approvalType": "new",
-    "amendmentSummary": null,
-    "artists": [
-      {
-        "name": "INDIGNU（因迪格努）",
-        "tier": "headliner",
-        "isNewlyAdded": false
-      }
-    ],
-    "setlist": []
-  },
-  "bj-2026-0179": {
-    "_id": "bj-2026-0179",
-    "approvalType": "new",
-    "amendmentSummary": null,
-    "artists": [
-      {
-        "name": "凤凰传奇",
-        "tier": "headliner",
-        "isNewlyAdded": false
-      }
-    ],
-    "setlist": []
-  },
-  "bj-2026-0597": {
-    "_id": "bj-2026-0597",
-    "approvalType": "new",
-    "amendmentSummary": null,
-    "artists": [
-      {
-        "name": "徐洁儿",
-        "tier": "headliner",
-        "isNewlyAdded": false
-      }
-    ],
-    "setlist": []
-  },
-  "bj-2026-0208": {
-    "_id": "bj-2026-0208",
-    "approvalType": "new",
-    "amendmentSummary": null,
-    "artists": [
-      {
-        "name": "庾澄庆",
-        "tier": "headliner",
-        "isNewlyAdded": false
-      }
-    ],
-    "setlist": []
-  },
-  "cs-2026-0391": {
-    "_id": "cs-2026-0391",
-    "approvalType": "new",
-    "amendmentSummary": null,
-    "artists": [
-      {
-        "name": "段艺璇",
-        "tier": "headliner",
-        "isNewlyAdded": false
-      }
-    ],
-    "setlist": []
-  },
-  "cs-2026-0393": {
-    "_id": "cs-2026-0393",
-    "approvalType": "new",
-    "amendmentSummary": null,
-    "artists": [],
-    "setlist": []
-  },
-  "jn-2026-1024": {
-    "_id": "jn-2026-1024",
-    "approvalType": "new",
-    "amendmentSummary": null,
-    "artists": [
-      {
-        "name": "王飞",
-        "tier": "headliner",
-        "isNewlyAdded": false
-      }
-    ],
-    "setlist": []
-  },
-  "bj-2026-0506": {
-    "_id": "bj-2026-0506",
-    "approvalType": "new",
-    "amendmentSummary": null,
-    "artists": [
-      {
-        "name": "椅子乐团",
-        "tier": "headliner",
-        "isNewlyAdded": false
-      }
-    ],
-    "setlist": []
-  },
-  "bj-2026-0246": {
-    "_id": "bj-2026-0246",
-    "approvalType": "new",
-    "amendmentSummary": null,
-    "artists": [
-      {
-        "name": "Jake Miller",
-        "tier": "headliner",
-        "isNewlyAdded": false
-      }
-    ],
-    "setlist": []
-  },
-  "bj-2026-0511": {
-    "_id": "bj-2026-0511",
-    "approvalType": "new",
-    "amendmentSummary": null,
-    "artists": [
-      {
-        "name": "Toundra（冻土乐队）",
-        "tier": "headliner",
-        "isNewlyAdded": false
-      }
-    ],
-    "setlist": []
-  },
-  "bj-2026-0389": {
-    "_id": "bj-2026-0389",
-    "approvalType": "new",
-    "amendmentSummary": null,
-    "artists": [
-      {
-        "name": "叶世荣",
-        "tier": "headliner",
-        "isNewlyAdded": false
-      }
-    ],
-    "setlist": []
-  },
-  "bj-2026-0631": {
-    "_id": "bj-2026-0631",
-    "approvalType": "new",
-    "amendmentSummary": null,
-    "artists": [
-      {
-        "name": "鹭卓",
-        "tier": "headliner",
-        "isNewlyAdded": false
-      }
-    ],
-    "setlist": []
-  },
-  "es-2026-0046": {
-    "_id": "es-2026-0046",
-    "approvalType": "new",
-    "amendmentSummary": null,
-    "artists": [],
-    "setlist": []
-  },
-  "bj-2026-0034": {
-    "_id": "bj-2026-0034",
-    "approvalType": "new",
-    "amendmentSummary": null,
-    "artists": [
-      {
-        "name": "失乐园乐队",
-        "tier": "headliner",
-        "isNewlyAdded": false
-      }
-    ],
-    "setlist": []
-  },
-  "bj-2026-0468": {
-    "_id": "bj-2026-0468",
-    "approvalType": "new",
-    "amendmentSummary": null,
-    "artists": [
-      {
-        "name": "刘宪华",
-        "tier": "headliner",
-        "isNewlyAdded": false
-      }
-    ],
-    "setlist": []
-  },
-  "bj-2026-0593": {
-    "_id": "bj-2026-0593",
-    "approvalType": "new",
-    "amendmentSummary": null,
-    "artists": [],
-    "setlist": []
-  },
-  "dl-2026-1001": {
-    "_id": "dl-2026-1001",
-    "approvalType": "new",
-    "amendmentSummary": null,
-    "artists": [],
-    "setlist": []
-  },
-  "qd-2026-1474": {
-    "_id": "qd-2026-1474",
-    "approvalType": "new",
-    "amendmentSummary": null,
-    "artists": [
-      {
-        "name": "卓沅",
-        "tier": "headliner",
-        "isNewlyAdded": false
-      }
-    ],
-    "setlist": []
-  },
-  "sjz-2026-0925": {
-    "_id": "sjz-2026-0925",
-    "approvalType": "new",
-    "amendmentSummary": null,
-    "artists": [],
-    "setlist": []
-  },
-  "cd-2026-0649": {
-    "_id": "cd-2026-0649",
-    "approvalType": "new",
-    "amendmentSummary": null,
-    "artists": [
-      {
-        "name": "王源",
-        "tier": "headliner",
-        "isNewlyAdded": false
-      }
-    ],
-    "setlist": []
-  },
-  "hz-2026-2000": {
-    "_id": "hz-2026-2000",
-    "approvalType": "new",
-    "amendmentSummary": null,
-    "artists": [
-      {
-        "name": "张新成",
-        "tier": "headliner",
-        "isNewlyAdded": false
-      }
-    ],
-    "setlist": []
-  },
-  "hhht-2026-0904": {
-    "_id": "hhht-2026-0904",
-    "approvalType": "new",
-    "amendmentSummary": null,
-    "artists": [
-      {
-        "name": "凤凰传奇",
-        "tier": "headliner",
-        "isNewlyAdded": false
-      }
-    ],
-    "setlist": []
-  },
-  "qd-2026-0705": {
-    "_id": "qd-2026-0705",
-    "approvalType": "new",
-    "amendmentSummary": null,
-    "artists": [
-      {
-        "name": "许嵩",
-        "tier": "headliner",
-        "isNewlyAdded": false
-      }
-    ],
-    "setlist": []
-  },
-  "xm-2026-0829": {
-    "_id": "xm-2026-0829",
-    "approvalType": "new",
-    "amendmentSummary": null,
-    "artists": [
-      {
-        "name": "TizzyT",
-        "tier": "headliner",
-        "isNewlyAdded": false
-      }
-    ],
-    "setlist": []
-  },
-  "hrb-2026-0822": {
-    "_id": "hrb-2026-0822",
-    "approvalType": "new",
-    "amendmentSummary": null,
-    "artists": [
-      {
-        "name": "罗大佑",
-        "tier": "headliner",
-        "isNewlyAdded": false
-      }
-    ],
-    "setlist": []
-  },
-  "xm-2026-0822": {
-    "_id": "xm-2026-0822",
-    "approvalType": "new",
-    "amendmentSummary": null,
-    "artists": [
-      {
-        "name": "周华健",
-        "tier": "headliner",
-        "isNewlyAdded": false
-      }
-    ],
-    "setlist": []
-  },
-  "zz-2026-0144": {
-    "_id": "zz-2026-0144",
-    "approvalType": "new",
-    "amendmentSummary": null,
-    "artists": [
-      {
-        "name": "张靓颖",
-        "tier": "headliner",
-        "isNewlyAdded": false
-      }
-    ],
-    "setlist": []
-  },
-  "fz-2026-0808": {
-    "_id": "fz-2026-0808",
-    "approvalType": "new",
-    "amendmentSummary": null,
-    "artists": [
-      {
-        "name": "叶世荣",
-        "tier": "headliner",
-        "isNewlyAdded": false
-      }
-    ],
-    "setlist": []
-  },
-  "qz-2026-0808": {
-    "_id": "qz-2026-0808",
-    "approvalType": "new",
-    "amendmentSummary": null,
-    "artists": [
-      {
-        "name": "陆虎",
-        "tier": "headliner",
-        "isNewlyAdded": false
-      }
-    ],
-    "setlist": []
-  },
-  "hz-2026-1434": {
-    "_id": "hz-2026-1434",
-    "approvalType": "new",
-    "amendmentSummary": null,
-    "artists": [
-      {
-        "name": "R.E.D",
-        "tier": "headliner",
-        "isNewlyAdded": false
-      }
-    ],
-    "setlist": []
-  },
-  "sy-ln-2026-0718": {
-    "_id": "sy-ln-2026-0718",
-    "approvalType": "new",
-    "amendmentSummary": null,
-    "artists": [
-      {
-        "name": "任贤齐",
-        "tier": "headliner",
-        "isNewlyAdded": false
-      }
-    ],
-    "setlist": []
-  },
-  "hf-2026-0530": {
-    "_id": "hf-2026-0530",
+  "mct-6349cd37f062": {
+    "_id": "mct-6349cd37f062",
     "approvalType": "new",
     "amendmentSummary": null,
     "artists": [
@@ -1955,82 +4958,37 @@ export const APPROVED_SHOWS_FALLBACK = {
     ],
     "setlist": []
   },
-  "tj-2026-0166": {
-    "_id": "tj-2026-0166",
+  "mct-01ea9fb16eb0": {
+    "_id": "mct-01ea9fb16eb0",
     "approvalType": "new",
     "amendmentSummary": null,
     "artists": [
       {
-        "name": "胡彦斌",
+        "name": "黎明",
         "tier": "headliner",
         "isNewlyAdded": false
       }
     ],
     "setlist": []
   },
-  "bj-2026-0080": {
-    "_id": "bj-2026-0080",
+  "mct-bca04d986f4b": {
+    "_id": "mct-bca04d986f4b",
     "approvalType": "new",
     "amendmentSummary": null,
     "artists": [
       {
-        "name": "五月天",
+        "name": "Tori Kelly",
         "tier": "headliner",
         "isNewlyAdded": false
       }
     ],
     "setlist": []
   },
-  "szu-2026-0784": {
-    "_id": "szu-2026-0784",
+  "mct-bbfbf357fc21": {
+    "_id": "mct-bbfbf357fc21",
     "approvalType": "new",
     "amendmentSummary": null,
-    "artists": [
-      {
-        "name": "蔡依林",
-        "tier": "headliner",
-        "isNewlyAdded": false
-      }
-    ],
-    "setlist": []
-  },
-  "xa-2026-0562": {
-    "_id": "xa-2026-0562",
-    "approvalType": "new",
-    "amendmentSummary": null,
-    "artists": [
-      {
-        "name": "蔡依林",
-        "tier": "headliner",
-        "isNewlyAdded": false
-      }
-    ],
-    "setlist": []
-  },
-  "szu-2026-0844": {
-    "_id": "szu-2026-0844",
-    "approvalType": "new",
-    "amendmentSummary": null,
-    "artists": [
-      {
-        "name": "孙燕姿",
-        "tier": "headliner",
-        "isNewlyAdded": false
-      }
-    ],
-    "setlist": []
-  },
-  "sy-2026-0007": {
-    "_id": "sy-2026-0007",
-    "approvalType": "new",
-    "amendmentSummary": null,
-    "artists": [
-      {
-        "name": "王力宏",
-        "tier": "headliner",
-        "isNewlyAdded": false
-      }
-    ],
+    "artists": [],
     "setlist": []
   }
 };

@@ -296,7 +296,15 @@
   <script src="./catalog.js"></script>
   <script>
     (function () {
-      var SHOWS = Array.isArray(window.__BS_APPROVALS_CATALOG__) ? window.__BS_APPROVALS_CATALOG__ : [];
+      var RAW_SHOWS = Array.isArray(window.__BS_APPROVALS_CATALOG__) ? window.__BS_APPROVALS_CATALOG__ : [];
+      var TODAY_LOCAL = (function () {
+        var now = new Date();
+        return now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0") + "-" + String(now.getDate()).padStart(2, "0");
+      })();
+      var SHOWS = RAW_SHOWS.filter(function (s) {
+        var effectiveEnd = (s && (s.endDate || s.date)) ? String(s.endDate || s.date) : "";
+        return effectiveEnd >= TODAY_LOCAL;
+      });
       var REGION_ORDER = ["华东", "华南", "华北", "西南", "华中", "东北", "西北"];
       var posterCache = {};
 

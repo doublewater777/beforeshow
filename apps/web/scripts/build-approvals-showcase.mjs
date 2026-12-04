@@ -25,7 +25,13 @@ const SHARED_FN_DIR = path.resolve(__dirname, "../functions/_shared");
 const IOS_RESOURCES_DIR = path.resolve(__dirname, "../../ios/BeforeShow/Resources");
 const PACK_OUT_DIR = "/tmp/beforeshow-publish-pack";
 const STANDALONE_APP_DIR = "/tmp/beforeshow-app";
-const TODAY_CUTOFF = "2026-12-03";
+const CRAWLED_DATA_PATH = path.join(__dirname, "data/gov-crawled-shows.json");
+const TODAY_CUTOFF = new Intl.DateTimeFormat("en-CA", {
+  timeZone: "Asia/Shanghai",
+  year: "numeric",
+  month: "2-digit",
+  day: "2-digit",
+}).format(new Date());
 
 function unixAtShanghai(dateStr, timeStr = "00:00") {
   const safeTime = /^\d{2}:\d{2}$/.test(timeStr || "") ? timeStr : "19:30";
@@ -33,38 +39,73 @@ function unixAtShanghai(dateStr, timeStr = "00:00") {
   return Math.floor(Date.parse(iso) / 1000);
 }
 
-// Hard guard: every single record MUST originate from an official *.gov.cn portal
-const seenIds = new Set();
-for (const item of GOV_APPROVED_SHOWS) {
-  if (!item._id || seenIds.has(item._id)) {
-    throw new Error(`Duplicate or missing show _id: ${item._id}`);
-  }
-  seenIds.add(item._id);
-  let parsedUrl;
-  try {
-    parsedUrl = new URL(item.approvalSourceURL);
-  } catch {
-    throw new Error(`Invalid approvalSourceURL on ${item._id}: ${item.approvalSourceURL}`);
-  }
-  if (!/\.gov\.cn$/i.test(parsedUrl.hostname)) {
-    throw new Error(
-      `[STRICT GOV-ONLY VIOLATION] ${item._id} uses non-gov domain "${parsedUrl.hostname}" (${item.approvalSourceURL})`
-    );
-  }
+function normTitleKey(name) {
+  return String(name || "")
+    .toLowerCase()
+    .replace(/[\s\-—·•「」《》【】()（）“”"']/g, "")
+    .slice(0, 22);
 }
 
-const RAW_SHOWS = [...GOV_APPROVED_SHOWS].sort((a, b) => {
-  const aEffective = a.endDate || a.date;
-  const bEffective = b.endDate || b.date;
-  const aUpcoming = aEffective >= TODAY_CUTOFF;
-  const bUpcoming = bEffective >= TODAY_CUTOFF;
-  if (aUpcoming !== bUpcoming) return aUpcoming ? -1 : 1;
+function normPermitKey(permit) {
+  const s = String(permit || "").replace(/[\s\[\]〔〕()（）号]/g, "");
+  if (!s || /文旅审批已通过|近期公示/.test(s)) return "";
+  return s;
+}
+
+async function loadMergedOfficialShows() {
+  let crawled = [];
+  try {
+    const raw = JSON.parse(await fs.readFile(CRAWLED_DATA_PATH, "utf8"));
+    if (Array.isArray(raw?.shows)) crawled = raw.shows;
+  } catch {}
+
+  const merged = [];
+  const seenIds = new Set();
+  const seenPermits = new Set();
+  const seenCityDateTitle = new Set();
+  const seenCityDateArtist = new Set();
+
+  // Curated records first so official setlists & exact times always win
+  for (const item of [...GOV_APPROVED_SHOWS, ...crawled]) {
+    const effectiveEnd = item.endDate || item.date || "";
+    if (!effectiveEnd || effectiveEnd < TODAY_CUTOFF) continue;
+
+    if (!item._id || seenIds.has(item._id)) continue;
+    let parsedUrl;
+    try {
+      parsedUrl = new URL(item.approvalSourceURL);
+    } catch {
+      throw new Error(`Invalid approvalSourceURL on ${item._id}: ${item.approvalSourceURL}`);
+    }
+    if (!/\.gov\.cn$/i.test(parsedUrl.hostname)) {
+      throw new Error(
+        `[STRICT GOV-ONLY VIOLATION] ${item._id} uses non-gov domain "${parsedUrl.hostname}" (${item.approvalSourceURL})`
+      );
+    }
+
+    const permitKey = normPermitKey(item.approvalNo);
+    const titleKey = `${item.city}|${item.date}|${normTitleKey(item.name)}`;
+    const primaryArtist = item.artists?.[0]?.name?.trim()?.toLowerCase() || "";
+    const artistKey = primaryArtist ? `${item.city}|${item.date}|${primaryArtist}` : "";
+
+    if ((permitKey && seenPermits.has(permitKey)) || seenCityDateTitle.has(titleKey) || (artistKey && seenCityDateArtist.has(artistKey))) {
+      continue;
+    }
+
+    seenIds.add(item._id);
+    if (permitKey) seenPermits.add(permitKey);
+    seenCityDateTitle.add(titleKey);
+    if (artistKey) seenCityDateArtist.add(artistKey);
+    merged.push(item);
+  }
+  return merged;
+}
+
+const RAW_SHOWS = (await loadMergedOfficialShows()).sort((a, b) => {
   const aHasSetlist = Array.isArray(a.setlist) && a.setlist.length > 0;
   const bHasSetlist = Array.isArray(b.setlist) && b.setlist.length > 0;
   if (aHasSetlist !== bHasSetlist) return aHasSetlist ? -1 : 1;
-  if (a.date !== b.date) {
-    return aUpcoming ? a.date.localeCompare(b.date) : b.date.localeCompare(a.date);
-  }
+  if (a.date !== b.date) return a.date.localeCompare(b.date);
   return a._id.localeCompare(b._id);
 });
 
@@ -203,6 +244,13 @@ await fs.writeFile(
 
 // 4. Build web/app cover JPGs + local standalone finished app + featured PNG publish packs on macOS
 if (process.platform === "darwin" && !process.argv.includes("--web-only")) {
+  await fs.mkdir(PUBLIC_COVERS_DIR, { recursive: true });
+  const activeCoverNames = new Set(enrichedShows.map(s => `${s._id}.jpg`));
+  for (const existingFile of await fs.readdir(PUBLIC_COVERS_DIR)) {
+    if (existingFile.endsWith(".jpg") && !activeCoverNames.has(existingFile)) {
+      await fs.rm(path.join(PUBLIC_COVERS_DIR, existingFile), { force: true });
+    }
+  }
   await renderApprovedShowCovers(enrichedShows, { outputDir: PUBLIC_COVERS_DIR });
 
   const { onRequestGet: renderSharePage } = await import("../functions/s/[token].js");

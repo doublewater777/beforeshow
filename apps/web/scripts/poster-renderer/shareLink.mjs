@@ -53,8 +53,27 @@ export function encodeApprovedShowShareUrl(show, { site = SITE } = {}) {
     payload.u = show.sourceURL.trim();
   }
 
-  const token = Buffer.from(JSON.stringify(payload), "utf8").toString("base64url");
-  return `${site.replace(/\/$/, "")}/s/${token}`;
+  const base = site.replace(/\/$/, "");
+  let token = Buffer.from(JSON.stringify(payload), "utf8").toString("base64url");
+  let url = `${base}/s/${token}`;
+
+  // Keep QR-encoded share URLs within qrcodeSvg's ~520-byte limit for verbose official titles
+  if (Buffer.byteLength(url, "utf8") > 500) {
+    delete payload.va;
+    if (payload.l && payload.l.length > 42) payload.l = payload.l.slice(0, 42);
+    if (payload.n && payload.n.length > 64) payload.n = payload.n.slice(0, 64);
+    if (Array.isArray(payload.a)) payload.a = payload.a.slice(0, 2).map(a => a.slice(0, 28));
+    token = Buffer.from(JSON.stringify(payload), "utf8").toString("base64url");
+    url = `${base}/s/${token}`;
+  }
+  if (Buffer.byteLength(url, "utf8") > 500) {
+    if (payload.l && payload.l.length > 24) payload.l = payload.l.slice(0, 24);
+    if (payload.n && payload.n.length > 40) payload.n = payload.n.slice(0, 40);
+    delete payload.a;
+    token = Buffer.from(JSON.stringify(payload), "utf8").toString("base64url");
+    url = `${base}/s/${token}`;
+  }
+  return url;
 }
 
 export function decodeShareUrlPayload(urlString) {
