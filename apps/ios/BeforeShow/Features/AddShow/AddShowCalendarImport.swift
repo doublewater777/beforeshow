@@ -27,6 +27,30 @@ struct AddShowCalendarImportRow: View {
     }
 }
 
+struct AddShowCalendarImportChip: View {
+    let onPick: (ShowDraft) -> Void
+    @State private var isPresented = false
+
+    var body: some View {
+        Button { isPresented = true } label: {
+            Label(BSLocalization.text("日历"), systemImage: "calendar")
+                .font(.system(size: 13, weight: .medium))
+                .foregroundStyle(BSColor.Stage.foreground)
+                .padding(.horizontal, 12)
+                .frame(height: 38)
+                .background(BSColor.Stage.surface, in: RoundedRectangle(cornerRadius: BSRadius.md))
+                .overlay(RoundedRectangle(cornerRadius: BSRadius.md).strokeBorder(BSColor.Stage.border, lineWidth: 1))
+        }
+        .buttonStyle(.plain)
+        .sheet(isPresented: $isPresented) {
+            AddShowCalendarPicker { draft in
+                isPresented = false
+                onPick(draft)
+            }
+        }
+    }
+}
+
 private struct AddShowCalendarPicker: View {
     let onPick: (ShowDraft) -> Void
 

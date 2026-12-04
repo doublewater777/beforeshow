@@ -3307,13 +3307,7 @@
       "region": "华南",
       "city": "澄迈县",
       "name": "澄迈漓岛音乐节Ⅲ",
-      "artists": [
-        {
-          "name": "澄迈漓岛",
-          "tier": "headliner",
-          "isNewlyAdded": false
-        }
-      ],
+      "artists": [],
       "date": "2026-12-18",
       "endDate": "2026-12-20",
       "startTime": "14:00",
@@ -3929,13 +3923,7 @@
       "region": "华南",
       "city": "佛山",
       "name": "口味王佛山超级银河左岸音乐节",
-      "artists": [
-        {
-          "name": "口味王佛山超级银河左岸",
-          "tier": "headliner",
-          "isNewlyAdded": false
-        }
-      ],
+      "artists": [],
       "date": "2026-12-19",
       "endDate": "2026-12-26",
       "startTime": "14:00",
@@ -5138,13 +5126,7 @@
       "region": "华东",
       "city": "赣州",
       "name": "Z纪元音乐节-赣州站",
-      "artists": [
-        {
-          "name": "Z纪元",
-          "tier": "headliner",
-          "isNewlyAdded": false
-        }
-      ],
+      "artists": [],
       "date": "2026-12-26",
       "endDate": null,
       "startTime": "14:00",
@@ -6130,13 +6112,7 @@
       "region": "华南",
       "city": "清远",
       "name": "熹乐谷2026-2027跨年音乐节",
-      "artists": [
-        {
-          "name": "熹乐谷",
-          "tier": "headliner",
-          "isNewlyAdded": false
-        }
-      ],
+      "artists": [],
       "date": "2026-12-31",
       "endDate": "2027-01-01",
       "startTime": "14:00",

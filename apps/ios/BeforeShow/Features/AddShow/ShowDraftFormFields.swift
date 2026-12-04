@@ -9,6 +9,8 @@ struct ShowDraftFormFields: View {
     @Binding var draft: ShowDraft
     /// 添加现场·识别导入（链接 / 截图）：识别出的字段标「✓ 已识别」薄荷绿描边。
     let recognizedHighlight: Bool
+    /// 是否后台自动匹配 Apple Music 艺人身份与官方头像（链接 / 截图 / 演出库导入均开启）。
+    let autoMatchArtists: Bool
     /// 添加现场：无封面时显示虚线引导占位。
     let coverEmptyPlaceholder: Bool
     /// OCR 未识别日期（回退为今天）且未确认：日期瓷贴金色「待确认」并显示确认按钮。
@@ -51,6 +53,7 @@ struct ShowDraftFormFields: View {
     init(
         draft: Binding<ShowDraft>,
         recognizedHighlight: Bool = false,
+        autoMatchArtists: Bool? = nil,
         coverEmptyPlaceholder: Bool = false,
         requiresDateConfirmation: Bool = false,
         onConfirmFallbackDate: @escaping () -> Void = {},
@@ -76,6 +79,7 @@ struct ShowDraftFormFields: View {
 
         self._draft = draft
         self.recognizedHighlight = recognizedHighlight
+        self.autoMatchArtists = autoMatchArtists ?? recognizedHighlight
         self.coverEmptyPlaceholder = coverEmptyPlaceholder
         self.requiresDateConfirmation = requiresDateConfirmation
         self.onConfirmFallbackDate = onConfirmFallbackDate
@@ -326,7 +330,7 @@ struct ShowDraftFormFields: View {
     }
 
     private var unresolvedAutoMatchKeys: [String] {
-        guard recognizedHighlight,
+        guard autoMatchArtists,
               draft.recognizedFields.contains(.artist),
               !userEditedFields.contains(.artist) else {
             return []
@@ -369,7 +373,9 @@ struct ShowDraftFormFields: View {
 
             // The original credit was checked above; adopt the catalog identity and name.
             draft.attachArtistIdentity(match, at: index)
-            if draft.artists[index].avatarURL == nil {
+            if match.isOfficialArtistPhoto, let officialURL = match.avatarURL?.absoluteString {
+                draft.artists[index].avatarURL = officialURL
+            } else if draft.artists[index].avatarURL == nil {
                 draft.artists[index].avatarURL = match.avatarURL?.absoluteString
             }
         }

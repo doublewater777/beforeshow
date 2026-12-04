@@ -193,6 +193,12 @@ function extractArtists(title) {
     }));
   }
 
+  // Festivals without known headliner names in the approval title should not
+  // fabricate an artist entry from the festival brand or location prefix.
+  if (/音乐节/.test(clean)) {
+    return [];
+  }
+
   // Heuristic extraction from title prefix before 「 / 《 / 202x / 巡回 / 演唱会 / 专场
   let candidate = clean
     .replace(/^(?:202[5-9]|2030)\s*年?\s*/, "")

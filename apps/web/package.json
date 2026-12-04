@@ -11,6 +11,7 @@
     "publish:pack": "node scripts/poster-renderer/publishPack.mjs",
     "xhs:next": "node scripts/select-next-xhs-post.mjs",
     "approvals:crawl": "node scripts/crawl-gov-approvals.mjs",
+    "approvals:artworks": "node scripts/poster-renderer/fetchArtistArtwork.mjs",
     "approvals:build": "node scripts/build-approvals-showcase.mjs",
     "approvals:serve": "node scripts/serve-approvals-preview.mjs",
     "deploy:pages": "npm run build && npx wrangler pages deploy out --branch main",

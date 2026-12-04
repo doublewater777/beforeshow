@@ -1,38 +1,407 @@
 {
+  "24K Goldn": {
+    "artistId": "1331377493",
+    "artistName": "24kGoldn",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages211/v4/cb/52/b6/cb52b6b7-9afc-7d08-3ac8-3b4a8505b85f/ami_U003aidentity_U003a762e4dbcee4dbb6381d2f9065ead2e20-2026-11-12T19-46-57.455Z_cropped.png/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "24K Goldn[Goldn Fever]": {
+    "artistId": "1331377493",
+    "artistName": "24kGoldn",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages211/v4/cb/52/b6/cb52b6b7-9afc-7d08-3ac8-3b4a8505b85f/ami_U003aidentity_U003a762e4dbcee4dbb6381d2f9065ead2e20-2026-11-12T19-46-57.455Z_cropped.png/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "24kGoldn": {
+    "artistId": "1331377493",
+    "artistName": "24kGoldn",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages211/v4/cb/52/b6/cb52b6b7-9afc-7d08-3ac8-3b4a8505b85f/ami_U003aidentity_U003a762e4dbcee4dbb6381d2f9065ead2e20-2026-11-12T19-46-57.455Z_cropped.png/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "24kGoldn[Goldn Fever]": {
+    "artistId": "1331377493",
+    "artistName": "24kGoldn",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages211/v4/cb/52/b6/cb52b6b7-9afc-7d08-3ac8-3b4a8505b85f/ami_U003aidentity_U003a762e4dbcee4dbb6381d2f9065ead2e20-2026-11-12T19-46-57.455Z_cropped.png/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
   "3L!!!（三梨梨）乐团": null,
-  "Bad Sweetheart": null,
-  "Blue Foundation（蓝色基地乐队）": null,
-  "FKJ（French Kiwi Juice）": null,
+  "A-Lin": {
+    "artistId": "370412270",
+    "artistName": "A-Lin",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Features221/v4/cd/87/37/cd8737c2-1485-c492-33bc-5f0b9a074b69/mzl.ajrzwnjk.jpg/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "ADD": {
+    "artistId": "1477277023",
+    "artistName": "add",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/0a/1a/27/0a1a273b-fc2c-64cd-0ec2-8f8ff5a9bc51/pr_source.png/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "Against the Current": {
+    "artistId": "545086911",
+    "artistName": "Against The Current",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages211/v4/27/79/81/2779813e-dd38-7bc3-00f3-d9d3ab88e189/ami-identity-c99a7a1b13a2ad0754ab64480a05202d-2026-09-08T22-57-29.363Z_cropped.png/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "Ari Hicks": null,
+  "Bad Sweetheart": {
+    "artistId": "1537523533",
+    "artistName": "Bad Sweetheart",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Features211/v4/fb/8b/b2/fb8bb29d-adc3-a397-12ed-6aaf560816c1/mzl.zbsrigwn.jpg/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "Beabadoobee": {
+    "artistId": "1307650474",
+    "artistName": "beabadoobee",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages221/v4/57/57/7d/57577d65-0337-57b9-91e1-cc190a347e8f/ami-identity-1ec5e4d68df4e12d09161a732fa3ecad-2026-06-16T14-59-44.548Z_cropped.png/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "Beyond": {
+    "artistId": "79668659",
+    "artistName": "Beyond",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Features126/v4/76/53/3d/76533d87-e20e-eb3e-3790-a13839565afd/mzl.wpoprgli.jpg/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "Bika Breezy": {
+    "artistId": "947549466",
+    "artistName": "BikaBreezy",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages221/v4/36/f4/6b/36f46bc8-f6f3-3764-ed27-5bc16a2a9ae4/file_cropped.png/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "Blue Foundation（蓝色基地乐队）": {
+    "artistId": "15024913",
+    "artistName": "Blue Foundation",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages211/v4/df/61/e7/df61e716-c16f-241a-9396-3e07693f0226/file_cropped.png/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "Capper": {
+    "artistId": "1574279636",
+    "artistName": "Capper",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Features211/v4/a3/40/d8/a340d82f-a301-4e0c-d540-605d39ddf523/mzl.kbnstmow.jpg/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "Caspian": {
+    "artistId": "3695537",
+    "artistName": "Caspian",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Features125/v4/63/24/f9/6324f94f-26f3-31b8-8d87-e087e34ef71c/mzl.jauvsaso.jpg/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "DOMi 与JD BECK": {
+    "artistId": "1616731944",
+    "artistName": "DOMi & JD BECK",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages211/v4/f2/5a/2e/f25a2ecd-69aa-a6d2-085b-816c237ff880/ami-identity-3c5281945c37325e716da052e9ee506f-2026-07-09T19-41-14.360Z_cropped.png/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "Dear Jane": {
+    "artistId": "381979903",
+    "artistName": "Dear Jane",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages221/v4/03/ec/96/03ec968d-91bf-7056-f19f-c988f7e8e7a9/ami_U003aidentity_U003a819a80f4bb5b2374a2702313a4463c2e-2026-10-30T09-26-46.026Z_cropped.png/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "FKJ": {
+    "artistId": "644688726",
+    "artistName": "FKJ",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages211/v4/ae/0f/50/ae0f50b8-c2e5-bca0-d842-67356dd77639/ami-identity-5d2aea8d21d3512e4e008ef6025c21a5-2026-06-01T15-40-59.514Z_cropped.png/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "FKJ（French Kiwi Juice）": {
+    "artistId": "644688726",
+    "artistName": "FKJ",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages211/v4/ae/0f/50/ae0f50b8-c2e5-bca0-d842-67356dd77639/ami-identity-5d2aea8d21d3512e4e008ef6025c21a5-2026-06-01T15-40-59.514Z_cropped.png/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "Fayzz（菲兹）": {
+    "artistId": "1284139950",
+    "artistName": "Fayzz",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/c0/10/fd/c010fd53-4814-50cd-dcac-25f628c9c5fa/4525853720494.jpg/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "FisheyeLens": {
+    "artistId": "1821345056",
+    "artistName": "Fisheye Lens",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/b0/b8/33/b0b833a4-5087-ccb3-5a2e-0b7423b11d4f/cover.jpg/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "Frost Children": {
+    "artistId": "1505504789",
+    "artistName": "Frost Children",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages221/v4/8c/db/98/8cdb98d7-f1b4-1d09-0e67-57934ef0b503/ami-identity-eb73cfe45589302c9cb4ba42a4368435-2026-06-16T00-57-46.328Z_cropped.png/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "GAI": {
+    "artistId": "1522410451",
+    "artistName": "GAI",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages221/v4/ad/db/09/addb092e-6f87-c5dd-99c6-84d197979a86/ami-identity-305b99220af91a15bff1091cde3d496a-2026-01-22T12-10-45.128Z_cropped.png/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "HENRY刘宪华": {
+    "artistId": "660560673",
+    "artistName": "刘宪华",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Features221/v4/4d/36/6c/4d366c13-0345-16e7-63a8-9369117cc428/mzl.npcfjcld.png/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "HVOB": {
+    "artistId": "564007861",
+    "artistName": "HVOB",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/01/97/55/0197557e-a869-d2cb-babf-c2065e81c3c8/pr_source.png/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "Huun Huur Tu": {
+    "artistId": "48833295",
+    "artistName": "Huun-Huur-Tu",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/d2/83/37/d2833763-25ed-683c-e200-c395ba901b5e/00016351645029_Cover.jpg/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "Huun Huur Tu恒哈图乐队": {
+    "artistId": "70599331",
+    "artistName": "Huun Huur Tu",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/89/d1/1f/89d11f0c-dce5-b04f-9ff9-6226efbf9f45/9787881137681.jpg/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
   "INDIGNU（因迪格努）": null,
-  "Jake Miller": null,
-  "Jon Steingard（乔恩·斯坦格德）": null,
-  "KINO电影乐队": null,
-  "MISTERK": null,
+  "INSPIRATIVE": {
+    "artistId": "360582226",
+    "artistName": "Inspirative",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Features115/v4/c2/7b/61/c27b61d1-5da2-e175-4e11-4c92340cf61a/pr_source.png/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "JESSICA FANMEETING": null,
+  "Jake Miller": {
+    "artistId": "288820599",
+    "artistName": "Jake Miller",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages126/v4/ea/99/4f/ea994f6d-4905-020e-1805-b3ba0d0a0ac7/3e17757e-eaf6-4ebb-933a-b606b42f1770_ami-identity-31205c7516b889a0b3c2af95159d5d45-2024-01-11T23-09-55.286Z_cropped.png/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "Jane Remover": {
+    "artistId": "1448393745",
+    "artistName": "Jane Remover",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages221/v4/40/5d/2e/405d2eed-c209-3c0c-153c-baf2a9f32285/ami-identity-ca2043ef98df1b06198b505122e7b229-2026-09-09T00-27-45.029Z_cropped.png/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "January Nostalgia": null,
+  "Jeff Bernat 杰夫•伯纳特": {
+    "artistId": "481861675",
+    "artistName": "Jeff Bernat",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/19/f5/7d/19f57df8-164b-c448-097c-1abe8a861d70/0.jpg/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "Jon Steingard": {
+    "artistId": "301412206",
+    "artistName": "Jonathan Steingard",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/31/ca/79/31ca7920-6ec5-ce4a-1998-edb6ae02bcb3/cover.jpg/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "Jon Steingard 乔恩·斯坦格德": null,
+  "Jon Steingard乔恩・斯坦格德": null,
+  "Jon Steingard（乔恩·斯坦格德）": {
+    "artistId": "301412206",
+    "artistName": "Jonathan Steingard",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/31/ca/79/31ca7920-6ec5-ce4a-1998-edb6ae02bcb3/cover.jpg/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "KINO电影乐队": {
+    "artistId": "621768190",
+    "artistName": "Кино",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Features125/v4/41/22/d4/4122d45b-57db-2ef6-80b1-2b011fd5f056/mzl.rgoeflbw.jpg/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "Kawa and SIX60上海": null,
+  "Kokomo": {
+    "artistId": "39977472",
+    "artistName": "Kokomo",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Music123/v4/b4/b4/98/b4b49883-da1f-b5ee-3937-1ac53778d7b5/9419569104899.jpg/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "LOFi十周年": null,
+  "LOOP VERSE": null,
+  "LeGrand & RudyWade": null,
+  "Lover": {
+    "artistId": "1778897344",
+    "artistName": "Lover",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages221/v4/9c/5e/a8/9c5ea8d6-1443-af51-dd49-6cb379553a7a/ami-identity-d2dc6a7e2ecef6ae6500fd6b56c96c5a-2026-05-11T11-23-25.332Z_cropped.png/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "Lover生日场！": null,
+  "MALSTROM": {
+    "artistId": "283601600",
+    "artistName": "Malstrom",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages211/v4/b5/92/ce/b592cefc-be97-ac1d-1c15-2ebe962e1ddc/ami-identity-f73fcb4987dcb2049294e7a01df2b080-2025-02-24T20-01-19.068Z_cropped.png/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "MILLI": {
+    "artistId": "1527648726",
+    "artistName": "MILLI",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages221/v4/a0/bd/0f/a0bd0f7b-6286-b102-ad32-cb94d4005fc6/ami-identity-32560141981df15632a9e811349f4409-2026-06-15T09-29-15.679Z_cropped.png/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "MISTERK": {
+    "artistId": "1595135198",
+    "artistName": "Mister K",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Music/v4/8b/e9/62/8be9622e-0b7e-ec22-ab65-3cf4d59ba470/cover.jpg/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "MIXWAVE": null,
   "Made By Grey（灰造）": null,
-  "Marty Friedman": null,
-  "Marty Friedman（马蒂·弗里德曼）": null,
+  "Marty Friedman": {
+    "artistId": "4511319",
+    "artistName": "Marty Friedman",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Features125/v4/16/1f/12/161f127c-30ef-a7e6-061f-f14084cbe007/pr_source.png/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "Marty Friedman（马蒂·弗里德曼）": {
+    "artistId": "4511319",
+    "artistName": "Marty Friedman",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Features125/v4/16/1f/12/161f127c-30ef-a7e6-061f-f14084cbe007/pr_source.png/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "Million Moons": null,
+  "Nathan East": {
+    "artistId": "1318644",
+    "artistName": "Nathan East",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Features125/v4/cf/10/6f/cf106f31-b190-0ab5-4df0-963c2e160ff1/mzl.uynwxrbs.jpg/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "New Noise": {
+    "artistId": "265671969",
+    "artistName": "New Noise",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/69/ab/e2/69abe22c-b4f8-40f5-f916-0e24c7f4965d/8033772904216.jpg/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "New Noise呈现 Hubris": {
+    "artistId": "553882324",
+    "artistName": "hubris.",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages211/v4/26/2f/31/262f316e-5566-6757-2408-79e496dba433/ami-identity-51390038555aa0d20f0c19d2d3e2abad-2025-08-18T15-02-02.501Z_cropped.png/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "New Noise呈现Caspian": {
+    "artistId": "3695537",
+    "artistName": "Caspian",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Features125/v4/63/24/f9/6324f94f-26f3-31b8-8d87-e087e34ef71c/mzl.jauvsaso.jpg/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "New Noise呈现Hubris": {
+    "artistId": "553882324",
+    "artistName": "hubris.",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages211/v4/26/2f/31/262f316e-5566-6757-2408-79e496dba433/ami-identity-51390038555aa0d20f0c19d2d3e2abad-2025-08-18T15-02-02.501Z_cropped.png/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "ONER": {
+    "artistId": "1433404857",
+    "artistName": "ONER",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Features112/v4/76/71/e2/7671e2ee-17c7-7bc9-f188-c5e1ec2fa0e4/mzl.awdzgjxr.jpeg/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
   "R.E.D": {
     "artistId": "1756516567",
     "artistName": "R.E.D",
     "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Features211/v4/97/05/7b/97057b8c-3afd-e810-11c7-20b9917ec13a/mzl.tsbzwwuf.jpg/800x800cc.jpg",
     "source": "apple-music-cn"
   },
-  "SHQT（上海秋天）": null,
-  "SULD": {
-    "artistId": "547832986",
-    "artistName": "SULD",
-    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/02/5f/e0/025fe02a-c677-6879-c4e3-a89f11f46f17/193428648074.jpg/800x800cc.jpg",
+  "Rentz": {
+    "artistId": "965660700",
+    "artistName": "Rentz",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/e9/eb/eb/e9ebeb27-0e32-2a24-c0b8-bb4e79f4ea60/dj.xdvklbhg.jpg/800x800cc.jpg",
     "source": "apple-music-cn"
   },
-  "Son Lux（光之子）": null,
-  "Stereolab（立体声实验室）": null,
-  "Steve Gadd And Blicher Hemmer Gadd": {
-    "artistId": "4054304",
-    "artistName": "Steve Gadd",
-    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Features124/v4/bc/c3/05/bcc30587-6333-97dc-793a-4ced6f8035f6/pr_source.png/800x800cc.jpg",
+  "SHQT": {
+    "artistId": "1455848835",
+    "artistName": "Shanghai Qiutian",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/62/2c/64/622c6444-139e-5446-2481-1260acc74f3f/pr_source.png/800x800cc.jpg",
     "source": "apple-music-cn"
   },
-  "Theorem of joy 悦律乐队": null,
+  "SHQT（上海秋天）": {
+    "artistId": "1455848835",
+    "artistName": "Shanghai Qiutian",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/62/2c/64/622c6444-139e-5446-2481-1260acc74f3f/pr_source.png/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "SOVA 鸮乐队": {
+    "artistId": "1023242931",
+    "artistName": "Sova",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/d5/88/5a/d5885a1b-824d-e98d-7579-30e706e57246/cover.jpg/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "SULD": null,
+  "SULD｜": null,
+  "Sofi Tukker": {
+    "artistId": "998656537",
+    "artistName": "SOFI TUKKER",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages221/v4/07/88/61/078861b3-ebee-c2fc-8271-314d21716ee9/ami-identity-f80de6117cde6287a76c0c685fd23ceb-2026-01-27T21-34-58.609Z_cropped.png/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "Son Lux": {
+    "artistId": "272690127",
+    "artistName": "Son Lux",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages221/v4/53/a2/ec/53a2ec01-d332-a153-a386-75c3e9e95125/ami-identity-d1c1884e09a7844ff1b898ca3901a6b9-2026-05-18T22-27-12.017Z_cropped.png/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "Son Lux（光之子）": {
+    "artistId": "272690127",
+    "artistName": "Son Lux",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages221/v4/53/a2/ec/53a2ec01-d332-a153-a386-75c3e9e95125/ami-identity-d1c1884e09a7844ff1b898ca3901a6b9-2026-05-18T22-27-12.017Z_cropped.png/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "Sova 鸮乐队 冬季": {
+    "artistId": "1023242931",
+    "artistName": "Sova",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/d5/88/5a/d5885a1b-824d-e98d-7579-30e706e57246/cover.jpg/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "St. Vincent": {
+    "artistId": "198271209",
+    "artistName": "St. Vincent",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages211/v4/c9/4e/3c/c94e3cf9-7b66-80d2-fcbf-bd663ae18e66/6b2f0001-d0bb-4a99-8dd6-43677a7b8ceb_ami-identity-5b358041e608a51bd9e85b6325feac6d-2024-09-19T18-00-47.370Z_cropped.png/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "Stereolab（立体声实验室）": {
+    "artistId": "162658",
+    "artistName": "Stereolab",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/94/ee/83/94ee839e-5a55-209b-5b1d-d98efe968254/25aca00d-bb6f-436b-9874-15687f056683.png/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "Steve Gadd And Blicher Hemmer Gadd": null,
+  "Storm": {
+    "artistId": "6368248",
+    "artistName": "stORm",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Music/v4/a4/c4/da/a4c4daa7-5901-a045-05f4-5b6f605b884b/5099907035258_1500x1500_300dpi.jpg/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "Tank 吕建忠": {
+    "artistId": "549411173",
+    "artistName": "Tank Lu",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Features221/v4/1c/31/6c/1c316cac-951f-f5d7-0ded-d488cf9c637c/mza_14573127573452114255.png/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "The Script": {
+    "artistId": "277228393",
+    "artistName": "The Script",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages221/v4/ed/94/19/ed941962-589c-4deb-c2eb-51721a3142f9/ami-identity-188180f13494ddbc1717a0dacc4dacf4-2026-05-22T09-27-46.188Z_cropped.png/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "The Seven Ups": {
+    "artistId": "4010041",
+    "artistName": "The Seven Ups",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages211/v4/63/b3/86/63b3863c-fe73-4ffa-c35f-51d19a8f4830/ami-identity-db8dc09c43e79d70046044e5d8e70a16-2025-07-25T05-20-30.466Z_cropped.png/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "Theorem of Joy /Feux": null,
+  "Theorem of Joy悦律": {
+    "artistId": "1357656156",
+    "artistName": "Theorem of joy",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages221/v4/44/51/ac/4451ac02-7576-2ef4-2b9c-21f154a357d6/ami-identity-5745cd92ea73277003eae2f55ae32c63-2026-07-08T09-16-12.339Z_cropped.png/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "Theorem of joy 悦律乐队": {
+    "artistId": "1357656156",
+    "artistName": "Theorem of joy",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages221/v4/44/51/ac/4451ac02-7576-2ef4-2b9c-21f154a357d6/ami-identity-5745cd92ea73277003eae2f55ae32c63-2026-07-08T09-16-12.339Z_cropped.png/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "Tiffany Day": {
+    "artistId": "1125468067",
+    "artistName": "Tiffany Day",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages221/v4/6e/23/b7/6e23b747-1c7f-90fc-6e53-23d1ff532715/ami-identity-10f2e75b4c4eee4fb2858c87eb405517-2026-03-24T01-14-12.525Z_cropped.png/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
   "TizzyT": {
     "artistId": "1322388883",
     "artistName": "Tizzy T",
@@ -51,37 +420,157 @@
     "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/78/d7/0d/78d70df5-3816-f17d-c22a-f63ff15226e1/6937451271199.jpg/800x800cc.jpg",
     "source": "apple-music-cn"
   },
-  "Toundra（冻土乐队）": null,
-  "Unprocessed（未加工乐队）": null,
+  "Tori Kelly": {
+    "artistId": "437581991",
+    "artistName": "Tori Kelly",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages211/v4/35/07/a5/3507a532-8cc7-1cf4-4d6d-e1d53574f911/ami-identity-56d6f892826f5daacb130ab0d80c16aa-2026-05-05T11-37-54.639Z_cropped.png/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "Total Chaos": {
+    "artistId": "5098168",
+    "artistName": "Total Chaos",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/8e/ff/6b/8eff6b1e-8cf7-a883-1420-86e370739a65/artwork.jpg/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "Toundra（冻土乐队）": {
+    "artistId": "373473641",
+    "artistName": "Toundra",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages211/v4/94/99/6d/94996da1-e02e-7017-eafa-3c78321e5e2f/ami-identity-15bad463bfef4fdc16d4813b196ea99b-2026-04-24T08-43-48.652Z_cropped.png/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "Unprocessed（未加工乐队）": {
+    "artistId": "1169661709",
+    "artistName": "Unprocessed",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages211/v4/eb/94/26/eb9426c4-f57c-a539-eefe-cbb018c085ae/ami-identity-df8b2e50f19529df3b575b4895135f42-2025-08-10T12-00-39.453Z_cropped.png/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
   "WANG YUQIAN": null,
-  "Wolf Alice（狼爱丽丝）": null,
-  "drogas": null,
-  "Кино（电影乐队）": null,
+  "Wolf Alice": {
+    "artistId": "589384117",
+    "artistName": "Wolf Alice",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages221/v4/17/ea/e8/17eae825-4f35-c24b-2401-7ed41eb63a63/file_cropped.png/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "Wolf Alice（狼爱丽丝）": {
+    "artistId": "589384117",
+    "artistName": "Wolf Alice",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages221/v4/17/ea/e8/17eae825-4f35-c24b-2401-7ed41eb63a63/file_cropped.png/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "Yufu限定": {
+    "artistId": "1573870942",
+    "artistName": "Yufu",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages221/v4/16/1e/73/161e73b1-62ec-04a1-828d-8f604a5ad32e/ami-identity-01939d67866496c869c59974e62bb1e5-2026-09-04T09-46-54.411Z_cropped.png/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "drogas": {
+    "artistId": "1272960890",
+    "artistName": "Drogas",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages221/v4/ca/1a/61/ca1a61b9-6eaa-93e6-0a64-a34fe6cec448/file_cropped.png/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "malstrom china": {
+    "artistId": "283601600",
+    "artistName": "Malstrom",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages211/v4/b5/92/ce/b592cefc-be97-ac1d-1c15-2ebe962e1ddc/ami-identity-f73fcb4987dcb2049294e7a01df2b080-2025-02-24T20-01-19.068Z_cropped.png/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "total chaos xian": {
+    "artistId": "1441655038",
+    "artistName": "Total Chaos",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages211/v4/83/47/d7/8347d75c-cb2b-9207-0cb1-ea0ddc301d3a/ami-identity-705fd4b7e6ee853365ac5b8066eb6c9a-2026-06-22T15-08-41.164Z_cropped.png/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "vaultboy": {
+    "artistId": "1542387120",
+    "artistName": "vaultboy",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages221/v4/7d/2d/2d/7d2d2da3-ca61-3cea-6478-fddbc1a92f6d/49a6d979-37fe-4612-9ce0-4dbd71b4bd43_file_cropped.png/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "Кино/": {
+    "artistId": "621768190",
+    "artistName": "Кино",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Features125/v4/41/22/d4/4122d45b-57db-2ef6-80b1-2b011fd5f056/mzl.rgoeflbw.jpg/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "Кино（电影乐队）": {
+    "artistId": "621768190",
+    "artistName": "Кино",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Features125/v4/41/22/d4/4122d45b-57db-2ef6-80b1-2b011fd5f056/mzl.rgoeflbw.jpg/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
   "丁禹兮": {
     "artistId": "1568259004",
     "artistName": "丁禹兮",
     "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/94/1d/6b/941d6bd3-1364-e477-ca46-d85979391523/4894972274035.jpg/800x800cc.jpg",
     "source": "apple-music-cn"
   },
-  "上海彩虹室内乐团": {
-    "artistId": "1328855109",
-    "artistName": "上海彩虹室内合唱团",
-    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Features126/v4/12/d0/b8/12d0b855-a5d1-6ece-18e3-756150509fa1/mzl.bneilvdj.jpg/800x800cc.jpg",
+  "丁禹兮 CHEERSY ST.": {
+    "artistId": "1568259004",
+    "artistName": "丁禹兮",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/94/1d/6b/941d6bd3-1364-e477-ca46-d85979391523/4894972274035.jpg/800x800cc.jpg",
     "source": "apple-music-cn"
   },
-  "五月天": null,
-  "井胧": null,
+  "上海彩虹室内乐团": null,
+  "下沉广场上海": {
+    "artistId": "1613651932",
+    "artistName": "下沉广场",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/f6/91/f4/f691f49e-383e-fec5-0503-d5b912e0279e/cover.jpg/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "五月天": {
+    "artistId": "369211611",
+    "artistName": "五月天",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Features211/v4/6d/0c/cd/6d0ccdd6-ce44-a774-2a68-a1a15b1477bb/mzl.tfxrqdgx.jpg/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "井胧": {
+    "artistId": "1490241652",
+    "artistName": "井胧",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/de/b6/cb/deb6cb6b-419b-a0ee-98ce-39d3220120bc/4894944668251.jpg/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "井迪": {
+    "artistId": "1549813706",
+    "artistName": "井迪",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/93/9b/3f/939b3f83-236e-3c46-6b1d-5c50461355b0/4896043508834.jpg/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "亚瑟": null,
   "任贤齐": {
     "artistId": "368372834",
-    "artistName": "任賢齊",
+    "artistName": "任贤齐",
     "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Features126/v4/eb/20/39/eb203949-9e6e-d8a0-40b0-0d55b6e0b345/mzl.zowzrlch.jpg/800x800cc.jpg",
     "source": "apple-music-cn"
   },
-  "低苦艾": null,
+  "伊恩": {
+    "artistId": "1567856156",
+    "artistName": "伊恩",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/9f/47/12/9f471200-e4c3-b850-e875-2e0dc5add23e/26SYMIM36189.rgb.jpg/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "低苦艾": {
+    "artistId": "1031350600",
+    "artistName": "低苦艾乐队",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/c8/74/86/c87486a2-c83c-bd46-e216-91086f3801d2/24UMGIM57147.rgb.jpg/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "何浩楠": {
+    "artistId": "1660216292",
+    "artistName": "何浩楠",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Features113/v4/be/47/c8/be47c86f-5864-fb61-c059-3172e869daf1/mzl.wheebejz.png/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
   "余隆": {
-    "artistId": "1626473647",
+    "artistId": "187977531",
     "artistName": "余隆",
-    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/21/4b/06/214b0658-f387-2eff-3339-63ebec32eecc/cover.jpg/800x800cc.jpg",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Features114/v4/45/42/71/4542710f-94a8-bb29-6f9c-23384651e68e/mzl.lgxgwvya.jpg/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "侧田": {
+    "artistId": "250962088",
+    "artistName": "侧田",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Features221/v4/74/84/1a/74841a91-0e56-5fdb-7661-0d439df6b51d/mzl.erhdlsah.jpg/800x800cc.jpg",
     "source": "apple-music-cn"
   },
   "侯德健": {
@@ -90,101 +579,472 @@
     "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/bc/45/c3/bc45c3ae-00c0-8e57-c850-8d101d24011c/4894965458312.jpg/800x800cc.jpg",
     "source": "apple-music-cn"
   },
-  "侯明昊": null,
-  "凤凰传奇": null,
-  "刘宪华": null,
-  "刘德华": null,
-  "加木": null,
-  "动力火车": null,
+  "侯明昊": {
+    "artistId": "1263385183",
+    "artistName": "侯明昊",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Features128/v4/1f/d1/a6/1fd1a644-7ccf-fc15-fe65-5ea2eb010715/mzl.amgmtpiw.jpg/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "关心妍": {
+    "artistId": "556773815",
+    "artistName": "关心妍",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Features125/v4/e5/3f/8c/e53f8ced-2080-8d09-ff58-712acfee70a9/mzl.qqjuufpi.jpg/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "农夫嘅": null,
+  "凤凰传奇": {
+    "artistId": "478745331",
+    "artistName": "凤凰传奇",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Features125/v4/77/fe/2f/77fe2f31-b751-4bb2-5d68-13cf0b7ba312/mzl.vwnyfisc.jpg/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "刘宪华": {
+    "artistId": "660560673",
+    "artistName": "刘宪华",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Features221/v4/4d/36/6c/4d366c13-0345-16e7-63a8-9369117cc428/mzl.npcfjcld.png/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "刘德华": {
+    "artistId": "19345683",
+    "artistName": "刘德华",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Features125/v4/dc/37/6b/dc376b73-a2a3-47ab-2ff4-a84cd292ee6d/mzl.svbfyknj.jpg/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "刘雨昕仙那度2.0": null,
+  "初音未来・未来有你": null,
+  "加木": {
+    "artistId": "1710934456",
+    "artistName": "加木",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/33/63/47/33634754-bb40-5764-1b7e-88a735056eeb/5021732987785.jpg/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "动力火车": {
+    "artistId": "593436026",
+    "artistName": "动力火车",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Features221/v4/cc/81/d9/cc81d96e-bb72-63a2-c3ca-f396fab2a755/mzl.nrzzhngn.jpg/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "动感地带芒果卡": null,
+  "北海银滩·潮声之夜超级": null,
   "北翼乐队": null,
+  "华流时代超级": null,
+  "华语天后": null,
   "卓沅": {
     "artistId": "1580709620",
     "artistName": "卓沅",
     "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/0d/e2/da/0de2daa0-affc-7829-9cfd-ad1a929a36ba/cover.jpg/800x800cc.jpg",
     "source": "apple-music-cn"
   },
-  "叶世荣": {
-    "artistId": "1466649647",
-    "artistName": "叶世荣",
-    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/be/a8/16/bea816ef-44e6-ed08-9512-c6cea3417fe7/cover.jpg/800x800cc.jpg",
+  "双钢琴古典音乐会新年": null,
+  "可楼": {
+    "artistId": "1744316296",
+    "artistName": "可楼",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/76/f6/82/76f68228-aa54-68a2-58ad-f4b4c4d67f24/4710484305510.jpg/800x800cc.jpg",
     "source": "apple-music-cn"
   },
-  "吴业坤": null,
-  "吴若希": null,
+  "叶世荣": {
+    "artistId": "156423582",
+    "artistName": "叶世荣",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/0a/aa/f4/0aaaf48d-b546-7918-f52b-8ecbf27864c6/0192508075489.png/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "后摇乐队INSPIRATIVE": {
+    "artistId": "360582226",
+    "artistName": "Inspirative",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Features115/v4/c2/7b/61/c27b61d1-5da2-e175-4e11-4c92340cf61a/pr_source.png/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "吴业坤": {
+    "artistId": "854914985",
+    "artistName": "吴业坤",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Features125/v4/e6/6b/64/e66b64e1-6f7d-2820-6c20-13e9d161dd28/mzl.ssqgbgaa.jpg/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "吴卓玲": {
+    "artistId": "1093219984",
+    "artistName": "吴卓玲",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Features118/v4/8c/e2/6f/8ce26f41-b963-5807-c9a5-d8f50b62f7a9/mzl.qoalivju.jpg/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "吴若希": {
+    "artistId": "638280234",
+    "artistName": "吴若希",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Features115/v4/f7/81/11/f781115c-99c6-78b4-bc38-c9079befb205/mzl.ggxhmzhc.jpg/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
   "告五人": {
     "artistId": "1284151651",
     "artistName": "告五人",
     "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages211/v4/fe/48/91/fe489101-5dca-5d8a-7c63-dd83415213d9/ami-identity-5ac388f5a4bb7fa5a43ba02f144cc5ae-2026-08-25T06-30-03.356Z_cropped.png/800x800cc.jpg",
     "source": "apple-music-cn"
   },
-  "周传雄": null,
-  "周兴哲": null,
-  "周华健": null,
-  "周杰伦": null,
+  "周传雄": {
+    "artistId": "41867774",
+    "artistName": "周传雄",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Features221/v4/80/d4/a9/80d4a9a7-7f20-4dbb-c392-ae6e2cb184d9/mzl.zdnkuxtu.png/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "周兴哲": {
+    "artistId": "903273139",
+    "artistName": "周兴哲",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Features211/v4/79/b1/7b/79b17b95-4447-7a20-07a7-483bd19cd012/mzl.bpzoseqn.jpg/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "周华健": {
+    "artistId": "380376028",
+    "artistName": "周华健",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages221/v4/44/82/e3/4482e362-62ca-8862-585d-3fdd5438a386/ami-identity-be74b94f2418b75a7d14b8aa76710693-2026-05-29T03-42-51.559Z_cropped.png/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "周杰伦": {
+    "artistId": "300117743",
+    "artistName": "周杰伦",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages211/v4/6d/53/0e/6d530e69-ce17-1c15-7605-b267ef760ea1/ami-identity-8cbee1395c1dbfa4daf6d4c572503010-2026-03-24T12-21-24.021Z_cropped.png/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "周深": {
+    "artistId": "1154054707",
+    "artistName": "周深",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Features115/v4/2d/35/6f/2d356fe5-d0b4-e431-052f-853a959f7448/mzl.xoklisgn.jpg/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
   "嘟嘟嗬": null,
+  "回春丹": {
+    "artistId": "1516512068",
+    "artistName": "Young Dan",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/83/18/a3/8318a35f-a34a-4f39-24ca-4567cf3e3c31/09495242-07f0-4386-8d40-7eea0d99626f.jpg/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "在雨后醒来 艾志恒Asen": null,
+  "声名大造SUPER": null,
+  "声名大造Super": null,
+  "声声不息·港乐经典金曲": null,
+  "声浪·重庆超级": null,
+  "声音碎片": {
+    "artistId": "81572546",
+    "artistName": "声音碎片",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/ee/74/c4/ee74c40d-cd75-e74a-1828-7bbd5318483c/25UMGIM42648.rgb.jpg/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "大卫·葛瑞特": {
+    "artistId": "4698889",
+    "artistName": "大卫・葛瑞特",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages221/v4/f9/b8/9b/f9b89b7a-b422-9ff2-79d7-ab853002a460/75088bd0-6069-4cd4-b1e6-66964eddd1d3_ami-identity-d3c8a1c9b89e295e2874f2a39d003a9d-2024-05-07T15-14-32.001Z_cropped.png/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
   "失乐园乐队": null,
   "奥地利维也纳之声交响乐团": null,
+  "她青春": null,
+  "姜育恒": {
+    "artistId": "938020237",
+    "artistName": "姜育恒",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/8b/2f/50/8b2f50fc-8be9-9616-de69-a9c3be5b52a2/25UM1IM24925.rgb.jpg/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "孔雀眼": {
+    "artistId": "1033806555",
+    "artistName": "孔雀眼",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Features125/v4/34/13/05/341305f5-f852-0ac7-dd55-7c7e5b336d28/pr_source.png/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
   "孙燕姿": {
     "artistId": "83405200",
-    "artistName": "孫燕姿",
+    "artistName": "孙燕姿",
     "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Features221/v4/65/ad/54/65ad548d-b327-61fd-2430-f77a2fdd1805/mzl.dlsgqkzw.jpg/800x800cc.jpg",
     "source": "apple-music-cn"
   },
-  "安德烈亚斯·施泰尔": null,
-  "庾澄庆": null,
+  "安娜贝尔": null,
+  "安德烈亚": null,
+  "客韵万绿·星耀河源": null,
+  "尤长靖": {
+    "artistId": "1404251243",
+    "artistName": "尤长靖",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Features115/v4/ef/05/87/ef058726-101a-234b-f438-b365c49d1c0f/pr_source.png/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "崔健": {
+    "artistId": "388335540",
+    "artistName": "崔健",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Features125/v4/44/bb/a5/44bba5dd-60cc-d751-89db-757db1e34e7a/mzl.cloedqzg.jpg/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "巴黎当代爵士三重奏 SPIRAL 全新专辑": null,
+  "希腊后摇Made By Grey": null,
+  "庄达菲": {
+    "artistId": "1483458284",
+    "artistName": "庄达菲",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Features211/v4/9a/82/16/9a821665-0a82-a84e-0f8b-e9eea03596e7/mzl.gxrjpygt.jpg/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "庾澄庆": {
+    "artistId": "306466690",
+    "artistName": "庾澄庆",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Features221/v4/30/eb/24/30eb246c-91b4-d29f-cc17-9a6622b8ce6f/mzl.belnwbba.jpg/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "张德兰": {
+    "artistId": "384368853",
+    "artistName": "张德兰",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Features124/v4/ce/5a/14/ce5a143d-8c7c-d23c-1fbc-86fe358c9600/mzl.uuioacqh.jpg/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
   "张新成": {
     "artistId": "1498475691",
     "artistName": "张新成",
     "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Features221/v4/13/1a/97/131a97dc-dc13-2a45-b05f-256394968d61/mzl.advluicu.jpg/800x800cc.jpg",
     "source": "apple-music-cn"
   },
-  "张智成": null,
-  "张远": null,
-  "张震岳": null,
+  "张智成": {
+    "artistId": "262255269",
+    "artistName": "张智成",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Features125/v4/15/9f/84/159f84f5-3dad-a9c3-7828-fd8bdae40480/mzl.wirhbopl.jpg/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "张杰": {
+    "artistId": "368669716",
+    "artistName": "张杰",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Features125/v4/82/1c/c3/821cc3f8-8857-63cd-626d-20de5ccfe2cb/mzl.rkcfvott.jpg/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "张栋梁": {
+    "artistId": "206759976",
+    "artistName": "Nicholas 张栋梁",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Features221/v4/23/c4/fb/23c4fbf7-7864-f609-85b3-733c01da8ed7/mzl.obzrifdb.png/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "张远": {
+    "artistId": "1219951079",
+    "artistName": "张远",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Features211/v4/f1/98/26/f19826ff-d102-38e8-3b30-b2d9a30c5809/mzl.gbbgjscz.jpg/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "张震岳": {
+    "artistId": "369289818",
+    "artistName": "张震岳",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Features211/v4/44/7d/be/447dbe43-7e51-966b-b9e6-dbc57f0e785a/mzl.lyrxnmac.jpeg/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
   "张靓颖": {
     "artistId": "276363061",
     "artistName": "张靓颖",
     "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Features221/v4/20/36/ed/2036ed83-8616-16e2-9fb1-3c79017f853c/mzl.dpopzjje.jpg/800x800cc.jpg",
     "source": "apple-music-cn"
   },
-  "徐洁儿": null,
-  "徐良": null,
-  "打扰一下乐团": null,
+  "张韶涵": {
+    "artistId": "535400872",
+    "artistName": "张韶涵",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Features221/v4/6f/0c/88/6f0c8841-7fe3-b68e-0295-97a73be4bb07/mzl.nxhvqvze.jpg/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "徐洁儿": {
+    "artistId": "532906669",
+    "artistName": "徐洁儿",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Music/v4/b0/2e/9d/b02e9dac-2ac9-f226-2d12-ace4f7c570c3/70191_cover.jpg/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "徐洁儿成都": {
+    "artistId": "532906669",
+    "artistName": "徐洁儿",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Music/v4/b0/2e/9d/b02e9dac-2ac9-f226-2d12-ace4f7c570c3/70191_cover.jpg/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "徐良": {
+    "artistId": "1537593705",
+    "artistName": "徐良",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/ba/54/1f/ba541fc1-e70b-e9fe-85f7-567483e1e4b2/8445281043223.jpg/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "德西蕾": null,
+  "战旗SULD": {
+    "artistId": "547832986",
+    "artistName": "战旗乐队",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/02/5f/e0/025fe02a-c677-6879-c4e3-a89f11f46f17/193428648074.jpg/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "打扰一下乐团": {
+    "artistId": "1086870190",
+    "artistName": "打扰一下乐团",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/ab/b2/0c/abb20cb0-4e59-2915-c7f0-01ff6c75a5bb/4896043465809.jpg/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "新裤子": {
+    "artistId": "81572742",
+    "artistName": "新裤子乐队",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Features115/v4/27/5c/bc/275cbcc7-3418-43fc-78d4-d45114e368b8/mzl.httpwmbi.jpg/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "时光巡礼马鞍山站群星": null,
+  "星期三乐队": {
+    "artistId": "1512820395",
+    "artistName": "星期三",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Music123/v4/b0/9e/4b/b09e4bc3-8694-1604-7fbe-03396956fb87/pr_source.png/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "是我想要的BZ1": {
+    "artistId": "1704024068",
+    "artistName": "BZ1",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages211/v4/92/0c/19/920c1911-1e5f-27cf-b743-1345689038d1/ami-identity-6c808b7905178f9220c146d6cb3b1c15-2025-05-30T13-21-23.843Z_cropped.png/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
   "曾沛慈": {
     "artistId": "596933364",
     "artistName": "曾沛慈",
     "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages221/v4/63/c4/f2/63c4f2e4-7637-b314-a62d-2ba8d1274a52/file_cropped.png/800x800cc.jpg",
     "source": "apple-music-cn"
   },
-  "曾轶可": null,
+  "曾轶可": {
+    "artistId": "1255894038",
+    "artistName": "曾轶可",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Features115/v4/91/13/89/911389d6-3e02-347c-c1ea-580ce8709151/mzl.maroapwf.jpg/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "朗嘎拉姆邓丽君经典金曲": null,
   "朱宗庆打击乐教学系统": null,
+  "李健": {
+    "artistId": "159211091",
+    "artistName": "李健",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Features211/v4/1b/ba/81/1bba81fa-e580-a412-18c5-ec1578610794/mzl.tdcvklhi.jpg/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "李昊": {
+    "artistId": "1712168439",
+    "artistName": "李昊",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Features116/v4/1e/42/0d/1e420d4c-5608-77eb-022a-bdbcc941f3b3/mzl.vusqyimu.jpg/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
   "李荣浩": {
     "artistId": "307674970",
     "artistName": "李荣浩",
     "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Features221/v4/c0/54/d1/c054d1f5-c7bc-aea4-d494-6d51a68e7272/mzl.iarwxnrh.jpg/800x800cc.jpg",
     "source": "apple-music-cn"
   },
-  "杨策": null,
-  "椅子乐团": null,
-  "椿乐队": null,
-  "死水微澜": null,
-  "段艺璇": null,
-  "江美琪": null,
+  "杨丞琳": {
+    "artistId": "299846702",
+    "artistName": "杨丞琳",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Features221/v4/3f/8d/78/3f8d7826-57b4-4a92-458f-829b2e089b9e/mzl.liikrmvi.jpg/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "杨策": {
+    "artistId": "1542737407",
+    "artistName": "杨策",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/53/12/6c/53126cd2-34e1-fcc2-81e3-6c14a9ffdbbf/6932646505530.png/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "林峯": {
+    "artistId": "543167341",
+    "artistName": "林峯",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Features211/v4/7d/46/63/7d466314-1783-38ac-51c1-d9a77163f198/mzl.ghnukmsl.jpg/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "林忆莲": {
+    "artistId": "14862436",
+    "artistName": "林忆莲",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Features221/v4/d5/de/0b/d5de0b0d-f670-ce04-83bb-68f7439c7617/mzl.ypkctbbb.jpg/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "林志炫 ONEtake3.0耳顺": null,
+  "林志炫ONEtake3 .0 耳顺": null,
+  "林志炫ONEtake3.0": {
+    "artistId": "312655409",
+    "artistName": "林志炫",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Features211/v4/2d/17/37/2d17373c-2a2a-0348-0e32-450616058c9a/mzl.zjykqpep.jpg/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "格奥尔基": null,
+  "梁咏琪": {
+    "artistId": "137938636",
+    "artistName": "梁咏琪",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Features211/v4/c5/65/46/c565462a-8c6f-39b2-8f14-a92ff7a61828/mzl.kbcojfiq.jpg/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "椅子乐团": {
+    "artistId": "1096054130",
+    "artistName": "椅子乐团",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages221/v4/7a/d1/5c/7ad15cca-8b70-e7cc-7868-b69a6c93a02c/ami_U003aidentity_U003a1426d91efadb71d611297552a46615f3-2026-11-27T07-35-27.222Z_cropped.png/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "椿乐队": {
+    "artistId": "1743861052",
+    "artistName": "椿乐队",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Features211/v4/7b/b3/4c/7bb34cd9-8ce9-539b-4a8e-db60d3b0f529/mzl.gahvbnhn.jpg/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "橙势限定派": null,
+  "欢乐好声音": null,
+  "欧阳娜娜Playlist嘉年华": null,
+  "死水微澜": {
+    "artistId": "1864312308",
+    "artistName": "死水微澜",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/cd/f6/36/cdf636ea-1574-a1e0-c5ba-0edb4c35c0c1/193017211511.jpg/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "段艺璇": {
+    "artistId": "1858460467",
+    "artistName": "段艺璇",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Features211/v4/5c/58/7a/5c587a11-76ca-194a-554d-6f68e3cc88ef/mzl.juztzeon.png/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "比利时手碟音乐人科内.莫尔曼青岛": null,
+  "江美琪": {
+    "artistId": "15809507",
+    "artistName": "江美琪",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Features125/v4/4f/93/f7/4f93f730-380e-eebf-7c89-57e75748e347/mzl.qzqdzkut.jpg/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
   "汪苏泷": {
     "artistId": "657686835",
     "artistName": "汪苏泷",
     "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Features211/v4/95/9f/89/959f895f-a08a-3e40-2d22-569cc3b637f9/mzl.xroemfgf.jpg/800x800cc.jpg",
     "source": "apple-music-cn"
   },
-  "熊天平": null,
+  "法国Fills Monkey爆笑打击秀": null,
+  "泰国后摇乐队INSPIRATIVE": {
+    "artistId": "360582226",
+    "artistName": "Inspirative",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Features115/v4/c2/7b/61/c27b61d1-5da2-e175-4e11-4c92340cf61a/pr_source.png/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "流金岁月群星": null,
+  "温岚": {
+    "artistId": "420105401",
+    "artistName": "温岚",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Features211/v4/c1/d5/97/c1d597e1-459b-9400-8777-f8c813e7fe26/mzl.lmxrsbwx.jpg/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "港乐经典金曲": null,
+  "港火之夜星耀酒城跨年": null,
+  "潘美辰": {
+    "artistId": "853710239",
+    "artistName": "潘美辰",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Features125/v4/3a/34/30/3a3430ed-b617-63e0-861c-10095c0309cc/mzl.qdffjvgp.jpg/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "潮流音雄": null,
+  "澳洲爵士天后Simone Waddell": null,
+  "灰海启声—madebygrey": null,
+  "熊天平": {
+    "artistId": "381438739",
+    "artistName": "熊天平",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Features211/v4/ed/09/8f/ed098fdb-2a19-7891-6f70-1dec248d1b81/mzl.hcgyxwfw.jpg/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
   "爱乐汇交响乐团": null,
-  "王力宏": null,
+  "爵士天后Simone Waddell": null,
+  "特蕾莎": null,
+  "狼爱丽丝乐队": null,
+  "王力宏": {
+    "artistId": "117741179",
+    "artistName": "王力宏",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages221/v4/fb/a2/b3/fba2b351-f088-518c-2538-9bb6b6a4facc/ami-identity-8abd0f0121cd5145c755c2619cb008d2-2025-11-04T16-44-07.070Z_cropped.png/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
   "王嘉尔": {
     "artistId": "1219157172",
     "artistName": "Jackson Wang",
     "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages221/v4/1b/76/c6/1b76c675-f512-80d5-b79a-91c179cd753e/ami_U003aidentity_U003a1f11cf2b2c97163de8105a048e90c931-2026-09-12T13-27-40.935Z_cropped.png/800x800cc.jpg",
     "source": "apple-music-cn"
   },
+  "王忆灵本能实业上海站": null,
   "王源": {
     "artistId": "1166629775",
     "artistName": "王源",
@@ -197,47 +1057,283 @@
     "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Features221/v4/34/3c/8f/343c8f5f-87ad-6b81-09a9-eb90541cdbb8/mzl.zddpxovb.jpg/800x800cc.jpg",
     "source": "apple-music-cn"
   },
-  "王菀之": null,
-  "王飞": null,
-  "理查德·克莱德曼": null,
+  "王菀之": {
+    "artistId": "137090893",
+    "artistName": "王菀之",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Features126/v4/ac/ec/62/acec6245-8b33-d5fc-ce3a-4581d8781189/mzl.aimsygeh.png/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "王赫野WINDY": {
+    "artistId": "1558857601",
+    "artistName": "王赫野",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Features125/v4/ee/e7/cd/eee7cd76-aa05-4da8-4453-39f86a54cef9/mzl.dgrhhfei.jpg/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "王飞": {
+    "artistId": "1468296845",
+    "artistName": "王飞",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/cb/cc/56/cbcc561e-b88e-7364-f9df-d30b4ecd87b4/8433391929216.jpg/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "理查德·克莱德曼": {
+    "artistId": "13595039",
+    "artistName": "Richard Clayderman",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/0d/a4/8b/0da48b40-71ee-8d79-2da3-c1041b66fac5/pr_source.png/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "理查德·克莱德曼钢琴音乐会": null,
+  "琳谊Ring": {
+    "artistId": "1569339058",
+    "artistName": "琳谊",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages211/v4/4d/5b/93/4d5b93d6-d53b-ac91-462b-73370a8c6438/ami_U003aidentity_U003a4871fc061fc28aaffc4391626e3999c0-2026-10-15T17-33-22.672Z_cropped.png/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "生命之血 惊极双": null,
+  "盘尼西林深圳特别": null,
   "神抵-X乐队": null,
+  "秀域·欢子": null,
+  "穆罕默德": null,
+  "精品舞蹈": null,
+  "终末回响": null,
+  "经典影视作品": null,
   "维也纳之声交响乐团": null,
+  "维也纳古典乐派": null,
   "维也纳宫廷圆舞曲交响乐团": null,
   "维也纳春之声交响乐团": null,
-  "维塔斯": null,
-  "罗大佑": null,
-  "肖骏": null,
-  "胡彦斌": null,
+  "维塔斯": {
+    "artistId": "271915358",
+    "artistName": "Vitas",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Features125/v4/28/72/be/2872be88-92c9-9279-4f13-0e7422fda2c3/pr_source.png/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "维塔斯中国20年": null,
+  "罗大佑": {
+    "artistId": "151602760",
+    "artistName": "罗大佑",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Features116/v4/66/fc/63/66fc6320-6830-a377-573e-35fdc8e4446d/mzl.suiauoqi.jpg/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "美国GAG 乐队": {
+    "artistId": "1462302582",
+    "artistName": "Gag",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Music113/v4/0e/82/ee/0e82eef1-28f5-dd78-f02f-2b09b872ec3e/767870666629.jpg/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "美国艺人WANG DANIEL": null,
+  "老狼": {
+    "artistId": "154239109",
+    "artistName": "老狼",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Features221/v4/d7/45/54/d74554f4-50a9-3c0c-300f-bbf466c88c48/mza_3989148490559458358.png/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "肖骏": {
+    "artistId": "526305213",
+    "artistName": "肖骏",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Features221/v4/f5/48/65/f5486567-3abb-0ea7-3d9a-8c129598b8f1/mzl.rupaywqb.jpg/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "胡夏": {
+    "artistId": "408937662",
+    "artistName": "胡夏",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Features115/v4/d2/7f/e1/d27fe156-a3fa-0cc8-6b08-aa0cd06bc6b7/mzl.ctaqendt.jpg/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "胡彦斌": {
+    "artistId": "29431462",
+    "artistName": "胡彦斌",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Features115/v4/9e/8e/9b/9e8e9b70-3fd2-64c9-af71-5387ca6a7cd8/mzl.xtwtkxpp.jpg/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "致青春·回到那些年跨年": null,
+  "艾志恒Asen": {
+    "artistId": "1636240804",
+    "artistName": "艾志恒Asen",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Features221/v4/fc/5c/c1/fc5cc15f-c1bd-6cac-32d8-6d5e3670e2d2/mzl.vfvrzoig.jpg/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
   "苏菲花园": {
     "artistId": "1631778893",
     "artistName": "苏菲花园",
     "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/06/44/bf/0644bfec-cebf-3519-934d-6587fc40a8d5/24UMGIM00962.rgb.jpg/800x800cc.jpg",
     "source": "apple-music-cn"
   },
-  "萧秉治": null,
+  "荔枝超级": null,
+  "萧秉治": {
+    "artistId": "1385500292",
+    "artistName": "萧秉治",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages221/v4/44/59/d3/4459d3db-3a81-9d9a-47e3-2d86a9c5af19/ami-identity-19463d1e6cf1e586ecdd4c216c80c530-2024-11-07T07-12-50.253Z_cropped.png/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "蒋敦豪": {
+    "artistId": "1340631511",
+    "artistName": "蒋敦豪",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/6f/7d/46/6f7d4619-c8e2-70ae-9abf-493550a656ef/4711508074740.jpg/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "蒲熠星": {
+    "artistId": "1577898583",
+    "artistName": "蒲熠星",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Features211/v4/54/a5/7a/54a57a47-7ba6-8654-dda6-46736210c0f9/mzl.fwwnevfr.jpg/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
   "蔡依林": {
     "artistId": "152678183",
     "artistName": "JOLIN蔡依林",
     "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Features211/v4/b8/74/7c/b8747c97-c256-c230-5c5c-910147d10c58/mzl.ivfwijcu.jpg/800x800cc.jpg",
     "source": "apple-music-cn"
   },
-  "蝎子乐队（Scorpions）": null,
-  "袁咏琳": null,
+  "薛之谦": {
+    "artistId": "160809474",
+    "artistName": "薛之谦",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Features211/v4/09/70/0a/09700ae8-6360-cf09-fd2a-d08d5847e74d/mzl.uusgipnq.jpg/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "虞书欣U&S 心迹": null,
+  "虞书欣UandS 心迹": null,
+  "蝎子乐队（Scorpions）": {
+    "artistId": "602212",
+    "artistName": "Scorpions",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Features126/v4/be/4e/e6/be4ee6c5-517d-3eb0-fef6-8d12559531f6/mzl.jnulcyhv.jpg/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "袁咏琳": {
+    "artistId": "339036975",
+    "artistName": "袁咏琳",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages112/v4/62/72/67/62726745-eaf1-fdd1-0e4a-ba9e8c60c3f4/24daec81-1546-4663-82d9-bee334a51091_ami-identity-29031599c035d52fd3afe5fc1633cf6f-2022-12-09T07-28-39.038Z_cropped.png/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
   "许嵩": {
     "artistId": "601736777",
     "artistName": "许嵩",
     "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Features211/v4/11/cd/50/11cd50c0-a7d3-11ce-4357-a90ad6a2d170/mzl.smtabbbu.jpg/800x800cc.jpg",
     "source": "apple-music-cn"
   },
-  "许秋怡": null,
-  "谢霆锋": null,
-  "邰肇玫": null,
-  "陆虎": null,
-  "马思唯": {
-    "artistId": "1095181798",
-    "artistName": "马思唯",
-    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Features125/v4/ae/e1/ca/aee1cab6-c0bf-fbba-9d8d-23daf0ce3cb3/pr_source.png/800x800cc.jpg",
+  "许秋怡": {
+    "artistId": "375020072",
+    "artistName": "许秋怡",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/3b/08/96/3b089697-c390-927c-a6af-bfc7ee964faf/00094635207354.jpg/800x800cc.jpg",
     "source": "apple-music-cn"
   },
-  "鹭卓": null
+  "谢霆锋": {
+    "artistId": "312502178",
+    "artistName": "谢霆锋",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Features115/v4/87/37/9c/87379cfc-1038-1f74-fc8f-1dfd4997a952/mzl.lvyhvtcz.jpg/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "谭咏麟": {
+    "artistId": "320148563",
+    "artistName": "谭咏麟",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Features125/v4/52/d9/c1/52d9c1da-5c6e-7a03-46e0-fcf2bc735b1a/mzl.ylfjourh.jpg/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "赛腾乐队 上海": null,
+  "赞多": {
+    "artistId": "1655651479",
+    "artistName": "赞多",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages211/v4/c3/85/29/c3852953-a307-774c-9902-316f2a3a7c53/ami-identity-c54a4edab17f40597b2f729ed31dc64e-2025-01-15T03-03-19.362Z_cropped.png/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "超级": null,
+  "跨越二次元ACG神级动漫音乐": null,
+  "逆光声临潮极": null,
+  "那英": {
+    "artistId": "15930315",
+    "artistName": "那英",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Features115/v4/ec/c1/4c/ecc14c01-f2d9-d32d-1d50-bc898fb855fb/pr_source.png/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "邰肇玫": {
+    "artistId": "376672606",
+    "artistName": "邰肇玫",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/fd/42/b1/fd42b144-77c7-9d41-66a6-60c348a9e0a4/4589585550019.png/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "邱锋泽深圳": {
+    "artistId": "867618465",
+    "artistName": "邱锋泽 Feng Ze",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages211/v4/23/59/d5/2359d562-eded-255c-9818-18af690e5dac/ami-identity-778071226c233e8aeb6a8aaaa2429857-2025-08-26T06-41-41.130Z_cropped.png/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "钟嘉欣Remember[记得]": {
+    "artistId": "588145567",
+    "artistName": "钟嘉欣",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Features221/v4/06/d6/54/06d65415-b757-aa6c-8265-2f0ce5d08218/mza_2645876230316267821.jpg/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "钟嘉欣Remember『记得』": {
+    "artistId": "588145567",
+    "artistName": "钟嘉欣",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Features221/v4/06/d6/54/06d65415-b757-aa6c-8265-2f0ce5d08218/mza_2645876230316267821.jpg/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "队长 Young Captain": {
+    "artistId": "1537453558",
+    "artistName": "队长",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Features221/v4/99/da/c2/99dac2b4-7346-3889-1402-8a40c998ea66/mzl.ottziwbp.jpg/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "陆虎": {
+    "artistId": "1255895113",
+    "artistName": "陆虎",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/d0/b1/6f/d0b16f13-85b5-b57c-9e63-33e7a4e6cd04/cover.jpg/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "陈小春": {
+    "artistId": "656087484",
+    "artistName": "陈小春",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Features125/v4/95/c0/93/95c09351-ee79-cf7c-2a96-aef7c21e9c7f/mzl.fpyzpnnx.jpg/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "陈楚生": {
+    "artistId": "930912184",
+    "artistName": "陈楚生",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Features124/v4/7e/68/d6/7e68d61c-509d-f459-71c6-49ede5a0024f/mzl.srhruwuv.jpg/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "霉霉生日场！": null,
+  "霞光粤韵--林彩霞个人": null,
+  "青春风暴超级": null,
+  "马友友": {
+    "artistId": "275557",
+    "artistName": "马友友",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Features126/v4/19/f8/89/19f889ed-c7bf-5816-be62-72b9f6c2f4cb/pr_source.png/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "马尔斯特罗姆": null,
+  "马思唯": null,
+  "马斯特罗姆": null,
+  "魔力sir家族": null,
+  "鹭卓": {
+    "artistId": "1580709621",
+    "artistName": "鹭卓",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/18/1c/46/181c4653-232c-8ad8-18fc-3ca44c852f86/4896043469944.jpg/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "麦克斯韦": null,
+  "黄丽玲": {
+    "artistId": "370412270",
+    "artistName": "A-Lin",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Features221/v4/cd/87/37/cd8737c2-1485-c492-33bc-5f0b9a074b69/mzl.ajrzwnjk.jpg/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "黄凯芹40年来深圳": null,
+  "黄誉博": {
+    "artistId": "1640379289",
+    "artistName": "黄誉博",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Features126/v4/5a/1c/c7/5a1cc7e9-376e-115a-53c6-5d713a9ebf64/mzl.rgpuhqtd.jpg/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "黎明": {
+    "artistId": "41756143",
+    "artistName": "黎明",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Features221/v4/68/dc/4b/68dc4b67-8c84-e648-ec90-b04239fe61cd/mzl.yumfseih.jpg/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "齐豫 风采依旧．在广州": null,
+  "｜5566": {
+    "artistId": "255921846",
+    "artistName": "5566",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages221/v4/23/0d/7f/230d7f5b-cf9e-b513-9d18-a314c89af4fc/ami_U003aidentity_U003aa40f7cea7e3c86a7367d55471575e26e-2026-10-15T14-28-44.608Z_cropped.png/800x800cc.jpg",
+    "source": "apple-music-cn"
+  }
 }

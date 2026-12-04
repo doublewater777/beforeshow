@@ -179,6 +179,9 @@ window.__BS_APPROVALS_CATALOG__ = [
       }
     ],
     "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Features126/v4/eb/20/39/eb203949-9e6e-d8a0-40b0-0d55b6e0b345/mzl.zowzrlch.jpg/800x800cc.jpg",
+    "artistAvatars": {
+      "任贤齐": "https://is1-ssl.mzstatic.com/image/thumb/Features126/v4/eb/20/39/eb203949-9e6e-d8a0-40b0-0d55b6e0b345/mzl.zowzrlch.jpg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/sh-2026-6635.jpg",
     "startDayUnix": 1796486400,
     "startTimeUnix": 1796554800,
@@ -449,6 +452,9 @@ window.__BS_APPROVALS_CATALOG__ = [
       }
     ],
     "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Features221/v4/34/3c/8f/343c8f5f-87ad-6b81-09a9-eb90541cdbb8/mzl.zddpxovb.jpg/800x800cc.jpg",
+    "artistAvatars": {
+      "王若琳": "https://is1-ssl.mzstatic.com/image/thumb/Features221/v4/34/3c/8f/343c8f5f-87ad-6b81-09a9-eb90541cdbb8/mzl.zddpxovb.jpg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/sh-2026-6911.jpg",
     "startDayUnix": 1796918400,
     "startTimeUnix": 1796990400,
@@ -684,6 +690,7 @@ window.__BS_APPROVALS_CATALOG__ = [
       }
     ],
     "artistAvatarURL": null,
+    "artistAvatars": null,
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/cc-2026-0127.jpg",
     "startDayUnix": 1798041600,
     "startTimeUnix": 1798111800,
@@ -852,6 +859,7 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourceURL": "https://banshi.whlyj.beijing.gov.cn/publish/7963020957916382.pdf",
     "setlist": [],
     "artistAvatarURL": null,
+    "artistAvatars": null,
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/bj-2026-0562.jpg",
     "startDayUnix": 1793462400,
     "startTimeUnix": 1793532600,
@@ -979,6 +987,9 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourceURL": "https://whsc.mr.mct.gov.cn/qrcode/showActivity?id=NTI5OWIyMzgwM2M5N2NmMzgwZjRmZGEyODkyNzIxNWI=",
     "setlist": [],
     "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Features221/v4/65/ad/54/65ad548d-b327-61fd-2430-f77a2fdd1805/mzl.dlsgqkzw.jpg/800x800cc.jpg",
+    "artistAvatars": {
+      "孙燕姿": "https://is1-ssl.mzstatic.com/image/thumb/Features221/v4/65/ad/54/65ad548d-b327-61fd-2430-f77a2fdd1805/mzl.dlsgqkzw.jpg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/gz-2026-sunyanzi.jpg",
     "startDayUnix": 1795708800,
     "startTimeUnix": 1795779000,
@@ -1105,7 +1116,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "成都市文化广电旅游局",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=267b675b74a26494a22aa775b9ea35b1",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Features125/v4/52/d9/c1/52d9c1da-5c6e-7a03-46e0-fcf2bc735b1a/mzl.ylfjourh.jpg/800x800cc.jpg",
+    "artistAvatars": {
+      "谭咏麟": "https://is1-ssl.mzstatic.com/image/thumb/Features125/v4/52/d9/c1/52d9c1da-5c6e-7a03-46e0-fcf2bc735b1a/mzl.ylfjourh.jpg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-267b675b74a2.jpg",
     "startDayUnix": 1796313600,
     "startTimeUnix": 1796383800,
@@ -1232,7 +1246,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "上海市文化和旅游局",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=283f3a7923ef02bab4ba9f87ee1285ea",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/31/ca/79/31ca7920-6ec5-ce4a-1998-edb6ae02bcb3/cover.jpg/800x800cc.jpg",
+    "artistAvatars": {
+      "Jon Steingard": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/31/ca/79/31ca7920-6ec5-ce4a-1998-edb6ae02bcb3/cover.jpg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-283f3a7923ef.jpg",
     "startDayUnix": 1796313600,
     "startTimeUnix": 1796383800,
@@ -1360,6 +1377,7 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=3fb86830e60bc5613600635fffa82d1c",
     "setlist": [],
     "artistAvatarURL": null,
+    "artistAvatars": null,
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-3fb86830e60b.jpg",
     "startDayUnix": 1796313600,
     "startTimeUnix": 1796383800,
@@ -1486,7 +1504,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "广州市文化广电旅游局",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=72c1b9af256a45428c69e3607368cf87",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages211/v4/6d/53/0e/6d530e69-ce17-1c15-7605-b267ef760ea1/ami-identity-8cbee1395c1dbfa4daf6d4c572503010-2026-03-24T12-21-24.021Z_cropped.png/800x800cc.jpg",
+    "artistAvatars": {
+      "周杰伦": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages211/v4/6d/53/0e/6d530e69-ce17-1c15-7605-b267ef760ea1/ami-identity-8cbee1395c1dbfa4daf6d4c572503010-2026-03-24T12-21-24.021Z_cropped.png/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-72c1b9af256a.jpg",
     "startDayUnix": 1796313600,
     "startTimeUnix": 1796383800,
@@ -1613,7 +1634,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "浙江省文化广电和旅游厅",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=8a76488c7b3819e7f1ffacf05ce88b97",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Features118/v4/8c/e2/6f/8ce26f41-b963-5807-c9a5-d8f50b62f7a9/mzl.qoalivju.jpg/800x800cc.jpg",
+    "artistAvatars": {
+      "吴卓玲": "https://is1-ssl.mzstatic.com/image/thumb/Features118/v4/8c/e2/6f/8ce26f41-b963-5807-c9a5-d8f50b62f7a9/mzl.qoalivju.jpg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-8a76488c7b38.jpg",
     "startDayUnix": 1796313600,
     "startTimeUnix": 1796383800,
@@ -1740,7 +1764,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "北京市文化和旅游局",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=a607cef3a191c6395bb08a0592e42838",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages221/v4/7d/2d/2d/7d2d2da3-ca61-3cea-6478-fddbc1a92f6d/49a6d979-37fe-4612-9ce0-4dbd71b4bd43_file_cropped.png/800x800cc.jpg",
+    "artistAvatars": {
+      "vaultboy": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages221/v4/7d/2d/2d/7d2d2da3-ca61-3cea-6478-fddbc1a92f6d/49a6d979-37fe-4612-9ce0-4dbd71b4bd43_file_cropped.png/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-a607cef3a191.jpg",
     "startDayUnix": 1796313600,
     "startTimeUnix": 1796383800,
@@ -1867,7 +1894,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "江西省文化和旅游厅",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=a85ba66f25a5f448e0b978f4c03b05d9",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Features211/v4/09/70/0a/09700ae8-6360-cf09-fd2a-d08d5847e74d/mzl.uusgipnq.jpg/800x800cc.jpg",
+    "artistAvatars": {
+      "薛之谦": "https://is1-ssl.mzstatic.com/image/thumb/Features211/v4/09/70/0a/09700ae8-6360-cf09-fd2a-d08d5847e74d/mzl.uusgipnq.jpg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-a85ba66f25a5.jpg",
     "startDayUnix": 1796313600,
     "startTimeUnix": 1796383800,
@@ -1994,7 +2024,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "浙江省文化广电和旅游厅",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=b6a25dc41c4647205f0b58412d2812ef",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages221/v4/fb/a2/b3/fba2b351-f088-518c-2538-9bb6b6a4facc/ami-identity-8abd0f0121cd5145c755c2619cb008d2-2025-11-04T16-44-07.070Z_cropped.png/800x800cc.jpg",
+    "artistAvatars": {
+      "王力宏": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages221/v4/fb/a2/b3/fba2b351-f088-518c-2538-9bb6b6a4facc/ami-identity-8abd0f0121cd5145c755c2619cb008d2-2025-11-04T16-44-07.070Z_cropped.png/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-b6a25dc41c46.jpg",
     "startDayUnix": 1796313600,
     "startTimeUnix": 1796383800,
@@ -2121,7 +2154,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "山东省文化和旅游厅",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=d172d88a21cc566d8767cfb0f97f44a5",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/ba/54/1f/ba541fc1-e70b-e9fe-85f7-567483e1e4b2/8445281043223.jpg/800x800cc.jpg",
+    "artistAvatars": {
+      "徐良": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/ba/54/1f/ba541fc1-e70b-e9fe-85f7-567483e1e4b2/8445281043223.jpg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-d172d88a21cc.jpg",
     "startDayUnix": 1796313600,
     "startTimeUnix": 1796383800,
@@ -2243,6 +2279,7 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=f0a8e36a43e3c34dfac2226245878b0d",
     "setlist": [],
     "artistAvatarURL": null,
+    "artistAvatars": null,
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-f0a8e36a43e3.jpg",
     "startDayUnix": 1796313600,
     "startTimeUnix": 1796383800,
@@ -2369,7 +2406,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "北京市文化和旅游局",
     "approvalSourceURL": "https://banshi.whlyj.beijing.gov.cn/publish/7872145693750112.pdf",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Features125/v4/4f/93/f7/4f93f730-380e-eebf-7c89-57e75748e347/mzl.qzqdzkut.jpg/800x800cc.jpg",
+    "artistAvatars": {
+      "江美琪": "https://is1-ssl.mzstatic.com/image/thumb/Features125/v4/4f/93/f7/4f93f730-380e-eebf-7c89-57e75748e347/mzl.qzqdzkut.jpg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/bj-2026-0313.jpg",
     "startDayUnix": 1796400000,
     "startTimeUnix": 1796470200,
@@ -2496,7 +2536,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "北京市文化和旅游局",
     "approvalSourceURL": "https://banshi.whlyj.beijing.gov.cn/publish/7926454446307409.pdf",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/fd/42/b1/fd42b144-77c7-9d41-66a6-60c348a9e0a4/4589585550019.png/800x800cc.jpg",
+    "artistAvatars": {
+      "邰肇玫": "https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/fd/42/b1/fd42b144-77c7-9d41-66a6-60c348a9e0a4/4589585550019.png/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/bj-2026-0461.jpg",
     "startDayUnix": 1796400000,
     "startTimeUnix": 1796470200,
@@ -2623,7 +2666,8 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "北京市文化和旅游局",
     "approvalSourceURL": "https://whlyj.beijing.gov.cn/spxx/content/202305/t20230519_3108207.html?eqid=f2bbaa4e000095fb00000003648c042b",
     "setlist": [],
-    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Features125/v4/ae/e1/ca/aee1cab6-c0bf-fbba-9d8d-23daf0ce3cb3/pr_source.png/800x800cc.jpg",
+    "artistAvatarURL": null,
+    "artistAvatars": null,
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/bj-2026-masiwei.jpg",
     "startDayUnix": 1796400000,
     "startTimeUnix": 1796470200,
@@ -2750,7 +2794,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "上海市文化和旅游局",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=04936aef29eb8c9a151a85e7d74dffd6",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages221/v4/40/5d/2e/405d2eed-c209-3c0c-153c-baf2a9f32285/ami-identity-ca2043ef98df1b06198b505122e7b229-2026-09-09T00-27-45.029Z_cropped.png/800x800cc.jpg",
+    "artistAvatars": {
+      "Jane Remover": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages221/v4/40/5d/2e/405d2eed-c209-3c0c-153c-baf2a9f32285/ami-identity-ca2043ef98df1b06198b505122e7b229-2026-09-09T00-27-45.029Z_cropped.png/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-04936aef29eb.jpg",
     "startDayUnix": 1796400000,
     "startTimeUnix": 1796470200,
@@ -2878,6 +2925,7 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=082821c25ef9ebbfb0b796d9e6ff542c",
     "setlist": [],
     "artistAvatarURL": null,
+    "artistAvatars": null,
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-082821c25ef9.jpg",
     "startDayUnix": 1796400000,
     "startTimeUnix": 1796470200,
@@ -3004,7 +3052,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "广东省文化和旅游厅",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=0964d9f7b67f17035ad620613dbe6951",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Features125/v4/ee/e7/cd/eee7cd76-aa05-4da8-4453-39f86a54cef9/mzl.dgrhhfei.jpg/800x800cc.jpg",
+    "artistAvatars": {
+      "王赫野WINDY": "https://is1-ssl.mzstatic.com/image/thumb/Features125/v4/ee/e7/cd/eee7cd76-aa05-4da8-4453-39f86a54cef9/mzl.dgrhhfei.jpg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-0964d9f7b67f.jpg",
     "startDayUnix": 1796400000,
     "startTimeUnix": 1796470200,
@@ -3131,7 +3182,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "广东省文化和旅游厅",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=17fee79f7adf4d69ef5d6886046a02de",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Features221/v4/68/dc/4b/68dc4b67-8c84-e648-ec90-b04239fe61cd/mzl.yumfseih.jpg/800x800cc.jpg",
+    "artistAvatars": {
+      "黎明": "https://is1-ssl.mzstatic.com/image/thumb/Features221/v4/68/dc/4b/68dc4b67-8c84-e648-ec90-b04239fe61cd/mzl.yumfseih.jpg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-17fee79f7adf.jpg",
     "startDayUnix": 1796400000,
     "startTimeUnix": 1796470200,
@@ -3258,7 +3312,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "天津市文化和旅游局",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=18ac80c2bb4ce51be320eb49b6aed2c9",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Features125/v4/44/bb/a5/44bba5dd-60cc-d751-89db-757db1e34e7a/mzl.cloedqzg.jpg/800x800cc.jpg",
+    "artistAvatars": {
+      "崔健": "https://is1-ssl.mzstatic.com/image/thumb/Features125/v4/44/bb/a5/44bba5dd-60cc-d751-89db-757db1e34e7a/mzl.cloedqzg.jpg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-18ac80c2bb4c.jpg",
     "startDayUnix": 1796400000,
     "startTimeUnix": 1796470200,
@@ -3386,6 +3443,7 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=19b4be6b57289d3aad3eafd0ae3b3efa",
     "setlist": [],
     "artistAvatarURL": null,
+    "artistAvatars": null,
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-19b4be6b5728.jpg",
     "startDayUnix": 1796400000,
     "startTimeUnix": 1796470200,
@@ -3513,6 +3571,7 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=2193b2f8f88ff6a0fa5c470f3af0ccc8",
     "setlist": [],
     "artistAvatarURL": null,
+    "artistAvatars": null,
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-2193b2f8f88f.jpg",
     "startDayUnix": 1796400000,
     "startTimeUnix": 1796470200,
@@ -3639,7 +3698,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "广东省文化和旅游厅",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=22ea5954e52c09205c0e9ccb72bc2a9f",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Features221/v4/6f/0c/88/6f0c8841-7fe3-b68e-0295-97a73be4bb07/mzl.nxhvqvze.jpg/800x800cc.jpg",
+    "artistAvatars": {
+      "张韶涵": "https://is1-ssl.mzstatic.com/image/thumb/Features221/v4/6f/0c/88/6f0c8841-7fe3-b68e-0295-97a73be4bb07/mzl.nxhvqvze.jpg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-22ea5954e52c.jpg",
     "startDayUnix": 1796400000,
     "startTimeUnix": 1796470200,
@@ -3766,7 +3828,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "浙江省文化广电和旅游厅",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=2442524028347a63c237a9b483155d05",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Features126/v4/5a/1c/c7/5a1cc7e9-376e-115a-53c6-5d713a9ebf64/mzl.rgpuhqtd.jpg/800x800cc.jpg",
+    "artistAvatars": {
+      "黄誉博": "https://is1-ssl.mzstatic.com/image/thumb/Features126/v4/5a/1c/c7/5a1cc7e9-376e-115a-53c6-5d713a9ebf64/mzl.rgpuhqtd.jpg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-244252402834.jpg",
     "startDayUnix": 1796400000,
     "startTimeUnix": 1796470200,
@@ -3888,6 +3953,7 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=28c20ed31243e1f74e517fa309af3f19",
     "setlist": [],
     "artistAvatarURL": null,
+    "artistAvatars": null,
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-28c20ed31243.jpg",
     "startDayUnix": 1796400000,
     "startTimeUnix": 1796470200,
@@ -4015,6 +4081,7 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=34b493dd6b1f0c3befa65b8687f8ceaa",
     "setlist": [],
     "artistAvatarURL": null,
+    "artistAvatars": null,
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-34b493dd6b1f.jpg",
     "startDayUnix": 1796400000,
     "startTimeUnix": 1796470200,
@@ -4141,7 +4208,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "浙江省文化广电和旅游厅",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=3bbc7a252e1de29348a6b151f4806fdd",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Features115/v4/9e/8e/9b/9e8e9b70-3fd2-64c9-af71-5387ca6a7cd8/mzl.xtwtkxpp.jpg/800x800cc.jpg",
+    "artistAvatars": {
+      "胡彦斌": "https://is1-ssl.mzstatic.com/image/thumb/Features115/v4/9e/8e/9b/9e8e9b70-3fd2-64c9-af71-5387ca6a7cd8/mzl.xtwtkxpp.jpg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-3bbc7a252e1d.jpg",
     "startDayUnix": 1796400000,
     "startTimeUnix": 1796470200,
@@ -4268,7 +4338,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "广州市文化广电旅游局",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=48376fc12269222ad4a95caef1338d1f",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Features211/v4/7d/46/63/7d466314-1783-38ac-51c1-d9a77163f198/mzl.ghnukmsl.jpg/800x800cc.jpg",
+    "artistAvatars": {
+      "林峯": "https://is1-ssl.mzstatic.com/image/thumb/Features211/v4/7d/46/63/7d466314-1783-38ac-51c1-d9a77163f198/mzl.ghnukmsl.jpg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-48376fc12269.jpg",
     "startDayUnix": 1796400000,
     "startTimeUnix": 1796470200,
@@ -4395,7 +4468,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "上海市文化和旅游局",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=50b08b2fc10380f3dfaa437835bb7a07",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Music113/v4/0e/82/ee/0e82eef1-28f5-dd78-f02f-2b09b872ec3e/767870666629.jpg/800x800cc.jpg",
+    "artistAvatars": {
+      "美国GAG 乐队": "https://is1-ssl.mzstatic.com/image/thumb/Music113/v4/0e/82/ee/0e82eef1-28f5-dd78-f02f-2b09b872ec3e/767870666629.jpg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-50b08b2fc103.jpg",
     "startDayUnix": 1796400000,
     "startTimeUnix": 1796470200,
@@ -4522,7 +4598,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "广西壮族自治区文化和旅游厅",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=51bd0deff38011ff6019997522c2cf65",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Features125/v4/e5/3f/8c/e53f8ced-2080-8d09-ff58-712acfee70a9/mzl.qqjuufpi.jpg/800x800cc.jpg",
+    "artistAvatars": {
+      "关心妍": "https://is1-ssl.mzstatic.com/image/thumb/Features125/v4/e5/3f/8c/e53f8ced-2080-8d09-ff58-712acfee70a9/mzl.qqjuufpi.jpg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-51bd0deff380.jpg",
     "startDayUnix": 1796400000,
     "startTimeUnix": 1796470200,
@@ -4649,7 +4728,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "北京市文化和旅游局",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=562cc7c42f1a74acd254cf6c12901c49",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Features112/v4/76/71/e2/7671e2ee-17c7-7bc9-f188-c5e1ec2fa0e4/mzl.awdzgjxr.jpeg/800x800cc.jpg",
+    "artistAvatars": {
+      "ONER": "https://is1-ssl.mzstatic.com/image/thumb/Features112/v4/76/71/e2/7671e2ee-17c7-7bc9-f188-c5e1ec2fa0e4/mzl.awdzgjxr.jpeg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-562cc7c42f1a.jpg",
     "startDayUnix": 1796400000,
     "startTimeUnix": 1796470200,
@@ -4771,6 +4853,7 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=6a410abd7862e0fc974364e46ad24f5f",
     "setlist": [],
     "artistAvatarURL": null,
+    "artistAvatars": null,
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-6a410abd7862.jpg",
     "startDayUnix": 1796400000,
     "startTimeUnix": 1796470200,
@@ -4897,7 +4980,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "深圳市南山区文化广电旅游体育局",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=8051418c45c7d937df78834145657ffb",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages221/v4/07/88/61/078861b3-ebee-c2fc-8271-314d21716ee9/ami-identity-f80de6117cde6287a76c0c685fd23ceb-2026-01-27T21-34-58.609Z_cropped.png/800x800cc.jpg",
+    "artistAvatars": {
+      "Sofi Tukker": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages221/v4/07/88/61/078861b3-ebee-c2fc-8271-314d21716ee9/ami-identity-f80de6117cde6287a76c0c685fd23ceb-2026-01-27T21-34-58.609Z_cropped.png/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-8051418c45c7.jpg",
     "startDayUnix": 1796400000,
     "startTimeUnix": 1796470200,
@@ -5024,7 +5110,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "天津市文化和旅游局",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=c0b421e9128a67e15a91f4ea1b4ec8d5",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages211/v4/b5/92/ce/b592cefc-be97-ac1d-1c15-2ebe962e1ddc/ami-identity-f73fcb4987dcb2049294e7a01df2b080-2025-02-24T20-01-19.068Z_cropped.png/800x800cc.jpg",
+    "artistAvatars": {
+      "MALSTROM": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages211/v4/b5/92/ce/b592cefc-be97-ac1d-1c15-2ebe962e1ddc/ami-identity-f73fcb4987dcb2049294e7a01df2b080-2025-02-24T20-01-19.068Z_cropped.png/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-c0b421e9128a.jpg",
     "startDayUnix": 1796400000,
     "startTimeUnix": 1796470200,
@@ -5151,7 +5240,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "浙江省文化广电和旅游厅",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=c63e524d3a3cfbd7deecb578078e1839",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/31/ca/79/31ca7920-6ec5-ce4a-1998-edb6ae02bcb3/cover.jpg/800x800cc.jpg",
+    "artistAvatars": {
+      "Jon Steingard": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/31/ca/79/31ca7920-6ec5-ce4a-1998-edb6ae02bcb3/cover.jpg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-c63e524d3a3c.jpg",
     "startDayUnix": 1796400000,
     "startTimeUnix": 1796470200,
@@ -5279,6 +5371,7 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=dccdff25a8bd76a5517a96bc0b76ff61",
     "setlist": [],
     "artistAvatarURL": null,
+    "artistAvatars": null,
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-dccdff25a8bd.jpg",
     "startDayUnix": 1796400000,
     "startTimeUnix": 1796470200,
@@ -5405,7 +5498,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "贵州省文化和旅游厅",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=dd15f9275f38fa1404e86a1fc54571ac",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Features221/v4/3f/8d/78/3f8d7826-57b4-4a92-458f-829b2e089b9e/mzl.liikrmvi.jpg/800x800cc.jpg",
+    "artistAvatars": {
+      "杨丞琳": "https://is1-ssl.mzstatic.com/image/thumb/Features221/v4/3f/8d/78/3f8d7826-57b4-4a92-458f-829b2e089b9e/mzl.liikrmvi.jpg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-dd15f9275f38.jpg",
     "startDayUnix": 1796400000,
     "startTimeUnix": 1796470200,
@@ -5533,6 +5629,7 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=decbf50cb6b99ccdab223efcf956178d",
     "setlist": [],
     "artistAvatarURL": null,
+    "artistAvatars": null,
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-decbf50cb6b9.jpg",
     "startDayUnix": 1796400000,
     "startTimeUnix": 1796470200,
@@ -5660,6 +5757,9 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=e78dc546779ab949d767ed831738ee71",
     "setlist": [],
     "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages221/v4/1b/76/c6/1b76c675-f512-80d5-b79a-91c179cd753e/ami_U003aidentity_U003a1f11cf2b2c97163de8105a048e90c931-2026-09-12T13-27-40.935Z_cropped.png/800x800cc.jpg",
+    "artistAvatars": {
+      "王嘉尔": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages221/v4/1b/76/c6/1b76c675-f512-80d5-b79a-91c179cd753e/ami_U003aidentity_U003a1f11cf2b2c97163de8105a048e90c931-2026-09-12T13-27-40.935Z_cropped.png/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-e78dc546779a.jpg",
     "startDayUnix": 1796400000,
     "startTimeUnix": 1796470200,
@@ -5787,6 +5887,9 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourceURL": "http://www.lw.gov.cn/gzlwwglt/gkmlpt/content/11/11059/post_11059008.html",
     "setlist": [],
     "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/06/44/bf/0644bfec-cebf-3519-934d-6587fc40a8d5/24UMGIM00962.rgb.jpg/800x800cc.jpg",
+    "artistAvatars": {
+      "苏菲花园": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/06/44/bf/0644bfec-cebf-3519-934d-6587fc40a8d5/24UMGIM00962.rgb.jpg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/gz-2026-lw288.jpg",
     "startDayUnix": 1796486400,
     "startTimeUnix": 1796558400,
@@ -5913,7 +6016,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "上海市文化和旅游局",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=3142e7c68152e757072264a0912bdaa2",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages221/v4/7d/2d/2d/7d2d2da3-ca61-3cea-6478-fddbc1a92f6d/49a6d979-37fe-4612-9ce0-4dbd71b4bd43_file_cropped.png/800x800cc.jpg",
+    "artistAvatars": {
+      "vaultboy": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages221/v4/7d/2d/2d/7d2d2da3-ca61-3cea-6478-fddbc1a92f6d/49a6d979-37fe-4612-9ce0-4dbd71b4bd43_file_cropped.png/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-3142e7c68152.jpg",
     "startDayUnix": 1796486400,
     "startTimeUnix": 1796556600,
@@ -6041,6 +6147,7 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=34c43795bf50cec14727215c0c0adc54",
     "setlist": [],
     "artistAvatarURL": null,
+    "artistAvatars": null,
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-34c43795bf50.jpg",
     "startDayUnix": 1796486400,
     "startTimeUnix": 1796556600,
@@ -6167,7 +6274,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "广东省文化和旅游厅",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=6856c656749dc8cba13e3b04a7423ac7",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Music/v4/a4/c4/da/a4c4daa7-5901-a045-05f4-5b6f605b884b/5099907035258_1500x1500_300dpi.jpg/800x800cc.jpg",
+    "artistAvatars": {
+      "Storm": "https://is1-ssl.mzstatic.com/image/thumb/Music/v4/a4/c4/da/a4c4daa7-5901-a045-05f4-5b6f605b884b/5099907035258_1500x1500_300dpi.jpg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-6856c656749d.jpg",
     "startDayUnix": 1796486400,
     "startTimeUnix": 1796556600,
@@ -6295,6 +6405,7 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=7ee4cc0dcb719354d5e7c2e9d38b022a",
     "setlist": [],
     "artistAvatarURL": null,
+    "artistAvatars": null,
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-7ee4cc0dcb71.jpg",
     "startDayUnix": 1796486400,
     "startTimeUnix": 1796556600,
@@ -6416,6 +6527,7 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=a589e75cb9a054ec39b51e116a4e1e94",
     "setlist": [],
     "artistAvatarURL": null,
+    "artistAvatars": null,
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-a589e75cb9a0.jpg",
     "startDayUnix": 1796486400,
     "startTimeUnix": 1796556600,
@@ -6542,7 +6654,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "上海市文化和旅游局",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=bcc2be0fdaf3fd20194c791111d28b30",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/f6/91/f4/f691f49e-383e-fec5-0503-d5b912e0279e/cover.jpg/800x800cc.jpg",
+    "artistAvatars": {
+      "下沉广场上海": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/f6/91/f4/f691f49e-383e-fec5-0503-d5b912e0279e/cover.jpg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-bcc2be0fdaf3.jpg",
     "startDayUnix": 1796486400,
     "startTimeUnix": 1796556600,
@@ -6670,6 +6785,7 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=d2327ed9aea668b1a7be8641247b313d",
     "setlist": [],
     "artistAvatarURL": null,
+    "artistAvatars": null,
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-d2327ed9aea6.jpg",
     "startDayUnix": 1796486400,
     "startTimeUnix": 1796556600,
@@ -6796,7 +6912,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "浙江省文化广电和旅游厅",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=e23f178cf2f4ad012946ab1d9074b442",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages211/v4/4d/5b/93/4d5b93d6-d53b-ac91-462b-73370a8c6438/ami_U003aidentity_U003a4871fc061fc28aaffc4391626e3999c0-2026-10-15T17-33-22.672Z_cropped.png/800x800cc.jpg",
+    "artistAvatars": {
+      "琳谊Ring": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages211/v4/4d/5b/93/4d5b93d6-d53b-ac91-462b-73370a8c6438/ami_U003aidentity_U003a4871fc061fc28aaffc4391626e3999c0-2026-10-15T17-33-22.672Z_cropped.png/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-e23f178cf2f4.jpg",
     "startDayUnix": 1796486400,
     "startTimeUnix": 1796556600,
@@ -6923,7 +7042,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "深圳市南山区文化广电旅游体育局",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=f6aaa2000de17973f0b6f27aa128ff0a",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages221/v4/40/5d/2e/405d2eed-c209-3c0c-153c-baf2a9f32285/ami-identity-ca2043ef98df1b06198b505122e7b229-2026-09-09T00-27-45.029Z_cropped.png/800x800cc.jpg",
+    "artistAvatars": {
+      "Jane Remover": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages221/v4/40/5d/2e/405d2eed-c209-3c0c-153c-baf2a9f32285/ami-identity-ca2043ef98df1b06198b505122e7b229-2026-09-09T00-27-45.029Z_cropped.png/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-f6aaa2000de1.jpg",
     "startDayUnix": 1796486400,
     "startTimeUnix": 1796556600,
@@ -7051,6 +7173,7 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=59601d9f209e5a5c1fb6df46fc05984d",
     "setlist": [],
     "artistAvatarURL": null,
+    "artistAvatars": null,
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-59601d9f209e.jpg",
     "startDayUnix": 1796572800,
     "startTimeUnix": 1796643000,
@@ -7178,6 +7301,7 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourceURL": "https://banshi.whlyj.beijing.gov.cn/publish/7996679029491787.pdf",
     "setlist": [],
     "artistAvatarURL": null,
+    "artistAvatars": null,
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/bj-2026-0241.jpg",
     "startDayUnix": 1796659200,
     "startTimeUnix": 1796729400,
@@ -7304,7 +7428,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "上海市文化和旅游局",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=1675e4357c24a0504695ef8611771d0f",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages211/v4/f2/5a/2e/f25a2ecd-69aa-a6d2-085b-816c237ff880/ami-identity-3c5281945c37325e716da052e9ee506f-2026-07-09T19-41-14.360Z_cropped.png/800x800cc.jpg",
+    "artistAvatars": {
+      "DOMi 与JD BECK": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages211/v4/f2/5a/2e/f25a2ecd-69aa-a6d2-085b-816c237ff880/ami-identity-3c5281945c37325e716da052e9ee506f-2026-07-09T19-41-14.360Z_cropped.png/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-1675e4357c24.jpg",
     "startDayUnix": 1796659200,
     "startTimeUnix": 1796729400,
@@ -7431,7 +7558,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "福州市文化和旅游局",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=ee01382d5afff2425d72c6cad3b47ae8",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages211/v4/b5/92/ce/b592cefc-be97-ac1d-1c15-2ebe962e1ddc/ami-identity-f73fcb4987dcb2049294e7a01df2b080-2025-02-24T20-01-19.068Z_cropped.png/800x800cc.jpg",
+    "artistAvatars": {
+      "malstrom china": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages211/v4/b5/92/ce/b592cefc-be97-ac1d-1c15-2ebe962e1ddc/ami-identity-f73fcb4987dcb2049294e7a01df2b080-2025-02-24T20-01-19.068Z_cropped.png/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-ee01382d5aff.jpg",
     "startDayUnix": 1796659200,
     "startTimeUnix": 1796729400,
@@ -7559,6 +7689,7 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=05e7edd195a51f5071d43690a44e0d44",
     "setlist": [],
     "artistAvatarURL": null,
+    "artistAvatars": null,
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-05e7edd195a5.jpg",
     "startDayUnix": 1796745600,
     "startTimeUnix": 1796815800,
@@ -7685,7 +7816,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "武汉市文化和旅游局",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=0e444bb1a1b50ef1faeef88b3fa73592",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Music/v4/a4/c4/da/a4c4daa7-5901-a045-05f4-5b6f605b884b/5099907035258_1500x1500_300dpi.jpg/800x800cc.jpg",
+    "artistAvatars": {
+      "Storm": "https://is1-ssl.mzstatic.com/image/thumb/Music/v4/a4/c4/da/a4c4daa7-5901-a045-05f4-5b6f605b884b/5099907035258_1500x1500_300dpi.jpg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-0e444bb1a1b5.jpg",
     "startDayUnix": 1796745600,
     "startTimeUnix": 1796815800,
@@ -7813,6 +7947,7 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=10e6bcc9f9c9586017ff6c471e27271f",
     "setlist": [],
     "artistAvatarURL": null,
+    "artistAvatars": null,
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-10e6bcc9f9c9.jpg",
     "startDayUnix": 1796745600,
     "startTimeUnix": 1796815800,
@@ -7940,6 +8075,7 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=1d1ab8a96273339df1b68c02ce78cea5",
     "setlist": [],
     "artistAvatarURL": null,
+    "artistAvatars": null,
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-1d1ab8a96273.jpg",
     "startDayUnix": 1796745600,
     "startTimeUnix": 1796815800,
@@ -8066,7 +8202,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "深圳市南山区文化广电旅游体育局",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=5dc342ed65a4f444a906325936d56b64",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages211/v4/cb/52/b6/cb52b6b7-9afc-7d08-3ac8-3b4a8505b85f/ami_U003aidentity_U003a762e4dbcee4dbb6381d2f9065ead2e20-2026-11-12T19-46-57.455Z_cropped.png/800x800cc.jpg",
+    "artistAvatars": {
+      "24kGoldn": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages211/v4/cb/52/b6/cb52b6b7-9afc-7d08-3ac8-3b4a8505b85f/ami_U003aidentity_U003a762e4dbcee4dbb6381d2f9065ead2e20-2026-11-12T19-46-57.455Z_cropped.png/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-5dc342ed65a4.jpg",
     "startDayUnix": 1796745600,
     "startTimeUnix": 1796815800,
@@ -8194,6 +8333,7 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=e02a1635cc4df122431f55ed6d77579b",
     "setlist": [],
     "artistAvatarURL": null,
+    "artistAvatars": null,
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-e02a1635cc4d.jpg",
     "startDayUnix": 1796745600,
     "startTimeUnix": 1796815800,
@@ -8320,7 +8460,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "武汉东湖新技术开发区政务服务和大数据管理局",
     "approvalSourceURL": "https://www.wehdz.gov.cn/2022/ggxw_68627/tz_68628/202611/t20261116_2880507.shtml",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages221/v4/44/51/ac/4451ac02-7576-2ef4-2b9c-21f154a357d6/ami-identity-5745cd92ea73277003eae2f55ae32c63-2026-07-08T09-16-12.339Z_cropped.png/800x800cc.jpg",
+    "artistAvatars": {
+      "Theorem of joy 悦律乐队": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages221/v4/44/51/ac/4451ac02-7576-2ef4-2b9c-21f154a357d6/ami-identity-5745cd92ea73277003eae2f55ae32c63-2026-07-08T09-16-12.339Z_cropped.png/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/wh-2026-0588.jpg",
     "startDayUnix": 1796745600,
     "startTimeUnix": 1796815800,
@@ -8447,7 +8590,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "湖南省文化和旅游厅",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=18f9c41631be2ebe9a29202fc22faf57",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages221/v4/44/51/ac/4451ac02-7576-2ef4-2b9c-21f154a357d6/ami-identity-5745cd92ea73277003eae2f55ae32c63-2026-07-08T09-16-12.339Z_cropped.png/800x800cc.jpg",
+    "artistAvatars": {
+      "Theorem of Joy悦律": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages221/v4/44/51/ac/4451ac02-7576-2ef4-2b9c-21f154a357d6/ami-identity-5745cd92ea73277003eae2f55ae32c63-2026-07-08T09-16-12.339Z_cropped.png/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-18f9c41631be.jpg",
     "startDayUnix": 1796832000,
     "startTimeUnix": 1796902200,
@@ -8575,6 +8721,7 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=52c024cc631797c268af3fb51600c35e",
     "setlist": [],
     "artistAvatarURL": null,
+    "artistAvatars": null,
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-52c024cc6317.jpg",
     "startDayUnix": 1796832000,
     "startTimeUnix": 1796902200,
@@ -8702,6 +8849,7 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=90565bc90b32d014228b87bc3de8229a",
     "setlist": [],
     "artistAvatarURL": null,
+    "artistAvatars": null,
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-90565bc90b32.jpg",
     "startDayUnix": 1796832000,
     "startTimeUnix": 1796902200,
@@ -8829,6 +8977,9 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourceURL": "https://cdwglj.chengdu.gov.cn/cdwglj/c138816/2026-11/26/content_27458de797414410a120e18e8ab01042.shtml",
     "setlist": [],
     "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages221/v4/1b/76/c6/1b76c675-f512-80d5-b79a-91c179cd753e/ami_U003aidentity_U003a1f11cf2b2c97163de8105a048e90c931-2026-09-12T13-27-40.935Z_cropped.png/800x800cc.jpg",
+    "artistAvatars": {
+      "王嘉尔": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages221/v4/1b/76/c6/1b76c675-f512-80d5-b79a-91c179cd753e/ami_U003aidentity_U003a1f11cf2b2c97163de8105a048e90c931-2026-09-12T13-27-40.935Z_cropped.png/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/cd-2026-0861.jpg",
     "startDayUnix": 1796918400,
     "startTimeUnix": 1796988600,
@@ -8956,6 +9107,7 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=0f44acdd5cd4d8b0d5a390f19bc8ff5f",
     "setlist": [],
     "artistAvatarURL": null,
+    "artistAvatars": null,
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-0f44acdd5cd4.jpg",
     "startDayUnix": 1796918400,
     "startTimeUnix": 1796988600,
@@ -9082,7 +9234,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "成都市文化广电旅游局",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=146261d60913fb8d63e3e5fbc108047c",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Features221/v4/4d/36/6c/4d366c13-0345-16e7-63a8-9369117cc428/mzl.npcfjcld.png/800x800cc.jpg",
+    "artistAvatars": {
+      "HENRY刘宪华": "https://is1-ssl.mzstatic.com/image/thumb/Features221/v4/4d/36/6c/4d366c13-0345-16e7-63a8-9369117cc428/mzl.npcfjcld.png/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-146261d60913.jpg",
     "startDayUnix": 1796918400,
     "startTimeUnix": 1796988600,
@@ -9209,7 +9364,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "山东省文化和旅游厅",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=2cabe969a333e5b304f51d057dfa6201",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/8e/ff/6b/8eff6b1e-8cf7-a883-1420-86e370739a65/artwork.jpg/800x800cc.jpg",
+    "artistAvatars": {
+      "Total Chaos": "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/8e/ff/6b/8eff6b1e-8cf7-a883-1420-86e370739a65/artwork.jpg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-2cabe969a333.jpg",
     "startDayUnix": 1796918400,
     "startTimeUnix": 1796988600,
@@ -9336,7 +9494,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "深圳市南山区文化广电旅游体育局",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=66db585e284701f644553b33320d28cd",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/31/ca/79/31ca7920-6ec5-ce4a-1998-edb6ae02bcb3/cover.jpg/800x800cc.jpg",
+    "artistAvatars": {
+      "Jon Steingard": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/31/ca/79/31ca7920-6ec5-ce4a-1998-edb6ae02bcb3/cover.jpg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-66db585e2847.jpg",
     "startDayUnix": 1796918400,
     "startTimeUnix": 1796988600,
@@ -9464,6 +9625,7 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=72f522ce30ff803771eaa8a61731cf7e",
     "setlist": [],
     "artistAvatarURL": null,
+    "artistAvatars": null,
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-72f522ce30ff.jpg",
     "startDayUnix": 1796918400,
     "startTimeUnix": 1796988600,
@@ -9591,6 +9753,7 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=a42d64b80ce0a1019c10579a0d5369f3",
     "setlist": [],
     "artistAvatarURL": null,
+    "artistAvatars": null,
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-a42d64b80ce0.jpg",
     "startDayUnix": 1796918400,
     "startTimeUnix": 1796988600,
@@ -9718,6 +9881,7 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=ad99b36f2da9acbf86edeec2aebd4581",
     "setlist": [],
     "artistAvatarURL": null,
+    "artistAvatars": null,
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-ad99b36f2da9.jpg",
     "startDayUnix": 1796918400,
     "startTimeUnix": 1796988600,
@@ -9845,6 +10009,7 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=d7af13d85bfc6221d698eabd205a338b",
     "setlist": [],
     "artistAvatarURL": null,
+    "artistAvatars": null,
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-d7af13d85bfc.jpg",
     "startDayUnix": 1796918400,
     "startTimeUnix": 1796988600,
@@ -9971,7 +10136,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "武汉东湖新技术开发区政务服务和大数据管理局",
     "approvalSourceURL": "https://www.wehdz.gov.cn/2022/ggxw_68627/tz_68628/202612/t20261201_2887612.shtml",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/c8/74/86/c87486a2-c83c-bd46-e216-91086f3801d2/24UMGIM57147.rgb.jpg/800x800cc.jpg",
+    "artistAvatars": {
+      "低苦艾": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/c8/74/86/c87486a2-c83c-bd46-e216-91086f3801d2/24UMGIM57147.rgb.jpg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/wh-2026-0290.jpg",
     "startDayUnix": 1796918400,
     "startTimeUnix": 1796988600,
@@ -10098,7 +10266,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "北京市文化和旅游局",
     "approvalSourceURL": "https://banshi.whlyj.beijing.gov.cn/publish/7928153196446946.pdf",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages112/v4/62/72/67/62726745-eaf1-fdd1-0e4a-ba9e8c60c3f4/24daec81-1546-4663-82d9-bee334a51091_ami-identity-29031599c035d52fd3afe5fc1633cf6f-2022-12-09T07-28-39.038Z_cropped.png/800x800cc.jpg",
+    "artistAvatars": {
+      "袁咏琳": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages112/v4/62/72/67/62726745-eaf1-fdd1-0e4a-ba9e8c60c3f4/24daec81-1546-4663-82d9-bee334a51091_ami-identity-29031599c035d52fd3afe5fc1633cf6f-2022-12-09T07-28-39.038Z_cropped.png/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/bj-2026-0555.jpg",
     "startDayUnix": 1797004800,
     "startTimeUnix": 1797075000,
@@ -10225,7 +10396,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "北京市文化和旅游局",
     "approvalSourceURL": "https://banshi.whlyj.beijing.gov.cn/publish/7998411759626832.pdf",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Features211/v4/79/b1/7b/79b17b95-4447-7a20-07a7-483bd19cd012/mzl.bpzoseqn.jpg/800x800cc.jpg",
+    "artistAvatars": {
+      "周兴哲": "https://is1-ssl.mzstatic.com/image/thumb/Features211/v4/79/b1/7b/79b17b95-4447-7a20-07a7-483bd19cd012/mzl.bpzoseqn.jpg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/bj-2026-0642.jpg",
     "startDayUnix": 1797004800,
     "startTimeUnix": 1797075000,
@@ -10352,7 +10526,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "成都市文化广电旅游局",
     "approvalSourceURL": "https://cdwglj.chengdu.gov.cn/cdwglj/c138816/2026-11/26/content_27458de797414410a120e18e8ab01042.shtml",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Features221/v4/30/eb/24/30eb246c-91b4-d29f-cc17-9a6622b8ce6f/mzl.belnwbba.jpg/800x800cc.jpg",
+    "artistAvatars": {
+      "庾澄庆": "https://is1-ssl.mzstatic.com/image/thumb/Features221/v4/30/eb/24/30eb246c-91b4-d29f-cc17-9a6622b8ce6f/mzl.belnwbba.jpg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/cd-2026-0860.jpg",
     "startDayUnix": 1797004800,
     "startTimeUnix": 1797075000,
@@ -10480,6 +10657,7 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=20322e8cc1e4df16aaa7a6c0a5af5a45",
     "setlist": [],
     "artistAvatarURL": null,
+    "artistAvatars": null,
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-20322e8cc1e4.jpg",
     "startDayUnix": 1797004800,
     "startTimeUnix": 1797075000,
@@ -10606,7 +10784,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "武汉市文化和旅游局",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=2dbc0a23ff09feb31dfa553b9fd53723",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Features221/v4/99/da/c2/99dac2b4-7346-3889-1402-8a40c998ea66/mzl.ottziwbp.jpg/800x800cc.jpg",
+    "artistAvatars": {
+      "队长 Young Captain": "https://is1-ssl.mzstatic.com/image/thumb/Features221/v4/99/da/c2/99dac2b4-7346-3889-1402-8a40c998ea66/mzl.ottziwbp.jpg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-2dbc0a23ff09.jpg",
     "startDayUnix": 1797004800,
     "startTimeUnix": 1797075000,
@@ -10734,6 +10915,7 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=3326426493cdc05d36442b4a5ec1cf3a",
     "setlist": [],
     "artistAvatarURL": null,
+    "artistAvatars": null,
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-3326426493cd.jpg",
     "startDayUnix": 1797004800,
     "startTimeUnix": 1797075000,
@@ -10860,7 +11042,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "陕西省文化和旅游厅",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=4a93f5fc3a889523566e31a4f1c52fde",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Features211/v4/a3/40/d8/a340d82f-a301-4e0c-d540-605d39ddf523/mzl.kbnstmow.jpg/800x800cc.jpg",
+    "artistAvatars": {
+      "Capper": "https://is1-ssl.mzstatic.com/image/thumb/Features211/v4/a3/40/d8/a340d82f-a301-4e0c-d540-605d39ddf523/mzl.kbnstmow.jpg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-4a93f5fc3a88.jpg",
     "startDayUnix": 1797004800,
     "startTimeUnix": 1797075000,
@@ -10987,7 +11172,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "陕西省文化和旅游厅",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=536baa28287135af1997897e4d9ec209",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Features112/v4/76/71/e2/7671e2ee-17c7-7bc9-f188-c5e1ec2fa0e4/mzl.awdzgjxr.jpeg/800x800cc.jpg",
+    "artistAvatars": {
+      "ONER": "https://is1-ssl.mzstatic.com/image/thumb/Features112/v4/76/71/e2/7671e2ee-17c7-7bc9-f188-c5e1ec2fa0e4/mzl.awdzgjxr.jpeg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-536baa282871.jpg",
     "startDayUnix": 1797004800,
     "startTimeUnix": 1797075000,
@@ -11114,7 +11302,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "天津市文化和旅游局",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=5c7b24e28dd0c6b3e5b8298eb48c82e8",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Features115/v4/27/5c/bc/275cbcc7-3418-43fc-78d4-d45114e368b8/mzl.httpwmbi.jpg/800x800cc.jpg",
+    "artistAvatars": {
+      "新裤子": "https://is1-ssl.mzstatic.com/image/thumb/Features115/v4/27/5c/bc/275cbcc7-3418-43fc-78d4-d45114e368b8/mzl.httpwmbi.jpg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-5c7b24e28dd0.jpg",
     "startDayUnix": 1797004800,
     "startTimeUnix": 1797075000,
@@ -11236,6 +11427,7 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=665f9450639af6e445d5b65bc359a3ec",
     "setlist": [],
     "artistAvatarURL": null,
+    "artistAvatars": null,
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-665f9450639a.jpg",
     "startDayUnix": 1797004800,
     "startTimeUnix": 1797075000,
@@ -11362,7 +11554,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "福建省文化和旅游厅",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=7aef41e020c27800f994ceee828a89ad",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Features221/v4/6f/0c/88/6f0c8841-7fe3-b68e-0295-97a73be4bb07/mzl.nxhvqvze.jpg/800x800cc.jpg",
+    "artistAvatars": {
+      "张韶涵": "https://is1-ssl.mzstatic.com/image/thumb/Features221/v4/6f/0c/88/6f0c8841-7fe3-b68e-0295-97a73be4bb07/mzl.nxhvqvze.jpg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-7aef41e020c2.jpg",
     "startDayUnix": 1797004800,
     "startTimeUnix": 1797075000,
@@ -11489,7 +11684,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "江苏省文化和旅游厅",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=8b9fb56525a305e6d44b4feac808a14b",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Features221/v4/23/c4/fb/23c4fbf7-7864-f609-85b3-733c01da8ed7/mzl.obzrifdb.png/800x800cc.jpg",
+    "artistAvatars": {
+      "张栋梁": "https://is1-ssl.mzstatic.com/image/thumb/Features221/v4/23/c4/fb/23c4fbf7-7864-f609-85b3-733c01da8ed7/mzl.obzrifdb.png/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-8b9fb56525a3.jpg",
     "startDayUnix": 1797004800,
     "startTimeUnix": 1797075000,
@@ -11617,6 +11815,7 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=92e283a027e32a369b26d308a19a14d4",
     "setlist": [],
     "artistAvatarURL": null,
+    "artistAvatars": null,
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-92e283a027e3.jpg",
     "startDayUnix": 1797004800,
     "startTimeUnix": 1797075000,
@@ -11743,7 +11942,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "江苏省文化和旅游厅",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=a0718b25d5f16c92171617526e5bfda5",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Features125/v4/95/c0/93/95c09351-ee79-cf7c-2a96-aef7c21e9c7f/mzl.fpyzpnnx.jpg/800x800cc.jpg",
+    "artistAvatars": {
+      "陈小春": "https://is1-ssl.mzstatic.com/image/thumb/Features125/v4/95/c0/93/95c09351-ee79-cf7c-2a96-aef7c21e9c7f/mzl.fpyzpnnx.jpg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-a0718b25d5f1.jpg",
     "startDayUnix": 1797004800,
     "startTimeUnix": 1797075000,
@@ -11870,7 +12072,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "北京市文化和旅游局",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=a1fd2a8b8930cc733596b446dd8a0a23",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages221/v4/9c/5e/a8/9c5ea8d6-1443-af51-dd49-6cb379553a7a/ami-identity-d2dc6a7e2ecef6ae6500fd6b56c96c5a-2026-05-11T11-23-25.332Z_cropped.png/800x800cc.jpg",
+    "artistAvatars": {
+      "Lover": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages221/v4/9c/5e/a8/9c5ea8d6-1443-af51-dd49-6cb379553a7a/ami-identity-d2dc6a7e2ecef6ae6500fd6b56c96c5a-2026-05-11T11-23-25.332Z_cropped.png/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-a1fd2a8b8930.jpg",
     "startDayUnix": 1797004800,
     "startTimeUnix": 1797075000,
@@ -11998,6 +12203,7 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=aa81107c36828807684fb38a27fbb9a5",
     "setlist": [],
     "artistAvatarURL": null,
+    "artistAvatars": null,
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-aa81107c3682.jpg",
     "startDayUnix": 1797004800,
     "startTimeUnix": 1797075000,
@@ -12124,7 +12330,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "上海市文化和旅游局",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=ab15b43df0c509c169b43c7b603f8146",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/0a/1a/27/0a1a273b-fc2c-64cd-0ec2-8f8ff5a9bc51/pr_source.png/800x800cc.jpg",
+    "artistAvatars": {
+      "ADD": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/0a/1a/27/0a1a273b-fc2c-64cd-0ec2-8f8ff5a9bc51/pr_source.png/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-ab15b43df0c5.jpg",
     "startDayUnix": 1797004800,
     "startTimeUnix": 1797075000,
@@ -12251,7 +12460,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "福建省文化和旅游厅",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=ab479e45da38b4ef4bca7d1abad4cd63",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages221/v4/23/0d/7f/230d7f5b-cf9e-b513-9d18-a314c89af4fc/ami_U003aidentity_U003aa40f7cea7e3c86a7367d55471575e26e-2026-10-15T14-28-44.608Z_cropped.png/800x800cc.jpg",
+    "artistAvatars": {
+      "｜5566": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages221/v4/23/0d/7f/230d7f5b-cf9e-b513-9d18-a314c89af4fc/ami_U003aidentity_U003aa40f7cea7e3c86a7367d55471575e26e-2026-10-15T14-28-44.608Z_cropped.png/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-ab479e45da38.jpg",
     "startDayUnix": 1797004800,
     "startTimeUnix": 1797075000,
@@ -12379,6 +12591,7 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=ac1dfba60f6a2418e9b8f043a5271ea6",
     "setlist": [],
     "artistAvatarURL": null,
+    "artistAvatars": null,
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-ac1dfba60f6a.jpg",
     "startDayUnix": 1797004800,
     "startTimeUnix": 1797075000,
@@ -12505,7 +12718,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "浙江省文化广电和旅游厅",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=b498f3f7281ce2d0b1ad964f264db076",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Features211/v4/9a/82/16/9a821665-0a82-a84e-0f8b-e9eea03596e7/mzl.gxrjpygt.jpg/800x800cc.jpg",
+    "artistAvatars": {
+      "庄达菲": "https://is1-ssl.mzstatic.com/image/thumb/Features211/v4/9a/82/16/9a821665-0a82-a84e-0f8b-e9eea03596e7/mzl.gxrjpygt.jpg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-b498f3f7281c.jpg",
     "startDayUnix": 1797004800,
     "startTimeUnix": 1797075000,
@@ -12632,7 +12848,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "广东省文化和旅游厅",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=c91ff7c8bab97ebccf2519867bfdd92b",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages221/v4/03/ec/96/03ec968d-91bf-7056-f19f-c988f7e8e7a9/ami_U003aidentity_U003a819a80f4bb5b2374a2702313a4463c2e-2026-10-30T09-26-46.026Z_cropped.png/800x800cc.jpg",
+    "artistAvatars": {
+      "Dear Jane": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages221/v4/03/ec/96/03ec968d-91bf-7056-f19f-c988f7e8e7a9/ami_U003aidentity_U003a819a80f4bb5b2374a2702313a4463c2e-2026-10-30T09-26-46.026Z_cropped.png/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-c91ff7c8bab9.jpg",
     "startDayUnix": 1797004800,
     "startTimeUnix": 1797075000,
@@ -12760,6 +12979,7 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=e6aa3c36ea91a4059ae6f7a1e8d53ee2",
     "setlist": [],
     "artistAvatarURL": null,
+    "artistAvatars": null,
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-e6aa3c36ea91.jpg",
     "startDayUnix": 1797004800,
     "startTimeUnix": 1797075000,
@@ -12886,7 +13106,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "武汉市文化和旅游局",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=f0a26c7071503116ced5763ef44c441a",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages221/v4/36/f4/6b/36f46bc8-f6f3-3764-ed27-5bc16a2a9ae4/file_cropped.png/800x800cc.jpg",
+    "artistAvatars": {
+      "Bika Breezy": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages221/v4/36/f4/6b/36f46bc8-f6f3-3764-ed27-5bc16a2a9ae4/file_cropped.png/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-f0a26c707150.jpg",
     "startDayUnix": 1797004800,
     "startTimeUnix": 1797075000,
@@ -13013,7 +13236,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "上海市文化和旅游局",
     "approvalSourceURL": "http://wsbs.wgj.sh.gov.cn/shwgj_ywtb/core/web/welcome/index!getDocumentinfobyId.action?id=000000009d42893d019daea876276390",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages221/v4/44/59/d3/4459d3db-3a81-9d9a-47e3-2d86a9c5af19/ami-identity-19463d1e6cf1e586ecdd4c216c80c530-2024-11-07T07-12-50.253Z_cropped.png/800x800cc.jpg",
+    "artistAvatars": {
+      "萧秉治": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages221/v4/44/59/d3/4459d3db-3a81-9d9a-47e3-2d86a9c5af19/ami-identity-19463d1e6cf1e586ecdd4c216c80c530-2024-11-07T07-12-50.253Z_cropped.png/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/sh-2026-2030.jpg",
     "startDayUnix": 1797004800,
     "startTimeUnix": 1797075000,
@@ -13140,7 +13366,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "上海市文化和旅游局",
     "approvalSourceURL": "http://wsbs.wgj.sh.gov.cn/shwgj_ywtb/core/web/welcome/index!getDocumentinfobyId.action?id=00000000a0c84e9901a12ecfddf2272e",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages221/v4/17/ea/e8/17eae825-4f35-c24b-2401-7ed41eb63a63/file_cropped.png/800x800cc.jpg",
+    "artistAvatars": {
+      "Wolf Alice（狼爱丽丝）": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages221/v4/17/ea/e8/17eae825-4f35-c24b-2401-7ed41eb63a63/file_cropped.png/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/sh-2026-5705.jpg",
     "startDayUnix": 1797004800,
     "startTimeUnix": 1797076800,
@@ -13267,7 +13496,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "成都市文化广电旅游局",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=10b2c4e5048017e19c0aca1b20118468",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Features125/v4/34/13/05/341305f5-f852-0ac7-dd55-7c7e5b336d28/pr_source.png/800x800cc.jpg",
+    "artistAvatars": {
+      "孔雀眼": "https://is1-ssl.mzstatic.com/image/thumb/Features125/v4/34/13/05/341305f5-f852-0ac7-dd55-7c7e5b336d28/pr_source.png/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-10b2c4e50480.jpg",
     "startDayUnix": 1797091200,
     "startTimeUnix": 1797161400,
@@ -13395,6 +13627,7 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourceURL": "http://wsbs.wgj.sh.gov.cn/shwgj_ywtb/core/web/welcome/index!getDocumentinfobyId.action?id=00000000a1f8090701a22a4fa8256d03",
     "setlist": [],
     "artistAvatarURL": null,
+    "artistAvatars": null,
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/sh-2026-6913.jpg",
     "startDayUnix": 1797091200,
     "startTimeUnix": 1797148800,
@@ -13521,7 +13754,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "武汉东湖新技术开发区政务服务和大数据管理局",
     "approvalSourceURL": "https://www.wehdz.gov.cn/2022/ggxw_68627/tz_68628/202611/t20261110_2877312.shtml",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/cd/f6/36/cdf636ea-1574-a1e0-c5ba-0edb4c35c0c1/193017211511.jpg/800x800cc.jpg",
+    "artistAvatars": {
+      "死水微澜": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/cd/f6/36/cdf636ea-1574-a1e0-c5ba-0edb4c35c0c1/193017211511.jpg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/wh-2026-0256.jpg",
     "startDayUnix": 1797091200,
     "startTimeUnix": 1797161400,
@@ -13648,7 +13884,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "北京市文化和旅游局",
     "approvalSourceURL": "https://banshi.whlyj.beijing.gov.cn/publish/7934098186787132.pdf",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages211/v4/ae/0f/50/ae0f50b8-c2e5-bca0-d842-67356dd77639/ami-identity-5d2aea8d21d3512e4e008ef6025c21a5-2026-06-01T15-40-59.514Z_cropped.png/800x800cc.jpg",
+    "artistAvatars": {
+      "FKJ（French Kiwi Juice）": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages211/v4/ae/0f/50/ae0f50b8-c2e5-bca0-d842-67356dd77639/ami-identity-5d2aea8d21d3512e4e008ef6025c21a5-2026-06-01T15-40-59.514Z_cropped.png/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/bj-2026-0635.jpg",
     "startDayUnix": 1797177600,
     "startTimeUnix": 1797247800,
@@ -13776,6 +14015,7 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourceURL": "http://wglj.gz.gov.cn/xxgk/bmwj/ywxx/wgl/content/post_11114583.html",
     "setlist": [],
     "artistAvatarURL": null,
+    "artistAvatars": null,
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/gz-2026001816.jpg",
     "startDayUnix": 1797177600,
     "startTimeUnix": 1797247800,
@@ -13903,6 +14143,7 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=7f273d32cd84ab5bf840bd676398be9e",
     "setlist": [],
     "artistAvatarURL": null,
+    "artistAvatars": null,
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-7f273d32cd84.jpg",
     "startDayUnix": 1797264000,
     "startTimeUnix": 1797334200,
@@ -14029,7 +14270,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "北京市文化和旅游局",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=97ff2b846bb075ffc928c6d3afa2434b",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages221/v4/17/ea/e8/17eae825-4f35-c24b-2401-7ed41eb63a63/file_cropped.png/800x800cc.jpg",
+    "artistAvatars": {
+      "Wolf Alice": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages221/v4/17/ea/e8/17eae825-4f35-c24b-2401-7ed41eb63a63/file_cropped.png/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-97ff2b846bb0.jpg",
     "startDayUnix": 1797264000,
     "startTimeUnix": 1797334200,
@@ -14156,7 +14400,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "陕西省文化和旅游厅",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=ac1e247b91e29d28b722735cd0164a57",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages211/v4/83/47/d7/8347d75c-cb2b-9207-0cb1-ea0ddc301d3a/ami-identity-705fd4b7e6ee853365ac5b8066eb6c9a-2026-06-22T15-08-41.164Z_cropped.png/800x800cc.jpg",
+    "artistAvatars": {
+      "total chaos xian": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages211/v4/83/47/d7/8347d75c-cb2b-9207-0cb1-ea0ddc301d3a/ami-identity-705fd4b7e6ee853365ac5b8066eb6c9a-2026-06-22T15-08-41.164Z_cropped.png/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-ac1e247b91e2.jpg",
     "startDayUnix": 1797264000,
     "startTimeUnix": 1797334200,
@@ -14283,7 +14530,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "湖南省文化和旅游厅",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=c5448080f59333192823ecd0f6a70388",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages211/v4/cb/52/b6/cb52b6b7-9afc-7d08-3ac8-3b4a8505b85f/ami_U003aidentity_U003a762e4dbcee4dbb6381d2f9065ead2e20-2026-11-12T19-46-57.455Z_cropped.png/800x800cc.jpg",
+    "artistAvatars": {
+      "24K Goldn[Goldn Fever]": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages211/v4/cb/52/b6/cb52b6b7-9afc-7d08-3ac8-3b4a8505b85f/ami_U003aidentity_U003a762e4dbcee4dbb6381d2f9065ead2e20-2026-11-12T19-46-57.455Z_cropped.png/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-c5448080f593.jpg",
     "startDayUnix": 1797264000,
     "startTimeUnix": 1797334200,
@@ -14410,7 +14660,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "成都市文化广电旅游局",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=97dd0bba34b10351f47dd9574c2d0849",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Features115/v4/c2/7b/61/c27b61d1-5da2-e175-4e11-4c92340cf61a/pr_source.png/800x800cc.jpg",
+    "artistAvatars": {
+      "后摇乐队INSPIRATIVE": "https://is1-ssl.mzstatic.com/image/thumb/Features115/v4/c2/7b/61/c27b61d1-5da2-e175-4e11-4c92340cf61a/pr_source.png/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-97dd0bba34b1.jpg",
     "startDayUnix": 1797350400,
     "startTimeUnix": 1797420600,
@@ -14542,7 +14795,11 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "北京市文化和旅游局",
     "approvalSourceURL": "https://banshi.whlyj.beijing.gov.cn/publish/7880555084077078.pdf",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/62/2c/64/622c6444-139e-5446-2481-1260acc74f3f/pr_source.png/800x800cc.jpg",
+    "artistAvatars": {
+      "SHQT（上海秋天）": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/62/2c/64/622c6444-139e-5446-2481-1260acc74f3f/pr_source.png/800x800cc.jpg",
+      "Fayzz（菲兹）": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/c0/10/fd/c010fd53-4814-50cd-dcac-25f628c9c5fa/4525853720494.jpg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/bj-2026-0125.jpg",
     "startDayUnix": 1797436800,
     "startTimeUnix": 1797507000,
@@ -14669,7 +14926,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "南京市文化和旅游局",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=8359bc9c8fbb6c2c8234222efe539ce0",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Features115/v4/c2/7b/61/c27b61d1-5da2-e175-4e11-4c92340cf61a/pr_source.png/800x800cc.jpg",
+    "artistAvatars": {
+      "INSPIRATIVE": "https://is1-ssl.mzstatic.com/image/thumb/Features115/v4/c2/7b/61/c27b61d1-5da2-e175-4e11-4c92340cf61a/pr_source.png/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-8359bc9c8fbb.jpg",
     "startDayUnix": 1797436800,
     "startTimeUnix": 1797507000,
@@ -14796,7 +15056,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "浙江省文化广电和旅游厅",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=8c418667301c85ccf4747a1ae039c512",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages211/v4/cb/52/b6/cb52b6b7-9afc-7d08-3ac8-3b4a8505b85f/ami_U003aidentity_U003a762e4dbcee4dbb6381d2f9065ead2e20-2026-11-12T19-46-57.455Z_cropped.png/800x800cc.jpg",
+    "artistAvatars": {
+      "24K Goldn": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages211/v4/cb/52/b6/cb52b6b7-9afc-7d08-3ac8-3b4a8505b85f/ami_U003aidentity_U003a762e4dbcee4dbb6381d2f9065ead2e20-2026-11-12T19-46-57.455Z_cropped.png/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-8c418667301c.jpg",
     "startDayUnix": 1797436800,
     "startTimeUnix": 1797507000,
@@ -14924,6 +15187,7 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourceURL": "https://banshi.whlyj.beijing.gov.cn/publish/7957263657706984.pdf",
     "setlist": [],
     "artistAvatarURL": null,
+    "artistAvatars": null,
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/bj-2026-0072.jpg",
     "startDayUnix": 1797523200,
     "startTimeUnix": 1797593400,
@@ -15045,6 +15309,7 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourceURL": "http://wlt.hubei.gov.cn/zfxxgk/fdzdgknr/xkfw/xzxkjg/202611/t20261103_6051057.shtml",
     "setlist": [],
     "artistAvatarURL": null,
+    "artistAvatars": null,
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/hs-2026-0051.jpg",
     "startDayUnix": 1797523200,
     "startTimeUnix": 1797593400,
@@ -15171,7 +15436,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "浙江省文化广电和旅游厅",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=1c684e953b9040e592d7ef7746cd91b0",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/ba/54/1f/ba541fc1-e70b-e9fe-85f7-567483e1e4b2/8445281043223.jpg/800x800cc.jpg",
+    "artistAvatars": {
+      "徐良": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/ba/54/1f/ba541fc1-e70b-e9fe-85f7-567483e1e4b2/8445281043223.jpg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-1c684e953b90.jpg",
     "startDayUnix": 1797523200,
     "startTimeUnix": 1797593400,
@@ -15299,6 +15567,7 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=274ca4125986f3a476dce227121976d2",
     "setlist": [],
     "artistAvatarURL": null,
+    "artistAvatars": null,
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-274ca4125986.jpg",
     "startDayUnix": 1797523200,
     "startTimeUnix": 1797593400,
@@ -15425,7 +15694,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "上海市文化和旅游局",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=296143a441fe0edaf8a805d3c884d5a8",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Features115/v4/c2/7b/61/c27b61d1-5da2-e175-4e11-4c92340cf61a/pr_source.png/800x800cc.jpg",
+    "artistAvatars": {
+      "泰国后摇乐队INSPIRATIVE": "https://is1-ssl.mzstatic.com/image/thumb/Features115/v4/c2/7b/61/c27b61d1-5da2-e175-4e11-4c92340cf61a/pr_source.png/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-296143a441fe.jpg",
     "startDayUnix": 1797523200,
     "startTimeUnix": 1797593400,
@@ -15552,7 +15824,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "浙江省文化广电和旅游厅",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=339f9b8ed62eae43742a831072ce9266",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/9f/47/12/9f471200-e4c3-b850-e875-2e0dc5add23e/26SYMIM36189.rgb.jpg/800x800cc.jpg",
+    "artistAvatars": {
+      "伊恩": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/9f/47/12/9f471200-e4c3-b850-e875-2e0dc5add23e/26SYMIM36189.rgb.jpg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-339f9b8ed62e.jpg",
     "startDayUnix": 1797523200,
     "startTimeUnix": 1797593400,
@@ -15679,7 +15954,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "上海市文化和旅游局",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=4da80719ebd5ce9a29165a55760ad4e0",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Features221/v4/4d/36/6c/4d366c13-0345-16e7-63a8-9369117cc428/mzl.npcfjcld.png/800x800cc.jpg",
+    "artistAvatars": {
+      "HENRY刘宪华": "https://is1-ssl.mzstatic.com/image/thumb/Features221/v4/4d/36/6c/4d366c13-0345-16e7-63a8-9369117cc428/mzl.npcfjcld.png/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-4da80719ebd5.jpg",
     "startDayUnix": 1797523200,
     "startTimeUnix": 1797593400,
@@ -15780,13 +16058,7 @@ window.__BS_APPROVALS_CATALOG__ = [
     "region": "华南",
     "city": "澄迈县",
     "name": "澄迈漓岛音乐节Ⅲ",
-    "artists": [
-      {
-        "name": "澄迈漓岛",
-        "tier": "headliner",
-        "isNewlyAdded": false
-      }
-    ],
+    "artists": [],
     "date": "2026-12-18",
     "endDate": "2026-12-20",
     "startTime": "14:00",
@@ -15807,36 +16079,37 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=8c07399815035a849b13b53de0dc127e",
     "setlist": [],
     "artistAvatarURL": null,
+    "artistAvatars": null,
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-8c0739981503.jpg",
     "startDayUnix": 1797523200,
     "startTimeUnix": 1797573600,
     "endDayUnix": 1797696000,
     "endTimeUnix": null,
-    "shareUrl": "https://beforeshow.doublewaterapps.com/s/eyJ2IjoxLCJuIjoi5r6E6L-I5ryT5bKb6Z-z5LmQ6IqC4oWiIiwiZCI6MTc5NzUyMzIwMCwidCI6MTc5NzU3MzYwMCwiZSI6MTc5NzY5NjAwMCwieiI6IkFzaWEvU2hhbmdoYWkiLCJzIjoyODgwMCwiYyI6Iua-hOi_iOWOvyIsImwiOiLmtbfljZfnnIHmvoTov4jmvJPlspvlhazlm60iLCJhIjpbIua-hOi_iOa8k-WymyJdLCJhaWQiOiJtY3QtOGMwNzM5OTgxNTAzIn0",
-    "shareToken": "eyJ2IjoxLCJuIjoi5r6E6L-I5ryT5bKb6Z-z5LmQ6IqC4oWiIiwiZCI6MTc5NzUyMzIwMCwidCI6MTc5NzU3MzYwMCwiZSI6MTc5NzY5NjAwMCwieiI6IkFzaWEvU2hhbmdoYWkiLCJzIjoyODgwMCwiYyI6Iua-hOi_iOWOvyIsImwiOiLmtbfljZfnnIHmvoTov4jmvJPlspvlhazlm60iLCJhIjpbIua-hOi_iOa8k-WymyJdLCJhaWQiOiJtY3QtOGMwNzM5OTgxNTAzIn0",
+    "shareUrl": "https://beforeshow.doublewaterapps.com/s/eyJ2IjoxLCJuIjoi5r6E6L-I5ryT5bKb6Z-z5LmQ6IqC4oWiIiwiZCI6MTc5NzUyMzIwMCwidCI6MTc5NzU3MzYwMCwiZSI6MTc5NzY5NjAwMCwieiI6IkFzaWEvU2hhbmdoYWkiLCJzIjoyODgwMCwiYyI6Iua-hOi_iOWOvyIsImwiOiLmtbfljZfnnIHmvoTov4jmvJPlspvlhazlm60iLCJhaWQiOiJtY3QtOGMwNzM5OTgxNTAzIn0",
+    "shareToken": "eyJ2IjoxLCJuIjoi5r6E6L-I5ryT5bKb6Z-z5LmQ6IqC4oWiIiwiZCI6MTc5NzUyMzIwMCwidCI6MTc5NzU3MzYwMCwiZSI6MTc5NzY5NjAwMCwieiI6IkFzaWEvU2hhbmdoYWkiLCJzIjoyODgwMCwiYyI6Iua-hOi_iOWOvyIsImwiOiLmtbfljZfnnIHmvoTov4jmvJPlspvlhazlm60iLCJhaWQiOiJtY3QtOGMwNzM5OTgxNTAzIn0",
     "posterMeta": {
       "hero": {
-        "kicker": "✦ 文旅审批通过 · 首批 1 组阵容实锤",
+        "kicker": "✦ 文旅审批通过 · 官方准予许可",
         "heroLine1": "澄迈漓岛音乐节Ⅲ",
-        "heroLine2": "澄迈县连嗨 3 天！1 组乐队首批过审"
+        "heroLine2": "澄迈县连嗨 3 天！官方准予行政许可"
       },
       "dateDisplay": "2026.12.18 – 12.20",
       "venueDisplay": "澄迈县 · 海南省澄迈漓岛公园",
       "featuredSongs": [],
       "qrSize": 61,
-      "qrBits": "1111111010110111100011101001100110101011001000111001101111111100000101100010000111111101101010100101110010011000110100000110111010011000111111111010110011101011010100001101111010111011011101000000100110010001100100010010101000101010010101011101101110101111011011001100111011111011011110101010101100101110110000010111110100011001010101000100011101000100011100010000011111111010101010101010101010101010101010101010101010101111111000000001111111100010101010010001011110111011010000100000000011100110111100110010011011101111101011011110101011001111100111111110111101001000101110110101101010101010101001101000111011000001101000110011100001000010101110111101011101010011000100100100001011010101011000011110101110010100100101110101100110001011101011010010001110111011111010101000100011011100100011110010011000111001000010011001100011000100111010101110101000101001001011001000010010100100110010100101011110000111101100000011101100010001010111010110011010011101000111111101100101011001001011101100000000111010001001001000100110101000100001101111010100101001110000011011100010110010111011101110011010100000100001111100101001000010001001111011000101111010000100010101101010010000001100111011101111101011111110111100110000110110101000010110001110100010001100100110111011011000110011100110110110110010011000100011000010010000111001101010011000100010111011001000100000010100011011011100001110011111010001010011000111110000000111011110011010001110101101010100100101111011110110101010001010111101101100100010100001001010101011001010100110011011101001010100101010001010010110001110101011100110101001010100001010011111010101110101000010100000010000110100000101001010101000110100101011100111101010100000110011010001001101011000010011111111100000111010011111111000101010111110100111111001100011000101101010011010001111000110101000101010001011000110000111101010100000110101001001101011110010111111001110101010101101110001010101111011011010110001010011110001100101010001100110011111100101010011101110101111101010001000101110001111100010100010010001101001100010101111001000100010001011101110101101111111101100100010100100010101000111010110001100110110110110110001001010111001011010101001101000001101011101010111001010010111011111001110001011110010001000001010101011001011111100010001100000111001100110111000010011101010111010100110110110101001000110100100100010100111111110011010100010001101111011011010111000110111111100010110101011100001101100111100001101001010100101100101111000101011101010101101101011001000100111110000010011001101111000001001101101000110111010101010111001101000000100011000000110111001001011001101111101010010011100101110101111111001100101010111011010011110111110010001001001111110101011111010001000110111001110111011001010001000110010111110011111100100000100000011100110110101011010101010101010000101001011010111111011000100110001001101110000000100001110000100100100100000000110101101101110100000111011011111100000110111010010101010011000010101101001111010101110001010100011001011010000100101010001101101100110111001110001101000001011101110001010001100111111101010110000101000010001101001011100010001101011100011110100000100010111001011000011100111100011001000111101001001111100111000010100100010001011111101111010001010111111111000100000000101000010101011100111000110111010101010111011000100011111111000100111111101001011101011011101010100011111101011101100000101010111101000011100110001011100100001010001110001100010111010000111111011101000111111101010101010101011111111100001011101001110101011100000001010111011001010001000100111110000101110101110011010101010011101001100010100000110010010111001110000010100000101011001000111011001010101101101001001101000001111111011100100101100100110110011001010100010101101010010001"
+      "qrBits": "1111111000110011100011100001100110101011001000111001101111111100000100100110100011110001101110100001110110011100110100000110111010010101010010010101011110011110110001100110111010111011011101010101110011000100110001000111111111111111010101011101101110101101000000010111100011111000000010110001111100101110110000010000010100101001000001000100001110100100011100010000011111111010101010101010101010101010101010101010101010101111111000000000110011100010101110010001011010111111010100100000000011000111011101011101010110001111100110110011000110100000110000101010100000011101011011110000101111111111111100111101101110011010110110101000110010011101100101100110000110001000011111110100001001110101000000001111110110101100111010100101110110011001111010110010001110111011011000101100100010011100100011110111111000111101000110011101110111001010111100101010101100101110001010100101111111010001011011001111110011000010000001101110101110010100000010001111001101001000010010101000110000001100100010110111011101100101110010110011111101110011111010110100010001001001100011001010010010100010101011111110001010110000111010111110101001000010001001111011000101111010000100010101101101010011001011111111100111101111111010110100110000110010101100111010100111101111100001001011011110100101011110001011011010000110011100010110010111000101101100111111001101110111101110010011100010001110100000011111010001000011101010001000011100100000000111101110111010010110111101000100110101101011100110111010001011001101111110100000100001001010101011001010100110011111101001011100101111001100010001001010101111100010101101010001100111101000111000111000100111001101111101011001101000100111111000100010111110100010110111110100000110100100011000001101000111111100111011100001000011111011101001110001111111111011110111000110111010001010011101000110011000110110011011000110011100101010100000110100001001101011101110111101001110101010101110010001010001111111011110010001010111110101100001010001100011101111101000000110001011001111100111100101000011101111101110001100000100010100110110111010001101110111011110111011111000000100110111100001111110001111011100001101010111101101101101101010001010101100001010101001001010011100011101000111011010001011101011001010001011110010000001101010101011001011111100010001101010110010100010111100010111101110111110100010110010101100100110100011001101001010010011110111000101100000010110110111101000100111101000000011111110110100111001101001011000011111111110100101100011010000100001110110110000010011111100101011000011001101101000010001111001010110101010111010101001111000000100011100100110111011001011001101111101010010011100101110111011111000000001010000011110011010111111010100011101111010101110010111111101011010100011010110100111000101000111010011110010100000010001010110110011100000001110011111111111010000011110001100100000001111101100010000100011011111001101011111111111100000000110110101111110110011101011001111110000100111000010110011001000010101101001101010101100001010100011001011010000100010010001101000110010100101110101101100001111101010001110001000111110000110011101000111111010000100110001111100000110001111110100010001101010011101010111110110110111011101101000011100111100100010001111111001010011111000100000110001100111111011100000000101111010111011110111000110101011111010101011000100001111111010001111111101001001101010011100011100011111101011101100000101011011101100011001110001011000100101010101110001100110111010001000010010000101111111100111000111000110011111101101011101001100111111100101011101101110011111011101110010100101101110100101100001101001000111110111001111011101001001100010110000010100100101001101010111001001011001110111011001111000011111111011100100101100100110110011001010100010001101010010001"
     },
     "copyPack": {
       "id": "mct-8c0739981503",
-      "shareUrl": "https://beforeshow.doublewaterapps.com/s/eyJ2IjoxLCJuIjoi5r6E6L-I5ryT5bKb6Z-z5LmQ6IqC4oWiIiwiZCI6MTc5NzUyMzIwMCwidCI6MTc5NzU3MzYwMCwiZSI6MTc5NzY5NjAwMCwieiI6IkFzaWEvU2hhbmdoYWkiLCJzIjoyODgwMCwiYyI6Iua-hOi_iOWOvyIsImwiOiLmtbfljZfnnIHmvoTov4jmvJPlspvlhazlm60iLCJhIjpbIua-hOi_iOa8k-WymyJdLCJhaWQiOiJtY3QtOGMwNzM5OTgxNTAzIn0",
+      "shareUrl": "https://beforeshow.doublewaterapps.com/s/eyJ2IjoxLCJuIjoi5r6E6L-I5ryT5bKb6Z-z5LmQ6IqC4oWiIiwiZCI6MTc5NzUyMzIwMCwidCI6MTc5NzU3MzYwMCwiZSI6MTc5NzY5NjAwMCwieiI6IkFzaWEvU2hhbmdoYWkiLCJzIjoyODgwMCwiYyI6Iua-hOi_iOWOvyIsImwiOiLmtbfljZfnnIHmvoTov4jmvJPlspvlhazlm60iLCJhaWQiOiJtY3QtOGMwNzM5OTgxNTAzIn0",
       "xiaohongshu": {
         "titles": [
           "澄迈漓岛音乐节Ⅲ音乐节过审！澄迈县官方批",
-          "澄迈县乐迷集合！澄迈漓岛获批🔥",
+          "澄迈县乐迷集合！澄迈漓岛音乐节Ⅲ获批🔥",
           "澄迈漓岛音乐节Ⅲ政务批文公示！排期场馆速"
         ],
-        "body": "这篇专门写给准备冲【澄迈漓岛澄迈县站】看阵容和歌单的朋友！\n\n📅 核准排期：2026.12.18 – 12.20\n📍 核准场馆：澄迈县 · 海南省澄迈漓岛公园\n📄 政务文号：海南省旅游和文化广电体育厅 · 460000522026000122\n\n🎸 官方过审演出阵容与备案信息：\n・澄迈漓岛（压轴）\n\n本批次政务双公示已锁死排期与参演主体，后续若有变更增补曲目会第一时间追更！\n\n你最想在澄迈县现场听到哪一首？评论区点歌蹲同场！\n\n#澄迈漓岛音乐节Ⅲ #澄迈县演唱会 #演唱会报批歌单 #看演出前先预习 #开场前",
-        "pinnedComment": "想提前刷澄迈漓岛巡演常驻歌单、设手机锁屏倒计时的朋友，去 App Store 搜「开场前」，在「全国过审演出库」点一下就能导入本场啦 ✨",
+        "body": "这篇专门写给准备冲【澄迈漓岛音乐节Ⅲ澄迈县站】看阵容和歌单的朋友！\n\n📅 核准排期：2026.12.18 – 12.20\n📍 核准场馆：澄迈县 · 海南省澄迈漓岛公园\n📄 政务文号：海南省旅游和文化广电体育厅 · 460000522026000122\n\n🎸 官方过审演出阵容与备案信息：\n・获批参演：澄迈漓岛音乐节Ⅲ\n・核准批文：460000522026000122\n\n本批次政务双公示已锁死排期与参演主体，后续若有变更增补曲目会第一时间追更！\n\n你最想在澄迈县现场听到哪一首？评论区点歌蹲同场！\n\n#澄迈漓岛音乐节Ⅲ #澄迈县演唱会 #演唱会报批歌单 #看演出前先预习 #开场前",
+        "pinnedComment": "想提前刷澄迈漓岛音乐节Ⅲ巡演常驻歌单、设手机锁屏倒计时的朋友，去 App Store 搜「开场前」，在「全国过审演出库」点一下就能导入本场啦 ✨",
         "tags": [
           "#演唱会批文",
           "#澄迈县演唱会",
@@ -15850,54 +16123,54 @@ window.__BS_APPROVALS_CATALOG__ = [
             "persona": "lineup",
             "personaLabel": "冲阵容/歌单党",
             "title": "阵容党集合！澄迈县音乐节官方过审",
-            "body": "这篇专门写给准备冲【澄迈漓岛澄迈县站】看阵容和歌单的朋友！\n\n📅 核准排期：2026.12.18 – 12.20\n📍 核准场馆：澄迈县 · 海南省澄迈漓岛公园\n📄 政务文号：海南省旅游和文化广电体育厅 · 460000522026000122\n\n🎸 官方过审演出阵容与备案信息：\n・澄迈漓岛（压轴）\n\n本批次政务双公示已锁死排期与参演主体，后续若有变更增补曲目会第一时间追更！\n\n你最想在澄迈县现场听到哪一首？评论区点歌蹲同场！\n\n#澄迈漓岛音乐节Ⅲ #澄迈县演唱会 #演唱会报批歌单 #看演出前先预习 #开场前",
-            "pinnedComment": "想提前刷澄迈漓岛巡演常驻歌单、设手机锁屏倒计时的朋友，去 App Store 搜「开场前」，在「全国过审演出库」点一下就能导入本场啦 ✨"
+            "body": "这篇专门写给准备冲【澄迈漓岛音乐节Ⅲ澄迈县站】看阵容和歌单的朋友！\n\n📅 核准排期：2026.12.18 – 12.20\n📍 核准场馆：澄迈县 · 海南省澄迈漓岛公园\n📄 政务文号：海南省旅游和文化广电体育厅 · 460000522026000122\n\n🎸 官方过审演出阵容与备案信息：\n・获批参演：澄迈漓岛音乐节Ⅲ\n・核准批文：460000522026000122\n\n本批次政务双公示已锁死排期与参演主体，后续若有变更增补曲目会第一时间追更！\n\n你最想在澄迈县现场听到哪一首？评论区点歌蹲同场！\n\n#澄迈漓岛音乐节Ⅲ #澄迈县演唱会 #演唱会报批歌单 #看演出前先预习 #开场前",
+            "pinnedComment": "想提前刷澄迈漓岛音乐节Ⅲ巡演常驻歌单、设手机锁屏倒计时的朋友，去 App Store 搜「开场前」，在「全国过审演出库」点一下就能导入本场啦 ✨"
           },
           "guide": {
             "persona": "guide",
             "personaLabel": "冲攻略实操党",
-            "title": "去澄迈漓岛澄迈县攻略党！进散场必查",
-            "body": "这篇专门给第一次去【澄迈县 · 海南省澄迈漓岛公园】看澄迈漓岛的攻略党，出发前照着核对不踩坑：\n\n📅 演出时间：2026.12.18 – 12.20（建议提前 90 分钟到场过安检）\n📍 场馆定位：澄迈县 · 海南省澄迈漓岛公园\n\n🧳 进场与散场实操清单：\n・强实名核验：务必带好【实体身份证原件】，人证脸三合一入场\n・安检与饮水：瓶装水通常需去盖或场馆内购买，自带空折叠杯最稳妥\n・续航必带：满电充电宝 + 数据线 + 纸巾 + 润喉糖\n・散场交通：提前查好场馆最近地铁口末班车时间，网约车建议走出管控区再叫车\n\n同去澄迈县站的朋友有熟悉的散场抄近道攻略欢迎评论区补充！\n\n#澄迈漓岛音乐节Ⅲ #澄迈县演唱会攻略 #看演出必带清单 #澄迈县演出 #开场前",
+            "title": "去澄迈漓岛音乐节Ⅲ澄迈县攻略党！进散场必",
+            "body": "这篇专门给第一次去【澄迈县 · 海南省澄迈漓岛公园】看澄迈漓岛音乐节Ⅲ的攻略党，出发前照着核对不踩坑：\n\n📅 演出时间：2026.12.18 – 12.20（建议提前 90 分钟到场过安检）\n📍 场馆定位：澄迈县 · 海南省澄迈漓岛公园\n\n🧳 进场与散场实操清单：\n・强实名核验：务必带好【实体身份证原件】，人证脸三合一入场\n・安检与饮水：瓶装水通常需去盖或场馆内购买，自带空折叠杯最稳妥\n・续航必带：满电充电宝 + 数据线 + 纸巾 + 润喉糖\n・散场交通：提前查好场馆最近地铁口末班车时间，网约车建议走出管控区再叫车\n\n同去澄迈县站的朋友有熟悉的散场抄近道攻略欢迎评论区补充！\n\n#澄迈漓岛音乐节Ⅲ #澄迈县演唱会攻略 #看演出必带清单 #澄迈县演出 #开场前",
             "pinnedComment": "怕忘带证件或错过开演时间的朋友，去 App Store 搜「开场前」把这场加进桌面/灵动岛锁屏倒计时，开演前会自动提醒 ✨"
           },
           "ticket": {
             "persona": "ticket",
             "personaLabel": "冲票务蹲票党",
-            "title": "蹲澄迈漓岛澄迈县抢票党！批文已落槌",
-            "body": "这篇专门给还在蹲【澄迈漓岛澄迈县站】开票和回流票的朋友报个信：政府文旅批文已经正式公示过审！\n\n📄 审批机关：海南省旅游和文化广电体育厅\n🔢 许可文号：460000522026000122\n📅 核准档期：2026.12.18 – 12.20\n📍 核准场馆：澄迈县 · 海南省澄迈漓岛公园\n\n🎫 蹲票党关键时间节点提醒：\n・批文已下代表场馆与档期已获行政许可，可重点盯紧官宣开票时间\n・提前在购票平台填好实名观演人信息，核对证件有效期\n・若首轮没抢到，重点留意开票后 24-48 小时免手续费退票回流窗口与二开通知\n\n蹲澄迈县站抢票搭子的朋友评论区互踢提醒！\n\n#澄迈漓岛音乐节Ⅲ #澄迈县演唱会抢票 #演唱会批文 #演出过审快报 #开场前",
+            "title": "蹲澄迈漓岛音乐节Ⅲ澄迈县抢票党！批文已落",
+            "body": "这篇专门给还在蹲【澄迈漓岛音乐节Ⅲ澄迈县站】开票和回流票的朋友报个信：政府文旅批文已经正式公示过审！\n\n📄 审批机关：海南省旅游和文化广电体育厅\n🔢 许可文号：460000522026000122\n📅 核准档期：2026.12.18 – 12.20\n📍 核准场馆：澄迈县 · 海南省澄迈漓岛公园\n\n🎫 蹲票党关键时间节点提醒：\n・批文已下代表场馆与档期已获行政许可，可重点盯紧官宣开票时间\n・提前在购票平台填好实名观演人信息，核对证件有效期\n・若首轮没抢到，重点留意开票后 24-48 小时免手续费退票回流窗口与二开通知\n\n蹲澄迈县站抢票搭子的朋友评论区互踢提醒！\n\n#澄迈漓岛音乐节Ⅲ #澄迈县演唱会抢票 #演唱会批文 #演出过审快报 #开场前",
             "pinnedComment": "已经抢到票或准备蹲这场的朋友，可以先去 App Store 搜「开场前」，在「全国过审演出库」一键把本场排期加进锁屏倒计时蹲点 ✨"
           },
           "stage": {
             "persona": "stage",
             "personaLabel": "冲现场体验党",
-            "title": "冲现场必看！澄迈漓岛澄迈县场馆体验",
-            "body": "这篇专门写给看重现场声场与舞台视野的朋友，提前了解【澄迈漓岛澄迈县站】这次的核准场馆：\n\n🏟 场馆类型：城市演艺空间 / Livehouse（澄迈县 · 海南省澄迈漓岛公园）\n📅 演出排期：2026.12.18 – 12.20\n\n🔊 现场体验与选区参考：\n・声场与氛围：近距离前排互动感极强，鼓点低频震撼，建议早到占好视野位\n・看台 vs 内场：想沉浸看完整灯光舞美选正面看台中前排；想近距离看清表情互动冲内场前区\n・现场氛围预警：建议提前把主打代表作练熟，万人合唱体验翻倍\n\n去过这个场馆看演出的朋友，评论区聊聊哪块区域体验最顶？\n\n#澄迈漓岛音乐节Ⅲ #澄迈县演唱会 #演唱会选座视野 #演出现场体验 #开场前",
+            "title": "冲现场必看！澄迈漓岛音乐节Ⅲ澄迈县场馆体",
+            "body": "这篇专门写给看重现场声场与舞台视野的朋友，提前了解【澄迈漓岛音乐节Ⅲ澄迈县站】这次的核准场馆：\n\n🏟 场馆类型：城市演艺空间 / Livehouse（澄迈县 · 海南省澄迈漓岛公园）\n📅 演出排期：2026.12.18 – 12.20\n\n🔊 现场体验与选区参考：\n・声场与氛围：近距离前排互动感极强，鼓点低频震撼，建议早到占好视野位\n・看台 vs 内场：想沉浸看完整灯光舞美选正面看台中前排；想近距离看清表情互动冲内场前区\n・现场氛围预警：建议提前把主打代表作练熟，万人合唱体验翻倍\n\n去过这个场馆看演出的朋友，评论区聊聊哪块区域体验最顶？\n\n#澄迈漓岛音乐节Ⅲ #澄迈县演唱会 #演唱会选座视野 #演出现场体验 #开场前",
             "pinnedComment": "喜欢记录每场演出真实体验的朋友，去 App Store 搜「开场前」，演完当晚可以打勾记录现场真唱曲目并留存专属票根 ✨"
           },
           "photo": {
             "persona": "photo",
             "personaLabel": "冲拍照出片党",
-            "title": "去澄迈漓岛澄迈县拍照党！穿搭机位参考",
-            "body": "这篇专门给准备去【澄迈漓岛澄迈县站】拍美照记录仪式感的朋友！\n\n📍 打卡场馆：澄迈县 · 海南省澄迈漓岛公园\n📅 观演日期：2026.12.18 – 12.20\n\n📸 观演出片与穿搭小贴士：\n・穿搭建议：轻便好蹦的街头风，尽量少背大包方便寄存\n・黄金时间：开场前 1 小时日落蓝调时刻，在场馆外巨幅海报墙与导视灯箱旁顺光拍最出片\n・道具加分：手幅、应援物或手机锁屏演出倒计时同框举拍，氛围感直接拉满\n\n准备去澄迈县站拍照打卡的姐妹评论区约互拍呀！\n\n#澄迈漓岛音乐节Ⅲ #演唱会穿搭 #看演出拍照姿势 #澄迈县看演出 #开场前",
+            "title": "去澄迈漓岛音乐节Ⅲ澄迈县拍照党！穿搭机位",
+            "body": "这篇专门给准备去【澄迈漓岛音乐节Ⅲ澄迈县站】拍美照记录仪式感的朋友！\n\n📍 打卡场馆：澄迈县 · 海南省澄迈漓岛公园\n📅 观演日期：2026.12.18 – 12.20\n\n📸 观演出片与穿搭小贴士：\n・穿搭建议：轻便好蹦的街头风，尽量少背大包方便寄存\n・黄金时间：开场前 1 小时日落蓝调时刻，在场馆外巨幅海报墙与导视灯箱旁顺光拍最出片\n・道具加分：手幅、应援物或手机锁屏演出倒计时同框举拍，氛围感直接拉满\n\n准备去澄迈县站拍照打卡的姐妹评论区约互拍呀！\n\n#澄迈漓岛音乐节Ⅲ #演唱会穿搭 #看演出拍照姿势 #澄迈县看演出 #开场前",
             "pinnedComment": "想要高颜值手机锁屏倒计时同框拍照、散场生成纪念票根手账的姐妹，去 App Store 搜「开场前」就能免费用啦 ✨"
           },
           "postshow": {
             "persona": "postshow",
             "personaLabel": "散场复盘/戒断党",
-            "title": "澄迈漓岛澄迈县散场戒断！实唱打勾复盘",
-            "body": "刚从【澄迈漓岛澄迈县站】（澄迈县 · 海南省澄迈漓岛公园）散场出来的朋友集合！后劲实在太大了！\n\n📅 本站场次：2026.12.18 – 12.20\n🎵 今晚现场哪一首大合唱和舞美最让你惊艳？\n\n欢迎今晚在现场的朋友在评论区交作业：\n・今晚最惊喜的曲目 / 安可瞬间\n・给下一站准备去现场的朋友留一句选座或进散场真香建议！\n\n#澄迈漓岛音乐节Ⅲ #演唱会戒断反应 #澄迈县演唱会 #演唱会现场歌单 #开场前",
+            "title": "澄迈漓岛音乐节Ⅲ澄迈县散场戒断！实唱打勾",
+            "body": "刚从【澄迈漓岛音乐节Ⅲ澄迈县站】（澄迈县 · 海南省澄迈漓岛公园）散场出来的朋友集合！后劲实在太大了！\n\n📅 本站场次：2026.12.18 – 12.20\n🎵 今晚现场哪一首大合唱和舞美最让你惊艳？\n\n欢迎今晚在现场的朋友在评论区交作业：\n・今晚最惊喜的曲目 / 安可瞬间\n・给下一站准备去现场的朋友留一句选座或进散场真香建议！\n\n#澄迈漓岛音乐节Ⅲ #演唱会戒断反应 #澄迈县演唱会 #演唱会现场歌单 #开场前",
             "pinnedComment": "刚散场想把今晚听到的歌逐首打勾存成纪念票根、或者蹲下一站巡演过审排期的朋友，去 App Store 搜「开场前」就能直接记录啦 ✨"
           }
         }
       },
       "weibo": {
-        "text": "#澄迈漓岛音乐节Ⅲ# #演出批文快报# 【官方过审实锤】澄迈漓岛音乐节Ⅲ 已获 海南省旅游和文化广电体育厅 准予许可（460000522026000122）！\n⏰ 时间：2026.12.18 – 12.20 | 📍 场馆：澄迈县 · 海南省澄迈漓岛公园\n👉 戳链接一键加入《开场前》锁屏倒计时并开启试听室预习：https://beforeshow.doublewaterapps.com/s/eyJ2IjoxLCJuIjoi5r6E6L-I5ryT5bKb6Z-z5LmQ6IqC4oWiIiwiZCI6MTc5NzUyMzIwMCwidCI6MTc5NzU3MzYwMCwiZSI6MTc5NzY5NjAwMCwieiI6IkFzaWEvU2hhbmdoYWkiLCJzIjoyODgwMCwiYyI6Iua-hOi_iOWOvyIsImwiOiLmtbfljZfnnIHmvoTov4jmvJPlspvlhazlm60iLCJhIjpbIua-hOi_iOa8k-WymyJdLCJhaWQiOiJtY3QtOGMwNzM5OTgxNTAzIn0"
+        "text": "#澄迈漓岛音乐节Ⅲ# #演出批文快报# 【官方过审实锤】澄迈漓岛音乐节Ⅲ 已获 海南省旅游和文化广电体育厅 准予许可（460000522026000122）！\n⏰ 时间：2026.12.18 – 12.20 | 📍 场馆：澄迈县 · 海南省澄迈漓岛公园\n👉 戳链接一键加入《开场前》锁屏倒计时并开启试听室预习：https://beforeshow.doublewaterapps.com/s/eyJ2IjoxLCJuIjoi5r6E6L-I5ryT5bKb6Z-z5LmQ6IqC4oWiIiwiZCI6MTc5NzUyMzIwMCwidCI6MTc5NzU3MzYwMCwiZSI6MTc5NzY5NjAwMCwieiI6IkFzaWEvU2hhbmdoYWkiLCJzIjoyODgwMCwiYyI6Iua-hOi_iOWOvyIsImwiOiLmtbfljZfnnIHmvoTov4jmvJPlspvlhazlm60iLCJhaWQiOiJtY3QtOGMwNzM5OTgxNTAzIn0"
       },
       "wechatGroup": {
-        "text": "【过审快报】澄迈漓岛音乐节Ⅲ\n📅 2026.12.18 – 12.20 · 澄迈县 · 海南省澄迈漓岛公园\n长按识别海报右下角二维码（或点链接 https://beforeshow.doublewaterapps.com/s/eyJ2IjoxLCJuIjoi5r6E6L-I5ryT5bKb6Z-z5LmQ6IqC4oWiIiwiZCI6MTc5NzUyMzIwMCwidCI6MTc5NzU3MzYwMCwiZSI6MTc5NzY5NjAwMCwieiI6IkFzaWEvU2hhbmdoYWkiLCJzIjoyODgwMCwiYyI6Iua-hOi_iOWOvyIsImwiOiLmtbfljZfnnIHmvoTov4jmvJPlspvlhazlm60iLCJhIjpbIua-hOi_iOa8k-WymyJdLCJhaWQiOiJtY3QtOGMwNzM5OTgxNTAzIn0 ），一键把本场官方排期导入「开场前」锁屏倒计时！"
+        "text": "【过审快报】澄迈漓岛音乐节Ⅲ\n📅 2026.12.18 – 12.20 · 澄迈县 · 海南省澄迈漓岛公园\n长按识别海报右下角二维码（或点链接 https://beforeshow.doublewaterapps.com/s/eyJ2IjoxLCJuIjoi5r6E6L-I5ryT5bKb6Z-z5LmQ6IqC4oWiIiwiZCI6MTc5NzUyMzIwMCwidCI6MTc5NzU3MzYwMCwiZSI6MTc5NzY5NjAwMCwieiI6IkFzaWEvU2hhbmdoYWkiLCJzIjoyODgwMCwiYyI6Iua-hOi_iOWOvyIsImwiOiLmtbfljZfnnIHmvoTov4jmvJPlspvlhazlm60iLCJhaWQiOiJtY3QtOGMwNzM5OTgxNTAzIn0 ），一键把本场官方排期导入「开场前」锁屏倒计时！"
       }
     },
-    "sharePageHref": "/s/eyJ2IjoxLCJuIjoi5r6E6L-I5ryT5bKb6Z-z5LmQ6IqC4oWiIiwiZCI6MTc5NzUyMzIwMCwidCI6MTc5NzU3MzYwMCwiZSI6MTc5NzY5NjAwMCwieiI6IkFzaWEvU2hhbmdoYWkiLCJzIjoyODgwMCwiYyI6Iua-hOi_iOWOvyIsImwiOiLmtbfljZfnnIHmvoTov4jmvJPlspvlhazlm60iLCJhIjpbIua-hOi_iOa8k-WymyJdLCJhaWQiOiJtY3QtOGMwNzM5OTgxNTAzIn0",
+    "sharePageHref": "/s/eyJ2IjoxLCJuIjoi5r6E6L-I5ryT5bKb6Z-z5LmQ6IqC4oWiIiwiZCI6MTc5NzUyMzIwMCwidCI6MTc5NzU3MzYwMCwiZSI6MTc5NzY5NjAwMCwieiI6IkFzaWEvU2hhbmdoYWkiLCJzIjoyODgwMCwiYyI6Iua-hOi_iOWOvyIsImwiOiLmtbfljZfnnIHmvoTov4jmvJPlspvlhazlm60iLCJhaWQiOiJtY3QtOGMwNzM5OTgxNTAzIn0",
     "guideHref": "/playlist-guide/",
     "pageCount": 1,
     "posterAssets": null
@@ -15933,7 +16206,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "成都市文化广电旅游局",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=8d8c4d69ec32313632a1a2a983032400",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages211/v4/92/0c/19/920c1911-1e5f-27cf-b743-1345689038d1/ami-identity-6c808b7905178f9220c146d6cb3b1c15-2025-05-30T13-21-23.843Z_cropped.png/800x800cc.jpg",
+    "artistAvatars": {
+      "是我想要的BZ1": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages211/v4/92/0c/19/920c1911-1e5f-27cf-b743-1345689038d1/ami-identity-6c808b7905178f9220c146d6cb3b1c15-2025-05-30T13-21-23.843Z_cropped.png/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-8d8c4d69ec32.jpg",
     "startDayUnix": 1797523200,
     "startTimeUnix": 1797593400,
@@ -16060,7 +16336,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "三亚市营商环境建设局",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=b16971c0bdd64be23440a3632c175100",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages211/v4/6d/53/0e/6d530e69-ce17-1c15-7605-b267ef760ea1/ami-identity-8cbee1395c1dbfa4daf6d4c572503010-2026-03-24T12-21-24.021Z_cropped.png/800x800cc.jpg",
+    "artistAvatars": {
+      "周杰伦": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages211/v4/6d/53/0e/6d530e69-ce17-1c15-7605-b267ef760ea1/ami-identity-8cbee1395c1dbfa4daf6d4c572503010-2026-03-24T12-21-24.021Z_cropped.png/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-b16971c0bdd6.jpg",
     "startDayUnix": 1797523200,
     "startTimeUnix": 1797593400,
@@ -16187,7 +16466,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "广州市文化广电旅游局",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=cff8767d87e719b2f6a2e89f419e4ef4",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Features115/v4/87/37/9c/87379cfc-1038-1f74-fc8f-1dfd4997a952/mzl.lvyhvtcz.jpg/800x800cc.jpg",
+    "artistAvatars": {
+      "谢霆锋": "https://is1-ssl.mzstatic.com/image/thumb/Features115/v4/87/37/9c/87379cfc-1038-1f74-fc8f-1dfd4997a952/mzl.lvyhvtcz.jpg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-cff8767d87e7.jpg",
     "startDayUnix": 1797523200,
     "startTimeUnix": 1797593400,
@@ -16314,7 +16596,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "天津市文化和旅游局",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=d60cadf5fbd52a0a6f8851ad7da98c4c",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Features221/v4/d7/45/54/d74554f4-50a9-3c0c-300f-bbf466c88c48/mza_3989148490559458358.png/800x800cc.jpg",
+    "artistAvatars": {
+      "老狼": "https://is1-ssl.mzstatic.com/image/thumb/Features221/v4/d7/45/54/d74554f4-50a9-3c0c-300f-bbf466c88c48/mza_3989148490559458358.png/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-d60cadf5fbd5.jpg",
     "startDayUnix": 1797523200,
     "startTimeUnix": 1797593400,
@@ -16436,6 +16721,7 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=e0439158e871192a272464540ded2ae4",
     "setlist": [],
     "artistAvatarURL": null,
+    "artistAvatars": null,
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-e0439158e871.jpg",
     "startDayUnix": 1797523200,
     "startTimeUnix": 1797593400,
@@ -16562,7 +16848,8 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "上海市文化和旅游局",
     "approvalSourceURL": "http://wsbs.wgj.sh.gov.cn/shwgj_ywtb/core/web/welcome/index!getDocumentinfobyId.action?id=00000000a1587ff901a1629fed72245b",
     "setlist": [],
-    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/02/5f/e0/025fe02a-c677-6879-c4e3-a89f11f46f17/193428648074.jpg/800x800cc.jpg",
+    "artistAvatarURL": null,
+    "artistAvatars": null,
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/sh-2026-6023.jpg",
     "startDayUnix": 1797523200,
     "startTimeUnix": 1797595200,
@@ -16690,6 +16977,7 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourceURL": "https://www.wehdz.gov.cn/2022/ggxw_68627/tz_68628/202612/t20261201_2887612.shtml",
     "setlist": [],
     "artistAvatarURL": null,
+    "artistAvatars": null,
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/wh-2026-0291.jpg",
     "startDayUnix": 1797523200,
     "startTimeUnix": 1797593400,
@@ -16816,7 +17104,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "新疆维吾尔自治区文化和旅游厅",
     "approvalSourceURL": "https://wlt.xinjiang.gov.cn/wlt/xzxk/202608/5c10de1e205d451284ee40de6e7baf13/files/%E8%87%AA%E6%B2%BB%E5%8C%BA%E8%90%A5%E4%B8%9A%E6%80%A7%E6%BC%94%E5%87%BA%E5%87%86%E4%BA%88%E8%AE%B8%E5%8F%AF%E5%AE%A1%E6%89%B9%E5%85%AC%E7%A4%BA%E7%9B%AE%E5%BD%95%EF%BC%882026%E5%B9%B45%E6%9C%881%E6%97%A5-5%E6%9C%8831%E6%97%A5%EF%BC%89.xlsx",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/0d/a4/8b/0da48b40-71ee-8d79-2da3-c1041b66fac5/pr_source.png/800x800cc.jpg",
+    "artistAvatars": {
+      "理查德·克莱德曼": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/0d/a4/8b/0da48b40-71ee-8d79-2da3-c1041b66fac5/pr_source.png/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/wlmq-2026-1218.jpg",
     "startDayUnix": 1797523200,
     "startTimeUnix": 1797593400,
@@ -16944,6 +17235,7 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourceURL": "http://wglj.gz.gov.cn/xxgk/bmwj/ywxx/wgl/content/post_11122016.html",
     "setlist": [],
     "artistAvatarURL": null,
+    "artistAvatars": null,
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/gz-2026001865.jpg",
     "startDayUnix": 1797609600,
     "startTimeUnix": 1797679800,
@@ -17065,6 +17357,7 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=0050f3befa4025baf5e8cad526740503",
     "setlist": [],
     "artistAvatarURL": null,
+    "artistAvatars": null,
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-0050f3befa40.jpg",
     "startDayUnix": 1797609600,
     "startTimeUnix": 1797679800,
@@ -17191,7 +17484,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "成都市文化广电旅游局",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=0a8ff903b2226a02115d735a710739c5",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Features211/v4/9a/82/16/9a821665-0a82-a84e-0f8b-e9eea03596e7/mzl.gxrjpygt.jpg/800x800cc.jpg",
+    "artistAvatars": {
+      "庄达菲": "https://is1-ssl.mzstatic.com/image/thumb/Features211/v4/9a/82/16/9a821665-0a82-a84e-0f8b-e9eea03596e7/mzl.gxrjpygt.jpg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-0a8ff903b222.jpg",
     "startDayUnix": 1797609600,
     "startTimeUnix": 1797679800,
@@ -17318,7 +17614,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "广东省文化和旅游厅",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=0f272c651d8699aa58ebf506adcdd72a",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Features221/v4/6f/0c/88/6f0c8841-7fe3-b68e-0295-97a73be4bb07/mzl.nxhvqvze.jpg/800x800cc.jpg",
+    "artistAvatars": {
+      "张韶涵": "https://is1-ssl.mzstatic.com/image/thumb/Features221/v4/6f/0c/88/6f0c8841-7fe3-b68e-0295-97a73be4bb07/mzl.nxhvqvze.jpg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-0f272c651d86.jpg",
     "startDayUnix": 1797609600,
     "startTimeUnix": 1797679800,
@@ -17445,7 +17744,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "浙江省文化广电和旅游厅",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=14b3597c6b3dcd0aa819c0a716d07551",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Features211/v4/1b/ba/81/1bba81fa-e580-a412-18c5-ec1578610794/mzl.tdcvklhi.jpg/800x800cc.jpg",
+    "artistAvatars": {
+      "李健": "https://is1-ssl.mzstatic.com/image/thumb/Features211/v4/1b/ba/81/1bba81fa-e580-a412-18c5-ec1578610794/mzl.tdcvklhi.jpg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-14b3597c6b3d.jpg",
     "startDayUnix": 1797609600,
     "startTimeUnix": 1797679800,
@@ -17572,7 +17874,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "福建省文化和旅游厅",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=2adf1ca0d2ea464a7c49b4f64cf4065f",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Features125/v4/52/d9/c1/52d9c1da-5c6e-7a03-46e0-fcf2bc735b1a/mzl.ylfjourh.jpg/800x800cc.jpg",
+    "artistAvatars": {
+      "谭咏麟": "https://is1-ssl.mzstatic.com/image/thumb/Features125/v4/52/d9/c1/52d9c1da-5c6e-7a03-46e0-fcf2bc735b1a/mzl.ylfjourh.jpg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-2adf1ca0d2ea.jpg",
     "startDayUnix": 1797609600,
     "startTimeUnix": 1797679800,
@@ -17699,7 +18004,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "云南省文化和旅游厅",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=35f135e8bc5fc777ab9d26edf533d957",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Features211/v4/09/70/0a/09700ae8-6360-cf09-fd2a-d08d5847e74d/mzl.uusgipnq.jpg/800x800cc.jpg",
+    "artistAvatars": {
+      "薛之谦": "https://is1-ssl.mzstatic.com/image/thumb/Features211/v4/09/70/0a/09700ae8-6360-cf09-fd2a-d08d5847e74d/mzl.uusgipnq.jpg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-35f135e8bc5f.jpg",
     "startDayUnix": 1797609600,
     "startTimeUnix": 1797679800,
@@ -17826,7 +18134,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "北京市文化和旅游局",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=51569b558d9514ad009bfa748b1b96f8",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/02/5f/e0/025fe02a-c677-6879-c4e3-a89f11f46f17/193428648074.jpg/800x800cc.jpg",
+    "artistAvatars": {
+      "战旗SULD": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/02/5f/e0/025fe02a-c677-6879-c4e3-a89f11f46f17/193428648074.jpg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-51569b558d95.jpg",
     "startDayUnix": 1797609600,
     "startTimeUnix": 1797679800,
@@ -17948,6 +18259,7 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=663403a2456e6a13c80663110fa955e7",
     "setlist": [],
     "artistAvatarURL": null,
+    "artistAvatars": null,
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-663403a2456e.jpg",
     "startDayUnix": 1797609600,
     "startTimeUnix": 1797679800,
@@ -18074,7 +18386,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "广州市文化广电旅游局",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=6d2e3dcc375a5b4346150fed7da30e7c",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Features221/v4/d5/de/0b/d5de0b0d-f670-ce04-83bb-68f7439c7617/mzl.ypkctbbb.jpg/800x800cc.jpg",
+    "artistAvatars": {
+      "林忆莲": "https://is1-ssl.mzstatic.com/image/thumb/Features221/v4/d5/de/0b/d5de0b0d-f670-ce04-83bb-68f7439c7617/mzl.ypkctbbb.jpg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-6d2e3dcc375a.jpg",
     "startDayUnix": 1797609600,
     "startTimeUnix": 1797679800,
@@ -18201,7 +18516,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "广东省文化和旅游厅",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=876e43576c1b72dc70f095b5c8ecb1f7",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/18/1c/46/181c4653-232c-8ad8-18fc-3ca44c852f86/4896043469944.jpg/800x800cc.jpg",
+    "artistAvatars": {
+      "鹭卓": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/18/1c/46/181c4653-232c-8ad8-18fc-3ca44c852f86/4896043469944.jpg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-876e43576c1b.jpg",
     "startDayUnix": 1797609600,
     "startTimeUnix": 1797679800,
@@ -18329,6 +18647,9 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=92a4a9679845eccfcf6b4af2c495ed47",
     "setlist": [],
     "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages221/v4/1b/76/c6/1b76c675-f512-80d5-b79a-91c179cd753e/ami_U003aidentity_U003a1f11cf2b2c97163de8105a048e90c931-2026-09-12T13-27-40.935Z_cropped.png/800x800cc.jpg",
+    "artistAvatars": {
+      "王嘉尔": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages221/v4/1b/76/c6/1b76c675-f512-80d5-b79a-91c179cd753e/ami_U003aidentity_U003a1f11cf2b2c97163de8105a048e90c931-2026-09-12T13-27-40.935Z_cropped.png/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-92a4a9679845.jpg",
     "startDayUnix": 1797609600,
     "startTimeUnix": 1797679800,
@@ -18429,13 +18750,7 @@ window.__BS_APPROVALS_CATALOG__ = [
     "region": "华南",
     "city": "佛山",
     "name": "口味王佛山超级银河左岸音乐节",
-    "artists": [
-      {
-        "name": "口味王佛山超级银河左岸",
-        "tier": "headliner",
-        "isNewlyAdded": false
-      }
-    ],
+    "artists": [],
     "date": "2026-12-19",
     "endDate": "2026-12-26",
     "startTime": "14:00",
@@ -18456,36 +18771,37 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=9341698fe18d2afe32ca5cf3eacc09ba",
     "setlist": [],
     "artistAvatarURL": null,
+    "artistAvatars": null,
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-9341698fe18d.jpg",
     "startDayUnix": 1797609600,
     "startTimeUnix": 1797660000,
     "endDayUnix": 1798214400,
     "endTimeUnix": null,
-    "shareUrl": "https://beforeshow.doublewaterapps.com/s/eyJ2IjoxLCJuIjoi5Y-j5ZGz546L5L2b5bGx6LaF57qn6ZO25rKz5bem5bK46Z-z5LmQ6IqCIiwiZCI6MTc5NzYwOTYwMCwidCI6MTc5NzY2MDAwMCwiZSI6MTc5ODIxNDQwMCwieiI6IkFzaWEvU2hhbmdoYWkiLCJzIjoyODgwMCwiYyI6IuS9m-WxsSIsImwiOiLkvZvlsbHluILnpoXln47ljLrlpKfojYnlnLDnp4DlnLoiLCJhIjpbIuWPo-WRs-eOi-S9m-Wxsei2hee6p-mTtuays-W3puWyuCJdLCJhaWQiOiJtY3QtOTM0MTY5OGZlMThkIn0",
-    "shareToken": "eyJ2IjoxLCJuIjoi5Y-j5ZGz546L5L2b5bGx6LaF57qn6ZO25rKz5bem5bK46Z-z5LmQ6IqCIiwiZCI6MTc5NzYwOTYwMCwidCI6MTc5NzY2MDAwMCwiZSI6MTc5ODIxNDQwMCwieiI6IkFzaWEvU2hhbmdoYWkiLCJzIjoyODgwMCwiYyI6IuS9m-WxsSIsImwiOiLkvZvlsbHluILnpoXln47ljLrlpKfojYnlnLDnp4DlnLoiLCJhIjpbIuWPo-WRs-eOi-S9m-Wxsei2hee6p-mTtuays-W3puWyuCJdLCJhaWQiOiJtY3QtOTM0MTY5OGZlMThkIn0",
+    "shareUrl": "https://beforeshow.doublewaterapps.com/s/eyJ2IjoxLCJuIjoi5Y-j5ZGz546L5L2b5bGx6LaF57qn6ZO25rKz5bem5bK46Z-z5LmQ6IqCIiwiZCI6MTc5NzYwOTYwMCwidCI6MTc5NzY2MDAwMCwiZSI6MTc5ODIxNDQwMCwieiI6IkFzaWEvU2hhbmdoYWkiLCJzIjoyODgwMCwiYyI6IuS9m-WxsSIsImwiOiLkvZvlsbHluILnpoXln47ljLrlpKfojYnlnLDnp4DlnLoiLCJhaWQiOiJtY3QtOTM0MTY5OGZlMThkIn0",
+    "shareToken": "eyJ2IjoxLCJuIjoi5Y-j5ZGz546L5L2b5bGx6LaF57qn6ZO25rKz5bem5bK46Z-z5LmQ6IqCIiwiZCI6MTc5NzYwOTYwMCwidCI6MTc5NzY2MDAwMCwiZSI6MTc5ODIxNDQwMCwieiI6IkFzaWEvU2hhbmdoYWkiLCJzIjoyODgwMCwiYyI6IuS9m-WxsSIsImwiOiLkvZvlsbHluILnpoXln47ljLrlpKfojYnlnLDnp4DlnLoiLCJhaWQiOiJtY3QtOTM0MTY5OGZlMThkIn0",
     "posterMeta": {
       "hero": {
-        "kicker": "✦ 文旅审批通过 · 首批 1 组阵容实锤",
+        "kicker": "✦ 文旅审批通过 · 官方准予许可",
         "heroLine1": "口味王佛山超级银",
-        "heroLine2": "连嗨 8 天！1 组乐队首批过审"
+        "heroLine2": "连嗨 8 天！官方准予行政许可"
       },
       "dateDisplay": "2026.12.19 – 12.26",
       "venueDisplay": "佛山市禅城区大草地秀场",
       "featuredSongs": [],
-      "qrSize": 69,
-      "qrBits": "111111100011110101100111100010110101010001100000110101110111101111111100000101101001011110010110111010000101110101110111100101000001000001101110100000011001100001101010101000000011100101100010010110001011101101110101101000111110001000011101010010101010101111000010000101011101101110100001000000010110111000111111100011100000010111111110101011101100000101000011010010100010001001000110100011100000110011010001000001111111101010101010101010101010101010101010101010101010101010101111111000000000110101000011000110110001000110011000010000011001111000000000111110111110011001111100110101011111110100110010111000110100010101010111110001000111110110001011000100000110001101001010101101001110000111010010110100011011101000010010110101010111001110101010000011011110110000101000110000101001001010000000000010101011111010101100000101010111011101101010000001111000010100110101010011110000100000110011110000000111101010111100001000010110001000101010111111101110101111001110001110101101100100011001010011000000000000100011100011010001100011111110110100011001100011100011010110101110100111001011011000011001111100111110011110110001101101000000000000110000101000110011100001010101001001011110111000011001000111001110101001001110111111000010001111001110010111100110111100001100101001110000101001101110111001011100010111001011110110101000011001000011001010101010100111110001011001100000001110010100000110100101101101101001000101110011101001110001110000110100111001001101011000011001100100100111000110001011101101000000001111001110001111101111101101110010010011010110111011100001101001011110010110001101010011000000000011011111111001101100001001110101001000111101101110101101010101111001100101100011110000100101110000010001101001110011010000010011000000111110010010100110001111001100011100001010111110001110111000111111101000100110011101110001100100101010011011000001010001110001110101010010100000010100110111101111001111101100100101110000111100111110000111100001101111101001010111101110111100110111110001110001011000011110000001010000001010101110000011011010101110000100001100001100001101101111101110001100110110011101101111100100011101111111011010101110110100001010101101111110000101010010010011110101110000110011010110111100000011111010101110110000011101111111100001010101111001110011111111011000010001111110001100001100010111000110011101000100111110000100011101111110101001101100010010010110011010101010101111001100111011101010010101110001111011001000010111010011000100000010000110110111100100011100110011111111110010101000110111101111110000010101101001110011111110101101110001101101001010111111000011101000001111001110011110100010100011101111110000110000010100010101001000110011110001100011101011010011100001100001111101010001000010100000101111111001110001011111101101011110011100100110110001100100100111010100010000110000100001010010001111110000100011010111100010001011000101011010111111001110111111000110001000000000101101111000100110000110101010101111010101001110011101110001110001111010101111101011011000110001001110010000011100111100001010001111000010101111001111101001110101101000000100110001111001010000100011110010100011001110000010011101000100100010111111001010011100001111100100110110110001101111001001000110001010100010010101010000110100000000110110110000001011100000011110001100101011110001010111011001001011111110011101100000001101000000000001100000001000010101101000110010011101010111110000000010000111111110100011111010111110001110001110101110000011010101100111101011101110100000000100000001001110001000001110110011110110001001100010010111000010100101001111100100111011101110001110101110111101111101111110111101110011110100101001010000110001010000010111000001000011001000101000111101000111001111111111101010001101000001100001010000101011001111011010000110101000100000111010110111101101110111110100010011001110111000111101111111111101110111110011000101110001111110111010100101100101100011110010101000101000100111100001110000001011010111100011110111011010100101001110100000001100101010111100001101001111101011101101100111110111111111100101111110110011011001010010010100110100000011001100011101110111001001011101110011000100011001101000001111100110100001100011101101100011111111110001010101110001110010111111010000000001000111100010011101101001000110001110000110011101001100010111111111101110110000110111111100001010111110100101111100101101101011000100000100001100111110011001111011000111111100010100110000011100010101101110101101010100110000011101111111100001110111111001010111111111001101110101110101001100111100010101001110011101101110101111001001100100101110101111110001110010111110011011100110100011101001000110110001100100000101100110110000000001011100011100010000000010110111011010001100111111101011010001110001000111110110110101110001100001110111101110110"
+      "qrSize": 61,
+      "qrBits": "1111111001100010101110111001110011100110011001101101101111111100000101001010111100101001000110001101000010100010110100000110111010111110101011000111011010000101010101011110111010111011011101000011001000100001001100110000010011001000010101011101101110101110111101001000101111111100101011101000011100101110110000010111111100110110111011000110101001100001010100010000011111111010101010101010101010101010101010101010101010101111111000000001011111101010001010110001100111100011101000000000000011010011011001011010101100011111111011111111011010101011101100001100010000100010000100011100000000001000000011000010010001110110111011100011010010100100101001101100011011110100000101110101101011111111001000100000100010011101001001110101110010000011101100101111001011111110100111011011111110101111010111000111000001011101110110100001011000110100011011010110111000010111001010010101101111110010100011010001100001110100100001101010111100010000111100100000000000011110101100010111101111010011001101101101000111111101001110000011100001101111100110101010011101101100011110110100001000111100110101000100010100100100100100001111000110001111111001001110101000110111010101001000011001010001010000000111000110010011000001101101011101000000010001010110111000100011111011010111001011011011000010000011000001101110110111100010100100011000010000001000100010000000110001010010101010110111011101111010101001001100000101010000110000100100001001111101100000100000100011011011101011110110111000011000011100010111111111111111111100011111111111001110110011011010111000110100010010110010100010110110010011010010010001011111110110000011111111110010110001010001010001001101110100110011100110000100101111000001000000000011001100111010100010110010100011111100010111101001011011111101111100001011110111111110111101000100010000010111000001000100000100101000010101000110100110101010011111011101100110101010110010001110001001101011011101010001010000010100111100010001101011001000011110110001111100001111101011000010011111011111111011111101011111111111110010011110010010000010000000100101100010001000010001000011000110100001100110111100010010110010011011010000001011110100111001101101000010111111101111100100100110001010111111010001111000011110001100010010111010110110111111011001100110011010110011011001111001100100011110000000101001011110110010110110001110011010011010111011011010110010000111101010010101000010100010001011011100101010101110001111001101001011001110010010100110000000011110101010011011111100101101101010100100001011100000001110100010101011110000010101100011001000110111100100100101100110000101001011101101001101000110000000101000100111000001011001111000010000111110011111010010100010001010111101001110001010010000000011110101001111111101001010100010011011001011000111100110111110110101110001000000001101110011000100010000001011100001010001111111011011011011111011110111010001010111110001100101110011001101111010101000110010110111000001010110111011011100110111101110011000111100111111111010011111101110011110111010100110101000010110011000000000101001010000110010010110010010110100111111000011110001011000100001100100101100000000101010110111110100011101001100110001001101001101101001010101010101100000111100100000001011100000111111111010100100111100110011111010000000000110000100111101100011000100100111101000001101000110011111111011010011000010000110101010000011000001011100101010111100000100001101011010100000010001100101101001101101010001011010111010010011010010011001001111111011111011000010001111110001011101010010000011000010100100010001001000100000001100100110101110100010011111101101110100000011010011000011110100101010110000010111010010100101010101010111010010001110110010100010001111111011001110011101100011100110011011111110101111011101011"
     },
     "copyPack": {
       "id": "mct-9341698fe18d",
-      "shareUrl": "https://beforeshow.doublewaterapps.com/s/eyJ2IjoxLCJuIjoi5Y-j5ZGz546L5L2b5bGx6LaF57qn6ZO25rKz5bem5bK46Z-z5LmQ6IqCIiwiZCI6MTc5NzYwOTYwMCwidCI6MTc5NzY2MDAwMCwiZSI6MTc5ODIxNDQwMCwieiI6IkFzaWEvU2hhbmdoYWkiLCJzIjoyODgwMCwiYyI6IuS9m-WxsSIsImwiOiLkvZvlsbHluILnpoXln47ljLrlpKfojYnlnLDnp4DlnLoiLCJhIjpbIuWPo-WRs-eOi-S9m-Wxsei2hee6p-mTtuays-W3puWyuCJdLCJhaWQiOiJtY3QtOTM0MTY5OGZlMThkIn0",
+      "shareUrl": "https://beforeshow.doublewaterapps.com/s/eyJ2IjoxLCJuIjoi5Y-j5ZGz546L5L2b5bGx6LaF57qn6ZO25rKz5bem5bK46Z-z5LmQ6IqCIiwiZCI6MTc5NzYwOTYwMCwidCI6MTc5NzY2MDAwMCwiZSI6MTc5ODIxNDQwMCwieiI6IkFzaWEvU2hhbmdoYWkiLCJzIjoyODgwMCwiYyI6IuS9m-WxsSIsImwiOiLkvZvlsbHluILnpoXln47ljLrlpKfojYnlnLDnp4DlnLoiLCJhaWQiOiJtY3QtOTM0MTY5OGZlMThkIn0",
       "xiaohongshu": {
         "titles": [
           "口味王佛山超级银河左岸音乐节过审！佛山官",
           "佛山乐迷集合！口味王佛山超级银河左岸获批",
           "口味王佛山超级银河左岸政务批文公示！排期"
         ],
-        "body": "这篇专门写给准备冲【口味王佛山超级银河左岸佛山站】看阵容和歌单的朋友！\n\n📅 核准排期：2026.12.19 – 12.26\n📍 核准场馆：佛山市禅城区大草地秀场\n📄 政务文号：广东省文化和旅游厅 · 440000522026001247\n\n🎸 官方过审演出阵容与备案信息：\n・口味王佛山超级银河左岸（压轴）\n\n本批次政务双公示已锁死排期与参演主体，后续若有变更增补曲目会第一时间追更！\n\n你最想在佛山现场听到哪一首？评论区点歌蹲同场！\n\n#口味王佛山超级银河左岸音乐节 #佛山演唱会 #演唱会报批歌单 #看演出前先预习 #开场前",
-        "pinnedComment": "想提前刷口味王佛山超级银河左岸巡演常驻歌单、设手机锁屏倒计时的朋友，去 App Store 搜「开场前」，在「全国过审演出库」点一下就能导入本场啦 ✨",
+        "body": "这篇专门写给准备冲【口味王佛山超级银河左岸音乐节佛山站】看阵容和歌单的朋友！\n\n📅 核准排期：2026.12.19 – 12.26\n📍 核准场馆：佛山市禅城区大草地秀场\n📄 政务文号：广东省文化和旅游厅 · 440000522026001247\n\n🎸 官方过审演出阵容与备案信息：\n・获批参演：口味王佛山超级银河左岸音乐节\n・核准批文：440000522026001247\n\n本批次政务双公示已锁死排期与参演主体，后续若有变更增补曲目会第一时间追更！\n\n你最想在佛山现场听到哪一首？评论区点歌蹲同场！\n\n#口味王佛山超级银河左岸音乐节 #佛山演唱会 #演唱会报批歌单 #看演出前先预习 #开场前",
+        "pinnedComment": "想提前刷口味王佛山超级银河左岸音乐节巡演常驻歌单、设手机锁屏倒计时的朋友，去 App Store 搜「开场前」，在「全国过审演出库」点一下就能导入本场啦 ✨",
         "tags": [
           "#演唱会批文",
           "#佛山演唱会",
@@ -18499,54 +18815,54 @@ window.__BS_APPROVALS_CATALOG__ = [
             "persona": "lineup",
             "personaLabel": "冲阵容/歌单党",
             "title": "阵容党集合！佛山音乐节官方过审",
-            "body": "这篇专门写给准备冲【口味王佛山超级银河左岸佛山站】看阵容和歌单的朋友！\n\n📅 核准排期：2026.12.19 – 12.26\n📍 核准场馆：佛山市禅城区大草地秀场\n📄 政务文号：广东省文化和旅游厅 · 440000522026001247\n\n🎸 官方过审演出阵容与备案信息：\n・口味王佛山超级银河左岸（压轴）\n\n本批次政务双公示已锁死排期与参演主体，后续若有变更增补曲目会第一时间追更！\n\n你最想在佛山现场听到哪一首？评论区点歌蹲同场！\n\n#口味王佛山超级银河左岸音乐节 #佛山演唱会 #演唱会报批歌单 #看演出前先预习 #开场前",
-            "pinnedComment": "想提前刷口味王佛山超级银河左岸巡演常驻歌单、设手机锁屏倒计时的朋友，去 App Store 搜「开场前」，在「全国过审演出库」点一下就能导入本场啦 ✨"
+            "body": "这篇专门写给准备冲【口味王佛山超级银河左岸音乐节佛山站】看阵容和歌单的朋友！\n\n📅 核准排期：2026.12.19 – 12.26\n📍 核准场馆：佛山市禅城区大草地秀场\n📄 政务文号：广东省文化和旅游厅 · 440000522026001247\n\n🎸 官方过审演出阵容与备案信息：\n・获批参演：口味王佛山超级银河左岸音乐节\n・核准批文：440000522026001247\n\n本批次政务双公示已锁死排期与参演主体，后续若有变更增补曲目会第一时间追更！\n\n你最想在佛山现场听到哪一首？评论区点歌蹲同场！\n\n#口味王佛山超级银河左岸音乐节 #佛山演唱会 #演唱会报批歌单 #看演出前先预习 #开场前",
+            "pinnedComment": "想提前刷口味王佛山超级银河左岸音乐节巡演常驻歌单、设手机锁屏倒计时的朋友，去 App Store 搜「开场前」，在「全国过审演出库」点一下就能导入本场啦 ✨"
           },
           "guide": {
             "persona": "guide",
             "personaLabel": "冲攻略实操党",
-            "title": "去口味王佛山超级银河左岸佛山攻略党！进散",
-            "body": "这篇专门给第一次去【佛山市禅城区大草地秀场】看口味王佛山超级银河左岸的攻略党，出发前照着核对不踩坑：\n\n📅 演出时间：2026.12.19 – 12.26（建议提前 90 分钟到场过安检）\n📍 场馆定位：佛山市禅城区大草地秀场\n\n🧳 进场与散场实操清单：\n・强实名核验：务必带好【实体身份证原件】，人证脸三合一入场\n・安检与饮水：瓶装水通常需去盖或场馆内购买，自带空折叠杯最稳妥\n・续航必带：满电充电宝 + 数据线 + 纸巾 + 润喉糖\n・散场交通：提前查好场馆最近地铁口末班车时间，网约车建议走出管控区再叫车\n\n同去佛山站的朋友有熟悉的散场抄近道攻略欢迎评论区补充！\n\n#口味王佛山超级银河左岸音乐节 #佛山演唱会攻略 #看演出必带清单 #佛山演出 #开场前",
+            "title": "去口味王佛山超级银河左岸音乐节佛山攻略党",
+            "body": "这篇专门给第一次去【佛山市禅城区大草地秀场】看口味王佛山超级银河左岸音乐节的攻略党，出发前照着核对不踩坑：\n\n📅 演出时间：2026.12.19 – 12.26（建议提前 90 分钟到场过安检）\n📍 场馆定位：佛山市禅城区大草地秀场\n\n🧳 进场与散场实操清单：\n・强实名核验：务必带好【实体身份证原件】，人证脸三合一入场\n・安检与饮水：瓶装水通常需去盖或场馆内购买，自带空折叠杯最稳妥\n・续航必带：满电充电宝 + 数据线 + 纸巾 + 润喉糖\n・散场交通：提前查好场馆最近地铁口末班车时间，网约车建议走出管控区再叫车\n\n同去佛山站的朋友有熟悉的散场抄近道攻略欢迎评论区补充！\n\n#口味王佛山超级银河左岸音乐节 #佛山演唱会攻略 #看演出必带清单 #佛山演出 #开场前",
             "pinnedComment": "怕忘带证件或错过开演时间的朋友，去 App Store 搜「开场前」把这场加进桌面/灵动岛锁屏倒计时，开演前会自动提醒 ✨"
           },
           "ticket": {
             "persona": "ticket",
             "personaLabel": "冲票务蹲票党",
-            "title": "蹲口味王佛山超级银河左岸佛山抢票党！批文",
-            "body": "这篇专门给还在蹲【口味王佛山超级银河左岸佛山站】开票和回流票的朋友报个信：政府文旅批文已经正式公示过审！\n\n📄 审批机关：广东省文化和旅游厅\n🔢 许可文号：440000522026001247\n📅 核准档期：2026.12.19 – 12.26\n📍 核准场馆：佛山市禅城区大草地秀场\n\n🎫 蹲票党关键时间节点提醒：\n・批文已下代表场馆与档期已获行政许可，可重点盯紧官宣开票时间\n・提前在购票平台填好实名观演人信息，核对证件有效期\n・若首轮没抢到，重点留意开票后 24-48 小时免手续费退票回流窗口与二开通知\n\n蹲佛山站抢票搭子的朋友评论区互踢提醒！\n\n#口味王佛山超级银河左岸音乐节 #佛山演唱会抢票 #演唱会批文 #演出过审快报 #开场前",
+            "title": "蹲口味王佛山超级银河左岸音乐节佛山抢票党",
+            "body": "这篇专门给还在蹲【口味王佛山超级银河左岸音乐节佛山站】开票和回流票的朋友报个信：政府文旅批文已经正式公示过审！\n\n📄 审批机关：广东省文化和旅游厅\n🔢 许可文号：440000522026001247\n📅 核准档期：2026.12.19 – 12.26\n📍 核准场馆：佛山市禅城区大草地秀场\n\n🎫 蹲票党关键时间节点提醒：\n・批文已下代表场馆与档期已获行政许可，可重点盯紧官宣开票时间\n・提前在购票平台填好实名观演人信息，核对证件有效期\n・若首轮没抢到，重点留意开票后 24-48 小时免手续费退票回流窗口与二开通知\n\n蹲佛山站抢票搭子的朋友评论区互踢提醒！\n\n#口味王佛山超级银河左岸音乐节 #佛山演唱会抢票 #演唱会批文 #演出过审快报 #开场前",
             "pinnedComment": "已经抢到票或准备蹲这场的朋友，可以先去 App Store 搜「开场前」，在「全国过审演出库」一键把本场排期加进锁屏倒计时蹲点 ✨"
           },
           "stage": {
             "persona": "stage",
             "personaLabel": "冲现场体验党",
-            "title": "冲现场必看！口味王佛山超级银河左岸佛山场",
-            "body": "这篇专门写给看重现场声场与舞台视野的朋友，提前了解【口味王佛山超级银河左岸佛山站】这次的核准场馆：\n\n🏟 场馆类型：城市演艺空间 / Livehouse（佛山市禅城区大草地秀场）\n📅 演出排期：2026.12.19 – 12.26\n\n🔊 现场体验与选区参考：\n・声场与氛围：近距离前排互动感极强，鼓点低频震撼，建议早到占好视野位\n・看台 vs 内场：想沉浸看完整灯光舞美选正面看台中前排；想近距离看清表情互动冲内场前区\n・现场氛围预警：建议提前把主打代表作练熟，万人合唱体验翻倍\n\n去过这个场馆看演出的朋友，评论区聊聊哪块区域体验最顶？\n\n#口味王佛山超级银河左岸音乐节 #佛山演唱会 #演唱会选座视野 #演出现场体验 #开场前",
+            "title": "冲现场必看！口味王佛山超级银河左岸音乐节",
+            "body": "这篇专门写给看重现场声场与舞台视野的朋友，提前了解【口味王佛山超级银河左岸音乐节佛山站】这次的核准场馆：\n\n🏟 场馆类型：城市演艺空间 / Livehouse（佛山市禅城区大草地秀场）\n📅 演出排期：2026.12.19 – 12.26\n\n🔊 现场体验与选区参考：\n・声场与氛围：近距离前排互动感极强，鼓点低频震撼，建议早到占好视野位\n・看台 vs 内场：想沉浸看完整灯光舞美选正面看台中前排；想近距离看清表情互动冲内场前区\n・现场氛围预警：建议提前把主打代表作练熟，万人合唱体验翻倍\n\n去过这个场馆看演出的朋友，评论区聊聊哪块区域体验最顶？\n\n#口味王佛山超级银河左岸音乐节 #佛山演唱会 #演唱会选座视野 #演出现场体验 #开场前",
             "pinnedComment": "喜欢记录每场演出真实体验的朋友，去 App Store 搜「开场前」，演完当晚可以打勾记录现场真唱曲目并留存专属票根 ✨"
           },
           "photo": {
             "persona": "photo",
             "personaLabel": "冲拍照出片党",
-            "title": "去口味王佛山超级银河左岸佛山拍照党！穿搭",
-            "body": "这篇专门给准备去【口味王佛山超级银河左岸佛山站】拍美照记录仪式感的朋友！\n\n📍 打卡场馆：佛山市禅城区大草地秀场\n📅 观演日期：2026.12.19 – 12.26\n\n📸 观演出片与穿搭小贴士：\n・穿搭建议：轻便好蹦的街头风，尽量少背大包方便寄存\n・黄金时间：开场前 1 小时日落蓝调时刻，在场馆外巨幅海报墙与导视灯箱旁顺光拍最出片\n・道具加分：手幅、应援物或手机锁屏演出倒计时同框举拍，氛围感直接拉满\n\n准备去佛山站拍照打卡的姐妹评论区约互拍呀！\n\n#口味王佛山超级银河左岸音乐节 #演唱会穿搭 #看演出拍照姿势 #佛山看演出 #开场前",
+            "title": "去口味王佛山超级银河左岸音乐节佛山拍照党",
+            "body": "这篇专门给准备去【口味王佛山超级银河左岸音乐节佛山站】拍美照记录仪式感的朋友！\n\n📍 打卡场馆：佛山市禅城区大草地秀场\n📅 观演日期：2026.12.19 – 12.26\n\n📸 观演出片与穿搭小贴士：\n・穿搭建议：轻便好蹦的街头风，尽量少背大包方便寄存\n・黄金时间：开场前 1 小时日落蓝调时刻，在场馆外巨幅海报墙与导视灯箱旁顺光拍最出片\n・道具加分：手幅、应援物或手机锁屏演出倒计时同框举拍，氛围感直接拉满\n\n准备去佛山站拍照打卡的姐妹评论区约互拍呀！\n\n#口味王佛山超级银河左岸音乐节 #演唱会穿搭 #看演出拍照姿势 #佛山看演出 #开场前",
             "pinnedComment": "想要高颜值手机锁屏倒计时同框拍照、散场生成纪念票根手账的姐妹，去 App Store 搜「开场前」就能免费用啦 ✨"
           },
           "postshow": {
             "persona": "postshow",
             "personaLabel": "散场复盘/戒断党",
-            "title": "口味王佛山超级银河左岸佛山散场戒断！实唱",
-            "body": "刚从【口味王佛山超级银河左岸佛山站】（佛山市禅城区大草地秀场）散场出来的朋友集合！后劲实在太大了！\n\n📅 本站场次：2026.12.19 – 12.26\n🎵 今晚现场哪一首大合唱和舞美最让你惊艳？\n\n欢迎今晚在现场的朋友在评论区交作业：\n・今晚最惊喜的曲目 / 安可瞬间\n・给下一站准备去现场的朋友留一句选座或进散场真香建议！\n\n#口味王佛山超级银河左岸音乐节 #演唱会戒断反应 #佛山演唱会 #演唱会现场歌单 #开场前",
+            "title": "口味王佛山超级银河左岸音乐节佛山散场戒断",
+            "body": "刚从【口味王佛山超级银河左岸音乐节佛山站】（佛山市禅城区大草地秀场）散场出来的朋友集合！后劲实在太大了！\n\n📅 本站场次：2026.12.19 – 12.26\n🎵 今晚现场哪一首大合唱和舞美最让你惊艳？\n\n欢迎今晚在现场的朋友在评论区交作业：\n・今晚最惊喜的曲目 / 安可瞬间\n・给下一站准备去现场的朋友留一句选座或进散场真香建议！\n\n#口味王佛山超级银河左岸音乐节 #演唱会戒断反应 #佛山演唱会 #演唱会现场歌单 #开场前",
             "pinnedComment": "刚散场想把今晚听到的歌逐首打勾存成纪念票根、或者蹲下一站巡演过审排期的朋友，去 App Store 搜「开场前」就能直接记录啦 ✨"
           }
         }
       },
       "weibo": {
-        "text": "#口味王佛山超级银河左岸音乐节# #演出批文快报# 【官方过审实锤】口味王佛山超级银河左岸音乐节 已获 广东省文化和旅游厅 准予许可（440000522026001247）！\n⏰ 时间：2026.12.19 – 12.26 | 📍 场馆：佛山市禅城区大草地秀场\n👉 戳链接一键加入《开场前》锁屏倒计时并开启试听室预习：https://beforeshow.doublewaterapps.com/s/eyJ2IjoxLCJuIjoi5Y-j5ZGz546L5L2b5bGx6LaF57qn6ZO25rKz5bem5bK46Z-z5LmQ6IqCIiwiZCI6MTc5NzYwOTYwMCwidCI6MTc5NzY2MDAwMCwiZSI6MTc5ODIxNDQwMCwieiI6IkFzaWEvU2hhbmdoYWkiLCJzIjoyODgwMCwiYyI6IuS9m-WxsSIsImwiOiLkvZvlsbHluILnpoXln47ljLrlpKfojYnlnLDnp4DlnLoiLCJhIjpbIuWPo-WRs-eOi-S9m-Wxsei2hee6p-mTtuays-W3puWyuCJdLCJhaWQiOiJtY3QtOTM0MTY5OGZlMThkIn0"
+        "text": "#口味王佛山超级银河左岸音乐节# #演出批文快报# 【官方过审实锤】口味王佛山超级银河左岸音乐节 已获 广东省文化和旅游厅 准予许可（440000522026001247）！\n⏰ 时间：2026.12.19 – 12.26 | 📍 场馆：佛山市禅城区大草地秀场\n👉 戳链接一键加入《开场前》锁屏倒计时并开启试听室预习：https://beforeshow.doublewaterapps.com/s/eyJ2IjoxLCJuIjoi5Y-j5ZGz546L5L2b5bGx6LaF57qn6ZO25rKz5bem5bK46Z-z5LmQ6IqCIiwiZCI6MTc5NzYwOTYwMCwidCI6MTc5NzY2MDAwMCwiZSI6MTc5ODIxNDQwMCwieiI6IkFzaWEvU2hhbmdoYWkiLCJzIjoyODgwMCwiYyI6IuS9m-WxsSIsImwiOiLkvZvlsbHluILnpoXln47ljLrlpKfojYnlnLDnp4DlnLoiLCJhaWQiOiJtY3QtOTM0MTY5OGZlMThkIn0"
       },
       "wechatGroup": {
-        "text": "【过审快报】口味王佛山超级银河左岸音乐节\n📅 2026.12.19 – 12.26 · 佛山市禅城区大草地秀场\n长按识别海报右下角二维码（或点链接 https://beforeshow.doublewaterapps.com/s/eyJ2IjoxLCJuIjoi5Y-j5ZGz546L5L2b5bGx6LaF57qn6ZO25rKz5bem5bK46Z-z5LmQ6IqCIiwiZCI6MTc5NzYwOTYwMCwidCI6MTc5NzY2MDAwMCwiZSI6MTc5ODIxNDQwMCwieiI6IkFzaWEvU2hhbmdoYWkiLCJzIjoyODgwMCwiYyI6IuS9m-WxsSIsImwiOiLkvZvlsbHluILnpoXln47ljLrlpKfojYnlnLDnp4DlnLoiLCJhIjpbIuWPo-WRs-eOi-S9m-Wxsei2hee6p-mTtuays-W3puWyuCJdLCJhaWQiOiJtY3QtOTM0MTY5OGZlMThkIn0 ），一键把本场官方排期导入「开场前」锁屏倒计时！"
+        "text": "【过审快报】口味王佛山超级银河左岸音乐节\n📅 2026.12.19 – 12.26 · 佛山市禅城区大草地秀场\n长按识别海报右下角二维码（或点链接 https://beforeshow.doublewaterapps.com/s/eyJ2IjoxLCJuIjoi5Y-j5ZGz546L5L2b5bGx6LaF57qn6ZO25rKz5bem5bK46Z-z5LmQ6IqCIiwiZCI6MTc5NzYwOTYwMCwidCI6MTc5NzY2MDAwMCwiZSI6MTc5ODIxNDQwMCwieiI6IkFzaWEvU2hhbmdoYWkiLCJzIjoyODgwMCwiYyI6IuS9m-WxsSIsImwiOiLkvZvlsbHluILnpoXln47ljLrlpKfojYnlnLDnp4DlnLoiLCJhaWQiOiJtY3QtOTM0MTY5OGZlMThkIn0 ），一键把本场官方排期导入「开场前」锁屏倒计时！"
       }
     },
-    "sharePageHref": "/s/eyJ2IjoxLCJuIjoi5Y-j5ZGz546L5L2b5bGx6LaF57qn6ZO25rKz5bem5bK46Z-z5LmQ6IqCIiwiZCI6MTc5NzYwOTYwMCwidCI6MTc5NzY2MDAwMCwiZSI6MTc5ODIxNDQwMCwieiI6IkFzaWEvU2hhbmdoYWkiLCJzIjoyODgwMCwiYyI6IuS9m-WxsSIsImwiOiLkvZvlsbHluILnpoXln47ljLrlpKfojYnlnLDnp4DlnLoiLCJhIjpbIuWPo-WRs-eOi-S9m-Wxsei2hee6p-mTtuays-W3puWyuCJdLCJhaWQiOiJtY3QtOTM0MTY5OGZlMThkIn0",
+    "sharePageHref": "/s/eyJ2IjoxLCJuIjoi5Y-j5ZGz546L5L2b5bGx6LaF57qn6ZO25rKz5bem5bK46Z-z5LmQ6IqCIiwiZCI6MTc5NzYwOTYwMCwidCI6MTc5NzY2MDAwMCwiZSI6MTc5ODIxNDQwMCwieiI6IkFzaWEvU2hhbmdoYWkiLCJzIjoyODgwMCwiYyI6IuS9m-WxsSIsImwiOiLkvZvlsbHluILnpoXln47ljLrlpKfojYnlnLDnp4DlnLoiLCJhaWQiOiJtY3QtOTM0MTY5OGZlMThkIn0",
     "guideHref": "/playlist-guide/",
     "pageCount": 1,
     "posterAssets": null
@@ -18582,7 +18898,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "山东省文化和旅游厅",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=a3d31e39622f56eb7fe641d390f6e38f",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Features115/v4/9e/8e/9b/9e8e9b70-3fd2-64c9-af71-5387ca6a7cd8/mzl.xtwtkxpp.jpg/800x800cc.jpg",
+    "artistAvatars": {
+      "胡彦斌": "https://is1-ssl.mzstatic.com/image/thumb/Features115/v4/9e/8e/9b/9e8e9b70-3fd2-64c9-af71-5387ca6a7cd8/mzl.xtwtkxpp.jpg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-a3d31e39622f.jpg",
     "startDayUnix": 1797609600,
     "startTimeUnix": 1797679800,
@@ -18709,7 +19028,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "成都市文化广电旅游局",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=b0d3ac8d585d95fa49eff122d35d1f43",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Features113/v4/be/47/c8/be47c86f-5864-fb61-c059-3172e869daf1/mzl.wheebejz.png/800x800cc.jpg",
+    "artistAvatars": {
+      "何浩楠": "https://is1-ssl.mzstatic.com/image/thumb/Features113/v4/be/47/c8/be47c86f-5864-fb61-c059-3172e869daf1/mzl.wheebejz.png/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-b0d3ac8d585d.jpg",
     "startDayUnix": 1797609600,
     "startTimeUnix": 1797679800,
@@ -18837,6 +19159,7 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=c2fab2a11a9aa4f3d6bee2da413851f3",
     "setlist": [],
     "artistAvatarURL": null,
+    "artistAvatars": null,
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-c2fab2a11a9a.jpg",
     "startDayUnix": 1797609600,
     "startTimeUnix": 1797679800,
@@ -18964,6 +19287,7 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=cb2db0efa3139f109e12215fc8ccc8c3",
     "setlist": [],
     "artistAvatarURL": null,
+    "artistAvatars": null,
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-cb2db0efa313.jpg",
     "startDayUnix": 1797609600,
     "startTimeUnix": 1797679800,
@@ -19091,6 +19415,7 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=d23370859ebf793f1cab6b37af95a691",
     "setlist": [],
     "artistAvatarURL": null,
+    "artistAvatars": null,
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-d23370859ebf.jpg",
     "startDayUnix": 1797609600,
     "startTimeUnix": 1797679800,
@@ -19217,7 +19542,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "广州市文化广电旅游局",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=d8ef76b0d5a6a5b8c3fa4b3236015d4c",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Features125/v4/95/c0/93/95c09351-ee79-cf7c-2a96-aef7c21e9c7f/mzl.fpyzpnnx.jpg/800x800cc.jpg",
+    "artistAvatars": {
+      "陈小春": "https://is1-ssl.mzstatic.com/image/thumb/Features125/v4/95/c0/93/95c09351-ee79-cf7c-2a96-aef7c21e9c7f/mzl.fpyzpnnx.jpg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-d8ef76b0d5a6.jpg",
     "startDayUnix": 1797609600,
     "startTimeUnix": 1797679800,
@@ -19345,6 +19673,7 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=dafc45288866c1b784ffd5bdf0f1b14f",
     "setlist": [],
     "artistAvatarURL": null,
+    "artistAvatars": null,
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-dafc45288866.jpg",
     "startDayUnix": 1797609600,
     "startTimeUnix": 1797679800,
@@ -19471,7 +19800,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "广东省文化和旅游厅",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=ddc789a567b16a512874aef6b9b22eac",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Features116/v4/1e/42/0d/1e420d4c-5608-77eb-022a-bdbcc941f3b3/mzl.vusqyimu.jpg/800x800cc.jpg",
+    "artistAvatars": {
+      "李昊": "https://is1-ssl.mzstatic.com/image/thumb/Features116/v4/1e/42/0d/1e420d4c-5608-77eb-022a-bdbcc941f3b3/mzl.vusqyimu.jpg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-ddc789a567b1.jpg",
     "startDayUnix": 1797609600,
     "startTimeUnix": 1797679800,
@@ -19598,7 +19930,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "浙江省文化广电和旅游厅",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=e43558173275140e2a7b2163cf48d371",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Features221/v4/30/eb/24/30eb246c-91b4-d29f-cc17-9a6622b8ce6f/mzl.belnwbba.jpg/800x800cc.jpg",
+    "artistAvatars": {
+      "庾澄庆": "https://is1-ssl.mzstatic.com/image/thumb/Features221/v4/30/eb/24/30eb246c-91b4-d29f-cc17-9a6622b8ce6f/mzl.belnwbba.jpg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-e43558173275.jpg",
     "startDayUnix": 1797609600,
     "startTimeUnix": 1797679800,
@@ -19726,6 +20061,7 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=f2101a4d633f5689c914f6f89083cc6f",
     "setlist": [],
     "artistAvatarURL": null,
+    "artistAvatars": null,
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-f2101a4d633f.jpg",
     "startDayUnix": 1797609600,
     "startTimeUnix": 1797679800,
@@ -19853,6 +20189,9 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=fece716a7cd7bd6d4a5ebd745759d5c1",
     "setlist": [],
     "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/0d/e2/da/0de2daa0-affc-7829-9cfd-ad1a929a36ba/cover.jpg/800x800cc.jpg",
+    "artistAvatars": {
+      "卓沅": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/0d/e2/da/0de2daa0-affc-7829-9cfd-ad1a929a36ba/cover.jpg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-fece716a7cd7.jpg",
     "startDayUnix": 1797609600,
     "startTimeUnix": 1797679800,
@@ -19979,7 +20318,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "上海市文化和旅游局",
     "approvalSourceURL": "http://wsbs.wgj.sh.gov.cn/shwgj_ywtb/core/web/welcome/index!getDocumentinfobyId.action?id=00000000a0a497b001a0bdd435373bbe",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Features125/v4/15/9f/84/159f84f5-3dad-a9c3-7828-fd8bdae40480/mzl.wirhbopl.jpg/800x800cc.jpg",
+    "artistAvatars": {
+      "张智成": "https://is1-ssl.mzstatic.com/image/thumb/Features125/v4/15/9f/84/159f84f5-3dad-a9c3-7828-fd8bdae40480/mzl.wirhbopl.jpg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/sh-2026-5306.jpg",
     "startDayUnix": 1797609600,
     "startTimeUnix": 1797679800,
@@ -20107,6 +20449,7 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourceURL": "http://wsbs.wgj.sh.gov.cn/shwgj_ywtb/core/web/welcome/index!getDocumentinfobyId.action?id=00000000a182169b01a1afc9f5db06d4",
     "setlist": [],
     "artistAvatarURL": null,
+    "artistAvatars": null,
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/sh-2026-6382.jpg",
     "startDayUnix": 1797609600,
     "startTimeUnix": 1797660000,
@@ -20233,7 +20576,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "武汉东湖新技术开发区政务服务和大数据管理局",
     "approvalSourceURL": "https://www.wehdz.gov.cn/2022/ggxw_68627/tz_68628/202611/t20261116_2880507.shtml",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Music/v4/8b/e9/62/8be9622e-0b7e-ec22-ab65-3cf4d59ba470/cover.jpg/800x800cc.jpg",
+    "artistAvatars": {
+      "MISTERK": "https://is1-ssl.mzstatic.com/image/thumb/Music/v4/8b/e9/62/8be9622e-0b7e-ec22-ab65-3cf4d59ba470/cover.jpg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/wh-2026-0270.jpg",
     "startDayUnix": 1797609600,
     "startTimeUnix": 1797679800,
@@ -20360,7 +20706,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "成都市文化广电旅游局",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=551ecd2460dfbe4e6f19990c9a5b643a",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages211/v4/cb/52/b6/cb52b6b7-9afc-7d08-3ac8-3b4a8505b85f/ami_U003aidentity_U003a762e4dbcee4dbb6381d2f9065ead2e20-2026-11-12T19-46-57.455Z_cropped.png/800x800cc.jpg",
+    "artistAvatars": {
+      "24kGoldn[Goldn Fever]": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages211/v4/cb/52/b6/cb52b6b7-9afc-7d08-3ac8-3b4a8505b85f/ami_U003aidentity_U003a762e4dbcee4dbb6381d2f9065ead2e20-2026-11-12T19-46-57.455Z_cropped.png/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-551ecd2460df.jpg",
     "startDayUnix": 1797696000,
     "startTimeUnix": 1797766200,
@@ -20482,6 +20831,7 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=7817f1b889608e2b506dc41c8b97bc19",
     "setlist": [],
     "artistAvatarURL": null,
+    "artistAvatars": null,
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-7817f1b88960.jpg",
     "startDayUnix": 1797696000,
     "startTimeUnix": 1797766200,
@@ -20609,6 +20959,7 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=91a088ef7008f3bb26520601a3b78396",
     "setlist": [],
     "artistAvatarURL": null,
+    "artistAvatars": null,
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-91a088ef7008.jpg",
     "startDayUnix": 1797696000,
     "startTimeUnix": 1797766200,
@@ -20736,6 +21087,7 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=a1b99363ad75c36c18f6841324a1c0c0",
     "setlist": [],
     "artistAvatarURL": null,
+    "artistAvatars": null,
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-a1b99363ad75.jpg",
     "startDayUnix": 1797696000,
     "startTimeUnix": 1797766200,
@@ -20863,6 +21215,7 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=ea8724fa43467e86351b67a02d47ea9f",
     "setlist": [],
     "artistAvatarURL": null,
+    "artistAvatars": null,
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-ea8724fa4346.jpg",
     "startDayUnix": 1797696000,
     "startTimeUnix": 1797766200,
@@ -20990,6 +21343,7 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=549db030bc2521a9751a16ba202cd0bc",
     "setlist": [],
     "artistAvatarURL": null,
+    "artistAvatars": null,
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-549db030bc25.jpg",
     "startDayUnix": 1797955200,
     "startTimeUnix": 1798025400,
@@ -21116,7 +21470,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "北京市文化和旅游局",
     "approvalSourceURL": "https://banshi.whlyj.beijing.gov.cn/publish/7921463996053742.pdf",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Features125/v4/41/22/d4/4122d45b-57db-2ef6-80b1-2b011fd5f056/mzl.rgoeflbw.jpg/800x800cc.jpg",
+    "artistAvatars": {
+      "Кино（电影乐队）": "https://is1-ssl.mzstatic.com/image/thumb/Features125/v4/41/22/d4/4122d45b-57db-2ef6-80b1-2b011fd5f056/mzl.rgoeflbw.jpg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/bj-2026-0512.jpg",
     "startDayUnix": 1798041600,
     "startTimeUnix": 1798111800,
@@ -21243,7 +21600,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "上海市文化和旅游局",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=4de063e4fba6525a00cac845c0bc418f",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Features211/v4/44/7d/be/447dbe43-7e51-966b-b9e6-dbc57f0e785a/mzl.lyrxnmac.jpeg/800x800cc.jpg",
+    "artistAvatars": {
+      "张震岳": "https://is1-ssl.mzstatic.com/image/thumb/Features211/v4/44/7d/be/447dbe43-7e51-966b-b9e6-dbc57f0e785a/mzl.lyrxnmac.jpeg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-4de063e4fba6.jpg",
     "startDayUnix": 1798041600,
     "startTimeUnix": 1798111800,
@@ -21370,7 +21730,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "武汉东湖新技术开发区政务服务和大数据管理局",
     "approvalSourceURL": "https://www.wehdz.gov.cn/2022/ggxw_68627/tz_68628/202611/t20261110_2877312.shtml",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Features211/v4/fb/8b/b2/fb8bb29d-adc3-a397-12ed-6aaf560816c1/mzl.zbsrigwn.jpg/800x800cc.jpg",
+    "artistAvatars": {
+      "Bad Sweetheart": "https://is1-ssl.mzstatic.com/image/thumb/Features211/v4/fb/8b/b2/fb8bb29d-adc3-a397-12ed-6aaf560816c1/mzl.zbsrigwn.jpg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/wh-2026-0263.jpg",
     "startDayUnix": 1798041600,
     "startTimeUnix": 1798111800,
@@ -21498,6 +21861,7 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=2e4e31c3c4539b9d690b11a5aceeaeb0",
     "setlist": [],
     "artistAvatarURL": null,
+    "artistAvatars": null,
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-2e4e31c3c453.jpg",
     "startDayUnix": 1798128000,
     "startTimeUnix": 1798198200,
@@ -21625,6 +21989,7 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=47812603fddea1a704da06e6854175b1",
     "setlist": [],
     "artistAvatarURL": null,
+    "artistAvatars": null,
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-47812603fdde.jpg",
     "startDayUnix": 1798128000,
     "startTimeUnix": 1798198200,
@@ -21751,7 +22116,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "成都市文化广电旅游局",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=93ac6b0352ee3c49ce3866a8280cbcbb",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Features211/v4/c1/d5/97/c1d597e1-459b-9400-8777-f8c813e7fe26/mzl.lmxrsbwx.jpg/800x800cc.jpg",
+    "artistAvatars": {
+      "温岚": "https://is1-ssl.mzstatic.com/image/thumb/Features211/v4/c1/d5/97/c1d597e1-459b-9400-8777-f8c813e7fe26/mzl.lmxrsbwx.jpg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-93ac6b0352ee.jpg",
     "startDayUnix": 1798128000,
     "startTimeUnix": 1798198200,
@@ -21878,7 +22246,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "广东省文化和旅游厅",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=98a3c2e465adc70021408660181610bb",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Features115/v4/ef/05/87/ef058726-101a-234b-f438-b365c49d1c0f/pr_source.png/800x800cc.jpg",
+    "artistAvatars": {
+      "尤长靖": "https://is1-ssl.mzstatic.com/image/thumb/Features115/v4/ef/05/87/ef058726-101a-234b-f438-b365c49d1c0f/pr_source.png/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-98a3c2e465ad.jpg",
     "startDayUnix": 1798128000,
     "startTimeUnix": 1798198200,
@@ -22005,7 +22376,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "湖南省文化和旅游厅",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=badc36c88c72505992a00f809e095db3",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Features221/v4/fc/5c/c1/fc5cc15f-c1bd-6cac-32d8-6d5e3670e2d2/mzl.vfvrzoig.jpg/800x800cc.jpg",
+    "artistAvatars": {
+      "艾志恒Asen": "https://is1-ssl.mzstatic.com/image/thumb/Features221/v4/fc/5c/c1/fc5cc15f-c1bd-6cac-32d8-6d5e3670e2d2/mzl.vfvrzoig.jpg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-badc36c88c72.jpg",
     "startDayUnix": 1798128000,
     "startTimeUnix": 1798198200,
@@ -22132,7 +22506,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "广东省文化和旅游厅",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=e5b174f884b3619e3e10b839f5f84941",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/ba/54/1f/ba541fc1-e70b-e9fe-85f7-567483e1e4b2/8445281043223.jpg/800x800cc.jpg",
+    "artistAvatars": {
+      "徐良": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/ba/54/1f/ba541fc1-e70b-e9fe-85f7-567483e1e4b2/8445281043223.jpg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-e5b174f884b3.jpg",
     "startDayUnix": 1798128000,
     "startTimeUnix": 1798198200,
@@ -22259,7 +22636,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "上海市文化和旅游局",
     "approvalSourceURL": "http://wsbs.wgj.sh.gov.cn/shwgj_ywtb/core/web/welcome/index!getDocumentinfobyId.action?id=00000000a0a497b001a0c261fa5746fb",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Features211/v4/44/7d/be/447dbe43-7e51-966b-b9e6-dbc57f0e785a/mzl.lyrxnmac.jpeg/800x800cc.jpg",
+    "artistAvatars": {
+      "张震岳": "https://is1-ssl.mzstatic.com/image/thumb/Features211/v4/44/7d/be/447dbe43-7e51-966b-b9e6-dbc57f0e785a/mzl.lyrxnmac.jpeg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/sh-2026-5316.jpg",
     "startDayUnix": 1798128000,
     "startTimeUnix": 1798196400,
@@ -22387,6 +22767,9 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourceURL": "https://www.lg.gov.cn/hdjlpt/detail?pid=3541864&via=m",
     "setlist": [],
     "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Features211/v4/95/9f/89/959f895f-a08a-3e40-2d22-569cc3b637f9/mzl.xroemfgf.jpg/800x800cc.jpg",
+    "artistAvatars": {
+      "汪苏泷": "https://is1-ssl.mzstatic.com/image/thumb/Features211/v4/95/9f/89/959f895f-a08a-3e40-2d22-569cc3b637f9/mzl.xroemfgf.jpg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/sz-2026-5139.jpg",
     "startDayUnix": 1798128000,
     "startTimeUnix": 1798194600,
@@ -22514,6 +22897,7 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourceURL": "https://www.hp.gov.cn/gzjg/qzfgwhgzbm/qwhgdlyj/xxgk/content/post_11112092.html",
     "setlist": [],
     "artistAvatarURL": null,
+    "artistAvatars": null,
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/gz-2026-0094.jpg",
     "startDayUnix": 1798214400,
     "startTimeUnix": 1798284600,
@@ -22640,7 +23024,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "广州市文化广电旅游局",
     "approvalSourceURL": "https://wglj.gz.gov.cn/gkmlpt/content/10/10918/post_10918747.html",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Features115/v4/f7/81/11/f781115c-99c6-78b4-bc38-c9079befb205/mzl.ggxhmzhc.jpg/800x800cc.jpg",
+    "artistAvatars": {
+      "吴若希": "https://is1-ssl.mzstatic.com/image/thumb/Features115/v4/f7/81/11/f781115c-99c6-78b4-bc38-c9079befb205/mzl.ggxhmzhc.jpg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/gz-2026-1134.jpg",
     "startDayUnix": 1798214400,
     "startTimeUnix": 1798284600,
@@ -22768,6 +23155,9 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourceURL": "http://wglj.gz.gov.cn/xxgk/bmwj/ywxx/wgl/content/post_10994449.html",
     "setlist": [],
     "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages221/v4/1b/76/c6/1b76c675-f512-80d5-b79a-91c179cd753e/ami_U003aidentity_U003a1f11cf2b2c97163de8105a048e90c931-2026-09-12T13-27-40.935Z_cropped.png/800x800cc.jpg",
+    "artistAvatars": {
+      "王嘉尔": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages221/v4/1b/76/c6/1b76c675-f512-80d5-b79a-91c179cd753e/ami_U003aidentity_U003a1f11cf2b2c97163de8105a048e90c931-2026-09-12T13-27-40.935Z_cropped.png/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/gz-2026-1380.jpg",
     "startDayUnix": 1798214400,
     "startTimeUnix": 1798284600,
@@ -22895,6 +23285,7 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourceURL": "http://wglj.gz.gov.cn/xxgk/bmwj/ywxx/wgl/content/post_11114583.html",
     "setlist": [],
     "artistAvatarURL": null,
+    "artistAvatars": null,
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/gz-2026-1814.jpg",
     "startDayUnix": 1798214400,
     "startTimeUnix": 1798284600,
@@ -23016,6 +23407,7 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourceURL": "http://wglj.gz.gov.cn/xxgk/bmwj/ywxx/wgl/content/post_11122016.html",
     "setlist": [],
     "artistAvatarURL": null,
+    "artistAvatars": null,
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/gz-2026001870.jpg",
     "startDayUnix": 1798214400,
     "startTimeUnix": 1798284600,
@@ -23137,6 +23529,7 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourceURL": "https://www.gswbj.gov.cn/a/2026/12/02/30454.html",
     "setlist": [],
     "artistAvatarURL": null,
+    "artistAvatars": null,
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/lz-2026-1226.jpg",
     "startDayUnix": 1798214400,
     "startTimeUnix": 1798284600,
@@ -23264,6 +23657,7 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=02a08292748efef3c4620719d4cb2f40",
     "setlist": [],
     "artistAvatarURL": null,
+    "artistAvatars": null,
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-02a08292748e.jpg",
     "startDayUnix": 1798214400,
     "startTimeUnix": 1798284600,
@@ -23391,6 +23785,7 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=12866c2f7cb22961713d273171e2fb62",
     "setlist": [],
     "artistAvatarURL": null,
+    "artistAvatars": null,
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-12866c2f7cb2.jpg",
     "startDayUnix": 1798214400,
     "startTimeUnix": 1798284600,
@@ -23522,7 +23917,11 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "广州市文化广电旅游局",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=32fd377c7e0b96ebe51a6a3d0daf9113",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Features221/v4/cd/87/37/cd8737c2-1485-c492-33bc-5f0b9a074b69/mzl.ajrzwnjk.jpg/800x800cc.jpg",
+    "artistAvatars": {
+      "A-Lin": "https://is1-ssl.mzstatic.com/image/thumb/Features221/v4/cd/87/37/cd8737c2-1485-c492-33bc-5f0b9a074b69/mzl.ajrzwnjk.jpg/800x800cc.jpg",
+      "黄丽玲": "https://is1-ssl.mzstatic.com/image/thumb/Features221/v4/cd/87/37/cd8737c2-1485-c492-33bc-5f0b9a074b69/mzl.ajrzwnjk.jpg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-32fd377c7e0b.jpg",
     "startDayUnix": 1798214400,
     "startTimeUnix": 1798284600,
@@ -23650,6 +24049,7 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=360bcad1059b6f477622fa0db0dcbb74",
     "setlist": [],
     "artistAvatarURL": null,
+    "artistAvatars": null,
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-360bcad1059b.jpg",
     "startDayUnix": 1798214400,
     "startTimeUnix": 1798284600,
@@ -23777,6 +24177,7 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=43c6db83307f4d83d73b50057f0db0af",
     "setlist": [],
     "artistAvatarURL": null,
+    "artistAvatars": null,
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-43c6db83307f.jpg",
     "startDayUnix": 1798214400,
     "startTimeUnix": 1798284600,
@@ -23903,7 +24304,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "广州市文化广电旅游局",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=60cd285fb5b0258f6a45183e41c3c25e",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Features221/v4/6f/0c/88/6f0c8841-7fe3-b68e-0295-97a73be4bb07/mzl.nxhvqvze.jpg/800x800cc.jpg",
+    "artistAvatars": {
+      "张韶涵": "https://is1-ssl.mzstatic.com/image/thumb/Features221/v4/6f/0c/88/6f0c8841-7fe3-b68e-0295-97a73be4bb07/mzl.nxhvqvze.jpg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-60cd285fb5b0.jpg",
     "startDayUnix": 1798214400,
     "startTimeUnix": 1798284600,
@@ -24030,7 +24434,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "上海市文化和旅游局",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=79be66bb37dbe0c9ff4c6dde2c2f8898",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Features211/v4/44/7d/be/447dbe43-7e51-966b-b9e6-dbc57f0e785a/mzl.lyrxnmac.jpeg/800x800cc.jpg",
+    "artistAvatars": {
+      "张震岳": "https://is1-ssl.mzstatic.com/image/thumb/Features211/v4/44/7d/be/447dbe43-7e51-966b-b9e6-dbc57f0e785a/mzl.lyrxnmac.jpeg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-79be66bb37db.jpg",
     "startDayUnix": 1798214400,
     "startTimeUnix": 1798284600,
@@ -24158,6 +24565,7 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=7d83be99eb82eeb90fc17312c79b0554",
     "setlist": [],
     "artistAvatarURL": null,
+    "artistAvatars": null,
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-7d83be99eb82.jpg",
     "startDayUnix": 1798214400,
     "startTimeUnix": 1798284600,
@@ -24258,13 +24666,7 @@ window.__BS_APPROVALS_CATALOG__ = [
     "region": "华东",
     "city": "赣州",
     "name": "Z纪元音乐节-赣州站",
-    "artists": [
-      {
-        "name": "Z纪元",
-        "tier": "headliner",
-        "isNewlyAdded": false
-      }
-    ],
+    "artists": [],
     "date": "2026-12-26",
     "endDate": null,
     "startTime": "14:00",
@@ -24285,36 +24687,37 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=816c0d26502d15a46c113ee798cb7773",
     "setlist": [],
     "artistAvatarURL": null,
+    "artistAvatars": null,
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-816c0d26502d.jpg",
     "startDayUnix": 1798214400,
     "startTimeUnix": 1798264800,
     "endDayUnix": null,
     "endTimeUnix": null,
-    "shareUrl": "https://beforeshow.doublewaterapps.com/s/eyJ2IjoxLCJuIjoiWue6quWFg-mfs-S5kOiKgi3otaPlt57nq5kiLCJkIjoxNzk4MjE0NDAwLCJ0IjoxNzk4MjY0ODAwLCJ6IjoiQXNpYS9TaGFuZ2hhaSIsInMiOjI4ODAwLCJjIjoi6LWj5beeIiwibCI6Iuaxn-ilv-ecgei1o-W3nuW4gueroOi0oeWMuuWFqOawkeWBpei6q-S4reW_g-S4nOW5v-WcuiIsImEiOlsiWue6quWFgyJdLCJhaWQiOiJtY3QtODE2YzBkMjY1MDJkIn0",
-    "shareToken": "eyJ2IjoxLCJuIjoiWue6quWFg-mfs-S5kOiKgi3otaPlt57nq5kiLCJkIjoxNzk4MjE0NDAwLCJ0IjoxNzk4MjY0ODAwLCJ6IjoiQXNpYS9TaGFuZ2hhaSIsInMiOjI4ODAwLCJjIjoi6LWj5beeIiwibCI6Iuaxn-ilv-ecgei1o-W3nuW4gueroOi0oeWMuuWFqOawkeWBpei6q-S4reW_g-S4nOW5v-WcuiIsImEiOlsiWue6quWFgyJdLCJhaWQiOiJtY3QtODE2YzBkMjY1MDJkIn0",
+    "shareUrl": "https://beforeshow.doublewaterapps.com/s/eyJ2IjoxLCJuIjoiWue6quWFg-mfs-S5kOiKgi3otaPlt57nq5kiLCJkIjoxNzk4MjE0NDAwLCJ0IjoxNzk4MjY0ODAwLCJ6IjoiQXNpYS9TaGFuZ2hhaSIsInMiOjI4ODAwLCJjIjoi6LWj5beeIiwibCI6Iuaxn-ilv-ecgei1o-W3nuW4gueroOi0oeWMuuWFqOawkeWBpei6q-S4reW_g-S4nOW5v-WcuiIsImFpZCI6Im1jdC04MTZjMGQyNjUwMmQifQ",
+    "shareToken": "eyJ2IjoxLCJuIjoiWue6quWFg-mfs-S5kOiKgi3otaPlt57nq5kiLCJkIjoxNzk4MjE0NDAwLCJ0IjoxNzk4MjY0ODAwLCJ6IjoiQXNpYS9TaGFuZ2hhaSIsInMiOjI4ODAwLCJjIjoi6LWj5beeIiwibCI6Iuaxn-ilv-ecgei1o-W3nuW4gueroOi0oeWMuuWFqOawkeWBpei6q-S4reW_g-S4nOW5v-WcuiIsImFpZCI6Im1jdC04MTZjMGQyNjUwMmQifQ",
     "posterMeta": {
       "hero": {
-        "kicker": "✦ 文旅审批通过 · 首批 1 组阵容实锤",
+        "kicker": "✦ 文旅审批通过 · 官方准予许可",
         "heroLine1": "Z纪元音乐节-赣",
-        "heroLine2": "赣州站 · 1 组乐队首批过审"
+        "heroLine2": "赣州站 · 官方准予行政许可"
       },
       "dateDisplay": "2026.12.26",
       "venueDisplay": "赣州 · 江西省赣州市章贡区全民健身中心东广场",
       "featuredSongs": [],
-      "qrSize": 65,
-      "qrBits": "1111111010011010111011011011001010011011011010011011000100111111110000010101010011010100111110100110011111101011000100100101000001101110101001001000011010110000010100101100101111110001101010111011011101011001000010001110001111000100100100101000100101100101110110111010010100011110110110110011111000100011110110100100101011101100000101011000010100010000111100011110000001010110111100010000011111111010101010101010101010101010101010101010101010101010111111100000000000111000100001111011010001000111010000101111011000000000110011100011011111101100001011111111101101001011111101100001011111011010110010101100010011101011011001010111111001011111010011100010100011111010110111010010101010010100101100000110001111100000101111111001101001101100010110000010101011110001000110001110000100010110011111100000111110001010001011011001010011111101011111111000111000001101110110000011100011100110110101110000111111110110110011110011111001000100001111100101110010001110111100001000101101111011011010101001110001110001110001001110101111101100101011100011101100010010001011010111000001101010110101110000111110010111111111001001101010100101010011110100001100100001101110100101001101100001001011101100101000001010001110111101101001110000100101010000011000100110100101011011111010000111000100100100011111010010101001111001011011100101101001011110000101001011110001011100110101010110100011010110000110111101010011111011011110011011001011011011011010000111000110111100110010010011001001011000110011000110110110110010001001001011000011001011000101110000100101000011100100001100011110000101111000010000111101001010111000111100001110111001000100111111001000001011001010100101110000011010000101110110100110110110110101111001100001001011100010100001111100101101001100100111001000010010010010000001001011101111110100011101100000010011111000101111100001001110000001010110110110110100111110100110110110110110001111001010101010001000000111000111000100000001011100100101001111101100011001111110011000110100100100111111111101011000100010111111111000111111000111010111010011100011010001100100101111010010110100011011111110101110110001100100001110101010110000011101101100011010100010010100010001011010010111001001000101011011011000010111010001010110111111100011100101011010010111111100110111000110110111111110001011000001010000110010010110011101000011101010111111101110101110011100011111111011101110001110101111111001010010011111001100100001000100100100111100110110110110000111110111010110110110110100111110110110100001001010011010000110110010011001110000001001111010011010000000101101111010100011111001001010111110101011011100111111101101111110010010111010010001101110000110010110111111010111001001111010111001100001101001011110100101100101111110000011000100100111011011001010111101011110000011000111111011101010011110101100111010110110000100101000001100001001111001101011000101011010100110111001100111110000010001111100101000101111100101101111101101110001010100010100100111001100000010101101111110011011100011010111001011110010000011100100110000100110010011001100010011100100100010001011101001101000111101000011100101000000100101011100011001110001000010011110111100010101111001011011110100101001010010011011001101001100011101000110000010001100111000110110000101111110110111110110111100100111110100101010111000111011111010100101010111100111000010000011001000111000111011101000011010100101011101111111101001111000100101101011111110001100011000001001000111110100100110100101111010011101001010001011100101001111100001101101111110101001011101011110000011011110100000000101000111111000100000011110000110001100101010110010000110111100000001011010111000000111000101110011101100111010011010110011101010110001001000111111101101001001111100111111110100000000010101011010011101011011000111010011011011010111110001011111111110011110000111101011100110101101000101111110000101101011011100000101101100011100111001011100011011001001111100101111000110011011101011100111011011011011011111111011000111111000001111111100010111010001110000001100011100000111010110110010100111110100101000101110100100100011110000010010010100111011100100001011110101010111000001010010011100000010101100100011011001000011111101100101101111111110101001000110110110101111000110110110111110010010100010110"
+      "qrSize": 61,
+      "qrBits": "1111111011001111101010111000010111011010111011001101101111111100000101000001011100101111011001010010110101011100110100000110111010111001100011001111110000010110101001110100111010111011011101010111101000010101101010011000010100001100110101011101101110100000110100111101110111111100011001101100011100101110110000010110101111010011110001000101000000000100100100010000011111111010101010101010101010101010101010101010101010101111111000000000101011000000100001110001100110000011010100010000000011001110011000110011110010111111110111000010101011000001011111101110110010111011001111100111011011011011011011011001001010101000101110000010101111011110010110000101100111101111111110001111100100111011001110111101000010110111101100011100001101100111001010011010111011010011000011111101001011111110010010100011111010010000101101011110010010001101111100101001101110111101100011010000000001001001000111000100011100001010001111010001101010000101101011101010011100110011001011010011001000110100100010111010111101111100001110001001100001101111100110111001111101100110110100100110111110101110110111110110000110110110001111101011011110101100100111110100001011111100001000010010000011101010100000110000001001010000010100001100001110001011010010000010100111100110010000111011100111110110101110001111100000100100110110111010010011000011001000010111101001011001011010011110101111010010101110001101010110100011001000010101110110000001101101001011111011000101001110110111000100111011010101011000001000101010110011011011001000111011011010011010010111110000101001011000100111101101010001001001111100101001101110000000110110110011011101000000100001000011111011001011100110101001101010111111011001000010100110100101001101010111000101110101010011111000010000110101001111111000100100001111100011111100100011000110011010100100110101000110110100110000000111000111001111101011101010100111111011101011101000010100011000101010100011110001000100100011010010110001011111001101011101110001010110101111110101100111000110111111101010010110110011011111101000111110001100111111010011100110000000010011101010011000110001110010100110101100000010010101101100101110100100001010010100010000001011011000001010011010111011100111110110011100010101011110101110101111111101010011011001111011011010101000010111101101000011110000101001011101010111000101101101101001111001100011111011010000010101010011011101100110100011110100110000111001010010001001110100110100101001001111101110110111000010010101000101111100111010111101101101101010101100001111100001000110110111100110110110110010110001011010100101110110000101111100101110011010100111100010000101010011110011111101011011000001110110111010000111100011001111100010001101110010011101000010010010100110111110101111010100101111010110110010110111001010001011100100111100101000010101000110101011111111011011010000110100001111110111011001100000001101000101111011011001101110011010001010001010110100110010000100001000111100000111010100110001010101001011010011001011100010011111011011010010111100101100011101101010010101001001001110100001100111001101101001011101001000111110011011001001001001010010110110111111010010011101011001110100110100111100010001110000101101011010001000100001100100111100111110110001110000011111111001110101001111100011111010000000000111000010110101110001000100100110111100111111000100101111111001001010001101110101101010001011010100001011101011110100000101100101011111000011010001100100101001101101010001010010111010101111001100100000101111110110110110101111101111111001011101001001111001111111111111011010011011110011011111101101101110100110010101110100110011010100111100111001101111010111010000010110011011010001011000111010101000100101100100001101101111111010001100011000000011000010111101011110111000001001111"
     },
     "copyPack": {
       "id": "mct-816c0d26502d",
-      "shareUrl": "https://beforeshow.doublewaterapps.com/s/eyJ2IjoxLCJuIjoiWue6quWFg-mfs-S5kOiKgi3otaPlt57nq5kiLCJkIjoxNzk4MjE0NDAwLCJ0IjoxNzk4MjY0ODAwLCJ6IjoiQXNpYS9TaGFuZ2hhaSIsInMiOjI4ODAwLCJjIjoi6LWj5beeIiwibCI6Iuaxn-ilv-ecgei1o-W3nuW4gueroOi0oeWMuuWFqOawkeWBpei6q-S4reW_g-S4nOW5v-WcuiIsImEiOlsiWue6quWFgyJdLCJhaWQiOiJtY3QtODE2YzBkMjY1MDJkIn0",
+      "shareUrl": "https://beforeshow.doublewaterapps.com/s/eyJ2IjoxLCJuIjoiWue6quWFg-mfs-S5kOiKgi3otaPlt57nq5kiLCJkIjoxNzk4MjE0NDAwLCJ0IjoxNzk4MjY0ODAwLCJ6IjoiQXNpYS9TaGFuZ2hhaSIsInMiOjI4ODAwLCJjIjoi6LWj5beeIiwibCI6Iuaxn-ilv-ecgei1o-W3nuW4gueroOi0oeWMuuWFqOawkeWBpei6q-S4reW_g-S4nOW5v-WcuiIsImFpZCI6Im1jdC04MTZjMGQyNjUwMmQifQ",
       "xiaohongshu": {
         "titles": [
           "Z纪元音乐节-赣州站音乐节过审！赣州官方批",
-          "赣州乐迷集合！Z纪元获批🔥",
+          "赣州乐迷集合！Z纪元音乐节-赣州站获批🔥",
           "Z纪元音乐节-赣州站政务批文公示！排期场馆"
         ],
-        "body": "这篇专门写给准备冲【Z纪元赣州站】看阵容和歌单的朋友！\n\n📅 核准排期：2026.12.26\n📍 核准场馆：赣州 · 江西省赣州市章贡区全民健身中心东广场\n📄 政务文号：江西省文化和旅游厅 · 360000522026000300\n\n🎸 官方过审演出阵容与备案信息：\n・Z纪元（压轴）\n\n本批次政务双公示已锁死排期与参演主体，后续若有变更增补曲目会第一时间追更！\n\n你最想在赣州现场听到哪一首？评论区点歌蹲同场！\n\n#Z纪元音乐节-赣州站 #赣州演唱会 #演唱会报批歌单 #看演出前先预习 #开场前",
-        "pinnedComment": "想提前刷Z纪元巡演常驻歌单、设手机锁屏倒计时的朋友，去 App Store 搜「开场前」，在「全国过审演出库」点一下就能导入本场啦 ✨",
+        "body": "这篇专门写给准备冲【Z纪元音乐节-赣州站赣州站】看阵容和歌单的朋友！\n\n📅 核准排期：2026.12.26\n📍 核准场馆：赣州 · 江西省赣州市章贡区全民健身中心东广场\n📄 政务文号：江西省文化和旅游厅 · 360000522026000300\n\n🎸 官方过审演出阵容与备案信息：\n・获批参演：Z纪元音乐节-赣州站\n・核准批文：360000522026000300\n\n本批次政务双公示已锁死排期与参演主体，后续若有变更增补曲目会第一时间追更！\n\n你最想在赣州现场听到哪一首？评论区点歌蹲同场！\n\n#Z纪元音乐节-赣州站 #赣州演唱会 #演唱会报批歌单 #看演出前先预习 #开场前",
+        "pinnedComment": "想提前刷Z纪元音乐节-赣州站巡演常驻歌单、设手机锁屏倒计时的朋友，去 App Store 搜「开场前」，在「全国过审演出库」点一下就能导入本场啦 ✨",
         "tags": [
           "#演唱会批文",
           "#赣州演唱会",
@@ -24328,54 +24731,54 @@ window.__BS_APPROVALS_CATALOG__ = [
             "persona": "lineup",
             "personaLabel": "冲阵容/歌单党",
             "title": "阵容党集合！赣州音乐节官方过审",
-            "body": "这篇专门写给准备冲【Z纪元赣州站】看阵容和歌单的朋友！\n\n📅 核准排期：2026.12.26\n📍 核准场馆：赣州 · 江西省赣州市章贡区全民健身中心东广场\n📄 政务文号：江西省文化和旅游厅 · 360000522026000300\n\n🎸 官方过审演出阵容与备案信息：\n・Z纪元（压轴）\n\n本批次政务双公示已锁死排期与参演主体，后续若有变更增补曲目会第一时间追更！\n\n你最想在赣州现场听到哪一首？评论区点歌蹲同场！\n\n#Z纪元音乐节-赣州站 #赣州演唱会 #演唱会报批歌单 #看演出前先预习 #开场前",
-            "pinnedComment": "想提前刷Z纪元巡演常驻歌单、设手机锁屏倒计时的朋友，去 App Store 搜「开场前」，在「全国过审演出库」点一下就能导入本场啦 ✨"
+            "body": "这篇专门写给准备冲【Z纪元音乐节-赣州站赣州站】看阵容和歌单的朋友！\n\n📅 核准排期：2026.12.26\n📍 核准场馆：赣州 · 江西省赣州市章贡区全民健身中心东广场\n📄 政务文号：江西省文化和旅游厅 · 360000522026000300\n\n🎸 官方过审演出阵容与备案信息：\n・获批参演：Z纪元音乐节-赣州站\n・核准批文：360000522026000300\n\n本批次政务双公示已锁死排期与参演主体，后续若有变更增补曲目会第一时间追更！\n\n你最想在赣州现场听到哪一首？评论区点歌蹲同场！\n\n#Z纪元音乐节-赣州站 #赣州演唱会 #演唱会报批歌单 #看演出前先预习 #开场前",
+            "pinnedComment": "想提前刷Z纪元音乐节-赣州站巡演常驻歌单、设手机锁屏倒计时的朋友，去 App Store 搜「开场前」，在「全国过审演出库」点一下就能导入本场啦 ✨"
           },
           "guide": {
             "persona": "guide",
             "personaLabel": "冲攻略实操党",
-            "title": "去Z纪元赣州攻略党！进散场必查",
-            "body": "这篇专门给第一次去【赣州 · 江西省赣州市章贡区全民健身中心东广场】看Z纪元的攻略党，出发前照着核对不踩坑：\n\n📅 演出时间：2026.12.26（建议提前 90 分钟到场过安检）\n📍 场馆定位：赣州 · 江西省赣州市章贡区全民健身中心东广场\n\n🧳 进场与散场实操清单：\n・强实名核验：务必带好【实体身份证原件】，人证脸三合一入场\n・安检与饮水：瓶装水通常需去盖或场馆内购买，自带空折叠杯最稳妥\n・续航必带：满电充电宝 + 数据线 + 纸巾 + 润喉糖\n・散场交通：提前查好场馆最近地铁口末班车时间，网约车建议走出管控区再叫车\n\n同去赣州站的朋友有熟悉的散场抄近道攻略欢迎评论区补充！\n\n#Z纪元音乐节-赣州站 #赣州演唱会攻略 #看演出必带清单 #赣州演出 #开场前",
+            "title": "去Z纪元音乐节-赣州站赣州攻略党！进散场必",
+            "body": "这篇专门给第一次去【赣州 · 江西省赣州市章贡区全民健身中心东广场】看Z纪元音乐节-赣州站的攻略党，出发前照着核对不踩坑：\n\n📅 演出时间：2026.12.26（建议提前 90 分钟到场过安检）\n📍 场馆定位：赣州 · 江西省赣州市章贡区全民健身中心东广场\n\n🧳 进场与散场实操清单：\n・强实名核验：务必带好【实体身份证原件】，人证脸三合一入场\n・安检与饮水：瓶装水通常需去盖或场馆内购买，自带空折叠杯最稳妥\n・续航必带：满电充电宝 + 数据线 + 纸巾 + 润喉糖\n・散场交通：提前查好场馆最近地铁口末班车时间，网约车建议走出管控区再叫车\n\n同去赣州站的朋友有熟悉的散场抄近道攻略欢迎评论区补充！\n\n#Z纪元音乐节-赣州站 #赣州演唱会攻略 #看演出必带清单 #赣州演出 #开场前",
             "pinnedComment": "怕忘带证件或错过开演时间的朋友，去 App Store 搜「开场前」把这场加进桌面/灵动岛锁屏倒计时，开演前会自动提醒 ✨"
           },
           "ticket": {
             "persona": "ticket",
             "personaLabel": "冲票务蹲票党",
-            "title": "蹲Z纪元赣州抢票党！批文已落槌",
-            "body": "这篇专门给还在蹲【Z纪元赣州站】开票和回流票的朋友报个信：政府文旅批文已经正式公示过审！\n\n📄 审批机关：江西省文化和旅游厅\n🔢 许可文号：360000522026000300\n📅 核准档期：2026.12.26\n📍 核准场馆：赣州 · 江西省赣州市章贡区全民健身中心东广场\n\n🎫 蹲票党关键时间节点提醒：\n・批文已下代表场馆与档期已获行政许可，可重点盯紧官宣开票时间\n・提前在购票平台填好实名观演人信息，核对证件有效期\n・若首轮没抢到，重点留意开票后 24-48 小时免手续费退票回流窗口与二开通知\n\n蹲赣州站抢票搭子的朋友评论区互踢提醒！\n\n#Z纪元音乐节-赣州站 #赣州演唱会抢票 #演唱会批文 #演出过审快报 #开场前",
+            "title": "蹲Z纪元音乐节-赣州站赣州抢票党！批文已落",
+            "body": "这篇专门给还在蹲【Z纪元音乐节-赣州站赣州站】开票和回流票的朋友报个信：政府文旅批文已经正式公示过审！\n\n📄 审批机关：江西省文化和旅游厅\n🔢 许可文号：360000522026000300\n📅 核准档期：2026.12.26\n📍 核准场馆：赣州 · 江西省赣州市章贡区全民健身中心东广场\n\n🎫 蹲票党关键时间节点提醒：\n・批文已下代表场馆与档期已获行政许可，可重点盯紧官宣开票时间\n・提前在购票平台填好实名观演人信息，核对证件有效期\n・若首轮没抢到，重点留意开票后 24-48 小时免手续费退票回流窗口与二开通知\n\n蹲赣州站抢票搭子的朋友评论区互踢提醒！\n\n#Z纪元音乐节-赣州站 #赣州演唱会抢票 #演唱会批文 #演出过审快报 #开场前",
             "pinnedComment": "已经抢到票或准备蹲这场的朋友，可以先去 App Store 搜「开场前」，在「全国过审演出库」一键把本场排期加进锁屏倒计时蹲点 ✨"
           },
           "stage": {
             "persona": "stage",
             "personaLabel": "冲现场体验党",
-            "title": "冲现场必看！Z纪元赣州场馆体验",
-            "body": "这篇专门写给看重现场声场与舞台视野的朋友，提前了解【Z纪元赣州站】这次的核准场馆：\n\n🏟 场馆类型：城市演艺空间 / Livehouse（赣州 · 江西省赣州市章贡区全民健身中心东广场）\n📅 演出排期：2026.12.26\n\n🔊 现场体验与选区参考：\n・声场与氛围：近距离前排互动感极强，鼓点低频震撼，建议早到占好视野位\n・看台 vs 内场：想沉浸看完整灯光舞美选正面看台中前排；想近距离看清表情互动冲内场前区\n・现场氛围预警：建议提前把主打代表作练熟，万人合唱体验翻倍\n\n去过这个场馆看演出的朋友，评论区聊聊哪块区域体验最顶？\n\n#Z纪元音乐节-赣州站 #赣州演唱会 #演唱会选座视野 #演出现场体验 #开场前",
+            "title": "冲现场必看！Z纪元音乐节-赣州站赣州场馆体",
+            "body": "这篇专门写给看重现场声场与舞台视野的朋友，提前了解【Z纪元音乐节-赣州站赣州站】这次的核准场馆：\n\n🏟 场馆类型：城市演艺空间 / Livehouse（赣州 · 江西省赣州市章贡区全民健身中心东广场）\n📅 演出排期：2026.12.26\n\n🔊 现场体验与选区参考：\n・声场与氛围：近距离前排互动感极强，鼓点低频震撼，建议早到占好视野位\n・看台 vs 内场：想沉浸看完整灯光舞美选正面看台中前排；想近距离看清表情互动冲内场前区\n・现场氛围预警：建议提前把主打代表作练熟，万人合唱体验翻倍\n\n去过这个场馆看演出的朋友，评论区聊聊哪块区域体验最顶？\n\n#Z纪元音乐节-赣州站 #赣州演唱会 #演唱会选座视野 #演出现场体验 #开场前",
             "pinnedComment": "喜欢记录每场演出真实体验的朋友，去 App Store 搜「开场前」，演完当晚可以打勾记录现场真唱曲目并留存专属票根 ✨"
           },
           "photo": {
             "persona": "photo",
             "personaLabel": "冲拍照出片党",
-            "title": "去Z纪元赣州拍照党！穿搭机位参考",
-            "body": "这篇专门给准备去【Z纪元赣州站】拍美照记录仪式感的朋友！\n\n📍 打卡场馆：赣州 · 江西省赣州市章贡区全民健身中心东广场\n📅 观演日期：2026.12.26\n\n📸 观演出片与穿搭小贴士：\n・穿搭建议：轻便好蹦的街头风，尽量少背大包方便寄存\n・黄金时间：开场前 1 小时日落蓝调时刻，在场馆外巨幅海报墙与导视灯箱旁顺光拍最出片\n・道具加分：手幅、应援物或手机锁屏演出倒计时同框举拍，氛围感直接拉满\n\n准备去赣州站拍照打卡的姐妹评论区约互拍呀！\n\n#Z纪元音乐节-赣州站 #演唱会穿搭 #看演出拍照姿势 #赣州看演出 #开场前",
+            "title": "去Z纪元音乐节-赣州站赣州拍照党！穿搭机位",
+            "body": "这篇专门给准备去【Z纪元音乐节-赣州站赣州站】拍美照记录仪式感的朋友！\n\n📍 打卡场馆：赣州 · 江西省赣州市章贡区全民健身中心东广场\n📅 观演日期：2026.12.26\n\n📸 观演出片与穿搭小贴士：\n・穿搭建议：轻便好蹦的街头风，尽量少背大包方便寄存\n・黄金时间：开场前 1 小时日落蓝调时刻，在场馆外巨幅海报墙与导视灯箱旁顺光拍最出片\n・道具加分：手幅、应援物或手机锁屏演出倒计时同框举拍，氛围感直接拉满\n\n准备去赣州站拍照打卡的姐妹评论区约互拍呀！\n\n#Z纪元音乐节-赣州站 #演唱会穿搭 #看演出拍照姿势 #赣州看演出 #开场前",
             "pinnedComment": "想要高颜值手机锁屏倒计时同框拍照、散场生成纪念票根手账的姐妹，去 App Store 搜「开场前」就能免费用啦 ✨"
           },
           "postshow": {
             "persona": "postshow",
             "personaLabel": "散场复盘/戒断党",
-            "title": "Z纪元赣州散场戒断！实唱打勾复盘",
-            "body": "刚从【Z纪元赣州站】（赣州 · 江西省赣州市章贡区全民健身中心东广场）散场出来的朋友集合！后劲实在太大了！\n\n📅 本站场次：2026.12.26\n🎵 今晚现场哪一首大合唱和舞美最让你惊艳？\n\n欢迎今晚在现场的朋友在评论区交作业：\n・今晚最惊喜的曲目 / 安可瞬间\n・给下一站准备去现场的朋友留一句选座或进散场真香建议！\n\n#Z纪元音乐节-赣州站 #演唱会戒断反应 #赣州演唱会 #演唱会现场歌单 #开场前",
+            "title": "Z纪元音乐节-赣州站赣州散场戒断！实唱打勾",
+            "body": "刚从【Z纪元音乐节-赣州站赣州站】（赣州 · 江西省赣州市章贡区全民健身中心东广场）散场出来的朋友集合！后劲实在太大了！\n\n📅 本站场次：2026.12.26\n🎵 今晚现场哪一首大合唱和舞美最让你惊艳？\n\n欢迎今晚在现场的朋友在评论区交作业：\n・今晚最惊喜的曲目 / 安可瞬间\n・给下一站准备去现场的朋友留一句选座或进散场真香建议！\n\n#Z纪元音乐节-赣州站 #演唱会戒断反应 #赣州演唱会 #演唱会现场歌单 #开场前",
             "pinnedComment": "刚散场想把今晚听到的歌逐首打勾存成纪念票根、或者蹲下一站巡演过审排期的朋友，去 App Store 搜「开场前」就能直接记录啦 ✨"
           }
         }
       },
       "weibo": {
-        "text": "#Z纪元音乐节-赣州站# #演出批文快报# 【官方过审实锤】Z纪元音乐节-赣州站 已获 江西省文化和旅游厅 准予许可（360000522026000300）！\n⏰ 时间：2026.12.26 | 📍 场馆：赣州 · 江西省赣州市章贡区全民健身中心东广场\n👉 戳链接一键加入《开场前》锁屏倒计时并开启试听室预习：https://beforeshow.doublewaterapps.com/s/eyJ2IjoxLCJuIjoiWue6quWFg-mfs-S5kOiKgi3otaPlt57nq5kiLCJkIjoxNzk4MjE0NDAwLCJ0IjoxNzk4MjY0ODAwLCJ6IjoiQXNpYS9TaGFuZ2hhaSIsInMiOjI4ODAwLCJjIjoi6LWj5beeIiwibCI6Iuaxn-ilv-ecgei1o-W3nuW4gueroOi0oeWMuuWFqOawkeWBpei6q-S4reW_g-S4nOW5v-WcuiIsImEiOlsiWue6quWFgyJdLCJhaWQiOiJtY3QtODE2YzBkMjY1MDJkIn0"
+        "text": "#Z纪元音乐节-赣州站# #演出批文快报# 【官方过审实锤】Z纪元音乐节-赣州站 已获 江西省文化和旅游厅 准予许可（360000522026000300）！\n⏰ 时间：2026.12.26 | 📍 场馆：赣州 · 江西省赣州市章贡区全民健身中心东广场\n👉 戳链接一键加入《开场前》锁屏倒计时并开启试听室预习：https://beforeshow.doublewaterapps.com/s/eyJ2IjoxLCJuIjoiWue6quWFg-mfs-S5kOiKgi3otaPlt57nq5kiLCJkIjoxNzk4MjE0NDAwLCJ0IjoxNzk4MjY0ODAwLCJ6IjoiQXNpYS9TaGFuZ2hhaSIsInMiOjI4ODAwLCJjIjoi6LWj5beeIiwibCI6Iuaxn-ilv-ecgei1o-W3nuW4gueroOi0oeWMuuWFqOawkeWBpei6q-S4reW_g-S4nOW5v-WcuiIsImFpZCI6Im1jdC04MTZjMGQyNjUwMmQifQ"
       },
       "wechatGroup": {
-        "text": "【过审快报】Z纪元音乐节-赣州站\n📅 2026.12.26 · 赣州 · 江西省赣州市章贡区全民健身中心东广场\n长按识别海报右下角二维码（或点链接 https://beforeshow.doublewaterapps.com/s/eyJ2IjoxLCJuIjoiWue6quWFg-mfs-S5kOiKgi3otaPlt57nq5kiLCJkIjoxNzk4MjE0NDAwLCJ0IjoxNzk4MjY0ODAwLCJ6IjoiQXNpYS9TaGFuZ2hhaSIsInMiOjI4ODAwLCJjIjoi6LWj5beeIiwibCI6Iuaxn-ilv-ecgei1o-W3nuW4gueroOi0oeWMuuWFqOawkeWBpei6q-S4reW_g-S4nOW5v-WcuiIsImEiOlsiWue6quWFgyJdLCJhaWQiOiJtY3QtODE2YzBkMjY1MDJkIn0 ），一键把本场官方排期导入「开场前」锁屏倒计时！"
+        "text": "【过审快报】Z纪元音乐节-赣州站\n📅 2026.12.26 · 赣州 · 江西省赣州市章贡区全民健身中心东广场\n长按识别海报右下角二维码（或点链接 https://beforeshow.doublewaterapps.com/s/eyJ2IjoxLCJuIjoiWue6quWFg-mfs-S5kOiKgi3otaPlt57nq5kiLCJkIjoxNzk4MjE0NDAwLCJ0IjoxNzk4MjY0ODAwLCJ6IjoiQXNpYS9TaGFuZ2hhaSIsInMiOjI4ODAwLCJjIjoi6LWj5beeIiwibCI6Iuaxn-ilv-ecgei1o-W3nuW4gueroOi0oeWMuuWFqOawkeWBpei6q-S4reW_g-S4nOW5v-WcuiIsImFpZCI6Im1jdC04MTZjMGQyNjUwMmQifQ ），一键把本场官方排期导入「开场前」锁屏倒计时！"
       }
     },
-    "sharePageHref": "/s/eyJ2IjoxLCJuIjoiWue6quWFg-mfs-S5kOiKgi3otaPlt57nq5kiLCJkIjoxNzk4MjE0NDAwLCJ0IjoxNzk4MjY0ODAwLCJ6IjoiQXNpYS9TaGFuZ2hhaSIsInMiOjI4ODAwLCJjIjoi6LWj5beeIiwibCI6Iuaxn-ilv-ecgei1o-W3nuW4gueroOi0oeWMuuWFqOawkeWBpei6q-S4reW_g-S4nOW5v-WcuiIsImEiOlsiWue6quWFgyJdLCJhaWQiOiJtY3QtODE2YzBkMjY1MDJkIn0",
+    "sharePageHref": "/s/eyJ2IjoxLCJuIjoiWue6quWFg-mfs-S5kOiKgi3otaPlt57nq5kiLCJkIjoxNzk4MjE0NDAwLCJ0IjoxNzk4MjY0ODAwLCJ6IjoiQXNpYS9TaGFuZ2hhaSIsInMiOjI4ODAwLCJjIjoi6LWj5beeIiwibCI6Iuaxn-ilv-ecgei1o-W3nuW4gueroOi0oeWMuuWFqOawkeWBpei6q-S4reW_g-S4nOW5v-WcuiIsImFpZCI6Im1jdC04MTZjMGQyNjUwMmQifQ",
     "guideHref": "/playlist-guide/",
     "pageCount": 1,
     "posterAssets": null
@@ -24412,6 +24815,7 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=8660747be5327f844580105c8856effa",
     "setlist": [],
     "artistAvatarURL": null,
+    "artistAvatars": null,
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-8660747be532.jpg",
     "startDayUnix": 1798214400,
     "startTimeUnix": 1798284600,
@@ -24538,7 +24942,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "安徽省文化和旅游厅",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=a4b63f5a8ecb252541077b909b506564",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Features112/v4/76/71/e2/7671e2ee-17c7-7bc9-f188-c5e1ec2fa0e4/mzl.awdzgjxr.jpeg/800x800cc.jpg",
+    "artistAvatars": {
+      "ONER": "https://is1-ssl.mzstatic.com/image/thumb/Features112/v4/76/71/e2/7671e2ee-17c7-7bc9-f188-c5e1ec2fa0e4/mzl.awdzgjxr.jpeg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-a4b63f5a8ecb.jpg",
     "startDayUnix": 1798214400,
     "startTimeUnix": 1798284600,
@@ -24665,7 +25072,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "陕西省文化和旅游厅",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=c4acec1be93fea0e13a4900eb0b989d7",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Features115/v4/ec/c1/4c/ecc14c01-f2d9-d32d-1d50-bc898fb855fb/pr_source.png/800x800cc.jpg",
+    "artistAvatars": {
+      "那英": "https://is1-ssl.mzstatic.com/image/thumb/Features115/v4/ec/c1/4c/ecc14c01-f2d9-d32d-1d50-bc898fb855fb/pr_source.png/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-c4acec1be93f.jpg",
     "startDayUnix": 1798214400,
     "startTimeUnix": 1798284600,
@@ -24792,7 +25202,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "成都市文化广电旅游局",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=f79b9b0b4a171129da4317ef1850e15c",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Music/v4/b0/2e/9d/b02e9dac-2ac9-f226-2d12-ace4f7c570c3/70191_cover.jpg/800x800cc.jpg",
+    "artistAvatars": {
+      "徐洁儿成都": "https://is1-ssl.mzstatic.com/image/thumb/Music/v4/b0/2e/9d/b02e9dac-2ac9-f226-2d12-ace4f7c570c3/70191_cover.jpg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-f79b9b0b4a17.jpg",
     "startDayUnix": 1798214400,
     "startTimeUnix": 1798284600,
@@ -24919,7 +25332,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "广东省文化和旅游厅",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=f97b6b8735e1bf5131bc660e344d2545",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Features124/v4/ce/5a/14/ce5a143d-8c7c-d23c-1fbc-86fe358c9600/mzl.uuioacqh.jpg/800x800cc.jpg",
+    "artistAvatars": {
+      "张德兰": "https://is1-ssl.mzstatic.com/image/thumb/Features124/v4/ce/5a/14/ce5a143d-8c7c-d23c-1fbc-86fe358c9600/mzl.uuioacqh.jpg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-f97b6b8735e1.jpg",
     "startDayUnix": 1798214400,
     "startTimeUnix": 1798284600,
@@ -25047,6 +25463,7 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=f9ce6206b1609fbdd8f254dd72a22ac8",
     "setlist": [],
     "artistAvatarURL": null,
+    "artistAvatars": null,
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-f9ce6206b160.jpg",
     "startDayUnix": 1798214400,
     "startTimeUnix": 1798284600,
@@ -25173,7 +25590,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "浙江省文化广电和旅游厅",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=fe55b3f1bd8d882fe0fcc2f204024af2",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Features221/v4/1c/31/6c/1c316cac-951f-f5d7-0ded-d488cf9c637c/mza_14573127573452114255.png/800x800cc.jpg",
+    "artistAvatars": {
+      "Tank 吕建忠": "https://is1-ssl.mzstatic.com/image/thumb/Features221/v4/1c/31/6c/1c316cac-951f-f5d7-0ded-d488cf9c637c/mza_14573127573452114255.png/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-fe55b3f1bd8d.jpg",
     "startDayUnix": 1798214400,
     "startTimeUnix": 1798284600,
@@ -25301,6 +25721,7 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=fe594d60b42f07897da7bbcb4fda9be4",
     "setlist": [],
     "artistAvatarURL": null,
+    "artistAvatars": null,
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-fe594d60b42f.jpg",
     "startDayUnix": 1798214400,
     "startTimeUnix": 1798284600,
@@ -25427,7 +25848,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "上海市文化和旅游局",
     "approvalSourceURL": "http://wsbs.wgj.sh.gov.cn/shwgj_ywtb/core/web/welcome/index!getDocumentinfobyId.action?id=00000000a1587ff901a167677c2337d2",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Features125/v4/41/22/d4/4122d45b-57db-2ef6-80b1-2b011fd5f056/mzl.rgoeflbw.jpg/800x800cc.jpg",
+    "artistAvatars": {
+      "KINO电影乐队": "https://is1-ssl.mzstatic.com/image/thumb/Features125/v4/41/22/d4/4122d45b-57db-2ef6-80b1-2b011fd5f056/mzl.rgoeflbw.jpg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/sh-2026-6048.jpg",
     "startDayUnix": 1798214400,
     "startTimeUnix": 1798286400,
@@ -25555,6 +25979,7 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=6e5235d05c4137abd940d6048abf8500",
     "setlist": [],
     "artistAvatarURL": null,
+    "artistAvatars": null,
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-6e5235d05c41.jpg",
     "startDayUnix": 1798300800,
     "startTimeUnix": 1798371000,
@@ -25681,7 +26106,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "浙江省文化广电和旅游厅",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=89cb6e41612635a9d43e529dddcc3d2c",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Features125/v4/3a/34/30/3a3430ed-b617-63e0-861c-10095c0309cc/mzl.qdffjvgp.jpg/800x800cc.jpg",
+    "artistAvatars": {
+      "潘美辰": "https://is1-ssl.mzstatic.com/image/thumb/Features125/v4/3a/34/30/3a3430ed-b617-63e0-861c-10095c0309cc/mzl.qdffjvgp.jpg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-89cb6e416126.jpg",
     "startDayUnix": 1798300800,
     "startTimeUnix": 1798371000,
@@ -25808,7 +26236,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "上海市文化和旅游局",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=ec16d4900cd5554851f23380affbba4d",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Features211/v4/9a/82/16/9a821665-0a82-a84e-0f8b-e9eea03596e7/mzl.gxrjpygt.jpg/800x800cc.jpg",
+    "artistAvatars": {
+      "庄达菲": "https://is1-ssl.mzstatic.com/image/thumb/Features211/v4/9a/82/16/9a821665-0a82-a84e-0f8b-e9eea03596e7/mzl.gxrjpygt.jpg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-ec16d4900cd5.jpg",
     "startDayUnix": 1798300800,
     "startTimeUnix": 1798371000,
@@ -25930,6 +26361,7 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourceURL": "http://wsbs.wgj.sh.gov.cn/shwgj_ywtb/core/web/welcome/index!getDocumentinfobyId.action?id=00000000a1f8090701a21c0d7f3463c0",
     "setlist": [],
     "artistAvatarURL": null,
+    "artistAvatars": null,
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/sh-2026-6887.jpg",
     "startDayUnix": 1798300800,
     "startTimeUnix": 1798369200,
@@ -26051,6 +26483,7 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourceURL": "http://wsbs.wgj.sh.gov.cn/shwgj_ywtb/core/web/welcome/index!getDocumentinfobyId.action?id=00000000a1f8090701a22a2d532e6b04",
     "setlist": [],
     "artistAvatarURL": null,
+    "artistAvatars": null,
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/sh-2026-6908.jpg",
     "startDayUnix": 1798300800,
     "startTimeUnix": 1798378200,
@@ -26177,7 +26610,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "北京市文化和旅游局",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=f380c22b62d78fdee66e950718388404",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Features125/v4/82/1c/c3/821cc3f8-8857-63cd-626d-20de5ccfe2cb/mzl.rkcfvott.jpg/800x800cc.jpg",
+    "artistAvatars": {
+      "张杰": "https://is1-ssl.mzstatic.com/image/thumb/Features125/v4/82/1c/c3/821cc3f8-8857-63cd-626d-20de5ccfe2cb/mzl.rkcfvott.jpg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-f380c22b62d7.jpg",
     "startDayUnix": 1798473600,
     "startTimeUnix": 1798543800,
@@ -26305,6 +26741,7 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourceURL": "http://wsbs.wgj.sh.gov.cn/shwgj_ywtb/core/web/welcome/index!getDocumentinfobyId.action?id=00000000a0c84e9901a11a8e3a7f0017",
     "setlist": [],
     "artistAvatarURL": null,
+    "artistAvatars": null,
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/sh-2026-5640.jpg",
     "startDayUnix": 1798473600,
     "startTimeUnix": 1798543800,
@@ -26432,6 +26869,7 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourceURL": "https://www.wehdz.gov.cn/2022/ggxw_68627/tz_68628/202611/t20261116_2880507.shtml",
     "setlist": [],
     "artistAvatarURL": null,
+    "artistAvatars": null,
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/wh-2026-0272.jpg",
     "startDayUnix": 1798560000,
     "startTimeUnix": 1798630200,
@@ -26558,7 +26996,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "佛山市南海区文化广电旅游体育局（信用广东）",
     "approvalSourceURL": "https://credit.gd.gov.cn/page/creditPublic/xzxkdet.html?id=109d2574-cf1f-11f1-bf56-a416e797b9f0",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Features211/v4/f1/98/26/f19826ff-d102-38e8-3b30-b2d9a30c5809/mzl.gbbgjscz.jpg/800x800cc.jpg",
+    "artistAvatars": {
+      "张远": "https://is1-ssl.mzstatic.com/image/thumb/Features211/v4/f1/98/26/f19826ff-d102-38e8-3b30-b2d9a30c5809/mzl.gbbgjscz.jpg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/fs-2026-0106.jpg",
     "startDayUnix": 1798646400,
     "startTimeUnix": 1798716600,
@@ -26685,7 +27126,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "广州市番禺区文化广电旅游体育局",
     "approvalSourceURL": "https://www.panyu.gov.cn/gzpywglt/gkmlpt/content/11/11060/post_11060530.html",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/ab/b2/0c/abb20cb0-4e59-2915-c7f0-01ff6c75a5bb/4896043465809.jpg/800x800cc.jpg",
+    "artistAvatars": {
+      "打扰一下乐团": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/ab/b2/0c/abb20cb0-4e59-2915-c7f0-01ff6c75a5bb/4896043465809.jpg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/gz-2026-0242.jpg",
     "startDayUnix": 1798646400,
     "startTimeUnix": 1798716600,
@@ -26813,6 +27257,9 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourceURL": "http://wglj.gz.gov.cn/xxgk/bmwj/ywxx/wgl/content/post_11026480.html",
     "setlist": [],
     "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Features221/v4/c0/54/d1/c054d1f5-c7bc-aea4-d494-6d51a68e7272/mzl.iarwxnrh.jpg/800x800cc.jpg",
+    "artistAvatars": {
+      "李荣浩": "https://is1-ssl.mzstatic.com/image/thumb/Features221/v4/c0/54/d1/c054d1f5-c7bc-aea4-d494-6d51a68e7272/mzl.iarwxnrh.jpg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/gz-2026-1531.jpg",
     "startDayUnix": 1798646400,
     "startTimeUnix": 1798716600,
@@ -26940,6 +27387,9 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourceURL": "https://wglj.gz.gov.cn/gkmlpt/content/11/11082/post_11082077.html",
     "setlist": [],
     "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Features221/v4/aa/23/8c/aa238c0f-b6ab-a9fb-23d2-73af446422a0/mzl.ygqrskit.jpg/800x800cc.jpg",
+    "artistAvatars": {
+      "TizzyT（谢锐韬）": "https://is1-ssl.mzstatic.com/image/thumb/Features221/v4/aa/23/8c/aa238c0f-b6ab-a9fb-23d2-73af446422a0/mzl.ygqrskit.jpg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/gz-2026-1708.jpg",
     "startDayUnix": 1798646400,
     "startTimeUnix": 1798716600,
@@ -27067,6 +27517,9 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourceURL": "https://wglj.gz.gov.cn/zwgk/xyxxsgs/xzxk/content/post_11097456.html",
     "setlist": [],
     "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/94/1d/6b/941d6bd3-1364-e477-ca46-d85979391523/4894972274035.jpg/800x800cc.jpg",
+    "artistAvatars": {
+      "丁禹兮": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/94/1d/6b/941d6bd3-1364-e477-ca46-d85979391523/4894972274035.jpg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/gz-2026-1739.jpg",
     "startDayUnix": 1798646400,
     "startTimeUnix": 1798716600,
@@ -27193,7 +27646,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "广东省文化和旅游厅",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=0082534875969c9d6151852f2d0cff5a",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Features221/v4/06/d6/54/06d65415-b757-aa6c-8265-2f0ce5d08218/mza_2645876230316267821.jpg/800x800cc.jpg",
+    "artistAvatars": {
+      "钟嘉欣Remember『记得』": "https://is1-ssl.mzstatic.com/image/thumb/Features221/v4/06/d6/54/06d65415-b757-aa6c-8265-2f0ce5d08218/mza_2645876230316267821.jpg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-008253487596.jpg",
     "startDayUnix": 1798646400,
     "startTimeUnix": 1798716600,
@@ -27320,7 +27776,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "广东省文化和旅游厅",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=0705a9b524f258058fcafd2623fa9c7e",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Features221/v4/06/d6/54/06d65415-b757-aa6c-8265-2f0ce5d08218/mza_2645876230316267821.jpg/800x800cc.jpg",
+    "artistAvatars": {
+      "钟嘉欣Remember[记得]": "https://is1-ssl.mzstatic.com/image/thumb/Features221/v4/06/d6/54/06d65415-b757-aa6c-8265-2f0ce5d08218/mza_2645876230316267821.jpg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-0705a9b524f2.jpg",
     "startDayUnix": 1798646400,
     "startTimeUnix": 1798716600,
@@ -27448,6 +27907,7 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=08810ff22616c9194a8820c0793fc004",
     "setlist": [],
     "artistAvatarURL": null,
+    "artistAvatars": null,
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-08810ff22616.jpg",
     "startDayUnix": 1798646400,
     "startTimeUnix": 1798716600,
@@ -27574,7 +28034,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "南京市文化和旅游局",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=0db580a8baae72b367df568c5d040fa0",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Features125/v4/ee/e7/cd/eee7cd76-aa05-4da8-4453-39f86a54cef9/mzl.dgrhhfei.jpg/800x800cc.jpg",
+    "artistAvatars": {
+      "王赫野WINDY": "https://is1-ssl.mzstatic.com/image/thumb/Features125/v4/ee/e7/cd/eee7cd76-aa05-4da8-4453-39f86a54cef9/mzl.dgrhhfei.jpg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-0db580a8baae.jpg",
     "startDayUnix": 1798646400,
     "startTimeUnix": 1798716600,
@@ -27701,7 +28164,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "江苏省文化和旅游厅",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=51b0c30c3a60fffd647f21c54d8e7426",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Features115/v4/9e/8e/9b/9e8e9b70-3fd2-64c9-af71-5387ca6a7cd8/mzl.xtwtkxpp.jpg/800x800cc.jpg",
+    "artistAvatars": {
+      "胡彦斌": "https://is1-ssl.mzstatic.com/image/thumb/Features115/v4/9e/8e/9b/9e8e9b70-3fd2-64c9-af71-5387ca6a7cd8/mzl.xtwtkxpp.jpg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-51b0c30c3a60.jpg",
     "startDayUnix": 1798646400,
     "startTimeUnix": 1798716600,
@@ -27829,6 +28295,9 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=5244d21d38cdbe1fc12e9499406f84db",
     "setlist": [],
     "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Features211/v4/c8/23/e6/c823e683-6c51-8e0b-c093-559316a52994/mzl.gjpivctx.jpg/800x800cc.jpg",
+    "artistAvatars": {
+      "王源": "https://is1-ssl.mzstatic.com/image/thumb/Features211/v4/c8/23/e6/c823e683-6c51-8e0b-c093-559316a52994/mzl.gjpivctx.jpg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-5244d21d38cd.jpg",
     "startDayUnix": 1798646400,
     "startTimeUnix": 1798716600,
@@ -27955,7 +28424,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "成都市文化广电旅游局",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=5954218dc9fccbb4c42b1843d8dd0f5d",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/ee/74/c4/ee74c40d-cd75-e74a-1828-7bbd5318483c/25UMGIM42648.rgb.jpg/800x800cc.jpg",
+    "artistAvatars": {
+      "声音碎片": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/ee/74/c4/ee74c40d-cd75-e74a-1828-7bbd5318483c/25UMGIM42648.rgb.jpg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-5954218dc9fc.jpg",
     "startDayUnix": 1798646400,
     "startTimeUnix": 1798716600,
@@ -28083,6 +28555,7 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=75cfabc9aa5599582426ababcd777cc1",
     "setlist": [],
     "artistAvatarURL": null,
+    "artistAvatars": null,
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-75cfabc9aa55.jpg",
     "startDayUnix": 1798646400,
     "startTimeUnix": 1798716600,
@@ -28210,6 +28683,7 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=75e9f38129a54aa32d3ea0f7868bca3b",
     "setlist": [],
     "artistAvatarURL": null,
+    "artistAvatars": null,
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-75e9f38129a5.jpg",
     "startDayUnix": 1798646400,
     "startTimeUnix": 1798716600,
@@ -28336,7 +28810,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "浙江省文化广电和旅游厅",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=8424a71ea32294c864cf8dbb663c6a6f",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Features115/v4/d2/7f/e1/d27fe156-a3fa-0cc8-6b08-aa0cd06bc6b7/mzl.ctaqendt.jpg/800x800cc.jpg",
+    "artistAvatars": {
+      "胡夏": "https://is1-ssl.mzstatic.com/image/thumb/Features115/v4/d2/7f/e1/d27fe156-a3fa-0cc8-6b08-aa0cd06bc6b7/mzl.ctaqendt.jpg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-8424a71ea322.jpg",
     "startDayUnix": 1798646400,
     "startTimeUnix": 1798716600,
@@ -28464,6 +28941,7 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=84df9e31aff7d7a4a5dbebe350d09b91",
     "setlist": [],
     "artistAvatarURL": null,
+    "artistAvatars": null,
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-84df9e31aff7.jpg",
     "startDayUnix": 1798646400,
     "startTimeUnix": 1798716600,
@@ -28591,6 +29069,7 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=8be2e0b8081779a64ab00035fbcfb146",
     "setlist": [],
     "artistAvatarURL": null,
+    "artistAvatars": null,
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-8be2e0b80817.jpg",
     "startDayUnix": 1798646400,
     "startTimeUnix": 1798716600,
@@ -28717,7 +29196,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "武汉市文化和旅游局",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=92c366c37275084d203ea340d3aa408a",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Features125/v4/52/d9/c1/52d9c1da-5c6e-7a03-46e0-fcf2bc735b1a/mzl.ylfjourh.jpg/800x800cc.jpg",
+    "artistAvatars": {
+      "谭咏麟": "https://is1-ssl.mzstatic.com/image/thumb/Features125/v4/52/d9/c1/52d9c1da-5c6e-7a03-46e0-fcf2bc735b1a/mzl.ylfjourh.jpg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-92c366c37275.jpg",
     "startDayUnix": 1798646400,
     "startTimeUnix": 1798716600,
@@ -28844,7 +29326,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "广东省文化和旅游厅",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=a284e53918cad41d5fc86bdd35d35683",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/83/18/a3/8318a35f-a34a-4f39-24ca-4567cf3e3c31/09495242-07f0-4386-8d40-7eea0d99626f.jpg/800x800cc.jpg",
+    "artistAvatars": {
+      "回春丹": "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/83/18/a3/8318a35f-a34a-4f39-24ca-4567cf3e3c31/09495242-07f0-4386-8d40-7eea0d99626f.jpg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-a284e53918ca.jpg",
     "startDayUnix": 1798646400,
     "startTimeUnix": 1798716600,
@@ -28971,7 +29456,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "广西壮族自治区文化和旅游厅",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=a2e0fc0c4198820c482f10c55c45794b",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Features115/v4/2d/35/6f/2d356fe5-d0b4-e431-052f-853a959f7448/mzl.xoklisgn.jpg/800x800cc.jpg",
+    "artistAvatars": {
+      "周深": "https://is1-ssl.mzstatic.com/image/thumb/Features115/v4/2d/35/6f/2d356fe5-d0b4-e431-052f-853a959f7448/mzl.xoklisgn.jpg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-a2e0fc0c4198.jpg",
     "startDayUnix": 1798646400,
     "startTimeUnix": 1798716600,
@@ -29098,7 +29586,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "广东省文化和旅游厅",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=af267967bb5a07e042a19498ba01072c",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Features125/v4/77/fe/2f/77fe2f31-b751-4bb2-5d68-13cf0b7ba312/mzl.vwnyfisc.jpg/800x800cc.jpg",
+    "artistAvatars": {
+      "凤凰传奇": "https://is1-ssl.mzstatic.com/image/thumb/Features125/v4/77/fe/2f/77fe2f31-b751-4bb2-5d68-13cf0b7ba312/mzl.vwnyfisc.jpg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-af267967bb5a.jpg",
     "startDayUnix": 1798646400,
     "startTimeUnix": 1798716600,
@@ -29199,13 +29690,7 @@ window.__BS_APPROVALS_CATALOG__ = [
     "region": "华南",
     "city": "清远",
     "name": "熹乐谷2026-2027跨年音乐节",
-    "artists": [
-      {
-        "name": "熹乐谷",
-        "tier": "headliner",
-        "isNewlyAdded": false
-      }
-    ],
+    "artists": [],
     "date": "2026-12-31",
     "endDate": "2027-01-01",
     "startTime": "14:00",
@@ -29226,36 +29711,37 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=c457fc12440890beda318122ac23154e",
     "setlist": [],
     "artistAvatarURL": null,
+    "artistAvatars": null,
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-c457fc124408.jpg",
     "startDayUnix": 1798646400,
     "startTimeUnix": 1798696800,
     "endDayUnix": 1798732800,
     "endTimeUnix": null,
-    "shareUrl": "https://beforeshow.doublewaterapps.com/s/eyJ2IjoxLCJuIjoi54a55LmQ6LC3MjAyNi0yMDI36Leo5bm06Z-z5LmQ6IqCIiwiZCI6MTc5ODY0NjQwMCwidCI6MTc5ODY5NjgwMCwiZSI6MTc5ODczMjgwMCwieiI6IkFzaWEvU2hhbmdoYWkiLCJzIjoyODgwMCwiYyI6Iua4hei_nCIsImwiOiLnhrnkuZDosLfmuKnms4nluqblgYfljLoiLCJhIjpbIueGueS5kOiwtyJdLCJhaWQiOiJtY3QtYzQ1N2ZjMTI0NDA4In0",
-    "shareToken": "eyJ2IjoxLCJuIjoi54a55LmQ6LC3MjAyNi0yMDI36Leo5bm06Z-z5LmQ6IqCIiwiZCI6MTc5ODY0NjQwMCwidCI6MTc5ODY5NjgwMCwiZSI6MTc5ODczMjgwMCwieiI6IkFzaWEvU2hhbmdoYWkiLCJzIjoyODgwMCwiYyI6Iua4hei_nCIsImwiOiLnhrnkuZDosLfmuKnms4nluqblgYfljLoiLCJhIjpbIueGueS5kOiwtyJdLCJhaWQiOiJtY3QtYzQ1N2ZjMTI0NDA4In0",
+    "shareUrl": "https://beforeshow.doublewaterapps.com/s/eyJ2IjoxLCJuIjoi54a55LmQ6LC3MjAyNi0yMDI36Leo5bm06Z-z5LmQ6IqCIiwiZCI6MTc5ODY0NjQwMCwidCI6MTc5ODY5NjgwMCwiZSI6MTc5ODczMjgwMCwieiI6IkFzaWEvU2hhbmdoYWkiLCJzIjoyODgwMCwiYyI6Iua4hei_nCIsImwiOiLnhrnkuZDosLfmuKnms4nluqblgYfljLoiLCJhaWQiOiJtY3QtYzQ1N2ZjMTI0NDA4In0",
+    "shareToken": "eyJ2IjoxLCJuIjoi54a55LmQ6LC3MjAyNi0yMDI36Leo5bm06Z-z5LmQ6IqCIiwiZCI6MTc5ODY0NjQwMCwidCI6MTc5ODY5NjgwMCwiZSI6MTc5ODczMjgwMCwieiI6IkFzaWEvU2hhbmdoYWkiLCJzIjoyODgwMCwiYyI6Iua4hei_nCIsImwiOiLnhrnkuZDosLfmuKnms4nluqblgYfljLoiLCJhaWQiOiJtY3QtYzQ1N2ZjMTI0NDA4In0",
     "posterMeta": {
       "hero": {
-        "kicker": "✦ 文旅审批通过 · 首批 1 组阵容实锤",
+        "kicker": "✦ 文旅审批通过 · 官方准予许可",
         "heroLine1": "熹乐谷2026-",
-        "heroLine2": "清远连嗨 2 天！1 组乐队首批过审"
+        "heroLine2": "清远连嗨 2 天！官方准予行政许可"
       },
       "dateDisplay": "2026.12.31 – 2027.01.01",
       "venueDisplay": "清远 · 熹乐谷温泉度假区",
       "featuredSongs": [],
       "qrSize": 61,
-      "qrBits": "1111111010011110000010011000010111010010111011001101101111111100000101110000001011111100101101011110110110011100110100000110111010101101011111011101110000001010110111111100111010111011011101010101101000010111101000011100100100000000110101011101101110100001011100001011110111111101011101101100101100101110110000010101101000010110101001000100010010101000101100010000011111111010101010101010101010101010101010101010101010101111111000000000100001001011000010110001100101000011111100100000000011001110010110101110010101111111110110110010101111010001011111010010111111101001110111000111011011011111011001011001001010000000111100110011110100111010010110000001100101101011111100011111101010100100110101101101001101110101000011101011011101100000111100000010011101001010000011111001000011111011111010000000011001001010100101001110100100100001001110101101000111000001110110101101101100100001001001010110001100011100010011100001000000000011011001001000100100101001001001010011101000110101000001100011100110101001001100010101100000101111100110011110001010101110111100100111011101101110100111110010000110110111011010111000111111011100000110110100110011110010001000010011000111010010011110000111011001010001001000000000101010000001010000111110110111100111110100100010100111100110110111010110101101100110101010011010011011111011001011011111001011011011101010110101111100100000111100000101010110100111100101101000100111000001001010111111110001011101001110111110000100111001010101011011111010101100011111001011000000111001011011011010110111101100010011100011100101101101010101001001011100100101101110110001111110011000010100000000100001000010010011010111110110111001001000001101011000100001100110101010111101011001111010010110111011111010111111100101011011111101100101101011111111111010101111000111111110100101010011000110110111111110110111000110011100101010011101100001100111101011011010000001011010101010000000110001010111110001100001010001101011001001011110110001010000111111101101101111110110101111110110010100110010111111101110001110110110111001011011101110111011010011001010010101011101111110101011101010001111100101100000101111010100011011001010011001101011101010001001111110001011101101000010111100011101010111101111011001111000000010011101111101011011011110000111111110000010110100101111111111010101101001101110101001111101101010111011111010100001110000010101111000101100100010111001011100000000011011100010001011100001001111101010110111000011010100000111100001010111101100101101101010111100001001100000110110011100000110101010010110110001011010100110110110000101110110011001101100111010011101001101010011110011011101010010000100100110011001001011110011010010100110010101110011101011001110010001011011001110011111010101100011000110110010100110100010001010110110111010000001010001000110101001011011101000011100110110000011101110111010101100001100001110011011101110010110011010001101101111011010011110100111101010101100111011011001110001001111111101100110011001010011011111011011000010111100011100110010111010000000100111011110110010101011001101101001100001001000111111001110111111001000111011111000111010110011001000000001110100001110110111011011101101001001011000100111010000101101111100110011010011111100101111111011110101001111110011111111100000000111110010010100110001000110110110110110010111000100011111111001001111110001101101101011010100101011001001101011100100000101001001010011001000010001100110111001000101010001011010111010111101001011110100101111110110010110111011101111111111011101001101111010010011011011011010010111111011010100101101101110100010001110101000110011101100111100111010001010110001010000010100100101110111000000110011011000100110010010001011101111111011001110111101000011000011111000010011001010001011111"
+      "qrBits": "1111111001011101000101010111010000010101111100001001101111111100000101010011001000010011001110111101010101111110110100000110111010000011010001010101111110011100100101110010111010111011011101010011101111010000101111011111100010000111110101011101101110100101000000010111101011111001000101110000111100101110110000010111000110101000100011000110011100000110100100010000011111111010101010101010101010101010101010101010101010101111111000000000100101010011011110110001111001011111100000110000000011111011110101011101000100001111100111000011011110100101010101101010000110010001001111101111000011100111100001100001110010100011111001110000010111011101110101100010000110001000011111101110001001110101000000011101110000000100110010011010101100010110101010100101011010001101100100111100000100111100111101000010100010111001000110101101010111000010101110001110100100100000110010100011100010110111000111011001100010110010011101101111110110010100011110000011100001101110001110010100101111110010101111101111111100110101110001001001111100110011111010000010000101101100110001101000010011100000101001111100001000111001011100111000000001100100111110001100001011001010110000101011111101101011000011011011000101001101010100010000110110011101001111001111100011110110000101010011000110000111000110100111011100011110000001110010100011000011110011100011110011100011010010010110100101100010111111111110110001000100100110001011000100110000101010101110110000100100111111001111110101001000100100101100111101101011001000001110000111111110011100011101110000101111110000101100001111001100110100101010111111000110001101010011110010011110011010101110110111001100011101011001111000110110001110000100011111110110101001011111011010011110111101010001101111111110100011111001000111111001101001110111100011111110000111000110110000101011011111000100001001111000111001000100011110101010100101011000111111101011101100111001100010101010111011110001001011101101111101110001110111010101000010110001001110001111111101100110001011011111100111100101000011001111111111101000001110111001101010010110110011101011110010101101100101101110101000001001101100000111100011001100110111111000101001100100001010010010111000101111011000011100000011001101101100100100111010000000111111000101011011011010000100011001000000111001110011010001001100011100110110001010011101001010011110001000111111000010101101111110011011110110110100101100110111010011000010101011100100001100100110001000101101110000000100010011011011101101101011010000100001110110100000010101111100101010010010001001000100010000111011010100101000111000001011111000000001011111010010100101110101101011001011100101101010111100001010000001111011101100001110111010001000101110110111010010001100001010101111101110100100011010110011000011010111010011111010010110000110111001101001110010010000000011110000100100001110001100101101010001001101101101100101011000010111110101111001101100001110101111101100010101011011011101001010101000000000110000001010100101011111011100011000011100000101111011011011110011001001100010010100000101010000001000101110001010000010101000111111000000111001000110110001110110110100111101000110001111110100001001110100011101101011001110010111100000010111101010111100101111011111100000110011111001101100110011101111111011100000000101011000011010111111000110111000111000011001000110011111111010110111001001010111101010101101111011110001101011011100000100011101001111010101010001111010100101011001010001000110111010110000111010000101111111100111100111001010011111101111011101010111000011111011000011100010101111000011101100010101101110101011001101001011010000001111011111011001101001010010110000010100010100001110110001000010010001011010100011111010011111111010001001111010000100000100111101010100001101001100111"
     },
     "copyPack": {
       "id": "mct-c457fc124408",
-      "shareUrl": "https://beforeshow.doublewaterapps.com/s/eyJ2IjoxLCJuIjoi54a55LmQ6LC3MjAyNi0yMDI36Leo5bm06Z-z5LmQ6IqCIiwiZCI6MTc5ODY0NjQwMCwidCI6MTc5ODY5NjgwMCwiZSI6MTc5ODczMjgwMCwieiI6IkFzaWEvU2hhbmdoYWkiLCJzIjoyODgwMCwiYyI6Iua4hei_nCIsImwiOiLnhrnkuZDosLfmuKnms4nluqblgYfljLoiLCJhIjpbIueGueS5kOiwtyJdLCJhaWQiOiJtY3QtYzQ1N2ZjMTI0NDA4In0",
+      "shareUrl": "https://beforeshow.doublewaterapps.com/s/eyJ2IjoxLCJuIjoi54a55LmQ6LC3MjAyNi0yMDI36Leo5bm06Z-z5LmQ6IqCIiwiZCI6MTc5ODY0NjQwMCwidCI6MTc5ODY5NjgwMCwiZSI6MTc5ODczMjgwMCwieiI6IkFzaWEvU2hhbmdoYWkiLCJzIjoyODgwMCwiYyI6Iua4hei_nCIsImwiOiLnhrnkuZDosLfmuKnms4nluqblgYfljLoiLCJhaWQiOiJtY3QtYzQ1N2ZjMTI0NDA4In0",
       "xiaohongshu": {
         "titles": [
           "熹乐谷2026-2027跨年音乐节过审！清远官方",
-          "清远乐迷集合！熹乐谷获批🔥",
+          "清远乐迷集合！熹乐谷2026-2027跨年获批🔥",
           "熹乐谷2026-2027跨年政务批文公示！排期场"
         ],
-        "body": "这篇专门写给准备冲【熹乐谷清远站】看阵容和歌单的朋友！\n\n📅 核准排期：2026.12.31 – 2027.01.01\n📍 核准场馆：清远 · 熹乐谷温泉度假区\n📄 政务文号：清远市文化广电旅游体育局 · 441800522026000029\n\n🎸 官方过审演出阵容与备案信息：\n・熹乐谷（压轴）\n\n本批次政务双公示已锁死排期与参演主体，后续若有变更增补曲目会第一时间追更！\n\n你最想在清远现场听到哪一首？评论区点歌蹲同场！\n\n#熹乐谷2026-2027跨年音乐节 #清远演唱会 #演唱会报批歌单 #看演出前先预习 #开场前",
-        "pinnedComment": "想提前刷熹乐谷巡演常驻歌单、设手机锁屏倒计时的朋友，去 App Store 搜「开场前」，在「全国过审演出库」点一下就能导入本场啦 ✨",
+        "body": "这篇专门写给准备冲【熹乐谷2026-2027跨年音乐节清远站】看阵容和歌单的朋友！\n\n📅 核准排期：2026.12.31 – 2027.01.01\n📍 核准场馆：清远 · 熹乐谷温泉度假区\n📄 政务文号：清远市文化广电旅游体育局 · 441800522026000029\n\n🎸 官方过审演出阵容与备案信息：\n・获批参演：熹乐谷2026-2027跨年音乐节\n・核准批文：441800522026000029\n\n本批次政务双公示已锁死排期与参演主体，后续若有变更增补曲目会第一时间追更！\n\n你最想在清远现场听到哪一首？评论区点歌蹲同场！\n\n#熹乐谷2026-2027跨年音乐节 #清远演唱会 #演唱会报批歌单 #看演出前先预习 #开场前",
+        "pinnedComment": "想提前刷熹乐谷2026-2027跨年音乐节巡演常驻歌单、设手机锁屏倒计时的朋友，去 App Store 搜「开场前」，在「全国过审演出库」点一下就能导入本场啦 ✨",
         "tags": [
           "#演唱会批文",
           "#清远演唱会",
@@ -29269,54 +29755,54 @@ window.__BS_APPROVALS_CATALOG__ = [
             "persona": "lineup",
             "personaLabel": "冲阵容/歌单党",
             "title": "阵容党集合！清远音乐节官方过审",
-            "body": "这篇专门写给准备冲【熹乐谷清远站】看阵容和歌单的朋友！\n\n📅 核准排期：2026.12.31 – 2027.01.01\n📍 核准场馆：清远 · 熹乐谷温泉度假区\n📄 政务文号：清远市文化广电旅游体育局 · 441800522026000029\n\n🎸 官方过审演出阵容与备案信息：\n・熹乐谷（压轴）\n\n本批次政务双公示已锁死排期与参演主体，后续若有变更增补曲目会第一时间追更！\n\n你最想在清远现场听到哪一首？评论区点歌蹲同场！\n\n#熹乐谷2026-2027跨年音乐节 #清远演唱会 #演唱会报批歌单 #看演出前先预习 #开场前",
-            "pinnedComment": "想提前刷熹乐谷巡演常驻歌单、设手机锁屏倒计时的朋友，去 App Store 搜「开场前」，在「全国过审演出库」点一下就能导入本场啦 ✨"
+            "body": "这篇专门写给准备冲【熹乐谷2026-2027跨年音乐节清远站】看阵容和歌单的朋友！\n\n📅 核准排期：2026.12.31 – 2027.01.01\n📍 核准场馆：清远 · 熹乐谷温泉度假区\n📄 政务文号：清远市文化广电旅游体育局 · 441800522026000029\n\n🎸 官方过审演出阵容与备案信息：\n・获批参演：熹乐谷2026-2027跨年音乐节\n・核准批文：441800522026000029\n\n本批次政务双公示已锁死排期与参演主体，后续若有变更增补曲目会第一时间追更！\n\n你最想在清远现场听到哪一首？评论区点歌蹲同场！\n\n#熹乐谷2026-2027跨年音乐节 #清远演唱会 #演唱会报批歌单 #看演出前先预习 #开场前",
+            "pinnedComment": "想提前刷熹乐谷2026-2027跨年音乐节巡演常驻歌单、设手机锁屏倒计时的朋友，去 App Store 搜「开场前」，在「全国过审演出库」点一下就能导入本场啦 ✨"
           },
           "guide": {
             "persona": "guide",
             "personaLabel": "冲攻略实操党",
-            "title": "去熹乐谷清远攻略党！进散场必查",
-            "body": "这篇专门给第一次去【清远 · 熹乐谷温泉度假区】看熹乐谷的攻略党，出发前照着核对不踩坑：\n\n📅 演出时间：2026.12.31 – 2027.01.01（建议提前 90 分钟到场过安检）\n📍 场馆定位：清远 · 熹乐谷温泉度假区\n\n🧳 进场与散场实操清单：\n・强实名核验：务必带好【实体身份证原件】，人证脸三合一入场\n・安检与饮水：瓶装水通常需去盖或场馆内购买，自带空折叠杯最稳妥\n・续航必带：满电充电宝 + 数据线 + 纸巾 + 润喉糖\n・散场交通：提前查好场馆最近地铁口末班车时间，网约车建议走出管控区再叫车\n\n同去清远站的朋友有熟悉的散场抄近道攻略欢迎评论区补充！\n\n#熹乐谷2026-2027跨年音乐节 #清远演唱会攻略 #看演出必带清单 #清远演出 #开场前",
+            "title": "去熹乐谷2026-2027跨年音乐节清远攻略党！",
+            "body": "这篇专门给第一次去【清远 · 熹乐谷温泉度假区】看熹乐谷2026-2027跨年音乐节的攻略党，出发前照着核对不踩坑：\n\n📅 演出时间：2026.12.31 – 2027.01.01（建议提前 90 分钟到场过安检）\n📍 场馆定位：清远 · 熹乐谷温泉度假区\n\n🧳 进场与散场实操清单：\n・强实名核验：务必带好【实体身份证原件】，人证脸三合一入场\n・安检与饮水：瓶装水通常需去盖或场馆内购买，自带空折叠杯最稳妥\n・续航必带：满电充电宝 + 数据线 + 纸巾 + 润喉糖\n・散场交通：提前查好场馆最近地铁口末班车时间，网约车建议走出管控区再叫车\n\n同去清远站的朋友有熟悉的散场抄近道攻略欢迎评论区补充！\n\n#熹乐谷2026-2027跨年音乐节 #清远演唱会攻略 #看演出必带清单 #清远演出 #开场前",
             "pinnedComment": "怕忘带证件或错过开演时间的朋友，去 App Store 搜「开场前」把这场加进桌面/灵动岛锁屏倒计时，开演前会自动提醒 ✨"
           },
           "ticket": {
             "persona": "ticket",
             "personaLabel": "冲票务蹲票党",
-            "title": "蹲熹乐谷清远抢票党！批文已落槌",
-            "body": "这篇专门给还在蹲【熹乐谷清远站】开票和回流票的朋友报个信：政府文旅批文已经正式公示过审！\n\n📄 审批机关：清远市文化广电旅游体育局\n🔢 许可文号：441800522026000029\n📅 核准档期：2026.12.31 – 2027.01.01\n📍 核准场馆：清远 · 熹乐谷温泉度假区\n\n🎫 蹲票党关键时间节点提醒：\n・批文已下代表场馆与档期已获行政许可，可重点盯紧官宣开票时间\n・提前在购票平台填好实名观演人信息，核对证件有效期\n・若首轮没抢到，重点留意开票后 24-48 小时免手续费退票回流窗口与二开通知\n\n蹲清远站抢票搭子的朋友评论区互踢提醒！\n\n#熹乐谷2026-2027跨年音乐节 #清远演唱会抢票 #演唱会批文 #演出过审快报 #开场前",
+            "title": "蹲熹乐谷2026-2027跨年音乐节清远抢票党！",
+            "body": "这篇专门给还在蹲【熹乐谷2026-2027跨年音乐节清远站】开票和回流票的朋友报个信：政府文旅批文已经正式公示过审！\n\n📄 审批机关：清远市文化广电旅游体育局\n🔢 许可文号：441800522026000029\n📅 核准档期：2026.12.31 – 2027.01.01\n📍 核准场馆：清远 · 熹乐谷温泉度假区\n\n🎫 蹲票党关键时间节点提醒：\n・批文已下代表场馆与档期已获行政许可，可重点盯紧官宣开票时间\n・提前在购票平台填好实名观演人信息，核对证件有效期\n・若首轮没抢到，重点留意开票后 24-48 小时免手续费退票回流窗口与二开通知\n\n蹲清远站抢票搭子的朋友评论区互踢提醒！\n\n#熹乐谷2026-2027跨年音乐节 #清远演唱会抢票 #演唱会批文 #演出过审快报 #开场前",
             "pinnedComment": "已经抢到票或准备蹲这场的朋友，可以先去 App Store 搜「开场前」，在「全国过审演出库」一键把本场排期加进锁屏倒计时蹲点 ✨"
           },
           "stage": {
             "persona": "stage",
             "personaLabel": "冲现场体验党",
-            "title": "冲现场必看！熹乐谷清远场馆体验",
-            "body": "这篇专门写给看重现场声场与舞台视野的朋友，提前了解【熹乐谷清远站】这次的核准场馆：\n\n🏟 场馆类型：城市演艺空间 / Livehouse（清远 · 熹乐谷温泉度假区）\n📅 演出排期：2026.12.31 – 2027.01.01\n\n🔊 现场体验与选区参考：\n・声场与氛围：近距离前排互动感极强，鼓点低频震撼，建议早到占好视野位\n・看台 vs 内场：想沉浸看完整灯光舞美选正面看台中前排；想近距离看清表情互动冲内场前区\n・现场氛围预警：建议提前把主打代表作练熟，万人合唱体验翻倍\n\n去过这个场馆看演出的朋友，评论区聊聊哪块区域体验最顶？\n\n#熹乐谷2026-2027跨年音乐节 #清远演唱会 #演唱会选座视野 #演出现场体验 #开场前",
+            "title": "冲现场必看！熹乐谷2026-2027跨年音乐节清",
+            "body": "这篇专门写给看重现场声场与舞台视野的朋友，提前了解【熹乐谷2026-2027跨年音乐节清远站】这次的核准场馆：\n\n🏟 场馆类型：城市演艺空间 / Livehouse（清远 · 熹乐谷温泉度假区）\n📅 演出排期：2026.12.31 – 2027.01.01\n\n🔊 现场体验与选区参考：\n・声场与氛围：近距离前排互动感极强，鼓点低频震撼，建议早到占好视野位\n・看台 vs 内场：想沉浸看完整灯光舞美选正面看台中前排；想近距离看清表情互动冲内场前区\n・现场氛围预警：建议提前把主打代表作练熟，万人合唱体验翻倍\n\n去过这个场馆看演出的朋友，评论区聊聊哪块区域体验最顶？\n\n#熹乐谷2026-2027跨年音乐节 #清远演唱会 #演唱会选座视野 #演出现场体验 #开场前",
             "pinnedComment": "喜欢记录每场演出真实体验的朋友，去 App Store 搜「开场前」，演完当晚可以打勾记录现场真唱曲目并留存专属票根 ✨"
           },
           "photo": {
             "persona": "photo",
             "personaLabel": "冲拍照出片党",
-            "title": "去熹乐谷清远拍照党！穿搭机位参考",
-            "body": "这篇专门给准备去【熹乐谷清远站】拍美照记录仪式感的朋友！\n\n📍 打卡场馆：清远 · 熹乐谷温泉度假区\n📅 观演日期：2026.12.31 – 2027.01.01\n\n📸 观演出片与穿搭小贴士：\n・穿搭建议：轻便好蹦的街头风，尽量少背大包方便寄存\n・黄金时间：开场前 1 小时日落蓝调时刻，在场馆外巨幅海报墙与导视灯箱旁顺光拍最出片\n・道具加分：手幅、应援物或手机锁屏演出倒计时同框举拍，氛围感直接拉满\n\n准备去清远站拍照打卡的姐妹评论区约互拍呀！\n\n#熹乐谷2026-2027跨年音乐节 #演唱会穿搭 #看演出拍照姿势 #清远看演出 #开场前",
+            "title": "去熹乐谷2026-2027跨年音乐节清远拍照党！",
+            "body": "这篇专门给准备去【熹乐谷2026-2027跨年音乐节清远站】拍美照记录仪式感的朋友！\n\n📍 打卡场馆：清远 · 熹乐谷温泉度假区\n📅 观演日期：2026.12.31 – 2027.01.01\n\n📸 观演出片与穿搭小贴士：\n・穿搭建议：轻便好蹦的街头风，尽量少背大包方便寄存\n・黄金时间：开场前 1 小时日落蓝调时刻，在场馆外巨幅海报墙与导视灯箱旁顺光拍最出片\n・道具加分：手幅、应援物或手机锁屏演出倒计时同框举拍，氛围感直接拉满\n\n准备去清远站拍照打卡的姐妹评论区约互拍呀！\n\n#熹乐谷2026-2027跨年音乐节 #演唱会穿搭 #看演出拍照姿势 #清远看演出 #开场前",
             "pinnedComment": "想要高颜值手机锁屏倒计时同框拍照、散场生成纪念票根手账的姐妹，去 App Store 搜「开场前」就能免费用啦 ✨"
           },
           "postshow": {
             "persona": "postshow",
             "personaLabel": "散场复盘/戒断党",
-            "title": "熹乐谷清远散场戒断！实唱打勾复盘",
-            "body": "刚从【熹乐谷清远站】（清远 · 熹乐谷温泉度假区）散场出来的朋友集合！后劲实在太大了！\n\n📅 本站场次：2026.12.31 – 2027.01.01\n🎵 今晚现场哪一首大合唱和舞美最让你惊艳？\n\n欢迎今晚在现场的朋友在评论区交作业：\n・今晚最惊喜的曲目 / 安可瞬间\n・给下一站准备去现场的朋友留一句选座或进散场真香建议！\n\n#熹乐谷2026-2027跨年音乐节 #演唱会戒断反应 #清远演唱会 #演唱会现场歌单 #开场前",
+            "title": "熹乐谷2026-2027跨年音乐节清远散场戒断！",
+            "body": "刚从【熹乐谷2026-2027跨年音乐节清远站】（清远 · 熹乐谷温泉度假区）散场出来的朋友集合！后劲实在太大了！\n\n📅 本站场次：2026.12.31 – 2027.01.01\n🎵 今晚现场哪一首大合唱和舞美最让你惊艳？\n\n欢迎今晚在现场的朋友在评论区交作业：\n・今晚最惊喜的曲目 / 安可瞬间\n・给下一站准备去现场的朋友留一句选座或进散场真香建议！\n\n#熹乐谷2026-2027跨年音乐节 #演唱会戒断反应 #清远演唱会 #演唱会现场歌单 #开场前",
             "pinnedComment": "刚散场想把今晚听到的歌逐首打勾存成纪念票根、或者蹲下一站巡演过审排期的朋友，去 App Store 搜「开场前」就能直接记录啦 ✨"
           }
         }
       },
       "weibo": {
-        "text": "#熹乐谷2026-2027跨年音乐节# #演出批文快报# 【官方过审实锤】熹乐谷2026-2027跨年音乐节 已获 清远市文化广电旅游体育局 准予许可（441800522026000029）！\n⏰ 时间：2026.12.31 – 2027.01.01 | 📍 场馆：清远 · 熹乐谷温泉度假区\n👉 戳链接一键加入《开场前》锁屏倒计时并开启试听室预习：https://beforeshow.doublewaterapps.com/s/eyJ2IjoxLCJuIjoi54a55LmQ6LC3MjAyNi0yMDI36Leo5bm06Z-z5LmQ6IqCIiwiZCI6MTc5ODY0NjQwMCwidCI6MTc5ODY5NjgwMCwiZSI6MTc5ODczMjgwMCwieiI6IkFzaWEvU2hhbmdoYWkiLCJzIjoyODgwMCwiYyI6Iua4hei_nCIsImwiOiLnhrnkuZDosLfmuKnms4nluqblgYfljLoiLCJhIjpbIueGueS5kOiwtyJdLCJhaWQiOiJtY3QtYzQ1N2ZjMTI0NDA4In0"
+        "text": "#熹乐谷2026-2027跨年音乐节# #演出批文快报# 【官方过审实锤】熹乐谷2026-2027跨年音乐节 已获 清远市文化广电旅游体育局 准予许可（441800522026000029）！\n⏰ 时间：2026.12.31 – 2027.01.01 | 📍 场馆：清远 · 熹乐谷温泉度假区\n👉 戳链接一键加入《开场前》锁屏倒计时并开启试听室预习：https://beforeshow.doublewaterapps.com/s/eyJ2IjoxLCJuIjoi54a55LmQ6LC3MjAyNi0yMDI36Leo5bm06Z-z5LmQ6IqCIiwiZCI6MTc5ODY0NjQwMCwidCI6MTc5ODY5NjgwMCwiZSI6MTc5ODczMjgwMCwieiI6IkFzaWEvU2hhbmdoYWkiLCJzIjoyODgwMCwiYyI6Iua4hei_nCIsImwiOiLnhrnkuZDosLfmuKnms4nluqblgYfljLoiLCJhaWQiOiJtY3QtYzQ1N2ZjMTI0NDA4In0"
       },
       "wechatGroup": {
-        "text": "【过审快报】熹乐谷2026-2027跨年音乐节\n📅 2026.12.31 – 2027.01.01 · 清远 · 熹乐谷温泉度假区\n长按识别海报右下角二维码（或点链接 https://beforeshow.doublewaterapps.com/s/eyJ2IjoxLCJuIjoi54a55LmQ6LC3MjAyNi0yMDI36Leo5bm06Z-z5LmQ6IqCIiwiZCI6MTc5ODY0NjQwMCwidCI6MTc5ODY5NjgwMCwiZSI6MTc5ODczMjgwMCwieiI6IkFzaWEvU2hhbmdoYWkiLCJzIjoyODgwMCwiYyI6Iua4hei_nCIsImwiOiLnhrnkuZDosLfmuKnms4nluqblgYfljLoiLCJhIjpbIueGueS5kOiwtyJdLCJhaWQiOiJtY3QtYzQ1N2ZjMTI0NDA4In0 ），一键把本场官方排期导入「开场前」锁屏倒计时！"
+        "text": "【过审快报】熹乐谷2026-2027跨年音乐节\n📅 2026.12.31 – 2027.01.01 · 清远 · 熹乐谷温泉度假区\n长按识别海报右下角二维码（或点链接 https://beforeshow.doublewaterapps.com/s/eyJ2IjoxLCJuIjoi54a55LmQ6LC3MjAyNi0yMDI36Leo5bm06Z-z5LmQ6IqCIiwiZCI6MTc5ODY0NjQwMCwidCI6MTc5ODY5NjgwMCwiZSI6MTc5ODczMjgwMCwieiI6IkFzaWEvU2hhbmdoYWkiLCJzIjoyODgwMCwiYyI6Iua4hei_nCIsImwiOiLnhrnkuZDosLfmuKnms4nluqblgYfljLoiLCJhaWQiOiJtY3QtYzQ1N2ZjMTI0NDA4In0 ），一键把本场官方排期导入「开场前」锁屏倒计时！"
       }
     },
-    "sharePageHref": "/s/eyJ2IjoxLCJuIjoi54a55LmQ6LC3MjAyNi0yMDI36Leo5bm06Z-z5LmQ6IqCIiwiZCI6MTc5ODY0NjQwMCwidCI6MTc5ODY5NjgwMCwiZSI6MTc5ODczMjgwMCwieiI6IkFzaWEvU2hhbmdoYWkiLCJzIjoyODgwMCwiYyI6Iua4hei_nCIsImwiOiLnhrnkuZDosLfmuKnms4nluqblgYfljLoiLCJhIjpbIueGueS5kOiwtyJdLCJhaWQiOiJtY3QtYzQ1N2ZjMTI0NDA4In0",
+    "sharePageHref": "/s/eyJ2IjoxLCJuIjoi54a55LmQ6LC3MjAyNi0yMDI36Leo5bm06Z-z5LmQ6IqCIiwiZCI6MTc5ODY0NjQwMCwidCI6MTc5ODY5NjgwMCwiZSI6MTc5ODczMjgwMCwieiI6IkFzaWEvU2hhbmdoYWkiLCJzIjoyODgwMCwiYyI6Iua4hei_nCIsImwiOiLnhrnkuZDosLfmuKnms4nluqblgYfljLoiLCJhaWQiOiJtY3QtYzQ1N2ZjMTI0NDA4In0",
     "guideHref": "/playlist-guide/",
     "pageCount": 1,
     "posterAssets": null
@@ -29347,6 +29833,7 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=cb870c27c4970b298715f08fa09790d0",
     "setlist": [],
     "artistAvatarURL": null,
+    "artistAvatars": null,
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-cb870c27c497.jpg",
     "startDayUnix": 1798646400,
     "startTimeUnix": 1798716600,
@@ -29474,6 +29961,7 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=ce8582ef7c8fe4c71500175dfb7809d2",
     "setlist": [],
     "artistAvatarURL": null,
+    "artistAvatars": null,
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-ce8582ef7c8f.jpg",
     "startDayUnix": 1798646400,
     "startTimeUnix": 1798716600,
@@ -29600,7 +30088,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "广东省文化和旅游厅",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=dbafa4e9f405a9b0ff6620238f17f0bb",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Features124/v4/7e/68/d6/7e68d61c-509d-f459-71c6-49ede5a0024f/mzl.srhruwuv.jpg/800x800cc.jpg",
+    "artistAvatars": {
+      "陈楚生": "https://is1-ssl.mzstatic.com/image/thumb/Features124/v4/7e/68/d6/7e68d61c-509d-f459-71c6-49ede5a0024f/mzl.srhruwuv.jpg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-dbafa4e9f405.jpg",
     "startDayUnix": 1798646400,
     "startTimeUnix": 1798716600,
@@ -29727,7 +30218,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "重庆市文化和旅游发展委员会",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=eb46f4bd02ebcdf350f389e9e04a9010",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Features221/v4/3f/8d/78/3f8d7826-57b4-4a92-458f-829b2e089b9e/mzl.liikrmvi.jpg/800x800cc.jpg",
+    "artistAvatars": {
+      "杨丞琳": "https://is1-ssl.mzstatic.com/image/thumb/Features221/v4/3f/8d/78/3f8d7826-57b4-4a92-458f-829b2e089b9e/mzl.liikrmvi.jpg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-eb46f4bd02eb.jpg",
     "startDayUnix": 1798646400,
     "startTimeUnix": 1798716600,
@@ -29855,6 +30349,7 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=f323362ed146dbb66820a769894c9657",
     "setlist": [],
     "artistAvatarURL": null,
+    "artistAvatars": null,
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-f323362ed146.jpg",
     "startDayUnix": 1798646400,
     "startTimeUnix": 1798716600,
@@ -29981,7 +30476,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "江苏省文化和旅游厅",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=fc30c3db359d694fb533d650266fa74b",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/d0/b1/6f/d0b16f13-85b5-b57c-9e63-33e7a4e6cd04/cover.jpg/800x800cc.jpg",
+    "artistAvatars": {
+      "陆虎": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/d0/b1/6f/d0b16f13-85b5-b57c-9e63-33e7a4e6cd04/cover.jpg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-fc30c3db359d.jpg",
     "startDayUnix": 1798646400,
     "startTimeUnix": 1798716600,
@@ -30109,6 +30607,7 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourceURL": "http://wsbs.wgj.sh.gov.cn/shwgj_ywtb/core/web/welcome/index!getDocumentinfobyId.action?id=000000009e96fb3b019ecef640ba0ed6",
     "setlist": [],
     "artistAvatarURL": null,
+    "artistAvatars": null,
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/sh-2026-3244.jpg",
     "startDayUnix": 1798646400,
     "startTimeUnix": 1798716600,
@@ -30230,6 +30729,7 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourceURL": "http://wsbs.wgj.sh.gov.cn/shwgj_ywtb/core/web/welcome/index!getDocumentinfobyId.action?id=00000000a0c84e9901a12ec7c99926c7",
     "setlist": [],
     "artistAvatarURL": null,
+    "artistAvatars": null,
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/sh-2026-5698.jpg",
     "startDayUnix": 1798646400,
     "startTimeUnix": 1798716600,
@@ -30356,7 +30856,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "广东省文化和旅游厅（信用广东）",
     "approvalSourceURL": "https://credit.gd.gov.cn/page/creditPublic/xzxkdet.html?id=3bd53dc9-95c7-11f1-a991-a416e797b9f0",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Features221/v4/80/d4/a9/80d4a9a7-7f20-4dbb-c392-ae6e2cb184d9/mzl.zdnkuxtu.png/800x800cc.jpg",
+    "artistAvatars": {
+      "周传雄": "https://is1-ssl.mzstatic.com/image/thumb/Features221/v4/80/d4/a9/80d4a9a7-7f20-4dbb-c392-ae6e2cb184d9/mzl.zdnkuxtu.png/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/sz-2026-0802.jpg",
     "startDayUnix": 1798646400,
     "startTimeUnix": 1798716600,
@@ -30483,7 +30986,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "山东省文化和旅游厅",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=3494b7122eaf07273f097e8aa8d3eec5",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Features112/v4/76/71/e2/7671e2ee-17c7-7bc9-f188-c5e1ec2fa0e4/mzl.awdzgjxr.jpeg/800x800cc.jpg",
+    "artistAvatars": {
+      "ONER": "https://is1-ssl.mzstatic.com/image/thumb/Features112/v4/76/71/e2/7671e2ee-17c7-7bc9-f188-c5e1ec2fa0e4/mzl.awdzgjxr.jpeg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-3494b7122eaf.jpg",
     "startDayUnix": 1798732800,
     "startTimeUnix": 1798803000,
@@ -30610,7 +31116,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "上海市文化和旅游局",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=65b54da189c3f59c3f725a62becaee97",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Features125/v4/95/c0/93/95c09351-ee79-cf7c-2a96-aef7c21e9c7f/mzl.fpyzpnnx.jpg/800x800cc.jpg",
+    "artistAvatars": {
+      "陈小春": "https://is1-ssl.mzstatic.com/image/thumb/Features125/v4/95/c0/93/95c09351-ee79-cf7c-2a96-aef7c21e9c7f/mzl.fpyzpnnx.jpg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-65b54da189c3.jpg",
     "startDayUnix": 1798732800,
     "startTimeUnix": 1798803000,
@@ -30738,6 +31247,7 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=7153f56deee5dd3c39137d5857216cf1",
     "setlist": [],
     "artistAvatarURL": null,
+    "artistAvatars": null,
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-7153f56deee5.jpg",
     "startDayUnix": 1798732800,
     "startTimeUnix": 1798803000,
@@ -30865,6 +31375,7 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=82e204ca456a7f549af1c59d4a1f98c3",
     "setlist": [],
     "artistAvatarURL": null,
+    "artistAvatars": null,
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-82e204ca456a.jpg",
     "startDayUnix": 1798732800,
     "startTimeUnix": 1798803000,
@@ -30991,7 +31502,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "安徽省文化和旅游厅",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=97773d0c5477436e07aa3cac7d6dd7e8",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Features211/v4/54/a5/7a/54a57a47-7ba6-8654-dda6-46736210c0f9/mzl.fwwnevfr.jpg/800x800cc.jpg",
+    "artistAvatars": {
+      "蒲熠星": "https://is1-ssl.mzstatic.com/image/thumb/Features211/v4/54/a5/7a/54a57a47-7ba6-8654-dda6-46736210c0f9/mzl.fwwnevfr.jpg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-97773d0c5477.jpg",
     "startDayUnix": 1798732800,
     "startTimeUnix": 1798803000,
@@ -31119,6 +31633,7 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=bb0ccbf26d274f71cff195756ebf7d54",
     "setlist": [],
     "artistAvatarURL": null,
+    "artistAvatars": null,
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-bb0ccbf26d27.jpg",
     "startDayUnix": 1798732800,
     "startTimeUnix": 1798803000,
@@ -31245,7 +31760,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "广东省文化和旅游厅",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=d7ced2ff850db82253753ff7b8e14249",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Features211/v4/1b/ba/81/1bba81fa-e580-a412-18c5-ec1578610794/mzl.tdcvklhi.jpg/800x800cc.jpg",
+    "artistAvatars": {
+      "李健": "https://is1-ssl.mzstatic.com/image/thumb/Features211/v4/1b/ba/81/1bba81fa-e580-a412-18c5-ec1578610794/mzl.tdcvklhi.jpg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-d7ced2ff850d.jpg",
     "startDayUnix": 1798732800,
     "startTimeUnix": 1798803000,
@@ -31372,7 +31890,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "成都市文化广电旅游局",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=db9dac01801b7f21e7d99da593f03b1d",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/89/d1/1f/89d11f0c-dce5-b04f-9ff9-6226efbf9f45/9787881137681.jpg/800x800cc.jpg",
+    "artistAvatars": {
+      "Huun Huur Tu恒哈图乐队": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/89/d1/1f/89d11f0c-dce5-b04f-9ff9-6226efbf9f45/9787881137681.jpg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-db9dac01801b.jpg",
     "startDayUnix": 1798732800,
     "startTimeUnix": 1798803000,
@@ -31500,6 +32021,7 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=f4efcfbcf6061aa9b3a6e2c4986b7a3b",
     "setlist": [],
     "artistAvatarURL": null,
+    "artistAvatars": null,
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-f4efcfbcf606.jpg",
     "startDayUnix": 1798732800,
     "startTimeUnix": 1798803000,
@@ -31621,6 +32143,7 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourceURL": "http://wsbs.wgj.sh.gov.cn/shwgj_ywtb/core/web/welcome/index!getDocumentinfobyId.action?id=00000000a0c84e9901a12483a5361b70",
     "setlist": [],
     "artistAvatarURL": null,
+    "artistAvatars": null,
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/sh-2026-5662.jpg",
     "startDayUnix": 1798732800,
     "startTimeUnix": 1798776000,
@@ -31742,6 +32265,7 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourceURL": "http://wsbs.wgj.sh.gov.cn/shwgj_ywtb/core/web/welcome/index!getDocumentinfobyId.action?id=00000000a1f8090701a22a456b966c88",
     "setlist": [],
     "artistAvatarURL": null,
+    "artistAvatars": null,
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/sh-2026-6909.jpg",
     "startDayUnix": 1798732800,
     "startTimeUnix": 1798801200,
@@ -31863,6 +32387,7 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourceURL": "http://wlt.hubei.gov.cn/zfxxgk/fdzdgknr/xkfw/xzxkjg/202610/t20261019_6035377.shtml",
     "setlist": [],
     "artistAvatarURL": null,
+    "artistAvatars": null,
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/zjj-2027-0048.jpg",
     "startDayUnix": 1798732800,
     "startTimeUnix": 1798803000,
@@ -31994,7 +32519,11 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "广州市黄埔区文化广电旅游局",
     "approvalSourceURL": "https://www.hp.gov.cn/gzjg/qzfgwhgzbm/qwhgdlyj/xxgk/content/post_11112092.html",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/de/b6/cb/deb6cb6b-419b-a0ee-98ce-39d3220120bc/4894944668251.jpg/800x800cc.jpg",
+    "artistAvatars": {
+      "井胧": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/de/b6/cb/deb6cb6b-419b-a0ee-98ce-39d3220120bc/4894944668251.jpg/800x800cc.jpg",
+      "井迪": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/93/9b/3f/939b3f83-236e-3c46-6b1d-5c50461355b0/4896043508834.jpg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/gz-2026-0093.jpg",
     "startDayUnix": 1798819200,
     "startTimeUnix": 1798889400,
@@ -32121,7 +32650,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "广州市番禺区文化广电旅游体育局",
     "approvalSourceURL": "https://www.panyu.gov.cn/gzpywglt/gkmlpt/content/11/11115/post_11115845.html",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/33/63/47/33634754-bb40-5764-1b7e-88a735056eeb/5021732987785.jpg/800x800cc.jpg",
+    "artistAvatars": {
+      "加木": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/33/63/47/33634754-bb40-5764-1b7e-88a735056eeb/5021732987785.jpg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/gz-2026-0265.jpg",
     "startDayUnix": 1798819200,
     "startTimeUnix": 1798889400,
@@ -32248,7 +32780,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "成都市文化广电旅游局",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=4d61b9c069f1a7fedaf0a5356fb4241e",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages221/v4/ad/db/09/addb092e-6f87-c5dd-99c6-84d197979a86/ami-identity-305b99220af91a15bff1091cde3d496a-2026-01-22T12-10-45.128Z_cropped.png/800x800cc.jpg",
+    "artistAvatars": {
+      "GAI": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages221/v4/ad/db/09/addb092e-6f87-c5dd-99c6-84d197979a86/ami-identity-305b99220af91a15bff1091cde3d496a-2026-01-22T12-10-45.128Z_cropped.png/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-4d61b9c069f1.jpg",
     "startDayUnix": 1798819200,
     "startTimeUnix": 1798889400,
@@ -32375,7 +32910,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "浙江省文化广电和旅游厅",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=a4998ae9744ee854043f4bcd53adb64d",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/8b/2f/50/8b2f50fc-8be9-9616-de69-a9c3be5b52a2/25UM1IM24925.rgb.jpg/800x800cc.jpg",
+    "artistAvatars": {
+      "姜育恒": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/8b/2f/50/8b2f50fc-8be9-9616-de69-a9c3be5b52a2/25UM1IM24925.rgb.jpg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-a4998ae9744e.jpg",
     "startDayUnix": 1798819200,
     "startTimeUnix": 1798889400,
@@ -32502,7 +33040,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "上海市文化和旅游局",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=a8d29a615d89b0c0f2796f2789f96d34",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/89/d1/1f/89d11f0c-dce5-b04f-9ff9-6226efbf9f45/9787881137681.jpg/800x800cc.jpg",
+    "artistAvatars": {
+      "Huun Huur Tu恒哈图乐队": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/89/d1/1f/89d11f0c-dce5-b04f-9ff9-6226efbf9f45/9787881137681.jpg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-a8d29a615d89.jpg",
     "startDayUnix": 1798819200,
     "startTimeUnix": 1798889400,
@@ -32629,7 +33170,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "广西壮族自治区文化和旅游厅",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=b61be92106d9789c81273f68eb55774c",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Features221/v4/6f/0c/88/6f0c8841-7fe3-b68e-0295-97a73be4bb07/mzl.nxhvqvze.jpg/800x800cc.jpg",
+    "artistAvatars": {
+      "张韶涵": "https://is1-ssl.mzstatic.com/image/thumb/Features221/v4/6f/0c/88/6f0c8841-7fe3-b68e-0295-97a73be4bb07/mzl.nxhvqvze.jpg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-b61be92106d9.jpg",
     "startDayUnix": 1798819200,
     "startTimeUnix": 1798889400,
@@ -32757,6 +33301,7 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=c7564164c7c00ce9d88f11e70061ce76",
     "setlist": [],
     "artistAvatarURL": null,
+    "artistAvatars": null,
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-c7564164c7c0.jpg",
     "startDayUnix": 1798819200,
     "startTimeUnix": 1798889400,
@@ -32883,7 +33428,8 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "上海市文化和旅游局",
     "approvalSourceURL": "http://wsbs.wgj.sh.gov.cn/shwgj_ywtb/core/web/welcome/index!getDocumentinfobyId.action?id=00000000a182169b01a1ce3ea92734d0",
     "setlist": [],
-    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Features126/v4/12/d0/b8/12d0b855-a5d1-6ece-18e3-756150509fa1/mzl.bneilvdj.jpg/800x800cc.jpg",
+    "artistAvatarURL": null,
+    "artistAvatars": null,
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/sh-2026-6490.jpg",
     "startDayUnix": 1798819200,
     "startTimeUnix": 1798888500,
@@ -33010,7 +33556,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "成都市文化广电旅游局",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=022403a9799d20f30fd221fb7d0e6ec4",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/e9/eb/eb/e9ebeb27-0e32-2a24-c0b8-bb4e79f4ea60/dj.xdvklbhg.jpg/800x800cc.jpg",
+    "artistAvatars": {
+      "Rentz": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/e9/eb/eb/e9ebeb27-0e32-2a24-c0b8-bb4e79f4ea60/dj.xdvklbhg.jpg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-022403a9799d.jpg",
     "startDayUnix": 1798905600,
     "startTimeUnix": 1798975800,
@@ -33137,7 +33686,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "北京市文化和旅游局",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=1ca0dee85bc6f56f633a6bd1359a068c",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/d2/83/37/d2833763-25ed-683c-e200-c395ba901b5e/00016351645029_Cover.jpg/800x800cc.jpg",
+    "artistAvatars": {
+      "Huun Huur Tu": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/d2/83/37/d2833763-25ed-683c-e200-c395ba901b5e/00016351645029_Cover.jpg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-1ca0dee85bc6.jpg",
     "startDayUnix": 1798905600,
     "startTimeUnix": 1798975800,
@@ -33265,6 +33817,7 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=898c7c6422750003effc7b6fe88ca828",
     "setlist": [],
     "artistAvatarURL": null,
+    "artistAvatars": null,
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-898c7c642275.jpg",
     "startDayUnix": 1798905600,
     "startTimeUnix": 1798975800,
@@ -33391,7 +33944,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "河南省文化和旅游厅",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=bac6916806e676114e8734800a2d76bd",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages221/v4/16/1e/73/161e73b1-62ec-04a1-828d-8f604a5ad32e/ami-identity-01939d67866496c869c59974e62bb1e5-2026-09-04T09-46-54.411Z_cropped.png/800x800cc.jpg",
+    "artistAvatars": {
+      "Yufu限定": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages221/v4/16/1e/73/161e73b1-62ec-04a1-828d-8f604a5ad32e/ami-identity-01939d67866496c869c59974e62bb1e5-2026-09-04T09-46-54.411Z_cropped.png/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-bac6916806e6.jpg",
     "startDayUnix": 1798905600,
     "startTimeUnix": 1798975800,
@@ -33519,6 +34075,7 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=c2d9bb643668ed7d2687a42a694f0b8d",
     "setlist": [],
     "artistAvatarURL": null,
+    "artistAvatars": null,
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-c2d9bb643668.jpg",
     "startDayUnix": 1798905600,
     "startTimeUnix": 1798975800,
@@ -33646,6 +34203,7 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=f9ed1d01ae0ad21d95fb2a8412d71e38",
     "setlist": [],
     "artistAvatarURL": null,
+    "artistAvatars": null,
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-f9ed1d01ae0a.jpg",
     "startDayUnix": 1798905600,
     "startTimeUnix": 1798975800,
@@ -33772,7 +34330,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "广州市番禺区文化广电旅游体育局",
     "approvalSourceURL": "https://www.panyu.gov.cn/gzpywglt/gkmlpt/content/11/11060/post_11060530.html",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Features211/v4/7b/b3/4c/7bb34cd9-8ce9-539b-4a8e-db60d3b0f529/mzl.gahvbnhn.jpg/800x800cc.jpg",
+    "artistAvatars": {
+      "椿乐队": "https://is1-ssl.mzstatic.com/image/thumb/Features211/v4/7b/b3/4c/7bb34cd9-8ce9-539b-4a8e-db60d3b0f529/mzl.gahvbnhn.jpg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/gz-2026-0243.jpg",
     "startDayUnix": 1799337600,
     "startTimeUnix": 1799407800,
@@ -33899,7 +34460,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "天津市文化和旅游局",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=293b6fc4e8b7af6e4975fe1dcc509339",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/d5/88/5a/d5885a1b-824d-e98d-7579-30e706e57246/cover.jpg/800x800cc.jpg",
+    "artistAvatars": {
+      "SOVA 鸮乐队": "https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/d5/88/5a/d5885a1b-824d-e98d-7579-30e706e57246/cover.jpg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-293b6fc4e8b7.jpg",
     "startDayUnix": 1799337600,
     "startTimeUnix": 1799407800,
@@ -34026,7 +34590,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "三亚市营商环境建设局",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=77e746edf4b336a86f5369151b0b2df4",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Features211/v4/09/70/0a/09700ae8-6360-cf09-fd2a-d08d5847e74d/mzl.uusgipnq.jpg/800x800cc.jpg",
+    "artistAvatars": {
+      "薛之谦": "https://is1-ssl.mzstatic.com/image/thumb/Features211/v4/09/70/0a/09700ae8-6360-cf09-fd2a-d08d5847e74d/mzl.uusgipnq.jpg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-77e746edf4b3.jpg",
     "startDayUnix": 1799337600,
     "startTimeUnix": 1799407800,
@@ -34148,6 +34715,7 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=ee77bee90e5587b1f3160d4b5eeca2f3",
     "setlist": [],
     "artistAvatarURL": null,
+    "artistAvatars": null,
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-ee77bee90e55.jpg",
     "startDayUnix": 1799337600,
     "startTimeUnix": 1799407800,
@@ -34274,7 +34842,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "宝安区文化广电旅游体育局",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=f4dfa6bf4e552d5b109999815a073b25",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Features211/v4/9a/82/16/9a821665-0a82-a84e-0f8b-e9eea03596e7/mzl.gxrjpygt.jpg/800x800cc.jpg",
+    "artistAvatars": {
+      "庄达菲": "https://is1-ssl.mzstatic.com/image/thumb/Features211/v4/9a/82/16/9a821665-0a82-a84e-0f8b-e9eea03596e7/mzl.gxrjpygt.jpg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-f4dfa6bf4e55.jpg",
     "startDayUnix": 1799337600,
     "startTimeUnix": 1799407800,
@@ -34402,6 +34973,9 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourceURL": "http://wsbs.wgj.sh.gov.cn/shwgj_ywtb/core/web/welcome/index!getDocumentinfobyId.action?id=00000000a182169b01a1ec98872b1310",
     "setlist": [],
     "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/bc/45/c3/bc45c3ae-00c0-8e57-c850-8d101d24011c/4894965458312.jpg/800x800cc.jpg",
+    "artistAvatars": {
+      "侯德健": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/bc/45/c3/bc45c3ae-00c0-8e57-c850-8d101d24011c/4894965458312.jpg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/sh-2026-6620.jpg",
     "startDayUnix": 1799337600,
     "startTimeUnix": 1799407800,
@@ -34528,7 +35102,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "广州市番禺区文化广电旅游体育局",
     "approvalSourceURL": "https://www.panyu.gov.cn/gzpywglt/gkmlpt/content/11/11115/post_11115845.html",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Features115/v4/91/13/89/911389d6-3e02-347c-c1ea-580ce8709151/mzl.maroapwf.jpg/800x800cc.jpg",
+    "artistAvatars": {
+      "曾轶可": "https://is1-ssl.mzstatic.com/image/thumb/Features115/v4/91/13/89/911389d6-3e02-347c-c1ea-580ce8709151/mzl.maroapwf.jpg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/gz-2026-0271.jpg",
     "startDayUnix": 1799424000,
     "startTimeUnix": 1799494200,
@@ -34655,7 +35232,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "广州市文化广电旅游局",
     "approvalSourceURL": "https://wglj.gz.gov.cn/gkmlpt/content/11/11082/post_11082077.html",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/3b/08/96/3b089697-c390-927c-a6af-bfc7ee964faf/00094635207354.jpg/800x800cc.jpg",
+    "artistAvatars": {
+      "许秋怡": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/3b/08/96/3b089697-c390-927c-a6af-bfc7ee964faf/00094635207354.jpg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/gz-2026-1698.jpg",
     "startDayUnix": 1799424000,
     "startTimeUnix": 1799494200,
@@ -34783,6 +35363,7 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourceURL": "http://wglj.gz.gov.cn/xxgk/bmwj/ywxx/wgl/content/post_11090030.html",
     "setlist": [],
     "artistAvatarURL": null,
+    "artistAvatars": null,
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/gz-2026001730.jpg",
     "startDayUnix": 1799424000,
     "startTimeUnix": 1799494200,
@@ -34909,7 +35490,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "广东省文化和旅游厅",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=011248f3e4ef405d4a9cbfaf6b6cbde1",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Features221/v4/74/84/1a/74841a91-0e56-5fdb-7661-0d439df6b51d/mzl.erhdlsah.jpg/800x800cc.jpg",
+    "artistAvatars": {
+      "侧田": "https://is1-ssl.mzstatic.com/image/thumb/Features221/v4/74/84/1a/74841a91-0e56-5fdb-7661-0d439df6b51d/mzl.erhdlsah.jpg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-011248f3e4ef.jpg",
     "startDayUnix": 1799424000,
     "startTimeUnix": 1799494200,
@@ -35036,7 +35620,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "成都市文化广电旅游局",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=02354614feca08257960d894d309a375",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Features211/v4/44/7d/be/447dbe43-7e51-966b-b9e6-dbc57f0e785a/mzl.lyrxnmac.jpeg/800x800cc.jpg",
+    "artistAvatars": {
+      "张震岳": "https://is1-ssl.mzstatic.com/image/thumb/Features211/v4/44/7d/be/447dbe43-7e51-966b-b9e6-dbc57f0e785a/mzl.lyrxnmac.jpeg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-02354614feca.jpg",
     "startDayUnix": 1799424000,
     "startTimeUnix": 1799494200,
@@ -35164,6 +35751,7 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=1c8f5835cb3578fdc543f22231346a01",
     "setlist": [],
     "artistAvatarURL": null,
+    "artistAvatars": null,
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-1c8f5835cb35.jpg",
     "startDayUnix": 1799424000,
     "startTimeUnix": 1799494200,
@@ -35291,6 +35879,7 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=38918469312a311503cc9a5b32b35cb7",
     "setlist": [],
     "artistAvatarURL": null,
+    "artistAvatars": null,
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-38918469312a.jpg",
     "startDayUnix": 1799424000,
     "startTimeUnix": 1799494200,
@@ -35412,6 +36001,7 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=475de9f1731dff6b4d2b8e101510d9ad",
     "setlist": [],
     "artistAvatarURL": null,
+    "artistAvatars": null,
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-475de9f1731d.jpg",
     "startDayUnix": 1799424000,
     "startTimeUnix": 1799494200,
@@ -35539,6 +36129,9 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=47a0950b887bf6d92190851239b0334a",
     "setlist": [],
     "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages221/v4/1b/76/c6/1b76c675-f512-80d5-b79a-91c179cd753e/ami_U003aidentity_U003a1f11cf2b2c97163de8105a048e90c931-2026-09-12T13-27-40.935Z_cropped.png/800x800cc.jpg",
+    "artistAvatars": {
+      "王嘉尔": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages221/v4/1b/76/c6/1b76c675-f512-80d5-b79a-91c179cd753e/ami_U003aidentity_U003a1f11cf2b2c97163de8105a048e90c931-2026-09-12T13-27-40.935Z_cropped.png/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-47a0950b887b.jpg",
     "startDayUnix": 1799424000,
     "startTimeUnix": 1799494200,
@@ -35666,6 +36259,7 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=7e33ee094aca55c9fd2769829b58fed4",
     "setlist": [],
     "artistAvatarURL": null,
+    "artistAvatars": null,
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-7e33ee094aca.jpg",
     "startDayUnix": 1799424000,
     "startTimeUnix": 1799494200,
@@ -35792,7 +36386,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "上海市文化和旅游局",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=b0fb05418b269304c5d5487f71b0018b",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/d5/88/5a/d5885a1b-824d-e98d-7579-30e706e57246/cover.jpg/800x800cc.jpg",
+    "artistAvatars": {
+      "Sova 鸮乐队 冬季": "https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/d5/88/5a/d5885a1b-824d-e98d-7579-30e706e57246/cover.jpg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-b0fb05418b26.jpg",
     "startDayUnix": 1799424000,
     "startTimeUnix": 1799494200,
@@ -35919,7 +36516,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "上海市文化和旅游局",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=c3834daaed55ed5116b30d665cdbf693",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Features211/v4/c5/65/46/c565462a-8c6f-39b2-8f14-a92ff7a61828/mzl.kbcojfiq.jpg/800x800cc.jpg",
+    "artistAvatars": {
+      "梁咏琪": "https://is1-ssl.mzstatic.com/image/thumb/Features211/v4/c5/65/46/c565462a-8c6f-39b2-8f14-a92ff7a61828/mzl.kbcojfiq.jpg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-c3834daaed55.jpg",
     "startDayUnix": 1799424000,
     "startTimeUnix": 1799494200,
@@ -36046,7 +36646,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "福建省文化和旅游厅",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=d2ea2b79289430ae562b243d4704fedd",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Features221/v4/6f/0c/88/6f0c8841-7fe3-b68e-0295-97a73be4bb07/mzl.nxhvqvze.jpg/800x800cc.jpg",
+    "artistAvatars": {
+      "张韶涵": "https://is1-ssl.mzstatic.com/image/thumb/Features221/v4/6f/0c/88/6f0c8841-7fe3-b68e-0295-97a73be4bb07/mzl.nxhvqvze.jpg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-d2ea2b792894.jpg",
     "startDayUnix": 1799424000,
     "startTimeUnix": 1799494200,
@@ -36173,7 +36776,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "宝安区文化广电旅游体育局",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=e0ab3a8387ee37b636bff31d20dd7e9a",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages211/v4/23/59/d5/2359d562-eded-255c-9818-18af690e5dac/ami-identity-778071226c233e8aeb6a8aaaa2429857-2025-08-26T06-41-41.130Z_cropped.png/800x800cc.jpg",
+    "artistAvatars": {
+      "邱锋泽深圳": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages211/v4/23/59/d5/2359d562-eded-255c-9818-18af690e5dac/ami-identity-778071226c233e8aeb6a8aaaa2429857-2025-08-26T06-41-41.130Z_cropped.png/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-e0ab3a8387ee.jpg",
     "startDayUnix": 1799424000,
     "startTimeUnix": 1799494200,
@@ -36300,7 +36906,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "浙江省文化广电和旅游厅",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=f8014d2189d98e05c79687fdb963e4a5",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/76/f6/82/76f68228-aa54-68a2-58ad-f4b4c4d67f24/4710484305510.jpg/800x800cc.jpg",
+    "artistAvatars": {
+      "可楼": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/76/f6/82/76f68228-aa54-68a2-58ad-f4b4c4d67f24/4710484305510.jpg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-f8014d2189d9.jpg",
     "startDayUnix": 1799424000,
     "startTimeUnix": 1799494200,
@@ -36427,7 +37036,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "上海市文化和旅游局",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=cc628499003d1348608ed4f1bd782f34",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages211/v4/27/79/81/2779813e-dd38-7bc3-00f3-d9d3ab88e189/ami-identity-c99a7a1b13a2ad0754ab64480a05202d-2026-09-08T22-57-29.363Z_cropped.png/800x800cc.jpg",
+    "artistAvatars": {
+      "Against the Current": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages211/v4/27/79/81/2779813e-dd38-7bc3-00f3-d9d3ab88e189/ami-identity-c99a7a1b13a2ad0754ab64480a05202d-2026-09-08T22-57-29.363Z_cropped.png/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-cc628499003d.jpg",
     "startDayUnix": 1799510400,
     "startTimeUnix": 1799580600,
@@ -36554,7 +37166,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "深圳市南山区文化广电旅游体育局",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=f4028019fb9341835de52e8d415ebc53",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages221/v4/8c/db/98/8cdb98d7-f1b4-1d09-0e67-57934ef0b503/ami-identity-eb73cfe45589302c9cb4ba42a4368435-2026-06-16T00-57-46.328Z_cropped.png/800x800cc.jpg",
+    "artistAvatars": {
+      "Frost Children": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages221/v4/8c/db/98/8cdb98d7-f1b4-1d09-0e67-57934ef0b503/ami-identity-eb73cfe45589302c9cb4ba42a4368435-2026-06-16T00-57-46.328Z_cropped.png/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-f4028019fb93.jpg",
     "startDayUnix": 1799510400,
     "startTimeUnix": 1799580600,
@@ -36681,7 +37296,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "上海市文化和旅游局",
     "approvalSourceURL": "http://wsbs.wgj.sh.gov.cn/shwgj_ywtb/core/web/welcome/index!getDocumentinfobyId.action?id=00000000a182169b01a19ab7596f2a68",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages221/v4/53/a2/ec/53a2ec01-d332-a153-a386-75c3e9e95125/ami-identity-d1c1884e09a7844ff1b898ca3901a6b9-2026-05-18T22-27-12.017Z_cropped.png/800x800cc.jpg",
+    "artistAvatars": {
+      "Son Lux（光之子）": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages221/v4/53/a2/ec/53a2ec01-d332-a153-a386-75c3e9e95125/ami-identity-d1c1884e09a7844ff1b898ca3901a6b9-2026-05-18T22-27-12.017Z_cropped.png/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/sh-2026-6188.jpg",
     "startDayUnix": 1799856000,
     "startTimeUnix": 1799929800,
@@ -36808,7 +37426,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "北京市文化和旅游局",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=d12bc926fd248a3f09e2af0da0196f4b",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages221/v4/53/a2/ec/53a2ec01-d332-a153-a386-75c3e9e95125/ami-identity-d1c1884e09a7844ff1b898ca3901a6b9-2026-05-18T22-27-12.017Z_cropped.png/800x800cc.jpg",
+    "artistAvatars": {
+      "Son Lux": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages221/v4/53/a2/ec/53a2ec01-d332-a153-a386-75c3e9e95125/ami-identity-d1c1884e09a7844ff1b898ca3901a6b9-2026-05-18T22-27-12.017Z_cropped.png/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-d12bc926fd24.jpg",
     "startDayUnix": 1799942400,
     "startTimeUnix": 1800012600,
@@ -36930,6 +37551,7 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=edb3d42e064143996b12dd04cd805e73",
     "setlist": [],
     "artistAvatarURL": null,
+    "artistAvatars": null,
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-edb3d42e0641.jpg",
     "startDayUnix": 1799942400,
     "startTimeUnix": 1800012600,
@@ -37057,6 +37679,7 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=f121fef52ed4e94763126e7175803eab",
     "setlist": [],
     "artistAvatarURL": null,
+    "artistAvatars": null,
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-f121fef52ed4.jpg",
     "startDayUnix": 1799942400,
     "startTimeUnix": 1800012600,
@@ -37183,7 +37806,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "南京市文化和旅游局",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=fa81e0b3698c56faa6a579179040eb96",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Features113/v4/be/47/c8/be47c86f-5864-fb61-c059-3172e869daf1/mzl.wheebejz.png/800x800cc.jpg",
+    "artistAvatars": {
+      "何浩楠": "https://is1-ssl.mzstatic.com/image/thumb/Features113/v4/be/47/c8/be47c86f-5864-fb61-c059-3172e869daf1/mzl.wheebejz.png/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-fa81e0b3698c.jpg",
     "startDayUnix": 1799942400,
     "startTimeUnix": 1800012600,
@@ -37310,7 +37936,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "广州市文化广电旅游局",
     "approvalSourceURL": "http://wglj.gz.gov.cn/xxgk/bmwj/ywxx/wgl/content/post_11104211.html",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Features126/v4/ac/ec/62/acec6245-8b33-d5fc-ce3a-4581d8781189/mzl.aimsygeh.png/800x800cc.jpg",
+    "artistAvatars": {
+      "王菀之": "https://is1-ssl.mzstatic.com/image/thumb/Features126/v4/ac/ec/62/acec6245-8b33-d5fc-ce3a-4581d8781189/mzl.aimsygeh.png/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/gz-2026-1808.jpg",
     "startDayUnix": 1800028800,
     "startTimeUnix": 1800099000,
@@ -37438,6 +38067,7 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=4cd96ec079cc85b3eb35511698a77f56",
     "setlist": [],
     "artistAvatarURL": null,
+    "artistAvatars": null,
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-4cd96ec079cc.jpg",
     "startDayUnix": 1800028800,
     "startTimeUnix": 1800099000,
@@ -37565,6 +38195,7 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=5d230602e44c0f1d81fbb25327210761",
     "setlist": [],
     "artistAvatarURL": null,
+    "artistAvatars": null,
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-5d230602e44c.jpg",
     "startDayUnix": 1800028800,
     "startTimeUnix": 1800099000,
@@ -37691,7 +38322,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "陕西省文化和旅游厅",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=7418fea8ebc87516ecdaf0b099aca9ee",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Features125/v4/cf/10/6f/cf106f31-b190-0ab5-4df0-963c2e160ff1/mzl.uynwxrbs.jpg/800x800cc.jpg",
+    "artistAvatars": {
+      "Nathan East": "https://is1-ssl.mzstatic.com/image/thumb/Features125/v4/cf/10/6f/cf106f31-b190-0ab5-4df0-963c2e160ff1/mzl.uynwxrbs.jpg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-7418fea8ebc8.jpg",
     "startDayUnix": 1800028800,
     "startTimeUnix": 1800099000,
@@ -37818,7 +38452,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "广东省文化和旅游厅",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=85f2214236c50a0da73b5d970af532fb",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Features221/v4/6f/0c/88/6f0c8841-7fe3-b68e-0295-97a73be4bb07/mzl.nxhvqvze.jpg/800x800cc.jpg",
+    "artistAvatars": {
+      "张韶涵": "https://is1-ssl.mzstatic.com/image/thumb/Features221/v4/6f/0c/88/6f0c8841-7fe3-b68e-0295-97a73be4bb07/mzl.nxhvqvze.jpg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-85f2214236c5.jpg",
     "startDayUnix": 1800028800,
     "startTimeUnix": 1800099000,
@@ -37945,7 +38582,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "广东省文化和旅游厅",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=8d37005c0fbdd1694dce2404fb7847ac",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages221/v4/fb/a2/b3/fba2b351-f088-518c-2538-9bb6b6a4facc/ami-identity-8abd0f0121cd5145c755c2619cb008d2-2025-11-04T16-44-07.070Z_cropped.png/800x800cc.jpg",
+    "artistAvatars": {
+      "王力宏": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages221/v4/fb/a2/b3/fba2b351-f088-518c-2538-9bb6b6a4facc/ami-identity-8abd0f0121cd5145c755c2619cb008d2-2025-11-04T16-44-07.070Z_cropped.png/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-8d37005c0fbd.jpg",
     "startDayUnix": 1800028800,
     "startTimeUnix": 1800099000,
@@ -38072,7 +38712,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "宝安区文化广电旅游体育局",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=a65cd983d23bfd0e6035234bb87ae454",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/d5/88/5a/d5885a1b-824d-e98d-7579-30e706e57246/cover.jpg/800x800cc.jpg",
+    "artistAvatars": {
+      "Sova 鸮乐队 冬季": "https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/d5/88/5a/d5885a1b-824d-e98d-7579-30e706e57246/cover.jpg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-a65cd983d23b.jpg",
     "startDayUnix": 1800028800,
     "startTimeUnix": 1800099000,
@@ -38199,7 +38842,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "江苏省文化和旅游厅",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=a82509bb20bb007812c46cce5d703a8a",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Features211/v4/2d/17/37/2d17373c-2a2a-0348-0e32-450616058c9a/mzl.zjykqpep.jpg/800x800cc.jpg",
+    "artistAvatars": {
+      "林志炫ONEtake3.0": "https://is1-ssl.mzstatic.com/image/thumb/Features211/v4/2d/17/37/2d17373c-2a2a-0348-0e32-450616058c9a/mzl.zjykqpep.jpg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-a82509bb20bb.jpg",
     "startDayUnix": 1800028800,
     "startTimeUnix": 1800099000,
@@ -38326,7 +38972,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "广州市文化广电旅游局",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=c1477e013a3917579abf0c01ec64895e",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Features211/v4/c5/65/46/c565462a-8c6f-39b2-8f14-a92ff7a61828/mzl.kbcojfiq.jpg/800x800cc.jpg",
+    "artistAvatars": {
+      "梁咏琪": "https://is1-ssl.mzstatic.com/image/thumb/Features211/v4/c5/65/46/c565462a-8c6f-39b2-8f14-a92ff7a61828/mzl.kbcojfiq.jpg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-c1477e013a39.jpg",
     "startDayUnix": 1800028800,
     "startTimeUnix": 1800099000,
@@ -38454,6 +39103,7 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=e9847100390aceec54559b27fc7aca81",
     "setlist": [],
     "artistAvatarURL": null,
+    "artistAvatars": null,
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-e9847100390a.jpg",
     "startDayUnix": 1800028800,
     "startTimeUnix": 1800099000,
@@ -38580,7 +39230,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "广西壮族自治区文化和旅游厅（文化和旅游部政务服务门户）",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=6f05dc7b507bfc89520be36e93cb62c7",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Features115/v4/87/37/9c/87379cfc-1038-1f74-fc8f-1dfd4997a952/mzl.lvyhvtcz.jpg/800x800cc.jpg",
+    "artistAvatars": {
+      "谢霆锋": "https://is1-ssl.mzstatic.com/image/thumb/Features115/v4/87/37/9c/87379cfc-1038-1f74-fc8f-1dfd4997a952/mzl.lvyhvtcz.jpg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/nn-2026-0362.jpg",
     "startDayUnix": 1800028800,
     "startTimeUnix": 1800099000,
@@ -38707,7 +39360,8 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "上海市文化和旅游局",
     "approvalSourceURL": "http://wsbs.wgj.sh.gov.cn/shwgj_ywtb/core/web/welcome/index!getDocumentinfobyId.action?id=00000000a0c84e9901a124c4d2951fb1",
     "setlist": [],
-    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Features124/v4/bc/c3/05/bcc30587-6333-97dc-793a-4ced6f8035f6/pr_source.png/800x800cc.jpg",
+    "artistAvatarURL": null,
+    "artistAvatars": null,
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/sh-2026-5669.jpg",
     "startDayUnix": 1800028800,
     "startTimeUnix": 1800097200,
@@ -38834,7 +39488,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "武汉东湖新技术开发区政务服务和大数据管理局",
     "approvalSourceURL": "https://www.wehdz.gov.cn/2022/ggxw_68627/tz_68628/202611/t20261116_2880507.shtml",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/53/12/6c/53126cd2-34e1-fcc2-81e3-6c14a9ffdbbf/6932646505530.png/800x800cc.jpg",
+    "artistAvatars": {
+      "杨策": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/53/12/6c/53126cd2-34e1-fcc2-81e3-6c14a9ffdbbf/6932646505530.png/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/wh-2027-0271.jpg",
     "startDayUnix": 1800028800,
     "startTimeUnix": 1800099000,
@@ -38961,7 +39618,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "陕西省文化和旅游厅",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=5004402c1683a18bba7c3d57e0f4c86c",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages221/v4/a0/bd/0f/a0bd0f7b-6286-b102-ad32-cb94d4005fc6/ami-identity-32560141981df15632a9e811349f4409-2026-06-15T09-29-15.679Z_cropped.png/800x800cc.jpg",
+    "artistAvatars": {
+      "MILLI": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages221/v4/a0/bd/0f/a0bd0f7b-6286-b102-ad32-cb94d4005fc6/ami-identity-32560141981df15632a9e811349f4409-2026-06-15T09-29-15.679Z_cropped.png/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-5004402c1683.jpg",
     "startDayUnix": 1800115200,
     "startTimeUnix": 1800185400,
@@ -39089,6 +39749,7 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=d054a953a959a4551732f2eb2f42af9e",
     "setlist": [],
     "artistAvatarURL": null,
+    "artistAvatars": null,
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-d054a953a959.jpg",
     "startDayUnix": 1800115200,
     "startTimeUnix": 1800185400,
@@ -39215,7 +39876,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "上海市文化和旅游局",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=972d529ce1fe3e0a4bcd62cccd7ebe55",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/01/97/55/0197557e-a869-d2cb-babf-c2065e81c3c8/pr_source.png/800x800cc.jpg",
+    "artistAvatars": {
+      "HVOB": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/01/97/55/0197557e-a869-d2cb-babf-c2065e81c3c8/pr_source.png/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-972d529ce1fe.jpg",
     "startDayUnix": 1800288000,
     "startTimeUnix": 1800358200,
@@ -39342,7 +40006,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "上海市文化和旅游局",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=0ad4f3adfd91b058b602c00f81a52077",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages211/v4/c9/4e/3c/c94e3cf9-7b66-80d2-fcbf-bd663ae18e66/6b2f0001-d0bb-4a99-8dd6-43677a7b8ceb_ami-identity-5b358041e608a51bd9e85b6325feac6d-2024-09-19T18-00-47.370Z_cropped.png/800x800cc.jpg",
+    "artistAvatars": {
+      "St. Vincent": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages211/v4/c9/4e/3c/c94e3cf9-7b66-80d2-fcbf-bd663ae18e66/6b2f0001-d0bb-4a99-8dd6-43677a7b8ceb_ami-identity-5b358041e608a51bd9e85b6325feac6d-2024-09-19T18-00-47.370Z_cropped.png/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-0ad4f3adfd91.jpg",
     "startDayUnix": 1800374400,
     "startTimeUnix": 1800444600,
@@ -39470,6 +40137,7 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=109b70310ee3af4207b05aee8157677c",
     "setlist": [],
     "artistAvatarURL": null,
+    "artistAvatars": null,
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-109b70310ee3.jpg",
     "startDayUnix": 1800547200,
     "startTimeUnix": 1800617400,
@@ -39597,6 +40265,7 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=340356cdc42ed261477321d05169406c",
     "setlist": [],
     "artistAvatarURL": null,
+    "artistAvatars": null,
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-340356cdc42e.jpg",
     "startDayUnix": 1800547200,
     "startTimeUnix": 1800617400,
@@ -39723,7 +40392,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "深圳市南山区文化广电旅游体育局",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=7600192a31388c4f3d265d4543918e28",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/b0/b8/33/b0b833a4-5087-ccb3-5a2e-0b7423b11d4f/cover.jpg/800x800cc.jpg",
+    "artistAvatars": {
+      "FisheyeLens": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/b0/b8/33/b0b833a4-5087-ccb3-5a2e-0b7423b11d4f/cover.jpg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-7600192a3138.jpg",
     "startDayUnix": 1800547200,
     "startTimeUnix": 1800617400,
@@ -39850,7 +40522,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "海口市旅游和文化广电体育局",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=675641cf5343598c38755bd78c61ca7e",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Features221/v4/6f/0c/88/6f0c8841-7fe3-b68e-0295-97a73be4bb07/mzl.nxhvqvze.jpg/800x800cc.jpg",
+    "artistAvatars": {
+      "张韶涵": "https://is1-ssl.mzstatic.com/image/thumb/Features221/v4/6f/0c/88/6f0c8841-7fe3-b68e-0295-97a73be4bb07/mzl.nxhvqvze.jpg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-675641cf5343.jpg",
     "startDayUnix": 1800633600,
     "startTimeUnix": 1800703800,
@@ -39977,7 +40652,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "广东省文化和旅游厅",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=8a975772a6c9c660c6af2c9fad1a11c5",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Features124/v4/ce/5a/14/ce5a143d-8c7c-d23c-1fbc-86fe358c9600/mzl.uuioacqh.jpg/800x800cc.jpg",
+    "artistAvatars": {
+      "张德兰": "https://is1-ssl.mzstatic.com/image/thumb/Features124/v4/ce/5a/14/ce5a143d-8c7c-d23c-1fbc-86fe358c9600/mzl.uuioacqh.jpg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-8a975772a6c9.jpg",
     "startDayUnix": 1800633600,
     "startTimeUnix": 1800703800,
@@ -40105,6 +40783,7 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=c044c858bd14aac8c7ad138a3465846c",
     "setlist": [],
     "artistAvatarURL": null,
+    "artistAvatars": null,
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-c044c858bd14.jpg",
     "startDayUnix": 1800633600,
     "startTimeUnix": 1800703800,
@@ -40231,7 +40910,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "南京市文化和旅游局",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=c2d44691af7aa8ad3c5245d01204a38c",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Features125/v4/52/d9/c1/52d9c1da-5c6e-7a03-46e0-fcf2bc735b1a/mzl.ylfjourh.jpg/800x800cc.jpg",
+    "artistAvatars": {
+      "谭咏麟": "https://is1-ssl.mzstatic.com/image/thumb/Features125/v4/52/d9/c1/52d9c1da-5c6e-7a03-46e0-fcf2bc735b1a/mzl.ylfjourh.jpg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-c2d44691af7a.jpg",
     "startDayUnix": 1800633600,
     "startTimeUnix": 1800703800,
@@ -40358,7 +41040,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "深圳市南山区文化广电旅游体育局",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=d527f9fdda09abd6f9b50fc91573be5a",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages211/v4/63/b3/86/63b3863c-fe73-4ffa-c35f-51d19a8f4830/ami-identity-db8dc09c43e79d70046044e5d8e70a16-2025-07-25T05-20-30.466Z_cropped.png/800x800cc.jpg",
+    "artistAvatars": {
+      "The Seven Ups": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages211/v4/63/b3/86/63b3863c-fe73-4ffa-c35f-51d19a8f4830/ami-identity-db8dc09c43e79d70046044e5d8e70a16-2025-07-25T05-20-30.466Z_cropped.png/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-d527f9fdda09.jpg",
     "startDayUnix": 1800720000,
     "startTimeUnix": 1800790200,
@@ -40486,6 +41171,7 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=3f8fd2b693b72fa22e127c90a0a8e18c",
     "setlist": [],
     "artistAvatarURL": null,
+    "artistAvatars": null,
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-3f8fd2b693b7.jpg",
     "startDayUnix": 1800806400,
     "startTimeUnix": 1800876600,
@@ -40612,7 +41298,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "上海市文化和旅游局",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=a7a96bef2c44fe54f4418702c60d501c",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages221/v4/6e/23/b7/6e23b747-1c7f-90fc-6e53-23d1ff532715/ami-identity-10f2e75b4c4eee4fb2858c87eb405517-2026-03-24T01-14-12.525Z_cropped.png/800x800cc.jpg",
+    "artistAvatars": {
+      "Tiffany Day": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages221/v4/6e/23/b7/6e23b747-1c7f-90fc-6e53-23d1ff532715/ami-identity-10f2e75b4c4eee4fb2858c87eb405517-2026-03-24T01-14-12.525Z_cropped.png/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-a7a96bef2c44.jpg",
     "startDayUnix": 1801065600,
     "startTimeUnix": 1801135800,
@@ -40759,7 +41448,11 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "上海市文化和旅游局",
     "approvalSourceURL": "http://wsbs.wgj.sh.gov.cn/shwgj_ywtb/core/web/welcome/index!getDocumentinfobyId.action?id=000000009f3a9598019f4584907a296f",
     "setlist": [],
-    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/21/4b/06/214b0658-f387-2eff-3339-63ebec32eecc/cover.jpg/800x800cc.jpg",
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Features114/v4/45/42/71/4542710f-94a8-bb29-6f9c-23384651e68e/mzl.lgxgwvya.jpg/800x800cc.jpg",
+    "artistAvatars": {
+      "余隆": "https://is1-ssl.mzstatic.com/image/thumb/Features114/v4/45/42/71/4542710f-94a8-bb29-6f9c-23384651e68e/mzl.lgxgwvya.jpg/800x800cc.jpg",
+      "马友友": "https://is1-ssl.mzstatic.com/image/thumb/Features126/v4/19/f8/89/19f889ed-c7bf-5816-be62-72b9f6c2f4cb/pr_source.png/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/sh-2026-3730.jpg",
     "startDayUnix": 1801152000,
     "startTimeUnix": 1801222200,
@@ -40887,6 +41580,9 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=37513080ad9cc1c0a13fd4ef165459ee",
     "setlist": [],
     "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages221/v4/1b/76/c6/1b76c675-f512-80d5-b79a-91c179cd753e/ami_U003aidentity_U003a1f11cf2b2c97163de8105a048e90c931-2026-09-12T13-27-40.935Z_cropped.png/800x800cc.jpg",
+    "artistAvatars": {
+      "王嘉尔": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages221/v4/1b/76/c6/1b76c675-f512-80d5-b79a-91c179cd753e/ami_U003aidentity_U003a1f11cf2b2c97163de8105a048e90c931-2026-09-12T13-27-40.935Z_cropped.png/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-37513080ad9c.jpg",
     "startDayUnix": 1801238400,
     "startTimeUnix": 1801308600,
@@ -41014,6 +41710,7 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=4b3e0b9bd1dae7edda214ff5eaca2308",
     "setlist": [],
     "artistAvatarURL": null,
+    "artistAvatars": null,
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-4b3e0b9bd1da.jpg",
     "startDayUnix": 1801238400,
     "startTimeUnix": 1801308600,
@@ -41140,7 +41837,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "南京市文化和旅游局",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=5034c16d3e941e4f429ad7e69203171e",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Features115/v4/ef/05/87/ef058726-101a-234b-f438-b365c49d1c0f/pr_source.png/800x800cc.jpg",
+    "artistAvatars": {
+      "尤长靖": "https://is1-ssl.mzstatic.com/image/thumb/Features115/v4/ef/05/87/ef058726-101a-234b-f438-b365c49d1c0f/pr_source.png/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-5034c16d3e94.jpg",
     "startDayUnix": 1801238400,
     "startTimeUnix": 1801308600,
@@ -41267,7 +41967,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "浙江省文化广电和旅游厅",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=dcb6bb9a6edb38f749b036775b4008d2",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/6f/7d/46/6f7d4619-c8e2-70ae-9abf-493550a656ef/4711508074740.jpg/800x800cc.jpg",
+    "artistAvatars": {
+      "蒋敦豪": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/6f/7d/46/6f7d4619-c8e2-70ae-9abf-493550a656ef/4711508074740.jpg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-dcb6bb9a6edb.jpg",
     "startDayUnix": 1801238400,
     "startTimeUnix": 1801308600,
@@ -41389,6 +42092,7 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=eea5788491dfec8effc9fd0c9cca5dff",
     "setlist": [],
     "artistAvatarURL": null,
+    "artistAvatars": null,
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-eea5788491df.jpg",
     "startDayUnix": 1801238400,
     "startTimeUnix": 1801308600,
@@ -41515,7 +42219,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "北京市文化和旅游局",
     "approvalSourceURL": "https://banshi.whlyj.beijing.gov.cn/publish/7912129525540047.pdf",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/0d/a4/8b/0da48b40-71ee-8d79-2da3-c1041b66fac5/pr_source.png/800x800cc.jpg",
+    "artistAvatars": {
+      "理查德·克莱德曼": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/0d/a4/8b/0da48b40-71ee-8d79-2da3-c1041b66fac5/pr_source.png/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/bj-2027-0472.jpg",
     "startDayUnix": 1801324800,
     "startTimeUnix": 1801395000,
@@ -41642,7 +42349,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "成都市文化广电旅游局",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=c21a02408b5c5196d02a570e48406f8f",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages221/v4/6e/23/b7/6e23b747-1c7f-90fc-6e53-23d1ff532715/ami-identity-10f2e75b4c4eee4fb2858c87eb405517-2026-03-24T01-14-12.525Z_cropped.png/800x800cc.jpg",
+    "artistAvatars": {
+      "Tiffany Day": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages221/v4/6e/23/b7/6e23b747-1c7f-90fc-6e53-23d1ff532715/ami-identity-10f2e75b4c4eee4fb2858c87eb405517-2026-03-24T01-14-12.525Z_cropped.png/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-c21a02408b5c.jpg",
     "startDayUnix": 1801324800,
     "startTimeUnix": 1801395000,
@@ -41769,7 +42479,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "上海市文化和旅游局",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=6aeaaffb89c355e92130c1eb0fb1f0b6",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Features125/v4/dc/37/6b/dc376b73-a2a3-47ab-2ff4-a84cd292ee6d/mzl.svbfyknj.jpg/800x800cc.jpg",
+    "artistAvatars": {
+      "刘德华": "https://is1-ssl.mzstatic.com/image/thumb/Features125/v4/dc/37/6b/dc376b73-a2a3-47ab-2ff4-a84cd292ee6d/mzl.svbfyknj.jpg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-6aeaaffb89c3.jpg",
     "startDayUnix": 1802448000,
     "startTimeUnix": 1802518200,
@@ -41896,7 +42609,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "上海市文化和旅游局",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=27ef797334f5ba874fcffd36a049761e",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages221/v4/f9/b8/9b/f9b89b7a-b422-9ff2-79d7-ab853002a460/75088bd0-6069-4cd4-b1e6-66964eddd1d3_ami-identity-d3c8a1c9b89e295e2874f2a39d003a9d-2024-05-07T15-14-32.001Z_cropped.png/800x800cc.jpg",
+    "artistAvatars": {
+      "大卫·葛瑞特": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages221/v4/f9/b8/9b/f9b89b7a-b422-9ff2-79d7-ab853002a460/75088bd0-6069-4cd4-b1e6-66964eddd1d3_ami-identity-d3c8a1c9b89e295e2874f2a39d003a9d-2024-05-07T15-14-32.001Z_cropped.png/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-27ef797334f5.jpg",
     "startDayUnix": 1803139200,
     "startTimeUnix": 1803209400,
@@ -42023,7 +42739,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "上海市文化和旅游局",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=474b4b378052d31f397be4bd2f8b33aa",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/19/f5/7d/19f57df8-164b-c448-097c-1abe8a861d70/0.jpg/800x800cc.jpg",
+    "artistAvatars": {
+      "Jeff Bernat 杰夫•伯纳特": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/19/f5/7d/19f57df8-164b-c448-097c-1abe8a861d70/0.jpg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-474b4b378052.jpg",
     "startDayUnix": 1803484800,
     "startTimeUnix": 1803555000,
@@ -42150,7 +42869,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "南京市文化和旅游局",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=5304f8bba7dbb4e295245aa585ec26c0",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages211/v4/26/2f/31/262f316e-5566-6757-2408-79e496dba433/ami-identity-51390038555aa0d20f0c19d2d3e2abad-2025-08-18T15-02-02.501Z_cropped.png/800x800cc.jpg",
+    "artistAvatars": {
+      "New Noise呈现Hubris": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages211/v4/26/2f/31/262f316e-5566-6757-2408-79e496dba433/ami-identity-51390038555aa0d20f0c19d2d3e2abad-2025-08-18T15-02-02.501Z_cropped.png/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-5304f8bba7db.jpg",
     "startDayUnix": 1803484800,
     "startTimeUnix": 1803555000,
@@ -42278,6 +43000,7 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=91e48ec88e3a67826fb6f3787c67b13b",
     "setlist": [],
     "artistAvatarURL": null,
+    "artistAvatars": null,
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-91e48ec88e3a.jpg",
     "startDayUnix": 1803571200,
     "startTimeUnix": 1803641400,
@@ -42405,6 +43128,7 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=aea3de58ed6d59a0dd6860dcfa407e2a",
     "setlist": [],
     "artistAvatarURL": null,
+    "artistAvatars": null,
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-aea3de58ed6d.jpg",
     "startDayUnix": 1803571200,
     "startTimeUnix": 1803641400,
@@ -42531,7 +43255,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "浙江省文化广电和旅游厅",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=03108d2e4b29b932a24ee08875c6c108",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages211/v4/26/2f/31/262f316e-5566-6757-2408-79e496dba433/ami-identity-51390038555aa0d20f0c19d2d3e2abad-2025-08-18T15-02-02.501Z_cropped.png/800x800cc.jpg",
+    "artistAvatars": {
+      "New Noise呈现 Hubris": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages211/v4/26/2f/31/262f316e-5566-6757-2408-79e496dba433/ami-identity-51390038555aa0d20f0c19d2d3e2abad-2025-08-18T15-02-02.501Z_cropped.png/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-03108d2e4b29.jpg",
     "startDayUnix": 1803657600,
     "startTimeUnix": 1803727800,
@@ -42658,7 +43385,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "上海市文化和旅游局",
     "approvalSourceURL": "http://wsbs.wgj.sh.gov.cn/shwgj_ywtb/core/web/welcome/index!getDocumentinfobyId.action?id=00000000a182169b01a1867bf1fe0e96",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Features221/v4/cc/81/d9/cc81d96e-bb72-63a2-c3ca-f396fab2a755/mzl.nrzzhngn.jpg/800x800cc.jpg",
+    "artistAvatars": {
+      "动力火车": "https://is1-ssl.mzstatic.com/image/thumb/Features221/v4/cc/81/d9/cc81d96e-bb72-63a2-c3ca-f396fab2a755/mzl.nrzzhngn.jpg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/sh-2026-6141.jpg",
     "startDayUnix": 1803657600,
     "startTimeUnix": 1803726000,
@@ -42785,7 +43515,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "浙江省文化广电和旅游厅",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=53c1ff8562a08b3dcce9dac4b2a36fff",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Music123/v4/b4/b4/98/b4b49883-da1f-b5ee-3937-1ac53778d7b5/9419569104899.jpg/800x800cc.jpg",
+    "artistAvatars": {
+      "Kokomo": "https://is1-ssl.mzstatic.com/image/thumb/Music123/v4/b4/b4/98/b4b49883-da1f-b5ee-3937-1ac53778d7b5/9419569104899.jpg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-53c1ff8562a0.jpg",
     "startDayUnix": 1804176000,
     "startTimeUnix": 1804246200,
@@ -42912,7 +43645,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "南京市文化和旅游局",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=6ce11053f3c7167b330ec1d57c400a72",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Features125/v4/dc/37/6b/dc376b73-a2a3-47ab-2ff4-a84cd292ee6d/mzl.svbfyknj.jpg/800x800cc.jpg",
+    "artistAvatars": {
+      "刘德华": "https://is1-ssl.mzstatic.com/image/thumb/Features125/v4/dc/37/6b/dc376b73-a2a3-47ab-2ff4-a84cd292ee6d/mzl.svbfyknj.jpg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-6ce11053f3c7.jpg",
     "startDayUnix": 1804176000,
     "startTimeUnix": 1804246200,
@@ -43040,6 +43776,9 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourceURL": "https://wglj.gz.gov.cn/zwgk/xyxxsgs/xzxk/content/post_11097456.html",
     "setlist": [],
     "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages221/v4/63/c4/f2/63c4f2e4-7637-b314-a62d-2ba8d1274a52/file_cropped.png/800x800cc.jpg",
+    "artistAvatars": {
+      "曾沛慈": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages221/v4/63/c4/f2/63c4f2e4-7637-b314-a62d-2ba8d1274a52/file_cropped.png/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/gz-2026-1740.jpg",
     "startDayUnix": 1804262400,
     "startTimeUnix": 1804332600,
@@ -43167,6 +43906,7 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=4cada20bc3996af552534757d892e13c",
     "setlist": [],
     "artistAvatarURL": null,
+    "artistAvatars": null,
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-4cada20bc399.jpg",
     "startDayUnix": 1804262400,
     "startTimeUnix": 1804332600,
@@ -43293,7 +44033,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "浙江省文化广电和旅游厅",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=50d1aef8eacae122cc4bd12fd2b97807",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Features221/v4/3f/8d/78/3f8d7826-57b4-4a92-458f-829b2e089b9e/mzl.liikrmvi.jpg/800x800cc.jpg",
+    "artistAvatars": {
+      "杨丞琳": "https://is1-ssl.mzstatic.com/image/thumb/Features221/v4/3f/8d/78/3f8d7826-57b4-4a92-458f-829b2e089b9e/mzl.liikrmvi.jpg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-50d1aef8eaca.jpg",
     "startDayUnix": 1804262400,
     "startTimeUnix": 1804332600,
@@ -43415,6 +44158,7 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=7e4294276e75b7b769b31665097c6a14",
     "setlist": [],
     "artistAvatarURL": null,
+    "artistAvatars": null,
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-7e4294276e75.jpg",
     "startDayUnix": 1804608000,
     "startTimeUnix": 1804678200,
@@ -43541,7 +44285,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "深圳市南山区文化广电旅游体育局",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=e771260e944d62338ff5ff675882ed7d",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/69/ab/e2/69abe22c-b4f8-40f5-f916-0e24c7f4965d/8033772904216.jpg/800x800cc.jpg",
+    "artistAvatars": {
+      "New Noise": "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/69/ab/e2/69abe22c-b4f8-40f5-f916-0e24c7f4965d/8033772904216.jpg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-e771260e944d.jpg",
     "startDayUnix": 1804694400,
     "startTimeUnix": 1804764600,
@@ -43668,7 +44415,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "湖南省文化和旅游厅",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=6e6dde3f23a6165e7cc9c4c4fbe5743f",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages211/v4/c3/85/29/c3852953-a307-774c-9902-316f2a3a7c53/ami-identity-c54a4edab17f40597b2f729ed31dc64e-2025-01-15T03-03-19.362Z_cropped.png/800x800cc.jpg",
+    "artistAvatars": {
+      "赞多": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages211/v4/c3/85/29/c3852953-a307-774c-9902-316f2a3a7c53/ami-identity-c54a4edab17f40597b2f729ed31dc64e-2025-01-15T03-03-19.362Z_cropped.png/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-6e6dde3f23a6.jpg",
     "startDayUnix": 1804867200,
     "startTimeUnix": 1804937400,
@@ -43796,6 +44546,7 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=8946f6e33fa2be9168bcf50ac64b3e49",
     "setlist": [],
     "artistAvatarURL": null,
+    "artistAvatars": null,
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-8946f6e33fa2.jpg",
     "startDayUnix": 1804867200,
     "startTimeUnix": 1804937400,
@@ -43922,7 +44673,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "福田区旅游局",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=a24850199a9cf2362eec15015022507f",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Features125/v4/16/1f/12/161f127c-30ef-a7e6-061f-f14084cbe007/pr_source.png/800x800cc.jpg",
+    "artistAvatars": {
+      "Marty Friedman": "https://is1-ssl.mzstatic.com/image/thumb/Features125/v4/16/1f/12/161f127c-30ef-a7e6-061f-f14084cbe007/pr_source.png/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-a24850199a9c.jpg",
     "startDayUnix": 1804867200,
     "startTimeUnix": 1804937400,
@@ -44049,7 +44803,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "武汉东湖新技术开发区政务服务和大数据管理局",
     "approvalSourceURL": "https://www.wehdz.gov.cn/2022/ggxw_68627/tz_68628/202611/t20261110_2877312.shtml",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Features125/v4/16/1f/12/161f127c-30ef-a7e6-061f-f14084cbe007/pr_source.png/800x800cc.jpg",
+    "artistAvatars": {
+      "Marty Friedman": "https://is1-ssl.mzstatic.com/image/thumb/Features125/v4/16/1f/12/161f127c-30ef-a7e6-061f-f14084cbe007/pr_source.png/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/wh-2027-0570.jpg",
     "startDayUnix": 1804953600,
     "startTimeUnix": 1805023800,
@@ -44176,7 +44933,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "成都市文化广电旅游局",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=757194a277a1e5e549588572d7b3a2bf",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Features125/v4/dc/37/6b/dc376b73-a2a3-47ab-2ff4-a84cd292ee6d/mzl.svbfyknj.jpg/800x800cc.jpg",
+    "artistAvatars": {
+      "刘德华": "https://is1-ssl.mzstatic.com/image/thumb/Features125/v4/dc/37/6b/dc376b73-a2a3-47ab-2ff4-a84cd292ee6d/mzl.svbfyknj.jpg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-757194a277a1.jpg",
     "startDayUnix": 1805385600,
     "startTimeUnix": 1805455800,
@@ -44303,7 +45063,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "浙江省文化广电和旅游厅",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=cb68dec598b9b18c1cf9a84cb503b3d2",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages221/v4/44/82/e3/4482e362-62ca-8862-585d-3fdd5438a386/ami-identity-be74b94f2418b75a7d14b8aa76710693-2026-05-29T03-42-51.559Z_cropped.png/800x800cc.jpg",
+    "artistAvatars": {
+      "周华健": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages221/v4/44/82/e3/4482e362-62ca-8862-585d-3fdd5438a386/ami-identity-be74b94f2418b75a7d14b8aa76710693-2026-05-29T03-42-51.559Z_cropped.png/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-cb68dec598b9.jpg",
     "startDayUnix": 1805472000,
     "startTimeUnix": 1805542200,
@@ -44430,7 +45193,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "上海市文化和旅游局",
     "approvalSourceURL": "http://wsbs.wgj.sh.gov.cn/shwgj_ywtb/core/web/welcome/index!getDocumentinfobyId.action?id=00000000a182169b01a1ec915e1112e4",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Features125/v4/16/1f/12/161f127c-30ef-a7e6-061f-f14084cbe007/pr_source.png/800x800cc.jpg",
+    "artistAvatars": {
+      "Marty Friedman（马蒂·弗里德曼）": "https://is1-ssl.mzstatic.com/image/thumb/Features125/v4/16/1f/12/161f127c-30ef-a7e6-061f-f14084cbe007/pr_source.png/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/sh-2026-6619.jpg",
     "startDayUnix": 1805558400,
     "startTimeUnix": 1805632200,
@@ -44557,7 +45323,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "福建省文化和旅游厅",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=577d4c35d29cd6a32274e8ccb20909f9",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages211/v4/6d/53/0e/6d530e69-ce17-1c15-7605-b267ef760ea1/ami-identity-8cbee1395c1dbfa4daf6d4c572503010-2026-03-24T12-21-24.021Z_cropped.png/800x800cc.jpg",
+    "artistAvatars": {
+      "周杰伦": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages211/v4/6d/53/0e/6d530e69-ce17-1c15-7605-b267ef760ea1/ami-identity-8cbee1395c1dbfa4daf6d4c572503010-2026-03-24T12-21-24.021Z_cropped.png/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-577d4c35d29c.jpg",
     "startDayUnix": 1805990400,
     "startTimeUnix": 1806060600,
@@ -44689,7 +45458,11 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "浙江省文化广电和旅游厅",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=fced48c05fa880098de527ad3a816397",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Features126/v4/76/53/3d/76533d87-e20e-eb3e-3790-a13839565afd/mzl.wpoprgli.jpg/800x800cc.jpg",
+    "artistAvatars": {
+      "Beyond": "https://is1-ssl.mzstatic.com/image/thumb/Features126/v4/76/53/3d/76533d87-e20e-eb3e-3790-a13839565afd/mzl.wpoprgli.jpg/800x800cc.jpg",
+      "叶世荣": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/0a/aa/f4/0aaaf48d-b546-7918-f52b-8ecbf27864c6/0192508075489.png/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-fced48c05fa8.jpg",
     "startDayUnix": 1806076800,
     "startTimeUnix": 1806147000,
@@ -44817,6 +45590,9 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourceURL": "http://wsbs.wgj.sh.gov.cn/shwgj_ywtb/core/web/welcome/index!getDocumentinfobyId.action?id=00000000a182169b01a1edb047e81b61",
     "setlist": [],
     "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages211/v4/fe/48/91/fe489101-5dca-5d8a-7c63-dd83415213d9/ami-identity-5ac388f5a4bb7fa5a43ba02f144cc5ae-2026-08-25T06-30-03.356Z_cropped.png/800x800cc.jpg",
+    "artistAvatars": {
+      "告五人": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages211/v4/fe/48/91/fe489101-5dca-5d8a-7c63-dd83415213d9/ami-identity-5ac388f5a4bb7fa5a43ba02f144cc5ae-2026-08-25T06-30-03.356Z_cropped.png/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/sh-2026-6637.jpg",
     "startDayUnix": 1806076800,
     "startTimeUnix": 1806145200,
@@ -44938,6 +45714,7 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=fe86479f37f77080cff5ac2522961512",
     "setlist": [],
     "artistAvatarURL": null,
+    "artistAvatars": null,
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-fe86479f37f7.jpg",
     "startDayUnix": 1806508800,
     "startTimeUnix": 1806579000,
@@ -45064,7 +45841,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "深圳市南山区文化广电旅游体育局",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=df3d5968cf9a78cdf3a20a3a84cbc34b",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Features125/v4/63/24/f9/6324f94f-26f3-31b8-8d87-e087e34ef71c/mzl.jauvsaso.jpg/800x800cc.jpg",
+    "artistAvatars": {
+      "Caspian": "https://is1-ssl.mzstatic.com/image/thumb/Features125/v4/63/24/f9/6324f94f-26f3-31b8-8d87-e087e34ef71c/mzl.jauvsaso.jpg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-df3d5968cf9a.jpg",
     "startDayUnix": 1806595200,
     "startTimeUnix": 1806665400,
@@ -45191,7 +45971,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "武汉市文化和旅游局",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=d210c1bb43d79eb5e771130d178ba5e4",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Features211/v4/c5/65/46/c565462a-8c6f-39b2-8f14-a92ff7a61828/mzl.kbcojfiq.jpg/800x800cc.jpg",
+    "artistAvatars": {
+      "梁咏琪": "https://is1-ssl.mzstatic.com/image/thumb/Features211/v4/c5/65/46/c565462a-8c6f-39b2-8f14-a92ff7a61828/mzl.kbcojfiq.jpg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-d210c1bb43d7.jpg",
     "startDayUnix": 1806681600,
     "startTimeUnix": 1806751800,
@@ -45318,7 +46101,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "南京市文化和旅游局",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=1697c8ea9db28435e9b644306fb1dc0a",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Features125/v4/63/24/f9/6324f94f-26f3-31b8-8d87-e087e34ef71c/mzl.jauvsaso.jpg/800x800cc.jpg",
+    "artistAvatars": {
+      "New Noise呈现Caspian": "https://is1-ssl.mzstatic.com/image/thumb/Features125/v4/63/24/f9/6324f94f-26f3-31b8-8d87-e087e34ef71c/mzl.jauvsaso.jpg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-1697c8ea9db2.jpg",
     "startDayUnix": 1806940800,
     "startTimeUnix": 1807011000,
@@ -45445,7 +46231,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "上海市文化和旅游局",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=13c36a1788d8ebfe684cc1e962924ca9",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages221/v4/57/57/7d/57577d65-0337-57b9-91e1-cc190a347e8f/ami-identity-1ec5e4d68df4e12d09161a732fa3ecad-2026-06-16T14-59-44.548Z_cropped.png/800x800cc.jpg",
+    "artistAvatars": {
+      "Beabadoobee": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages221/v4/57/57/7d/57577d65-0337-57b9-91e1-cc190a347e8f/ami-identity-1ec5e4d68df4e12d09161a732fa3ecad-2026-06-16T14-59-44.548Z_cropped.png/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-13c36a1788d8.jpg",
     "startDayUnix": 1807027200,
     "startTimeUnix": 1807097400,
@@ -45572,7 +46361,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "上海市文化和旅游局",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=b6655b0f00eaaca71c21b85c8da66ed6",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Features125/v4/63/24/f9/6324f94f-26f3-31b8-8d87-e087e34ef71c/mzl.jauvsaso.jpg/800x800cc.jpg",
+    "artistAvatars": {
+      "New Noise呈现Caspian": "https://is1-ssl.mzstatic.com/image/thumb/Features125/v4/63/24/f9/6324f94f-26f3-31b8-8d87-e087e34ef71c/mzl.jauvsaso.jpg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-b6655b0f00ea.jpg",
     "startDayUnix": 1807113600,
     "startTimeUnix": 1807183800,
@@ -45699,7 +46491,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "北京市文化和旅游局",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=393980f17e145245255ac82429f276d2",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Features125/v4/dc/37/6b/dc376b73-a2a3-47ab-2ff4-a84cd292ee6d/mzl.svbfyknj.jpg/800x800cc.jpg",
+    "artistAvatars": {
+      "刘德华": "https://is1-ssl.mzstatic.com/image/thumb/Features125/v4/dc/37/6b/dc376b73-a2a3-47ab-2ff4-a84cd292ee6d/mzl.svbfyknj.jpg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-393980f17e14.jpg",
     "startDayUnix": 1807200000,
     "startTimeUnix": 1807270200,
@@ -45826,7 +46621,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "广东省文化和旅游厅",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=df4baa81a5d8df4226daeb744477dd56",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages221/v4/ed/94/19/ed941962-589c-4deb-c2eb-51721a3142f9/ami-identity-188180f13494ddbc1717a0dacc4dacf4-2026-05-22T09-27-46.188Z_cropped.png/800x800cc.jpg",
+    "artistAvatars": {
+      "The Script": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages221/v4/ed/94/19/ed941962-589c-4deb-c2eb-51721a3142f9/ami-identity-188180f13494ddbc1717a0dacc4dacf4-2026-05-22T09-27-46.188Z_cropped.png/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-df4baa81a5d8.jpg",
     "startDayUnix": 1807200000,
     "startTimeUnix": 1807270200,
@@ -45953,7 +46751,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "武汉市文化和旅游局",
     "approvalSourceURL": "https://wlj.wuhan.gov.cn/zwgk_27/sgs/xzxk/202608/P020260803537201834113.xlsx",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages211/v4/6d/53/0e/6d530e69-ce17-1c15-7605-b267ef760ea1/ami-identity-8cbee1395c1dbfa4daf6d4c572503010-2026-03-24T12-21-24.021Z_cropped.png/800x800cc.jpg",
+    "artistAvatars": {
+      "周杰伦": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages211/v4/6d/53/0e/6d530e69-ce17-1c15-7605-b267ef760ea1/ami-identity-8cbee1395c1dbfa4daf6d4c572503010-2026-03-24T12-21-24.021Z_cropped.png/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/wh-2027-0370.jpg",
     "startDayUnix": 1807200000,
     "startTimeUnix": 1807270200,
@@ -46080,7 +46881,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "广东省文化和旅游厅",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=51eff5850049ace89cb2f5d194a485c9",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages221/v4/03/ec/96/03ec968d-91bf-7056-f19f-c988f7e8e7a9/ami_U003aidentity_U003a819a80f4bb5b2374a2702313a4463c2e-2026-10-30T09-26-46.026Z_cropped.png/800x800cc.jpg",
+    "artistAvatars": {
+      "Dear Jane": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages221/v4/03/ec/96/03ec968d-91bf-7056-f19f-c988f7e8e7a9/ami_U003aidentity_U003a819a80f4bb5b2374a2702313a4463c2e-2026-10-30T09-26-46.026Z_cropped.png/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-51eff5850049.jpg",
     "startDayUnix": 1807286400,
     "startTimeUnix": 1807356600,
@@ -46208,6 +47012,7 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=b1d932fefd6a7f0ed1a32a42ad571b66",
     "setlist": [],
     "artistAvatarURL": null,
+    "artistAvatars": null,
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-b1d932fefd6a.jpg",
     "startDayUnix": 1807718400,
     "startTimeUnix": 1807788600,
@@ -46334,7 +47139,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "上海市文化和旅游局",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=3aa4c9813bdb3da14d145dc40813010b",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Music123/v4/b0/9e/4b/b09e4bc3-8694-1604-7fbe-03396956fb87/pr_source.png/800x800cc.jpg",
+    "artistAvatars": {
+      "星期三乐队": "https://is1-ssl.mzstatic.com/image/thumb/Music123/v4/b0/9e/4b/b09e4bc3-8694-1604-7fbe-03396956fb87/pr_source.png/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-3aa4c9813bdb.jpg",
     "startDayUnix": 1808409600,
     "startTimeUnix": 1808479800,
@@ -46461,7 +47269,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "浙江省文化广电和旅游厅",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=761517a6bc6cda8b0f2e1fb971ec9528",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Features125/v4/dc/37/6b/dc376b73-a2a3-47ab-2ff4-a84cd292ee6d/mzl.svbfyknj.jpg/800x800cc.jpg",
+    "artistAvatars": {
+      "刘德华": "https://is1-ssl.mzstatic.com/image/thumb/Features125/v4/dc/37/6b/dc376b73-a2a3-47ab-2ff4-a84cd292ee6d/mzl.svbfyknj.jpg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-761517a6bc6c.jpg",
     "startDayUnix": 1808409600,
     "startTimeUnix": 1808479800,
@@ -46588,7 +47399,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "上海市文化和旅游局",
     "approvalSourceURL": "http://wsbs.wgj.sh.gov.cn/shwgj_ywtb/core/web/welcome/index!getDocumentinfobyId.action?id=00000000a1f8090701a21c1b96ab6505",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/94/ee/83/94ee839e-5a55-209b-5b1d-d98efe968254/25aca00d-bb6f-436b-9874-15687f056683.png/800x800cc.jpg",
+    "artistAvatars": {
+      "Stereolab（立体声实验室）": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/94/ee/83/94ee839e-5a55-209b-5b1d-d98efe968254/25aca00d-bb6f-436b-9874-15687f056683.png/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/sh-2026-6889.jpg",
     "startDayUnix": 1809014400,
     "startTimeUnix": 1809088200,
@@ -46715,7 +47529,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "广州市文化广电旅游局",
     "approvalSourceURL": "https://wglj.gz.gov.cn/gkmlpt/content/11/11082/post_11082077.html",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Features125/v4/dc/37/6b/dc376b73-a2a3-47ab-2ff4-a84cd292ee6d/mzl.svbfyknj.jpg/800x800cc.jpg",
+    "artistAvatars": {
+      "刘德华": "https://is1-ssl.mzstatic.com/image/thumb/Features125/v4/dc/37/6b/dc376b73-a2a3-47ab-2ff4-a84cd292ee6d/mzl.svbfyknj.jpg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/gz-2026-1709.jpg",
     "startDayUnix": 1810224000,
     "startTimeUnix": 1810294200,
@@ -46843,6 +47660,9 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=6349cd37f0626ef03aefb1517a107644",
     "setlist": [],
     "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Features211/v4/b8/74/7c/b8747c97-c256-c230-5c5c-910147d10c58/mzl.ivfwijcu.jpg/800x800cc.jpg",
+    "artistAvatars": {
+      "蔡依林": "https://is1-ssl.mzstatic.com/image/thumb/Features211/v4/b8/74/7c/b8747c97-c256-c230-5c5c-910147d10c58/mzl.ivfwijcu.jpg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-6349cd37f062.jpg",
     "startDayUnix": 1810310400,
     "startTimeUnix": 1810380600,
@@ -46969,7 +47789,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "上海市文化和旅游局",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=01ea9fb16eb0b3e3f922da548473d70c",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Features221/v4/68/dc/4b/68dc4b67-8c84-e648-ec90-b04239fe61cd/mzl.yumfseih.jpg/800x800cc.jpg",
+    "artistAvatars": {
+      "黎明": "https://is1-ssl.mzstatic.com/image/thumb/Features221/v4/68/dc/4b/68dc4b67-8c84-e648-ec90-b04239fe61cd/mzl.yumfseih.jpg/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-01ea9fb16eb0.jpg",
     "startDayUnix": 1812124800,
     "startTimeUnix": 1812195000,
@@ -47096,7 +47919,10 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourcePlatform": "上海市文化和旅游局",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=bca04d986f4bcb3fde93982ff1d777c0",
     "setlist": [],
-    "artistAvatarURL": null,
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages211/v4/35/07/a5/3507a532-8cc7-1cf4-4d6d-e1d53574f911/ami-identity-56d6f892826f5daacb130ab0d80c16aa-2026-05-05T11-37-54.639Z_cropped.png/800x800cc.jpg",
+    "artistAvatars": {
+      "Tori Kelly": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages211/v4/35/07/a5/3507a532-8cc7-1cf4-4d6d-e1d53574f911/ami-identity-56d6f892826f5daacb130ab0d80c16aa-2026-05-05T11-37-54.639Z_cropped.png/800x800cc.jpg"
+    },
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-bca04d986f4b.jpg",
     "startDayUnix": 1812729600,
     "startTimeUnix": 1812799800,
@@ -47218,6 +48044,7 @@ window.__BS_APPROVALS_CATALOG__ = [
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=bbfbf357fc2190795c0af2ef1b8c37a3",
     "setlist": [],
     "artistAvatarURL": null,
+    "artistAvatars": null,
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-bbfbf357fc21.jpg",
     "startDayUnix": 1822838400,
     "startTimeUnix": 1822908600,

@@ -1843,13 +1843,7 @@ export const APPROVED_SHOWS_FALLBACK = {
     "_id": "mct-8c0739981503",
     "approvalType": "new",
     "amendmentSummary": null,
-    "artists": [
-      {
-        "name": "澄迈漓岛",
-        "tier": "headliner",
-        "isNewlyAdded": false
-      }
-    ],
+    "artists": [],
     "setlist": []
   },
   "mct-8d8c4d69ec32": {
@@ -2098,13 +2092,7 @@ export const APPROVED_SHOWS_FALLBACK = {
     "_id": "mct-9341698fe18d",
     "approvalType": "new",
     "amendmentSummary": null,
-    "artists": [
-      {
-        "name": "口味王佛山超级银河左岸",
-        "tier": "headliner",
-        "isNewlyAdded": false
-      }
-    ],
+    "artists": [],
     "setlist": []
   },
   "mct-a3d31e39622f": {
@@ -2683,13 +2671,7 @@ export const APPROVED_SHOWS_FALLBACK = {
     "_id": "mct-816c0d26502d",
     "approvalType": "new",
     "amendmentSummary": null,
-    "artists": [
-      {
-        "name": "Z纪元",
-        "tier": "headliner",
-        "isNewlyAdded": false
-      }
-    ],
+    "artists": [],
     "setlist": []
   },
   "mct-8660747be532": {
@@ -3178,13 +3160,7 @@ export const APPROVED_SHOWS_FALLBACK = {
     "_id": "mct-c457fc124408",
     "approvalType": "new",
     "amendmentSummary": null,
-    "artists": [
-      {
-        "name": "熹乐谷",
-        "tier": "headliner",
-        "isNewlyAdded": false
-      }
-    ],
+    "artists": [],
     "setlist": []
   },
   "mct-cb870c27c497": {

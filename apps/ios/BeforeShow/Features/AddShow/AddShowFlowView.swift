@@ -19,6 +19,7 @@ struct AddShowFlowView: View {
     private let onSaved: ((UUID) -> Void)?
 
     @State private var draft: ShowDraft
+    @State private var catalog = AddShowCatalogController()
     @State private var selectedScreenshotItem: PhotosPickerItem?
     @State private var linkText = ""
     /// 截图读取 / 识别失败时留在入口页的说明。
@@ -94,22 +95,25 @@ struct AddShowFlowView: View {
                         }
 
                         if shouldShowDraftFields {
-                            AddShowCatalogReview(draft: draft) {
-                                ShowDraftFormFields(
-                                    draft: $draft,
-                                    recognizedHighlight: hasImportedDraft && draft.approvalID == nil,
-                                    coverEmptyPlaceholder: true,
-                                    requiresDateConfirmation: needsDateConfirmation,
-                                    onConfirmFallbackDate: { fallbackDateConfirmed = true },
-                                    onCoverImported: { coverLifecycle.register(previous: $0, new: $1) },
-                                    artistSearch: artistSearch,
-                                    userEditedFields: $userEditedFields
-                                )
-                            }
+                            ShowDraftFormFields(
+                                draft: $draft,
+                                recognizedHighlight: hasImportedDraft && draft.approvalID == nil,
+                                autoMatchArtists: hasImportedDraft,
+                                coverEmptyPlaceholder: true,
+                                requiresDateConfirmation: needsDateConfirmation,
+                                onConfirmFallbackDate: { fallbackDateConfirmed = true },
+                                onCoverImported: { coverLifecycle.register(previous: $0, new: $1) },
+                                artistSearch: artistSearch,
+                                userEditedFields: $userEditedFields
+                            )
                             .id(importRevision)
                             .disabled(isImportingDraft)
                             .opacity(isImportingDraft ? 0.55 : 1)
                             .animation(.easeInOut(duration: 0.18), value: isImportingDraft)
+
+                            if let approvalID = draft.approvalID {
+                                AddShowApprovedSetlistCard(approvalID: approvalID)
+                            }
 
                             if let lifecycleQuestion {
                                 AddShowLifecycleChoiceCard(
@@ -225,7 +229,7 @@ struct AddShowFlowView: View {
     private var hasUnsavedInput: Bool {
         hasImportedDraft
             || !userEditedFields.isEmpty
-            || !linkText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+            || AddShowInputClassifier.looksLikeLink(linkText)
     }
 
     private var matchingExistingShow: Show? {
@@ -252,28 +256,18 @@ struct AddShowFlowView: View {
         if !shouldShowDraftFields && isRecognizingScreenshot {
             AddShowScreenshotProgressCard(activeStep: ocrActiveStep)
         } else if !shouldShowDraftFields {
-            AddShowLinkEntryView(
+            AddShowUnifiedEntryView(
                 linkText: $linkText,
+                selectedScreenshotItem: $selectedScreenshotItem,
+                catalog: catalog,
                 isParsingLink: isParsingLink,
+                isImportingDraft: isImportingDraft,
                 failure: linkFailure,
                 onParse: startParsingLink,
                 onRetry: { if !isParsingLink { linkFailure = nil } },
                 onManual: switchToManual,
-                onCalendarDraft: { applyLinkImport($0, sourceURL: $0.sourceURL, note: nil) }
+                onPickDraft: { applyLinkImport($0, sourceURL: $0.sourceURL, note: nil) }
             )
-            HStack(spacing: BSSpacing.compact) {
-                PhotosPicker(selection: $selectedScreenshotItem, matching: .images) {
-                    Label(BSLocalization.text("截图识别"), systemImage: "photo")
-                }
-                .buttonStyle(BSSecondaryButtonStyle())
-                Button {
-                    switchToManual()
-                } label: {
-                    Label(BSLocalization.text("手动填写"), systemImage: "square.and.pencil")
-                }
-                .buttonStyle(BSSecondaryButtonStyle())
-            }
-            .disabled(isImportingDraft)
         }
     }
 

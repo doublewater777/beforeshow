@@ -30,7 +30,28 @@ struct ApprovedCatalogShow: Identifiable, Equatable, Codable, Sendable {
     var setlist: [SetlistSong]
     var coverImageURL: String? = nil
     var artistAvatarURL: String? = nil
+    var artistAvatars: [String: String]? = nil
     var shareUrl: String?
+
+    func avatarURL(forArtist name: String) -> String? {
+        let target = ArtistNameMatching.normalized(name)
+        guard !target.isEmpty else { return nil }
+        if let direct = artistAvatars?[name]?.trimmingCharacters(in: .whitespacesAndNewlines),
+           !direct.isEmpty {
+            return direct
+        }
+        if let matched = artistAvatars?.first(where: { ArtistNameMatching.normalized($0.key) == target })?.value
+            .trimmingCharacters(in: .whitespacesAndNewlines),
+           !matched.isEmpty {
+            return matched
+        }
+        if let first = artists.first, ArtistNameMatching.normalized(first) == target,
+           let primary = artistAvatarURL?.trimmingCharacters(in: .whitespacesAndNewlines),
+           !primary.isEmpty {
+            return primary
+        }
+        return nil
+    }
 
     var confirmedStartTime: String? {
         guard hasExactStartTime != false, let startTime, !startTime.isEmpty else { return nil }
@@ -68,7 +89,8 @@ struct ApprovedCatalogShow: Identifiable, Equatable, Codable, Sendable {
                 .filter { !$0.isEmpty }
                 .enumerated()
                 .map { index, name in
-                    ArtistSlot(name: name, avatarURL: index == 0 ? primaryAvatar : nil)
+                    let resolved = avatarURL(forArtist: name) ?? (index == 0 ? primaryAvatar : nil)
+                    return ArtistSlot(name: name, avatarURL: resolved)
                 }
         )
 
@@ -78,8 +100,11 @@ struct ApprovedCatalogShow: Identifiable, Equatable, Codable, Sendable {
             if fullSlots.count > decoded.artists.count {
                 decoded.artists = fullSlots
                 decoded.recognizedFields.insert(.artist)
-            } else if let primaryAvatar, !decoded.artists.isEmpty, decoded.artists[0].avatarURL == nil {
-                decoded.artists[0].avatarURL = primaryAvatar
+            } else {
+                for index in decoded.artists.indices where decoded.artists[index].avatarURL == nil {
+                    let fallback = avatarURL(forArtist: decoded.artists[index].name) ?? (index == 0 ? primaryAvatar : nil)
+                    decoded.artists[index].avatarURL = fallback
+                }
             }
             if decoded.venueAddress.isEmpty, let venueAddress, !venueAddress.isEmpty {
                 decoded.venueAddress = venueAddress
@@ -285,6 +310,13 @@ struct ApprovedShowCatalogService: Sendable {
                    ArtistNameMatching.normalized(name) == ArtistNameMatching.normalized(previousName) {
                     item.artistAvatarURL = item.artistAvatarURL ?? previous.artistAvatarURL
                 }
+                if let previousAvatars = previous.artistAvatars, !previousAvatars.isEmpty {
+                    var mergedAvatars = previousAvatars
+                    for (artist, url) in item.artistAvatars ?? [:] where !url.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+                        mergedAvatars[artist] = url
+                    }
+                    item.artistAvatars = mergedAvatars
+                }
                 if item.coverImageURL == nil || (Self.isGeneratedApprovalCoverURL(item.coverImageURL)
                     && !Self.isGeneratedApprovalCoverURL(previous.coverImageURL)) {
                     item.coverImageURL = previous.coverImageURL ?? item.coverImageURL
@@ -348,6 +380,16 @@ struct ApprovedShowCatalogService: Sendable {
             }
             if lhs.confirmedStartTime != rhs.confirmedStartTime {
                 return (lhs.confirmedStartTime ?? "~") < (rhs.confirmedStartTime ?? "~")
+            }
+            let lhsHasSetlist = !lhs.setlist.isEmpty
+            let rhsHasSetlist = !rhs.setlist.isEmpty
+            if lhsHasSetlist != rhsHasSetlist {
+                return lhsHasSetlist
+            }
+            let lhsHasPortrait = lhs.artistAvatarURL?.isEmpty == false
+            let rhsHasPortrait = rhs.artistAvatarURL?.isEmpty == false
+            if lhsHasPortrait != rhsHasPortrait {
+                return lhsHasPortrait
             }
             return lhs.id < rhs.id
         }
@@ -435,6 +477,7 @@ private struct CloudListEnvelope: Decodable {
         let setlist: [ApprovedCatalogShow.SetlistSong]?
         let coverImageURL: String?
         let artistAvatarURL: String?
+        let artistAvatars: [String: String]?
         let shareUrl: String?
 
         func toCatalogShow() -> ApprovedCatalogShow {
@@ -458,6 +501,7 @@ private struct CloudListEnvelope: Decodable {
                 setlist: setlist ?? [],
                 coverImageURL: coverImageURL,
                 artistAvatarURL: artistAvatarURL,
+                artistAvatars: artistAvatars,
                 shareUrl: shareUrl
             )
         }

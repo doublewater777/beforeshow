@@ -115,12 +115,21 @@ const enrichedShows = RAW_SHOWS.map(show => {
   const startDayUnix = unixAtShanghai(show.date, "00:00");
   const startTimeUnix = unixAtShanghai(show.date, show.startTime || "19:30");
   const endDayUnix = show.endDate ? unixAtShanghai(show.endDate, "00:00") : null;
+  const isFestival = show.eventCategory === "festival" || /音乐节/.test(String(show.name || ""));
+  const artistAvatarsMap = {};
+  if (!isFestival) {
+    for (const artist of show.artists || []) {
+      const artistName = artist?.name?.trim();
+      const entry = artistName ? artistArtworkCache[artistName] : null;
+      if (typeof entry?.photoURL === "string" && /^https?:\/\//i.test(entry.photoURL)) {
+        artistAvatarsMap[artistName] = entry.photoURL;
+      }
+    }
+  }
   const primaryArtistName = show.artists?.[0]?.name?.trim();
-  const artworkEntry = primaryArtistName ? artistArtworkCache[primaryArtistName] : null;
   const artistAvatarURL =
-    typeof artworkEntry?.photoURL === "string" && /^https?:\/\//i.test(artworkEntry.photoURL)
-      ? artworkEntry.photoURL
-      : null;
+    (primaryArtistName && artistAvatarsMap[primaryArtistName]) || null;
+  const artistAvatars = Object.keys(artistAvatarsMap).length > 0 ? artistAvatarsMap : null;
   const customCoverURL =
     typeof show.coverImageURL === "string" && /^https?:\/\//i.test(show.coverImageURL.trim())
       ? show.coverImageURL.trim()
@@ -129,6 +138,7 @@ const enrichedShows = RAW_SHOWS.map(show => {
   const withTimes = {
     ...show,
     artistAvatarURL,
+    artistAvatars,
     coverImageURL: customCoverURL,
     startDayUnix,
     startTimeUnix,
@@ -225,6 +235,7 @@ const iosSeedItems = enrichedShows.map(s => ({
   })),
   coverImageURL: s.coverImageURL,
   artistAvatarURL: s.artistAvatarURL,
+  ...(s.artistAvatars ? { artistAvatars: s.artistAvatars } : {}),
   shareUrl: s.shareUrl,
 }));
 
