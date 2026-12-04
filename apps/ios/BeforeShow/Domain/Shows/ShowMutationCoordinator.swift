@@ -17,6 +17,34 @@ enum ShowDuplicateMatcher {
         shows.first { isDuplicate(candidate, $0) }
     }
 
+    static func firstDuplicate(matching draft: ShowDraft, in shows: [Show]) -> Show? {
+        guard let candidate = try? draft.makeShow() else { return nil }
+        return firstDuplicate(of: candidate, in: shows)
+    }
+
+    static func mergedArtistSlots(existing: [ArtistSlot], incoming: [ArtistSlot]) -> [ArtistSlot] {
+        var result = existing
+        var indexByKey: [String: Int] = [:]
+        for (idx, slot) in result.enumerated() {
+            if let key = normalized(slot.name), indexByKey[key] == nil {
+                indexByKey[key] = idx
+            }
+        }
+        for slot in incoming {
+            guard let key = normalized(slot.name) else { continue }
+            if let existingIndex = indexByKey[key] {
+                if result[existingIndex].avatarURL == nil { result[existingIndex].avatarURL = slot.avatarURL }
+                if result[existingIndex].appleMusicURL == nil { result[existingIndex].appleMusicURL = slot.appleMusicURL }
+                if result[existingIndex].appleMusicArtistID == nil { result[existingIndex].appleMusicArtistID = slot.appleMusicArtistID }
+                if result[existingIndex].albumArtworkURL == nil { result[existingIndex].albumArtworkURL = slot.albumArtworkURL }
+            } else {
+                indexByKey[key] = result.count
+                result.append(slot)
+            }
+        }
+        return Show.normalizedArtistSlots(result)
+    }
+
     static func isDuplicate(_ lhs: Show, _ rhs: Show) -> Bool {
         guard normalized(lhs.name) == normalized(rhs.name),
               timingSignature(lhs) == timingSignature(rhs) else {
@@ -68,6 +96,37 @@ enum ShowDuplicateMatcher {
             .components(separatedBy: CharacterSet.alphanumerics.inverted)
             .joined()
         return value.isEmpty ? nil : value
+    }
+}
+
+extension Show {
+    /// 将新导入的同一场现场信息合并到已有 `Show`：
+    /// 保留原有 `id`、回忆、票根、花销、时刻表及用户已填字段，补全空缺信息并去重合并阵容。
+    func mergeDetails(from incoming: Show, preferIncomingCover: Bool = false) {
+        if endDate == nil { endDate = incoming.endDate }
+        if endTime == nil { endTime = incoming.endTime }
+        if timeZoneSecondsFromGMT == nil { timeZoneSecondsFromGMT = incoming.timeZoneSecondsFromGMT }
+        if endTimeZoneSecondsFromGMT == nil { endTimeZoneSecondsFromGMT = incoming.endTimeZoneSecondsFromGMT }
+        if timeZoneIdentifier == nil { timeZoneIdentifier = incoming.timeZoneIdentifier }
+        if endTimeZoneIdentifier == nil { endTimeZoneIdentifier = incoming.endTimeZoneIdentifier }
+        if Self.trimmedNonEmpty(city) == nil { city = Self.trimmedNonEmpty(incoming.city) }
+        if Self.trimmedNonEmpty(venueName) == nil { venueName = Self.trimmedNonEmpty(incoming.venueName) }
+        if Self.trimmedNonEmpty(venueAddress) == nil { venueAddress = Self.trimmedNonEmpty(incoming.venueAddress) }
+        if Self.trimmedNonEmpty(sourceURL) == nil { sourceURL = Self.trimmedNonEmpty(incoming.sourceURL) }
+        if let incomingCover = Self.trimmedNonEmpty(incoming.coverImageURL),
+           preferIncomingCover || Self.trimmedNonEmpty(coverImageURL) == nil {
+            coverImageURL = incomingCover
+        }
+        artists = ShowDuplicateMatcher.mergedArtistSlots(existing: artists, incoming: incoming.artists)
+        discardConfirmedEndBeforeEffectiveStart()
+        touch()
+    }
+
+    private static func trimmedNonEmpty(_ raw: String?) -> String? {
+        guard let trimmed = raw?.trimmingCharacters(in: .whitespacesAndNewlines), !trimmed.isEmpty else {
+            return nil
+        }
+        return trimmed
     }
 }
 

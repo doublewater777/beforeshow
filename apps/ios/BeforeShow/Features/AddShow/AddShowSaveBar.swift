@@ -12,6 +12,7 @@ enum AddShowSaveBarStatus: Equatable {
     case missingStartTime
     case invalidEndTime
     case needsLifecycleChoice
+    case willMergeExisting
     case atFreeCapacity
     case failure(String)
 
@@ -23,6 +24,7 @@ enum AddShowSaveBarStatus: Equatable {
         var hasStartTime = true
         var hasValidEndTime = true
         var needsLifecycleChoice = false
+        var willMergeExisting = false
         var isAtFreeCapacity = false
         var failure: String?
     }
@@ -37,14 +39,15 @@ enum AddShowSaveBarStatus: Equatable {
         if !input.hasValidEndTime { return .invalidEndTime }
         if input.needsLifecycleChoice { return .needsLifecycleChoice }
         if let failure = input.failure { return .failure(failure) }
+        if input.willMergeExisting { return .willMergeExisting }
         if input.isAtFreeCapacity { return .atFreeCapacity }
         return nil
     }
 
-    /// 额度已满不挡按钮：按钮改为「升级后添加」，直接打开付费页。
+    /// 额度已满或合并到已有现场都不挡按钮。
     var blocksSave: Bool {
         switch self {
-        case .failure, .atFreeCapacity: return false
+        case .failure, .atFreeCapacity, .willMergeExisting: return false
         default: return true
         }
     }
@@ -63,6 +66,8 @@ enum AddShowSaveBarStatus: Equatable {
             return BSLocalization.text("时间范围无效，结束时间需要晚于开始时间")
         case .needsLifecycleChoice:
             return BSLocalization.text("还差确认这场是否已经结束")
+        case .willMergeExisting:
+            return BSLocalization.text("已添加过同一场 · 将保留原记录并合并补充新信息")
         case .atFreeCapacity:
             return ProLimitReason.hardCapLimit.title
         case .failure(let message):
@@ -91,6 +96,8 @@ enum AddShowSavedFeedback {
             style.calendar = calendar
             style.timeZone = calendar.timeZone
             return BSLocalization.format("已加入 · %@", showDate.formatted(style))
+        case .merged:
+            return BSLocalization.text("已合并到已有现场")
         }
     }
 }
@@ -106,6 +113,7 @@ struct AddShowSaveBar: View {
     private var title: String {
         if let savedTitle { return savedTitle }
         if isSaving { return BSLocalization.text("正在保存") }
+        if status == .willMergeExisting { return BSLocalization.text("合并到已有现场") }
         if status == .atFreeCapacity { return BSLocalization.text("升级后添加") }
         return AddShowConfiguration.saveButtonTitle
     }
@@ -184,6 +192,7 @@ extension AddShowSaveBarStatus {
         case .missingStartTime: return "missing_start_time"
         case .invalidEndTime: return "invalid_end_time"
         case .needsLifecycleChoice: return "needs_lifecycle_choice"
+        case .willMergeExisting: return "will_merge_existing"
         case .atFreeCapacity: return "at_free_capacity"
         case .failure: return "save_failed"
         }

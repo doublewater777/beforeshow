@@ -31,7 +31,7 @@ final class SharedShowInbox {
 
 enum SharedShowImportOutcome: Equatable {
     case deferred
-    case alreadyAdded
+    case merge(existingShowID: UUID, draft: ShowDraft)
     case prefill(ShowDraft)
 }
 
@@ -41,7 +41,13 @@ enum SharedShowImportRouting {
         guard !isOnboardingActive else { return .deferred }
         let candidate = try draft.makeShow()
         let shows = try modelContext.fetch(FetchDescriptor<Show>())
-        return ShowDuplicateMatcher.firstDuplicate(of: candidate, in: shows) == nil ? .prefill(draft) : .alreadyAdded
+        if let existing = ShowDuplicateMatcher.firstDuplicate(of: candidate, in: shows) {
+            return .merge(
+                existingShowID: existing.id,
+                draft: ShowDraft.merging(incoming: draft, into: existing)
+            )
+        }
+        return .prefill(draft)
     }
 
     static func draft(from shared: String, linkParser: ShowLinkDraftParser) async -> ShowDraft? {
@@ -110,9 +116,7 @@ struct SharedShowImportHost: View {
         switch outcome {
         case .deferred:
             return
-        case .alreadyAdded:
-            showToast(BSLocalization.text("这场已经在 BeforeShow 里了"))
-        case .prefill(let draft):
+        case .merge(_, let draft), .prefill(let draft):
             prefilled = Prefilled(draft: draft)
         case nil:
             break

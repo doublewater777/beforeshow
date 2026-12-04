@@ -92,10 +92,12 @@ enum AddShowSaveOutcome: String, Equatable {
     case future
     case current
     case footprint
+    case merged
 }
 
 struct AddShowPersistenceResult {
     let outcome: AddShowSaveOutcome
+    let savedShowID: UUID
     /// Permission history for a show that can still own future notification nodes.
     let notificationState: NotificationSchedulingState?
     let committedState: CurrentShowCommittedState
@@ -114,15 +116,27 @@ enum AddShowPersistenceCoordinator {
         notificationStates _: [NotificationSchedulingState] = [],
         in modelContext: ModelContext,
         now: Date = Date(),
+        preferIncomingCover: Bool = false,
         effects: CurrentShowPostCommitEffects = .live,
+        onCommittedShow: @MainActor (UUID) -> Void = { _ in },
         beforePostCommit: @MainActor (AddShowSaveOutcome) -> Void = { _ in }
     ) async throws -> AddShowPersistenceResult {
         let persistedShows = try modelContext.fetch(FetchDescriptor<Show>())
+        let selectionStore = CurrentShowSelectionStore(modelContext: modelContext)
         if let duplicate = ShowDuplicateMatcher.firstDuplicate(of: show, in: persistedShows) {
-            throw AddShowPersistenceError.duplicateShow(existingShowID: duplicate.id)
+            return try await mergeIntoExisting(
+                duplicate,
+                from: show,
+                preferIncomingCover: preferIncomingCover,
+                selectionStore: selectionStore,
+                in: modelContext,
+                now: now,
+                effects: effects,
+                onCommittedShow: onCommittedShow,
+                beforePostCommit: beforePostCommit
+            )
         }
 
-        let selectionStore = CurrentShowSelectionStore(modelContext: modelContext)
         let previousCurrent = CurrentShowSession().selectCurrentShow(
             from: persistedShows,
             manualSelection: try selectionStore.canonicalSelection(),
@@ -189,6 +203,7 @@ enum AddShowPersistenceCoordinator {
             throw error
         }
 
+        onCommittedShow(show.id)
         beforePostCommit(outcome)
         _ = await ShowMutationCoordinator.syncPostCommit(
             committedState,
@@ -197,6 +212,58 @@ enum AddShowPersistenceCoordinator {
         )
         return AddShowPersistenceResult(
             outcome: outcome,
+            savedShowID: show.id,
+            notificationState: notificationState,
+            committedState: committedState
+        )
+    }
+
+    private static func mergeIntoExisting(
+        _ existing: Show,
+        from incoming: Show,
+        preferIncomingCover: Bool,
+        selectionStore: CurrentShowSelectionStore,
+        in modelContext: ModelContext,
+        now: Date,
+        effects: CurrentShowPostCommitEffects,
+        onCommittedShow: @MainActor (UUID) -> Void,
+        beforePostCommit: @MainActor (AddShowSaveOutcome) -> Void
+    ) async throws -> AddShowPersistenceResult {
+        existing.mergeDetails(from: incoming, preferIncomingCover: preferIncomingCover)
+        let notificationState = existing.endedAt == nil
+            ? try NotificationSchedulingStateStore.canonicalize(in: modelContext)
+            : nil
+
+        let committedState: CurrentShowCommittedState
+        do {
+            try ShowMutationCoordinator.reconcileListening(in: modelContext, now: now)
+            try modelContext.save()
+            let shows = try modelContext.fetch(FetchDescriptor<Show>())
+            let selection = try selectionStore.canonicalSelection()
+            committedState = CurrentShowCommittedState(
+                currentShow: CurrentShowSession().selectCurrentShow(
+                    from: shows,
+                    manualSelection: selection,
+                    now: now
+                ),
+                shows: shows,
+                selection: selection
+            )
+        } catch {
+            modelContext.rollback()
+            throw error
+        }
+
+        onCommittedShow(existing.id)
+        beforePostCommit(.merged)
+        _ = await ShowMutationCoordinator.syncPostCommit(
+            committedState,
+            in: modelContext,
+            effects: effects
+        )
+        return AddShowPersistenceResult(
+            outcome: .merged,
+            savedShowID: existing.id,
             notificationState: notificationState,
             committedState: committedState
         )

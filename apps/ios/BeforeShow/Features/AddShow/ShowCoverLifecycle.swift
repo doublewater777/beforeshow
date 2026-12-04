@@ -31,6 +31,8 @@ struct ShowCoverLifecycle {
         self.remove = remove
     }
 
+    var hasTemporaryCover: Bool { !temporaryCoverURLs.isEmpty }
+
     /// A newly imported cover replaces `previous` (if it was temp) and is tracked as temp.
     mutating func register(previous: String, new: String) {
         if temporaryCoverURLs.contains(previous) {

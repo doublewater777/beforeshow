@@ -19,12 +19,40 @@ final class SharedShowImportTests: XCTestCase {
         XCTAssertEqual(try prefilled.makeShow().creationOrigin, .user)
     }
 
-    func testShowAlreadyHereIsNotAddedAgain() throws {
+    func testShowAlreadyHereMergesIntoExistingShow() throws {
         let context = try makeContext()
-        context.insert(try Show(name: "草东没有派对", date: start, startTime: start, timeZoneIdentifier: "Asia/Shanghai", city: "上海", venueName: "MAO"))
+        let existing = try Show(
+            name: "草东没有派对",
+            date: start,
+            startTime: start,
+            timeZoneIdentifier: "Asia/Shanghai",
+            city: "上海",
+            venueName: "MAO",
+            artists: [ArtistSlot(name: "草东没有派对", avatarURL: "https://example.com/avatar.jpg", appleMusicArtistID: "am-1")]
+        )
+        context.insert(existing)
         try context.save()
 
-        XCTAssertEqual(try SharedShowImportRouting.resolve(try sharedDraft(), isOnboardingActive: false, in: context), .alreadyAdded)
+        var incoming = try sharedDraft()
+        incoming.coverImageURL = "https://beforeshow.doublewaterapps.com/approvals/covers/sh-test.jpg"
+        incoming.venueAddress = "重庆南路308号"
+        incoming.approvalID = "sh-test"
+        incoming.artists = [ArtistSlot(name: "草东没有派对"), ArtistSlot(name: "万能青年旅店")]
+
+        guard case .merge(let existingShowID, let mergedDraft) = try SharedShowImportRouting.resolve(
+            incoming,
+            isOnboardingActive: false,
+            in: context
+        ) else {
+            return XCTFail("Expected duplicate shared show to resolve as .merge")
+        }
+
+        XCTAssertEqual(existingShowID, existing.id)
+        XCTAssertEqual(mergedDraft.coverImageURL, "https://beforeshow.doublewaterapps.com/approvals/covers/sh-test.jpg")
+        XCTAssertEqual(mergedDraft.venueAddress, "重庆南路308号")
+        XCTAssertEqual(mergedDraft.approvalID, "sh-test")
+        XCTAssertEqual(mergedDraft.artists.map(\.name), ["草东没有派对", "万能青年旅店"])
+        XCTAssertEqual(mergedDraft.artists.first?.appleMusicArtistID, "am-1")
     }
 
     func testScanWaitsForOnboarding() throws {

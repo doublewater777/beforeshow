@@ -35,8 +35,13 @@ final class AddShowFlowPolicyTests: XCTestCase {
 
     func testCapacityAndFailureKeepSaveButtonTappable() {
         XCTAssertFalse(AddShowSaveBarStatus.atFreeCapacity.blocksSave)
+        XCTAssertFalse(AddShowSaveBarStatus.willMergeExisting.blocksSave)
         XCTAssertFalse(AddShowSaveBarStatus.failure("x").blocksSave)
         XCTAssertTrue(AddShowSaveBarStatus.missingStartTime.blocksSave)
+        XCTAssertEqual(
+            AddShowSaveBarStatus.resolve(.init(willMergeExisting: true, isAtFreeCapacity: true)),
+            .willMergeExisting
+        )
     }
 
     func testImportingWinsOverEverything() {
@@ -93,6 +98,10 @@ final class AddShowFlowPolicyTests: XCTestCase {
         XCTAssertTrue(
             AddShowSavedFeedback.title(for: .future, showDate: showDate, calendar: calendar)
                 .hasPrefix("已加入 · ")
+        )
+        XCTAssertEqual(
+            AddShowSavedFeedback.title(for: .merged, showDate: showDate, calendar: calendar),
+            "已合并到已有现场"
         )
     }
 

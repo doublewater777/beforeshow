@@ -310,7 +310,7 @@ final class ShowMutationCoordinatorTests: XCTestCase {
     }
 
     @MainActor
-    func testAddShowPersistenceRejectsSecondLogicalDuplicate() async throws {
+    func testAddShowPersistenceMergesSecondLogicalDuplicate() async throws {
         let container = try makeContainer()
         let context = container.mainContext
         let now = Date()
@@ -321,7 +321,7 @@ final class ShowMutationCoordinatorTests: XCTestCase {
             startTime: start,
             city: "上海",
             venueName: "测试场馆",
-            artists: [ArtistSlot(name: "测试艺人")]
+            artists: [ArtistSlot(name: "测试艺人", avatarURL: "https://example.com/a.jpg", appleMusicArtistID: "am-100")]
         )
         let duplicate = try Show(
             name: " 重复现场 ",
@@ -329,7 +329,10 @@ final class ShowMutationCoordinatorTests: XCTestCase {
             startTime: start,
             city: "上海",
             venueName: "测试场馆",
-            artists: [ArtistSlot(name: "测试艺人")]
+            venueAddress: "浦东新区世博大道1200号",
+            artists: [ArtistSlot(name: "测试艺人"), ArtistSlot(name: "特邀嘉宾")],
+            coverImageURL: "https://beforeshow.doublewaterapps.com/approvals/covers/sh-2026-6635.jpg",
+            sourceURL: "https://beforeshow.doublewaterapps.com/s/test"
         )
 
         _ = try await AddShowPersistenceCoordinator.persist(
@@ -344,24 +347,28 @@ final class ShowMutationCoordinatorTests: XCTestCase {
         let selections = try context.fetch(FetchDescriptor<CurrentShowSelection>())
         let notificationStates = try context.fetch(FetchDescriptor<NotificationSchedulingState>())
 
-        do {
-            _ = try await AddShowPersistenceCoordinator.persist(
-                duplicate,
-                lifecycle: .future,
-                selections: selections,
-                notificationStates: notificationStates,
-                in: context,
-                now: now,
-                effects: .skipped
-            )
-            XCTFail("Expected a duplicate 现场 to be rejected")
-        } catch {
-            XCTAssertEqual(
-                error as? AddShowPersistenceError,
-                .duplicateShow(existingShowID: first.id)
-            )
-        }
-        XCTAssertEqual(try context.fetch(FetchDescriptor<Show>()).count, 1)
+        let mergedResult = try await AddShowPersistenceCoordinator.persist(
+            duplicate,
+            lifecycle: .future,
+            selections: selections,
+            notificationStates: notificationStates,
+            in: context,
+            now: now,
+            effects: .skipped
+        )
+
+        XCTAssertEqual(mergedResult.outcome, .merged)
+        XCTAssertEqual(mergedResult.savedShowID, first.id)
+        let allShows = try context.fetch(FetchDescriptor<Show>())
+        XCTAssertEqual(allShows.count, 1)
+        let persisted = try XCTUnwrap(allShows.first)
+        XCTAssertEqual(persisted.id, first.id)
+        XCTAssertEqual(persisted.name, "重复现场")
+        XCTAssertEqual(persisted.venueAddress, "浦东新区世博大道1200号")
+        XCTAssertEqual(persisted.coverImageURL, "https://beforeshow.doublewaterapps.com/approvals/covers/sh-2026-6635.jpg")
+        XCTAssertEqual(persisted.sourceURL, "https://beforeshow.doublewaterapps.com/s/test")
+        XCTAssertEqual(persisted.artistNames, ["测试艺人", "特邀嘉宾"])
+        XCTAssertEqual(persisted.artists.first?.appleMusicArtistID, "am-100")
     }
 
     @MainActor

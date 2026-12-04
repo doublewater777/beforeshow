@@ -275,4 +275,26 @@ extension ShowDraft {
         recognizedFields.formUnion(incoming.recognizedFields)
         recognizedFields.subtract(userEdited)
     }
+
+    /// 将新导入草稿与已有同一场现场合并：保留原现场已填写信息，补齐缺失的封面、地址、排期、链接并合并阵容，同时保留新导入的 `approvalID`。
+    static func merging(incoming: ShowDraft, into existing: Show) -> ShowDraft {
+        var merged = ShowDraft(show: existing)
+        if merged.endDate == nil { merged.endDate = incoming.endDate }
+        if merged.endTime == nil { merged.endTime = incoming.endTime }
+        if merged.timeZoneSecondsFromGMT == nil { merged.timeZoneSecondsFromGMT = incoming.timeZoneSecondsFromGMT }
+        if merged.endTimeZoneSecondsFromGMT == nil { merged.endTimeZoneSecondsFromGMT = incoming.endTimeZoneSecondsFromGMT }
+        if merged.timeZoneIdentifier == nil { merged.timeZoneIdentifier = incoming.timeZoneIdentifier }
+        if merged.endTimeZoneIdentifier == nil { merged.endTimeZoneIdentifier = incoming.endTimeZoneIdentifier }
+        if merged.city.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty { merged.city = incoming.city }
+        if merged.venueName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty { merged.venueName = incoming.venueName }
+        if merged.venueAddress.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty { merged.venueAddress = incoming.venueAddress }
+        if merged.coverImageURL.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty { merged.coverImageURL = incoming.coverImageURL }
+        if merged.sourceURL?.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ?? true { merged.sourceURL = incoming.sourceURL }
+        merged.artists = ShowDuplicateMatcher.mergedArtistSlots(existing: existing.artists, incoming: incoming.artists)
+        merged.confirmedArtistNamesByID.merge(incoming.confirmedArtistNamesByID) { existingName, _ in existingName }
+        merged.approvalID = incoming.approvalID
+        merged.source = incoming.source
+        merged.recognizedFields = incoming.recognizedFields
+        return merged
+    }
 }

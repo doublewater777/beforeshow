@@ -225,6 +225,10 @@ struct AddShowFlowView: View {
             || !linkText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
     }
 
+    private var matchingExistingShow: Show? {
+        ShowDuplicateMatcher.firstDuplicate(matching: draft, in: shows)
+    }
+
     private var saveBarStatus: AddShowSaveBarStatus? {
         AddShowSaveBarStatus.resolve(.init(
             isParsingLink: isParsingLink,
@@ -234,6 +238,7 @@ struct AddShowFlowView: View {
             hasStartTime: draft.startTime != nil,
             hasValidEndTime: draft.startTime == nil || draft.hasValidEndTime(),
             needsLifecycleChoice: lifecycleQuestion != nil && lifecycleChoice == nil,
+            willMergeExisting: matchingExistingShow != nil,
             isAtFreeCapacity: isAtFreeCapacity,
             failure: saveFailure
         ))
@@ -390,9 +395,10 @@ struct AddShowFlowView: View {
             try? await Task.sleep(for: .milliseconds(450))
             guard isActiveImportRequest(requestRevision) else { return }
 
-            // 用 merge 而非整段替换:用户已手改的字段（userEditedFields）保留原值,
-            // 避免 OCR 偷偷冲掉用户输入。import 完成后清空,下一轮 import 重新开始。
-            draft.mergeRespectingUserEdits(from: recognized, userEdited: userEditedFields)
+            // 用 merge 而非整段替换，若已存在同一场先与原现场合并再保护本次手改字段。
+            let prepared = ShowDuplicateMatcher.firstDuplicate(matching: recognized, in: shows)
+                .map { ShowDraft.merging(incoming: recognized, into: $0) } ?? recognized
+            draft.mergeRespectingUserEdits(from: prepared, userEdited: userEditedFields)
             userEditedFields = []
             hasImportedDraft = true
             importRevision += 1
@@ -450,8 +456,10 @@ struct AddShowFlowView: View {
 
     /// Merges rather than replaces, protecting fields the user already edited.
     private func applyLinkImport(_ parsed: ShowDraft, sourceURL: String?, note: String?) {
-        draft.mergeRespectingUserEdits(from: parsed, userEdited: userEditedFields)
-        draft.sourceURL = sourceURL
+        let prepared = ShowDuplicateMatcher.firstDuplicate(matching: parsed, in: shows)
+            .map { ShowDraft.merging(incoming: parsed, into: $0) } ?? parsed
+        draft.mergeRespectingUserEdits(from: prepared, userEdited: userEditedFields)
+        if let sourceURL, !sourceURL.isEmpty, draft.sourceURL?.isEmpty ?? true { draft.sourceURL = sourceURL }
         userEditedFields = []
         hasImportedDraft = true
         importRevision += 1
@@ -479,8 +487,9 @@ struct AddShowFlowView: View {
         dismissKeyboard()
         saveFailure = nil
 
+        let isMerging = matchingExistingShow != nil
         refreshFreeCapacity()
-        if isAtFreeCapacity {
+        if !isMerging && isAtFreeCapacity {
             ProductAnalytics.capture(.proLimitReached)
             showsPaywall = true
             return
@@ -489,13 +498,6 @@ struct AddShowFlowView: View {
         isSaving = true
         do {
             let show = try draft.makeShow()
-            if let duplicate = ShowDuplicateMatcher.firstDuplicate(of: show, in: shows) {
-                ProductAnalytics.capture(.duplicateShowBlocked(method: sheet.rawValue, existingShowID: duplicate.id))
-                failSave(BSLocalization.text("这场已经在 BeforeShow 里了"))
-                UINotificationFeedbackGenerator().notificationOccurred(.warning)
-                return
-            }
-
             switch AddShowLifecyclePolicy.resolution(for: show) {
             case .future:
                 await persistPreparedShow(show, lifecycle: .future)
@@ -552,6 +554,9 @@ struct AddShowFlowView: View {
         lifecycle: AddShowFinalLifecycle
     ) async {
         isSaving = true
+        var committedShowID = show.id
+        let previousExistingCover = matchingExistingShow?.coverImageURL
+        let prefersIncomingCover = coverLifecycle.hasTemporaryCover
         do {
             _ = try await AddShowPersistenceCoordinator.persist(
                 show,
@@ -559,38 +564,33 @@ struct AddShowFlowView: View {
                 selections: selections,
                 notificationStates: notificationStates,
                 in: modelContext,
+                preferIncomingCover: prefersIncomingCover,
+                onCommittedShow: { committedShowID = $0 },
                 beforePostCommit: { outcome in
                     synchronizeFreeShowCapacity(
                         in: modelContext,
                         entitlement: ProEntitlementStorage.decode(entitlementRawValue)
                     )
                     ProductAnalytics.capture(.showAdded(
-                        showID: show.id, method: sheet.rawValue, lifecycle: outcome.rawValue,
-                        isFirstShow: !shows.contains { $0.id != show.id }, isFestival: ShowFlavor.inferred(from: show) == .festival
+                        showID: committedShowID, method: sheet.rawValue, lifecycle: outcome.rawValue,
+                        isFirstShow: !shows.contains { $0.id != committedShowID }, isFestival: ShowFlavor.inferred(from: show) == .festival
                     ))
                     didSave = true
-                    coverLifecycle.finalize(keeping: draft.coverImageURL)
+                    let keptCover = (outcome == .merged && !prefersIncomingCover && !(previousExistingCover?.isEmpty ?? true))
+                        ? previousExistingCover : draft.coverImageURL
+                    coverLifecycle.finalize(keeping: keptCover, additionalDiscards: prefersIncomingCover ? [previousExistingCover].compactMap { $0 } : [])
 
                     UINotificationFeedbackGenerator().notificationOccurred(.success)
                     isSaving = false
-
-                    // 保存即结束添加事务：按钮内告诉用户这场去了哪里，片刻后关闭。
-                    // 已有当前现场时静默保留，用户可稍后在当前页切换。
-                    savedTitle = AddShowSavedFeedback.title(
-                        for: outcome,
-                        showDate: show.date,
-                        calendar: show.timingCalendar()
-                    )
+                    savedTitle = AddShowSavedFeedback.title(for: outcome, showDate: show.date, calendar: show.timingCalendar())
+                    let targetID = committedShowID
                     Task { @MainActor in
-                        await ApprovedShowSetlistSyncService.live.syncIfNeeded(approvalID: draft.approvalID, showID: show.id, in: modelContext)
+                        await ApprovedShowSetlistSyncService.live.syncIfNeeded(approvalID: draft.approvalID, showID: targetID, in: modelContext)
                         try? await Task.sleep(for: .milliseconds(900))
-                        onSaved?(show.id)
+                        onSaved?(targetID)
                     }
                 }
             )
-        } catch AddShowPersistenceError.duplicateShow {
-            modelContext.rollback()
-            failSave(BSLocalization.text("这场已经在 BeforeShow 里了"))
         } catch {
             modelContext.rollback()
             failPersist(error)
