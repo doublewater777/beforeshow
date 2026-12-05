@@ -1997,6 +1997,19 @@ export const APPROVED_SHOWS_FALLBACK = {
     ],
     "setlist": []
   },
+  "mct-aec7f2ab1eef": {
+    "_id": "mct-aec7f2ab1eef",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "星潮纪元",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
   "mct-b0d3ac8d585d": {
     "_id": "mct-b0d3ac8d585d",
     "approvalType": "new",
@@ -3339,6 +3352,19 @@ export const APPROVED_SHOWS_FALLBACK = {
     ],
     "setlist": []
   },
+  "mct-4bbf7d2cb3b8": {
+    "_id": "mct-4bbf7d2cb3b8",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "信乐团遂川",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
   "mct-4d61b9c069f1": {
     "_id": "mct-4d61b9c069f1",
     "approvalType": "new",
@@ -3632,6 +3658,19 @@ export const APPROVED_SHOWS_FALLBACK = {
     ],
     "setlist": []
   },
+  "mct-0fae9c557c98": {
+    "_id": "mct-0fae9c557c98",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "MILLI 米粒太嗨",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
   "mct-1c8f5835cb35": {
     "_id": "mct-1c8f5835cb35",
     "approvalType": "new",
@@ -3848,6 +3887,19 @@ export const APPROVED_SHOWS_FALLBACK = {
     "artists": [
       {
         "name": "王菀之",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-3229b10e3b60": {
+    "_id": "mct-3229b10e3b60",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "BY2",
         "tier": "headliner",
         "isNewlyAdded": false
       }
@@ -4108,6 +4160,19 @@ export const APPROVED_SHOWS_FALLBACK = {
     "artists": [
       {
         "name": "FisheyeLens",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-db6b57694c6b": {
+    "_id": "mct-db6b57694c6b",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "张杰",
         "tier": "headliner",
         "isNewlyAdded": false
       }
@@ -4765,6 +4830,19 @@ export const APPROVED_SHOWS_FALLBACK = {
     "artists": [
       {
         "name": "Dear Jane",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-7932a353a56a": {
+    "_id": "mct-7932a353a56a",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "曾沛慈",
         "tier": "headliner",
         "isNewlyAdded": false
       }

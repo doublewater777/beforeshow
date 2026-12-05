@@ -1,8 +1,8 @@
 {
-  "crawledAt": "2026-12-04T20:15:23.034Z",
+  "crawledAt": "2026-12-05T05:44:41.701Z",
   "cutoffDate": "2026-12-05",
-  "count": 308,
-  "cityCount": 53,
+  "count": 315,
+  "cityCount": 55,
   "shows": [
     {
       "_id": "gz-2026001846",
@@ -591,11 +591,11 @@
       "eventCategory": "concert",
       "isWorthPublishing": true,
       "changeStatus": "scheduled",
-      "approvalNo": "440100522026001328",
+      "approvalNo": "440100522026001960",
       "parentApprovalNo": null,
       "approvalType": "new",
       "amendmentSummary": null,
-      "approvalDate": "2026-08-19",
+      "approvalDate": "2026-12-04",
       "approvalSourcePlatform": "广州市文化广电旅游局",
       "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=6a410abd7862e0fc974364e46ad24f5f",
       "setlist": []
@@ -2829,6 +2829,38 @@
       "setlist": []
     },
     {
+      "_id": "mct-1513d640a341",
+      "region": "华中",
+      "city": "黄石",
+      "name": "她青春 live 演唱会",
+      "artists": [
+        {
+          "name": "她青春",
+          "tier": "headliner",
+          "isNewlyAdded": false
+        }
+      ],
+      "date": "2026-12-18",
+      "endDate": null,
+      "startTime": "19:30",
+      "hasExactStartTime": false,
+      "timeZoneIdentifier": "Asia/Shanghai",
+      "timeZoneSecondsFromGMT": 28800,
+      "venueName": "湖北鄂东体育发展集团有限公司",
+      "venueAddress": null,
+      "eventCategory": "concert",
+      "isWorthPublishing": true,
+      "changeStatus": "scheduled",
+      "approvalNo": "420000522026000051",
+      "parentApprovalNo": null,
+      "approvalType": "new",
+      "amendmentSummary": null,
+      "approvalDate": "2026-10-30",
+      "approvalSourcePlatform": "湖北省文化和旅游厅",
+      "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=1513d640a3415e790cb030179569505b",
+      "setlist": []
+    },
+    {
       "_id": "mct-1c684e953b90",
       "region": "华东",
       "city": "绍兴",
@@ -3660,6 +3692,38 @@
       "approvalDate": "2026-08-24",
       "approvalSourcePlatform": "山东省文化和旅游厅",
       "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=a3d31e39622f56eb7fe641d390f6e38f",
+      "setlist": []
+    },
+    {
+      "_id": "mct-aec7f2ab1eef",
+      "region": "华南",
+      "city": "湛江",
+      "name": "2026星潮纪元演唱会",
+      "artists": [
+        {
+          "name": "星潮纪元",
+          "tier": "headliner",
+          "isNewlyAdded": false
+        }
+      ],
+      "date": "2026-12-19",
+      "endDate": null,
+      "startTime": "19:30",
+      "hasExactStartTime": false,
+      "timeZoneIdentifier": "Asia/Shanghai",
+      "timeZoneSecondsFromGMT": 28800,
+      "venueName": "湛江奥林匹克体育中心主体育场",
+      "venueAddress": null,
+      "eventCategory": "concert",
+      "isWorthPublishing": true,
+      "changeStatus": "scheduled",
+      "approvalNo": "440000522026001261",
+      "parentApprovalNo": null,
+      "approvalType": "new",
+      "amendmentSummary": null,
+      "approvalDate": "2026-12-04",
+      "approvalSourcePlatform": "广东省文化和旅游厅",
+      "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=aec7f2ab1eef60fe9763659566b6048c",
       "setlist": []
     },
     {
@@ -5336,11 +5400,11 @@
       "eventCategory": "concert",
       "isWorthPublishing": true,
       "changeStatus": "scheduled",
-      "approvalNo": "420100522026000543",
+      "approvalNo": "420100522026000635",
       "parentApprovalNo": null,
       "approvalType": "new",
       "amendmentSummary": null,
-      "approvalDate": "2026-10-16",
+      "approvalDate": "2026-12-04",
       "approvalSourcePlatform": "武汉市文化和旅游局",
       "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=08810ff22616c9194a8820c0793fc004",
       "setlist": []
@@ -6326,6 +6390,38 @@
       "setlist": []
     },
     {
+      "_id": "mct-4bbf7d2cb3b8",
+      "region": "华东",
+      "city": "吉安",
+      "name": "“海阔天空”信乐团遂川演唱会",
+      "artists": [
+        {
+          "name": "信乐团遂川",
+          "tier": "headliner",
+          "isNewlyAdded": false
+        }
+      ],
+      "date": "2027-01-02",
+      "endDate": null,
+      "startTime": "19:30",
+      "hasExactStartTime": false,
+      "timeZoneIdentifier": "Asia/Shanghai",
+      "timeZoneSecondsFromGMT": 28800,
+      "venueName": "遂川县燕山中学体育场",
+      "venueAddress": null,
+      "eventCategory": "concert",
+      "isWorthPublishing": true,
+      "changeStatus": "scheduled",
+      "approvalNo": "360000522026000305",
+      "parentApprovalNo": null,
+      "approvalType": "new",
+      "amendmentSummary": null,
+      "approvalDate": "2026-12-04",
+      "approvalSourcePlatform": "江西省文化和旅游厅",
+      "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=4bbf7d2cb3b8256f4395a25b20ce602d",
+      "setlist": []
+    },
+    {
       "_id": "mct-4d61b9c069f1",
       "region": "西南",
       "city": "成都",
@@ -6896,6 +6992,38 @@
       "setlist": []
     },
     {
+      "_id": "mct-0fae9c557c98",
+      "region": "华东",
+      "city": "上海",
+      "name": "MILLI 米粒太嗨·2027巡演上海站",
+      "artists": [
+        {
+          "name": "MILLI 米粒太嗨",
+          "tier": "headliner",
+          "isNewlyAdded": false
+        }
+      ],
+      "date": "2027-01-09",
+      "endDate": null,
+      "startTime": "19:30",
+      "hasExactStartTime": false,
+      "timeZoneIdentifier": "Asia/Shanghai",
+      "timeZoneSecondsFromGMT": 28800,
+      "venueName": "上海虎竞信息科技有限公司（虎牙上海竞演中心）",
+      "venueAddress": null,
+      "eventCategory": "concert",
+      "isWorthPublishing": true,
+      "changeStatus": "scheduled",
+      "approvalNo": "沪文旅许[2026]7013号",
+      "parentApprovalNo": null,
+      "approvalType": "new",
+      "amendmentSummary": null,
+      "approvalDate": "2026-12-04",
+      "approvalSourcePlatform": "上海市文化和旅游局",
+      "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=0fae9c557c985832bc6380f542596dc2",
+      "setlist": []
+    },
+    {
       "_id": "mct-1c8f5835cb35",
       "region": "华东",
       "city": "杭州",
@@ -7445,6 +7573,38 @@
       "approvalDate": "2026-11-11",
       "approvalSourcePlatform": "广州市文化广电旅游局",
       "approvalSourceURL": "http://wglj.gz.gov.cn/xxgk/bmwj/ywxx/wgl/content/post_11104211.html",
+      "setlist": []
+    },
+    {
+      "_id": "mct-3229b10e3b60",
+      "region": "华东",
+      "city": "无锡",
+      "name": "BY2「撇清关系2.0」十七周年巡回演唱会-无锡站",
+      "artists": [
+        {
+          "name": "BY2",
+          "tier": "headliner",
+          "isNewlyAdded": false
+        }
+      ],
+      "date": "2027-01-16",
+      "endDate": null,
+      "startTime": "19:30",
+      "hasExactStartTime": false,
+      "timeZoneIdentifier": "Asia/Shanghai",
+      "timeZoneSecondsFromGMT": 28800,
+      "venueName": "无锡体育中心体育馆",
+      "venueAddress": null,
+      "eventCategory": "concert",
+      "isWorthPublishing": true,
+      "changeStatus": "scheduled",
+      "approvalNo": "320000522026000753",
+      "parentApprovalNo": null,
+      "approvalType": "new",
+      "amendmentSummary": null,
+      "approvalDate": "2026-12-04",
+      "approvalSourcePlatform": "江苏省文化和旅游厅",
+      "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=3229b10e3b60e4117be2a8ac5fd51690",
       "setlist": []
     },
     {
@@ -8021,6 +8181,38 @@
       "approvalDate": "2026-12-03",
       "approvalSourcePlatform": "深圳市南山区文化广电旅游体育局",
       "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=7600192a31388c4f3d265d4543918e28",
+      "setlist": []
+    },
+    {
+      "_id": "mct-db6b57694c6b",
+      "region": "华东",
+      "city": "上海",
+      "name": "张杰 1982开往「未·LIVE」巡回演唱会-新春场",
+      "artists": [
+        {
+          "name": "张杰",
+          "tier": "headliner",
+          "isNewlyAdded": false
+        }
+      ],
+      "date": "2027-01-22",
+      "endDate": "2027-01-24",
+      "startTime": "19:30",
+      "hasExactStartTime": false,
+      "timeZoneIdentifier": "Asia/Shanghai",
+      "timeZoneSecondsFromGMT": 28800,
+      "venueName": "梅赛德斯奔驰文化中心",
+      "venueAddress": null,
+      "eventCategory": "concert",
+      "isWorthPublishing": true,
+      "changeStatus": "scheduled",
+      "approvalNo": "沪文旅许[2026]6994号",
+      "parentApprovalNo": null,
+      "approvalType": "new",
+      "amendmentSummary": null,
+      "approvalDate": "2026-12-04",
+      "approvalSourcePlatform": "上海市文化和旅游局",
+      "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=db6b57694c6b4c066c6bd1f578428872",
       "setlist": []
     },
     {
@@ -9480,6 +9672,38 @@
       "approvalDate": "2026-11-30",
       "approvalSourcePlatform": "广东省文化和旅游厅",
       "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=51eff5850049ace89cb2f5d194a485c9",
+      "setlist": []
+    },
+    {
+      "_id": "mct-7932a353a56a",
+      "region": "华东",
+      "city": "杭州",
+      "name": "曾沛慈《礼物》世界巡回演唱会 杭州站",
+      "artists": [
+        {
+          "name": "曾沛慈",
+          "tier": "headliner",
+          "isNewlyAdded": false
+        }
+      ],
+      "date": "2027-04-10",
+      "endDate": null,
+      "startTime": "19:30",
+      "hasExactStartTime": false,
+      "timeZoneIdentifier": "Asia/Shanghai",
+      "timeZoneSecondsFromGMT": 28800,
+      "venueName": "杭州奥体AT中心体育馆",
+      "venueAddress": null,
+      "eventCategory": "concert",
+      "isWorthPublishing": true,
+      "changeStatus": "scheduled",
+      "approvalNo": "330000522026002676",
+      "parentApprovalNo": null,
+      "approvalType": "new",
+      "amendmentSummary": null,
+      "approvalDate": "2026-12-04",
+      "approvalSourcePlatform": "浙江省文化广电和旅游厅",
+      "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=7932a353a56a35f8629fae82948624ce",
       "setlist": []
     },
     {

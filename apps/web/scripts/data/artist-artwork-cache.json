@@ -43,6 +43,12 @@
     "source": "apple-music-cn"
   },
   "Ari Hicks": null,
+  "BY2": {
+    "artistId": "265595963",
+    "artistName": "By2",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Features116/v4/ce/9f/3f/ce9f3fee-f827-ebbc-be2f-cfbeaf16957d/mzl.ndpuxbtz.jpg/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
   "Bad Sweetheart": {
     "artistId": "1537523533",
     "artistName": "Bad Sweetheart",
@@ -228,6 +234,12 @@
     "source": "apple-music-cn"
   },
   "MILLI": {
+    "artistId": "1527648726",
+    "artistName": "MILLI",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages221/v4/a0/bd/0f/a0bd0f7b-6286-b102-ad32-cb94d4005fc6/ami-identity-32560141981df15632a9e811349f4409-2026-06-15T09-29-15.679Z_cropped.png/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
+  "MILLI 米粒太嗨": {
     "artistId": "1527648726",
     "artistName": "MILLI",
     "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages221/v4/a0/bd/0f/a0bd0f7b-6286-b102-ad32-cb94d4005fc6/ami-identity-32560141981df15632a9e811349f4409-2026-06-15T09-29-15.679Z_cropped.png/800x800cc.jpg",
@@ -585,6 +597,7 @@
     "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Features128/v4/1f/d1/a6/1fd1a644-7ccf-fc15-fe65-5ea2eb010715/mzl.amgmtpiw.jpg/800x800cc.jpg",
     "source": "apple-music-cn"
   },
+  "信乐团遂川": null,
   "关心妍": {
     "artistId": "556773815",
     "artistName": "关心妍",
@@ -886,6 +899,7 @@
     "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Music123/v4/b0/9e/4b/b09e4bc3-8694-1604-7fbe-03396956fb87/pr_source.png/800x800cc.jpg",
     "source": "apple-music-cn"
   },
+  "星潮纪元": null,
   "是我想要的BZ1": {
     "artistId": "1704024068",
     "artistName": "BZ1",
