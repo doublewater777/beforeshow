@@ -2263,8 +2263,8 @@ export const APPROVED_SHOWS_FALLBACK = {
     "artists": [],
     "setlist": []
   },
-  "mct-8660747be532": {
-    "_id": "mct-8660747be532",
+  "mct-9c188237a7d1": {
+    "_id": "mct-9c188237a7d1",
     "approvalType": "new",
     "amendmentSummary": null,
     "artists": [
@@ -3052,8 +3052,8 @@ export const APPROVED_SHOWS_FALLBACK = {
     ],
     "setlist": []
   },
-  "mct-4d61b9c069f1": {
-    "_id": "mct-4d61b9c069f1",
+  "mct-5270e735c9a6": {
+    "_id": "mct-5270e735c9a6",
     "approvalType": "new",
     "amendmentSummary": null,
     "artists": [

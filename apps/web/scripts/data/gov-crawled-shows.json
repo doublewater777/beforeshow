@@ -1,5 +1,5 @@
 {
-  "crawledAt": "2026-12-05T19:48:31.017Z",
+  "crawledAt": "2026-12-06T05:28:36.943Z",
   "cutoffDate": "2026-12-06",
   "count": 292,
   "cityCount": 52,
@@ -4174,7 +4174,7 @@
       "setlist": []
     },
     {
-      "_id": "mct-8660747be532",
+      "_id": "mct-9c188237a7d1",
       "region": "西南",
       "city": "重庆",
       "name": "2026 声浪·重庆超级演唱会",
@@ -4196,13 +4196,13 @@
       "eventCategory": "concert",
       "isWorthPublishing": true,
       "changeStatus": "scheduled",
-      "approvalNo": "500000522026000370",
+      "approvalNo": "500000522026000371",
       "parentApprovalNo": null,
       "approvalType": "new",
       "amendmentSummary": null,
       "approvalDate": "2026-10-22",
       "approvalSourcePlatform": "重庆市文化和旅游发展委员会",
-      "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=8660747be5327f844580105c8856effa",
+      "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=9c188237a7d155fde30c8038531a87f2",
       "setlist": []
     },
     {
@@ -5698,7 +5698,7 @@
       "setlist": []
     },
     {
-      "_id": "mct-4d61b9c069f1",
+      "_id": "mct-5270e735c9a6",
       "region": "西南",
       "city": "成都",
       "name": "2027 GAI周延「REAL G」巡回演唱会-成都站",
@@ -5720,13 +5720,13 @@
       "eventCategory": "concert",
       "isWorthPublishing": true,
       "changeStatus": "scheduled",
-      "approvalNo": "510100522026000807",
+      "approvalNo": "510100522026000788",
       "parentApprovalNo": null,
       "approvalType": "new",
       "amendmentSummary": null,
-      "approvalDate": "2026-11-04",
+      "approvalDate": "2026-10-29",
       "approvalSourcePlatform": "成都市文化广电旅游局",
-      "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=4d61b9c069f1a7fedaf0a5356fb4241e",
+      "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=5270e735c9a6230448048d60c922f693",
       "setlist": []
     },
     {
