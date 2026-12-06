@@ -33,6 +33,12 @@ struct RootTabView: View {
             ProductAnalytics.screen("tab_\(tab.analyticsKey)")
         }
         .task {
+            #if DEBUG
+            if SocialVideoShowcaseController.shared.isActive {
+                mountedTabs = [.current, .listen, .footprints]
+                return
+            }
+            #endif
             // Spread first construction across idle turns, before a tab tap needs it.
             // Listen remains inactive, so music authorization/catalog loading waits.
             for tab in [BeforeShowTab.listen, .footprints] {

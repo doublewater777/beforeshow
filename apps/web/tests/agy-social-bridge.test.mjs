@@ -10,21 +10,22 @@ import {
   waitForJobResult,
 } from "../../../scripts/agy-social-bridge.mjs";
 
-test("agy-social-bridge enqueues, runs mock agy worker, and writes outbox result", async () => {
+test("agy-social-bridge enqueues ShowStart video job, runs mock agy worker, and writes outbox result", async () => {
   const stateRoot = await fs.mkdtemp(path.join(os.tmpdir(), "beforeshow-bridge-test-"));
   try {
     const queued = await enqueueJob(
-      { showId: "sh-2026-6635", persona: "lineup", source: "unit-test" },
+      { city: "上海", activityId: "315522", source: "unit-test" },
       { stateRoot }
     );
     assert.match(queued.job.jobId, /^job-/);
-    assert.match(queued.job.prompt, /--show sh-2026-6635 --persona lineup/);
+    assert.match(queued.job.prompt, /--city 上海 --activity-id 315522/);
+    assert.match(queued.job.prompt, /冲天抛洒/);
 
     const processed = await processNextInboxJob({
       stateRoot,
       runner: async job => ({
         exitCode: 0,
-        stdout: JSON.stringify({ ok: true, showId: job.showId, persona: job.persona }),
+        stdout: JSON.stringify({ ok: true, city: job.city, activityId: job.activityId }),
         stderr: "",
       }),
     });
@@ -33,8 +34,8 @@ test("agy-social-bridge enqueues, runs mock agy worker, and writes outbox result
 
     const result = await waitForJobResult(queued.job.jobId, { stateRoot, timeoutMs: 2000, pollMs: 50 });
     assert.equal(result.status, "succeeded");
-    assert.equal(result.showId, "sh-2026-6635");
-    assert.equal(result.persona, "lineup");
+    assert.equal(result.city, "上海");
+    assert.equal(result.activityId, "315522");
   } finally {
     await fs.rm(stateRoot, { recursive: true, force: true });
   }
@@ -43,10 +44,10 @@ test("agy-social-bridge enqueues, runs mock agy worker, and writes outbox result
 test("agy-social-bridge flags LOGIN_REQUIRED output from local worker", async () => {
   const stateRoot = await fs.mkdtemp(path.join(os.tmpdir(), "beforeshow-bridge-login-"));
   try {
-    const prompt = buildDefaultPrompt({ persona: "ticket" });
-    assert.match(prompt, /--persona ticket/);
+    const prompt = buildDefaultPrompt({ city: "成都" });
+    assert.match(prompt, /--city 成都/);
 
-    const queued = await enqueueJob({ persona: "ticket" }, { stateRoot });
+    const queued = await enqueueJob({ city: "成都" }, { stateRoot });
     const processed = await processNextInboxJob({
       stateRoot,
       runner: async () => ({

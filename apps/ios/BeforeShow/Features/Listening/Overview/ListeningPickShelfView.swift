@@ -77,6 +77,27 @@ struct ListeningPickShelfView: View {
                 }
                 .padding(.bottom, BSSpacing.md)
             }
+            #if DEBUG
+            .task(id: SocialVideoShowcaseController.shared.isRecordingGoReceived) {
+                guard SocialVideoShowcaseController.shared.isActive,
+                      SocialVideoShowcaseController.shared.isRecordingGoReceived,
+                      style == .toss else { return }
+                let timing = SocialVideoShowcaseController.shared.payload?.timing
+                let pressAt = timing?.tossPressAt ?? 2.1
+                let holdDuration = timing?.tossHoldDuration ?? 1.1
+                try? await Task.sleep(for: .milliseconds(Int(pressAt * 1000)))
+                guard !Task.isCancelled else { return }
+                let layout = flightLayout(in: proxy.size)
+                let point = CGPoint(x: proxy.size.width * 0.5, y: proxy.size.height * 0.42)
+                flight.press(at: point, in: layout, date: .now)
+                try? await Task.sleep(for: .milliseconds(Int(holdDuration * 1000)))
+                guard !Task.isCancelled else { return }
+                if let album = flight.release(in: flightLayout(in: proxy.size), date: .now) {
+                    ticker.stop()
+                    position = Double(album)
+                }
+            }
+            #endif
         }
         .background(ListeningPickShelfBackdrop(tone: tone).ignoresSafeArea())
         .onAppear {

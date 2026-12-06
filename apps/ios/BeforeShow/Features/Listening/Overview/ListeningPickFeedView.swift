@@ -27,7 +27,10 @@ struct ListeningPickFeedView: View {
     private var settledDisc: ListeningDisc? { order.first { $0.id == settledID } }
     private var isPro: Bool { ProEntitlementStorage.decode(entitlementRawValue).isProActive }
     private var style: ListeningPickStyle {
-        .resolved(storedRawValue: styleRawValue, isPro: isPro, trialOpensUsed: trialOpensUsed, countedThisOpen: countedTrialThisOpen)
+        #if DEBUG
+        if SocialVideoShowcaseController.shared.isActive { return .toss }
+        #endif
+        return .resolved(storedRawValue: styleRawValue, isPro: isPro, trialOpensUsed: trialOpensUsed, countedThisOpen: countedTrialThisOpen)
     }
 
     var body: some View {
@@ -128,6 +131,9 @@ struct ListeningPickFeedView: View {
 
     /// Free users' opens of a Pro style count towards the shared trial, once per open.
     private func countTrial(for style: ListeningPickStyle) {
+        #if DEBUG
+        if SocialVideoShowcaseController.shared.isActive { return }
+        #endif
         guard style.isPro, !isPro, !countedTrialThisOpen else { return }
         countedTrialThisOpen = true
         trialOpensUsed += 1
@@ -152,6 +158,9 @@ struct ListeningPickFeedView: View {
     }
 
     private func playSettledPage() async {
+        #if DEBUG
+        if SocialVideoShowcaseController.shared.isActive { return }
+        #endif
         guard let disc = order.first(where: { $0.id == settledID }) else { return }
         // A page flicked past is not played; only the one the user settles on.
         try? await Task.sleep(for: .milliseconds(350))

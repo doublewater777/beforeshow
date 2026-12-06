@@ -34,6 +34,9 @@ struct FootprintDashboardView: View {
             .padding(.bottom, BSLayout.tabBarContentInset)
         }
         .scrollIndicators(.hidden)
+        #if DEBUG
+        .modifier(SocialShowcaseFootprintScrollModifier())
+        #endif
         .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width = $0 }
     }
 

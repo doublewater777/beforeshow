@@ -333,6 +333,18 @@ struct ListeningRoomView: View {
         .onReceive(NotificationCenter.default.publisher(for: .listeningOpenPickDisc)) { _ in
             openPickFeed()
         }
+        #if DEBUG
+        .onReceive(NotificationCenter.default.publisher(for: .socialShowcaseOpenPick)) { _ in
+            var tx = Transaction()
+            tx.disablesAnimations = true
+            withTransaction(tx) {
+                openPickFeed()
+            }
+        }
+        .onReceive(NotificationCenter.default.publisher(for: .socialShowcaseClosePick)) { _ in
+            pickFeedStart = nil
+        }
+        #endif
         .task {
             if ProcessInfo.processInfo.arguments.contains("--listen-open-pick") {
                 try? await Task.sleep(for: .milliseconds(500))
@@ -345,6 +357,9 @@ struct ListeningRoomView: View {
     }
 
     private func enrichFromSourceURLIfNeeded() async {
+        #if DEBUG
+        if SocialVideoShowcaseController.shared.isActive { return }
+        #endif
         guard show.artists.isEmpty, let sourceURL = show.sourceURL, !sourceURL.isEmpty else { return }
         do {
             let parsed = try await ShowLinkDraftParser(service: RemoteShowLinkParsingService(client: .production())).draft(from: sourceURL)

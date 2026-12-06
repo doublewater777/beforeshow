@@ -238,7 +238,14 @@ struct ListeningFeatureRootView: View {
     @ViewBuilder
     private var room: some View {
         #if DEBUG
-        if let fixture {
+        if SocialVideoShowcaseController.shared.isActive {
+            ListenRootView(
+                isActive: isActive,
+                catalogService: SocialVideoShowcaseController.shared.makeCatalogService(),
+                artistSearchService: SocialVideoShowcaseController.shared.makeArtistSearchService(),
+                playbackFactory: { ListeningFixturePlayer(source: $0) }
+            )
+        } else if let fixture {
             ListenRootView(
                 isActive: isActive,
                 catalogService: ListeningFixtureCatalog(scenario: fixture.scenario),

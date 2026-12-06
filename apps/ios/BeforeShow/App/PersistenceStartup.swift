@@ -29,7 +29,12 @@ final class PersistenceStartup {
     }
 
     static func live() -> PersistenceStartup {
-        PersistenceStartup(
+        #if DEBUG
+        if SocialVideoShowcaseController.shared.isActive {
+            return SocialVideoShowcaseController.shared.makePersistenceStartup()
+        }
+        #endif
+        return PersistenceStartup(
             isBackgroundLaunch: { UIApplication.shared.applicationState == .background },
             begin: { expiration in
                 UIApplication.shared.beginBackgroundTask(withName: "Open persistent store") {

@@ -1,91 +1,59 @@
-# 过审演出数据更新与小红书 / 微博自动发帖操作手册
+# 秀动热门城市选品 +《开场前》App 实录视频双端自动发帖手册
 
-本文档说明《开场前 BeforeShow》「全国营业性演出批文库」的数据更新机制、五类受众内容规则、双平台账号人设资料配置，以及通过「共享投递箱监听桥接脚本」驱动本地 `agy` + `ego lite`（`ego-browser`）自动发布的完整流程。
+本文档说明《开场前 BeforeShow》最新社媒自动发帖流程：放弃原先流量偏弱的 `.gov.cn` 报批图文海报，改为**从秀动热门城市列表顺序选品（永不重复）→ 在 iPhone 18 Pro 模拟器实录 15 秒 60fps App 三段视频 + 自动配该艺人 30 秒原声试听 BGM + 截取「冲天抛洒」封面 → 通过 `agy-social-bridge` 驱动本地 `agy` + `ego lite` 同步发布小红书视频笔记与微博视频**。
 
 ## 1. 架构分工
 
-1. **云端定时同步与查询接口（腾讯云开发 CloudBase）**
-   - 环境 ID：`beforeshow-d2g0gv0zz4cc249dc`（`ap-shanghai`）
-   - 定时同步函数：`syncApprovedShows`（内置触发器 `twiceDailyGovSync`，每天 `10:00` 与 `20:00` 巡检各省市文旅部门 `.gov.cn` 公示页并更新 `approvedShows` 集合）
-   - 查询接口函数：`getApprovedShow`（支持 `?id=<showId>` 单场查询与 `?list=recent&status=approved&limit=60` 列表拉取，供 Web `/approvals/` 与 iOS「开场前 · 全国过审演出库」使用）
-2. **本地选品、3:4 海报渲染与五类受众文案引擎（`apps/web`）**
-   - 官方批文数据源：`apps/web/scripts/data/gov-approved-shows.mjs`（覆盖华东、华北、华南、华中、西南、东北、西北 7 大区 37 城）
-   - 选品排重脚本：`apps/web/scripts/select-next-xhs-post.mjs`（快捷命令 `npm --prefix apps/web run xhs:next`）
-   - 共享状态目录：`/Users/yangpan/.local/share/beforeshow-social/`（内含去重台账 `publish-ledger.json`、渲染目录 `staging/`，以及桥接队列 `inbox/`、`running/`、`outbox/`）
+1. **秀动选品、iTunes 曲库校验与去重引擎（`scripts/social-video/`）**
+   - `showstart-client.mjs`：拉取秀动 10 座热门演出城市（上海、北京、广州、深圳、成都、杭州、南京、武汉、重庆、西安）的即将开演音乐现场列表（`独立 / 摇滚 / 流行 / 民谣 / HipHop / 电子`），过滤话剧/脱口秀/魔术/展览/粉丝派对等非乐队现场，调用 `showstartParser.js` 获取演出详情，并通过 Apple iTunes 公开接口校验艺人真实专辑数（`>= 4` 张高清封面）与 30 秒原声试听（`previewUrl`），自动跳过搜不到专辑的冷门场。
+   - `video-recorder.mjs`：通过 `#if DEBUG` 专属演播参数 `--social-video-payload` 拉起 `iPhone 18 Pro` 模拟器上的《开场前》（完全使用内存 `ModelContainer`，不污染本地数据库），录下 15 秒 60fps 三段实录视频，用 `ffmpeg` 混入艺人 30 秒试听原声并截取 `1080x1440`（`3:4`）与全屏两版「冲天抛洒」封面。
+   - `copy-builder.mjs`：生成小红书视频标题（严格 `<= 20` 权重字）、零外链正文、首评引导（`App Store 搜「开场前」`）与微博视频文案。
+   - `select-next-showstart-video.mjs`：主入口（快捷命令 `npm run social:next-video`），维护共享去重台账 `/Users/yangpan/.local/share/beforeshow-social/showstart-video-ledger.json`（按 `activityId` 与 `(城市, 主艺人)` 双重排重，同时缓存已跳过的冷门场与热门城市轮询游标 `cityCursor`）。
+2. **iOS App 演播模式（`apps/ios/BeforeShow/Supporting/Debug/SocialVideoShowcase.swift`）**
+   - 仅存在于 `#if DEBUG`，对 Release 构建与普通开发数据零侵入。
+   - 预热全部本地 `file://` 封面进 `ShowCoverImageCache` 与 `FootprintLocalCoverCache` 后再发 `ready.flag`，确保第一帧零占位符、零加载圈。
+   - 三段原生演播节奏（总长约 15.6 秒）：
+     1. **`0.0s–5.8s` 开场强钩子（兼取封面）**：`听 → 挑一张 → 冲天抛洒`（`.toss`），真实专辑封面满屏抛洒，中段（`2.1s–3.2s`）模拟手指按住停顿、封面转向正面并抓取一张弹出（同时截该正面帧为封面）。
+     2. **`5.8s–9.8s` 演出信息**：`冲天抛洒` 顺滑退场直接露出 `当前现场` 首页，展示本场秀动演出的真实海报、倒计时、时间与场馆。
+     3. **`9.8s–15.6s` 留存价值**：切到 `足迹` 并由 `CADisplayLink` 驱动 60fps 匀速下滑至 `全部现场` 跨年海报墙。
 3. **跨沙盒投递箱桥接器（`scripts/agy-social-bridge.mjs`）**
-   - 你在 macOS 终端启动无沙盒守护进程 `npm run social:worker`，脚本实时监听 `inbox/`。
-   - Gemini（或每天 `12:30` / `19:30` 的定时任务）运行 `npm run social:enqueue -- --wait` 投递任务文件，本机守护进程自动拉起 `/Users/yangpan/.local/bin/agy` 调用 `ego-browser` 在隔离 `TaskSpace` 内完成小红书与微博发帖，并将结果写回 `outbox/`。
+   - 本机 macOS 终端运行 `npm run social:worker` 监听 `/Users/yangpan/.local/share/beforeshow-social/inbox/`。
+   - 定时任务或手动执行 `npm run social:enqueue -- --wait` 投递任务，本地无沙盒 `agy` 调用 `ego-browser` 在隔离 `beforeshow-social` TaskSpace 完成小红书视频笔记 + 微博视频发布并写回台账。
 
-## 2. 核心业务规则
+## 2. 双平台发布规范
 
-### 2.1 数据源铁律：仅限中国政府 `.gov.cn` 报批公示
+- **小红书（视频笔记）**：
+  - 入口：`https://creator.xiaohongshu.com/publish/publish`（默认「上传视频」Tab）
+  - 上传 `videoPath`（H.264/AAC 60fps 竖屏 MP4），转码完成后使用 `coverPath`（`1080x1440` `3:4`「冲天抛洒」封面）设置封面。
+  - 标题 `<= 20` 权重字，正文零外链、零二维码、零应用商店下载词。
+  - 发布成功后立即在新笔记下发布作者首评 `commentFilePath`（引导 `App Store 搜「开场前」`）。
+- **微博（视频博文）**：
+  - 入口：`https://weibo.com` 发文框点击「视频」上传 `videoPath`（如有封面上传按钮则上传 `coverFullPath`），正文填入 `weiboFilePath`（含话题标签与 `https://beforeshow.doublewaterapps.com`）发送。
 
-- 所有演出的 `approvalSourceURL` 必须来自各级文化和旅游行政部门官网（`*.gov.cn`）。
-- 严禁采集本地宝、搜狐、新浪、微博或第三方票务资讯页；严禁虚构批准文号或拼凑“代表曲目歌单”。
-- 若政务「双公示」结果未附报批歌单，`setlist` 必须保持 `[]`，海报与网页自动以「政务许可摘要」单页卡片呈现。
-
-### 2.2 五类受众单点切入 + 散场返场接力
-
-每篇内容只面向一类观众，标题直接点明受众，且小红书标题严格控制在 `<= 20` 权重字（中文计 `1`，英文与数字计 `0.5`）：
-
-| Persona ID | 面向人群 | 标题示例 | 核心信息点 | 触发条件 |
-| --- | --- | --- | --- | --- |
-| `lineup` | 冲阵容的 | `歌单党速存！任贤齐上海加歌6首` | 谁登台、报批曲目数、有无嘉宾或新增曲目 | 已公开批文歌单或音乐节阵容 |
-| `stage` | 冲现场的 | `冲现场必看｜孙燕姿苏州站场馆视野` | 体育场/体育馆体量、声场听感、看台与内场视距 | 全部过审演出 |
-| `photo` | 冲拍照的 | `冲拍照必看｜蔡依林厦门站出片穿搭` | 场馆外立面与日落机位、适合现场灯光的穿搭色系 | 全部过审演出 |
-| `guide` | 冲攻略的 | `冲攻略必看｜五月天北京站进场交通` | 地铁进散场路线、检票时间、强实名与饮水安检须知 | 全部过审演出 |
-| `ticket` | 冲票务的 | `冲票务必看｜刘德华广州站开票前瞻` | 批文下发至开票节奏、票档参考、阶梯退改规则 | 全部过审演出 |
-| `postshow` | 散场返场 | `散场别走｜周杰伦上海站歌单复盘` | 已唱曲目核对、观众返图与合唱感受、下一站巡演接力 | 重点巡演散场次日自动优先触发 |
-
-### 2.3 双平台排版与防限流规范
-
-- **小红书（图文笔记）**：使用 `mode: "xhs"` 生成 `1080x1440`（`3:4`）暖纸编辑部海报，图片与正文内无二维码、无外链、无应用商店引导词；发布后将 `pinned-comment.txt` 发为作者首评。
-- **微博（快报直发）**：使用 `weibo.txt` 正文（含话题词与 `/s/<showId>` 单场卡片链接），配同一组高清海报（最多 9 张）。
-
-## 3. 小红书与微博账号资料填写指南
-
-账号统一定位为**「克制、温暖的现场演出报批情报与观演手账站」**，既建立自然搜索词心智（「开场前」），又避免硬广营销号限流：
-
-| 字段 | 小红书填写建议（防限流人设版） | 微博填写建议（直搜快报版） |
-| --- | --- | --- |
-| **昵称** | `开场前 · 演出手账`（备选：`开场前Live报批站`） | `开场前演出快报`（备选：`开场前BeforeShow`） |
-| **账号 ID** | `beforeshow` 或 `beforeshow_live` | 个性域名 `beforeshow` |
-| **头像** | 直接使用《开场前》App「暗场灯缝」原版高清无字圆角图标（不要叠二维码或「App下载」字样） | 同左「暗场灯缝」原版高清图标 |
-| **主页背景图** | 暖纸点阵底色（`#EAE3D5`）配一句衬线小字：`灯亮之前，先进入状态` | 同左暖纸氛围横幅，可加小字 `全国演唱会 · 音乐节过审情报` |
-| **个人简介** | `🕯️ 灯亮之前，先进入状态`<br>`📋 每日整理全国文旅公开过审演出与报批歌单`<br>`🏟️ 按歌单 / 现场 / 拍照 / 进场 / 票务拆解看演干货`<br>`🎫 不卖票 · 不代抢 · 纯现场同好备忘` | `灯亮之前，先进入状态 🕯️`<br>`每日同步全国文化和旅游部门公开过审演唱会、音乐节批文与报批歌单。`<br>`iOS 锁屏倒计时与歌单预习工具《开场前》官方快报号。` |
-| **地区 / 职业** | 地区选常驻一线城市（如上海/北京），兴趣身份选「音乐 / 演出现场」 | 分类选「音乐 / 演出资讯」 |
-
-**资料避坑提醒**：
-- 小红书未做蓝 V 企业认证前，**简介里不要出现「App」「官方号」「点击下载」「微信号」「网址」**，靠昵称里的「开场前」三字加上置顶首评即可自然承接 App Store 搜索回流。
-- 微博对个人工具开发者友好，简介可直接写明 iOS 工具《开场前》，后续发帖直带 `/s/<showId>` 网页卡片链接也不会限流。
-
-## 4. 投递箱桥接脚本使用命令
+## 3. 常用命令
 
 在仓库根目录 `/Users/yangpan/Desktop/dev/beforeshow` 执行：
 
 ```bash
-# 1. 在你本机 macOS 终端启动无沙盒监听守护进程（保持运行即可）
+# 1. 在本机 macOS 终端保持运行监听守护进程
 npm run social:worker
 
-# 2. 查看监听进程心跳与投递箱排队状态
+# 2. 查看监听进程心跳与队列状态
 npm run social:status
 
-# 3. 投递一轮自动发帖任务并等待结果回传（Gemini 定时任务每天会自动调这一条）
+# 3. 投递一轮「秀动选品 + App 视频实录 + 小红书/微博双发」任务
 npm run social:enqueue -- --wait
 
-# 4. 定向投递某个表现最好的受众切角（例如 ticket / guide / lineup）
-npm run social:enqueue -- --persona ticket --wait
-```
+# 4. 指定城市或指定秀动 activityId 投递
+node scripts/agy-social-bridge.mjs enqueue --city 成都 --wait
+node scripts/agy-social-bridge.mjs enqueue --activity-id 315522 --wait
 
-## 5. 数据更新常用命令
+# 5. 仅演练选品与文案（不录屏不发帖）
+node scripts/social-video/select-next-showstart-video.mjs --dry-run
 
-```bash
-# 手动触发云端巡检省市文旅厅 .gov.cn 公示页
-tcb fn invoke syncApprovedShows -e beforeshow-d2g0gv0zz4cc249dc
+# 6. 仅本地生成下一条视频与封面到 staging-video 目录
+npm run social:next-video
 
-# 更新本地 gov-approved-shows.mjs 后，重新生成 Web 静态数据与 iOS 种子文件并同步云端
-node apps/web/scripts/build-approvals-showcase.mjs
-npm --prefix apps/web test
-python3 apps/ios/scripts/check_architecture.py
-node scripts/seed-approved-shows.mjs
+# 7. 运行选品与文案单测
+npm run test:social-video
 ```

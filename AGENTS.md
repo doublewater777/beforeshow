@@ -65,9 +65,9 @@ Default Matt Pocock triage vocabulary. See `docs/agents/triage-labels.md`.
 
 Single-context: `GLOSSARY.md` + `docs/adr/`. See `docs/agents/domain.md`.
 
-### Approved shows & social auto-publishing
+### Social video auto-publishing
 
-Pure `*.gov.cn` commercial performance approvals sync, 5-persona Xiaohongshu/Weibo copy & 3:4 poster pipeline, and local `agy` + `ego-browser` (`ego lite`) publishing runbook: see `docs/specs/approved-shows/social-auto-publish.md` and `.agents/skills/beforeshow-social-publisher/SKILL.md`.
+ShowStart hot-city live music selection (deduplicated), 15s 60fps iPhone 18 Pro native BeforeShow in-app video recording (`冲天抛洒` hook & cover → `当前现场` → `足迹 · 全部现场`) with artist iTunes preview BGM, and local `agy` + `ego-browser` (`ego lite`) Xiaohongshu + Weibo video publishing runbook: see `docs/specs/approved-shows/social-auto-publish.md` and `.agents/skills/beforeshow-social-publisher/SKILL.md`.
 
 ### Anti-rot loop
 

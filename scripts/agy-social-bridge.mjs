@@ -5,8 +5,8 @@
 //   # 1) Start listener once in macOS Terminal (outside sandbox):
 //   node scripts/agy-social-bridge.mjs watch
 //
-//   # 2) Enqueue a publish job from Gemini (or scheduled task) and optionally wait for result:
-//   node scripts/agy-social-bridge.mjs enqueue [--persona ticket] [--show sh-2026-6635] [--wait] [--timeout-sec 240]
+//   # 2) Enqueue a ShowStart in-app video publish job from Gemini (or scheduled task) and optionally wait for result:
+//   node scripts/agy-social-bridge.mjs enqueue [--city 上海] [--activity-id 315522] [--wait] [--timeout-sec 600]
 //
 //   # 3) Inspect worker heartbeat & queue state:
 //   node scripts/agy-social-bridge.mjs status
@@ -44,24 +44,24 @@ export async function ensureDirs(dirs) {
   ]);
 }
 
-export function buildDefaultPrompt({ showId = null, persona = null } = {}) {
+export function buildDefaultPrompt({ city = null, activityId = null } = {}) {
   const selectorArgs = [
-    showId ? `--show ${showId}` : null,
-    persona ? `--persona ${persona}` : null,
+    city ? `--city ${city}` : null,
+    activityId ? `--activity-id ${activityId}` : null,
   ]
     .filter(Boolean)
     .join(" ");
   const selectorCmd = selectorArgs
-    ? `node apps/web/scripts/select-next-xhs-post.mjs ${selectorArgs}`
-    : "npm --prefix apps/web run xhs:next";
+    ? `node scripts/social-video/select-next-showstart-video.mjs ${selectorArgs}`
+    : "npm run social:next-video";
 
   return [
-    "请先阅读仓库内的 `.agents/skills/beforeshow-social-publisher/SKILL.md`、`.agents/skills/ego-browser/SKILL.md` 与 `docs/specs/approved-shows/social-auto-publish.md`，按规范完成一轮《开场前》过审演出自动发布：",
-    `1. 运行 \`${selectorCmd}\` 获取本轮待发的 JSON（含 showId、persona、title、bodyFilePath、commentFilePath、weiboFilePath、imageFiles）。若返回 queue_exhausted 则直接说明并结束。`,
+    "请先阅读仓库内的 `.agents/skills/beforeshow-social-publisher/SKILL.md`、`.agents/skills/ego-browser/SKILL.md` 与 `docs/specs/approved-shows/social-auto-publish.md`，按最新「秀动热门城市 + 开场前 App 实录视频」规范完成一轮双端发布：",
+    `1. 运行 \`${selectorCmd}\`：自动从秀动热门城市列表顺序挑选下一场未发过的演出（跳过苹果曲库专辑不足的冷门场，绝不重复），在 iPhone 18 Pro 模拟器录制约 15 秒三段视频（听歌「挑一张 · 冲天抛洒」开场 → 当前现场倒计时/场馆 → 足迹「全部现场」海报墙下滑），混入该艺人 30 秒原声试听 BGM，并截取「冲天抛洒」封面与文案 JSON（含 activityId、title、bodyFilePath、commentFilePath、weiboFilePath、videoPath、coverPath、coverFullPath）。若返回 queue_exhausted 则直接说明并结束。`,
     "2. 运行 `/Users/yangpan/.local/bin/ego-browser skill` 加载运行时接口，确认 `ego lite.app` 已打开，在 `beforeshow-social` TaskSpace 内执行浏览器操作。",
-    "3. 在小红书创作者服务平台图文发布页上传全部 `imageFiles`、填入 `title` 与 `bodyFilePath` 正文（零外链、零二维码）并发布；若发现未登录需要扫码，立即停止并在输出中包含 `LOGIN_REQUIRED:xiaohongshu`；发布成功后在新笔记下将 `commentFilePath` 发为首条评论。",
-    "4. 在同一 `beforeshow-social` TaskSpace 打开微博网页版发布器，若未登录则停止并输出 `LOGIN_REQUIRED:weibo`；已登录则上传 `imageFiles`（最多 9 张）并填入 `weiboFilePath` 文案发送。",
-    "5. 双端发送成功后，立即执行 `node apps/web/scripts/select-next-xhs-post.mjs --mark-posted --show <showId> --persona <persona> --note-id <小红书笔记ID或空>` 更新共享台账，并在最后一行输出精简 JSON 结果摘要。",
+    "3. 在小红书创作者服务平台视频发布页（`https://creator.xiaohongshu.com/publish/publish` 默认「上传视频」Tab）上传 `videoPath`，等待转码完成后将 `coverPath`（3:4「冲天抛洒」封面）设为视频封面，填入 `title` 与 `bodyFilePath` 正文（零外链、零二维码）并发布；若发现未登录需要扫码，立即停止并在输出中包含 `LOGIN_REQUIRED:xiaohongshu`；发布成功后在新笔记下将 `commentFilePath` 发为作者首条评论。",
+    "4. 在同一 `beforeshow-social` TaskSpace 打开微博网页版视频发布器（`https://weibo.com` 发文框点击「视频」上传 `videoPath`，如有封面入口可上传 `coverFullPath`），若未登录则停止并输出 `LOGIN_REQUIRED:weibo`；已登录则填入 `weiboFilePath` 文案并发布。",
+    "5. 双端发送成功后，立即执行 `node scripts/social-video/select-next-showstart-video.mjs --mark-posted --activity-id <activityId> --note-id <小红书笔记ID或空> --weibo-url <微博链接或空>` 更新共享去重台账，并在最后一行输出精简 JSON 结果摘要。",
   ].join("\n");
 }
 
@@ -84,7 +84,7 @@ export async function readHeartbeat(dirs, maxAgeMs = 20000) {
 }
 
 export async function enqueueJob(
-  { showId = null, persona = null, prompt = null, source = "cli" } = {},
+  { city = null, activityId = null, prompt = null, source = "cli" } = {},
   { stateRoot } = {}
 ) {
   const dirs = resolveDirs(stateRoot);
@@ -98,9 +98,10 @@ export async function enqueueJob(
     jobId,
     createdAt: now.toISOString(),
     source,
-    showId,
-    persona,
-    prompt: prompt || buildDefaultPrompt({ showId, persona }),
+    mode: "showstart_app_video",
+    city,
+    activityId,
+    prompt: prompt || buildDefaultPrompt({ city, activityId }),
   };
 
   const tmpFile = path.join(dirs.inboxDir, `${jobId}.tmp`);
@@ -196,7 +197,7 @@ export async function processNextInboxJob({
       return { processed: true, status: "invalid_json", error: err.message };
     }
 
-    console.log(`\n[agy-bridge] ▶ Running ${job.jobId} (show=${job.showId || "auto"}, persona=${job.persona || "auto"})`);
+    console.log(`\n[agy-bridge] ▶ Running ${job.jobId} (city=${job.city || "auto"}, activityId=${job.activityId || "auto"})`);
     const execRes = await runner(job, { agyBin, repoRoot });
     const combined = `${execRes.stdout}\n${execRes.stderr}`;
     const loginRequired = combined.includes("LOGIN_REQUIRED:");
@@ -212,8 +213,8 @@ export async function processNextInboxJob({
       startedAt,
       finishedAt: new Date().toISOString(),
       exitCode: execRes.exitCode,
-      showId: job.showId,
-      persona: job.persona,
+      city: job.city ?? null,
+      activityId: job.activityId ?? null,
       stdout: execRes.stdout.slice(-12000),
       stderr: execRes.stderr.slice(-4000),
     };
@@ -257,8 +258,8 @@ async function getStatus({ stateRoot } = {}) {
         jobId: parsed.jobId,
         status: parsed.status,
         finishedAt: parsed.finishedAt,
-        showId: parsed.showId,
-        persona: parsed.persona,
+        city: parsed.city ?? null,
+        activityId: parsed.activityId ?? parsed.showId ?? null,
       });
     } catch {
       // ignore partial reads
@@ -313,14 +314,14 @@ if (isMain) {
       await sleep(2000);
     }
   } else if (subcmd === "enqueue" || subcmd === "submit") {
-    const showId = getOpt("--show");
-    const persona = getOpt("--persona");
+    const city = getOpt("--city");
+    const activityId = getOpt("--activity-id");
     const prompt = getOpt("--prompt");
     const source = getOpt("--source") || "gemini";
     const wait = rest.includes("--wait");
-    const timeoutSec = Number(getOpt("--timeout-sec") || "240");
+    const timeoutSec = Number(getOpt("--timeout-sec") || "600");
 
-    const queued = await enqueueJob({ showId, persona, prompt, source });
+    const queued = await enqueueJob({ city, activityId, prompt, source });
     if (!wait) {
       console.log(JSON.stringify({ ok: true, queued: queued.job, inboxFile: queued.inboxFile, outboxFile: queued.outboxFile, workerOnline: queued.workerOnline }, null, 2));
       process.exit(0);

@@ -1,48 +1,51 @@
 ---
 name: beforeshow-social-publisher
-description: Approved concert selection, 3:4 warm-paper poster rendering, 5-persona copy generation, and local ego-browser publishing workflow for BeforeShow (开场前). Use when updating gov.cn approved shows, rendering concert posters, or running local social publishing workflows.
+description: End-to-end ShowStart hot-city concert selection (deduplicated), 15s 60fps iPhone 18 Pro native BeforeShow in-app video recording (冲天抛洒 + 当前现场 + 足迹全部现场) with artist iTunes preview BGM & 冲天抛洒 cover extraction, Xiaohongshu & Weibo video copy generation, and shared agy-social-bridge + ego-browser dual-platform publishing workflow for BeforeShow (开场前).
 ---
 
-# BeforeShow Approved Shows & Social Workflow (`开场前`)
+# BeforeShow ShowStart In-App Video Social Workflow (`开场前`)
 
-Manages commercial performance approval (`营业性演出批文`) selection, `1080x1440` (`3:4`) warm-paper poster rendering, and 5-persona copy generation (`lineup`, `stage`, `photo`, `guide`, `ticket`, `postshow`). Full operational reference: `docs/specs/approved-shows/social-auto-publish.md`.
+Replaces the legacy `*.gov.cn` approval poster workflow with real **ShowStart (`秀动`) hot-city concert selection + BeforeShow iOS in-app video recording** for Xiaohongshu (video note) and Weibo (video post), dispatched via `scripts/agy-social-bridge.mjs` and executed locally via `agy` + `ego-browser` (`ego lite`). Full operational reference: `docs/specs/approved-shows/social-auto-publish.md`.
 
 ## 1. Core Rules
 
-1. **Official `*.gov.cn` Sources Only**
-   - Every show's `approvalSourceURL` must originate from official Chinese government portals (`*.gov.cn`).
-   - Never use third-party websites, never invent approval numbers, and leave `setlist` as `[]` whenever the official notice omits song attachments.
-2. **Five Audience Personas (`一篇只对一类人`)**
-   - `lineup` (`冲阵容的`): 谁登台、演几首、有无嘉宾或变更曲目（仅用于已公开歌单或音乐节阵容）
-   - `stage` (`冲现场的`): 舞台规模、场馆声场、看台与内场视距
-   - `photo` (`冲拍照的`): 场馆出片机位、穿搭色系建议
-   - `guide` (`冲攻略的`): 进散场交通、检票时间、饮水与强实名安检规则
-   - `ticket` (`冲票务的`): 开票节奏、票档参考、退改规则
-   - `postshow` (`散场返场`): 重点巡演散场次日复盘歌单与现场体感，承接下一站观众
-   - Title must explicitly state the target persona and stay `<= 20` weighted units (`CJK = 1`, `ASCII = 0.5`).
-   - One show may be covered up to 5 times across separate days (one persona per post); prioritize personas with stronger reader feedback.
+1. **ShowStart Hot-City Sequential Sourcing & Strict Deduplication**
+   - Rotates across 10 popular Chinese live-music cities (`上海、北京、广州、深圳、成都、杭州、南京、武汉、重庆、西安`) and walks each city's ShowStart upcoming live-music list top-to-bottom.
+   - Automatically filters out non-music noise (theater, standup, magic, exhibitions, tribute/fan parties) and skips niche shows whose artists lack `>= 4` Apple Music / iTunes album covers or a 30s preview track, ensuring `冲天抛洒` is filled with real album art and authentic artist BGM.
+   - Deduplicates by `activityId` and `(city, mainArtist)` in `/Users/yangpan/.local/share/beforeshow-social/showstart-video-ledger.json` — never posts the same concert twice.
+2. **Three-Scene Native App Video (~15s, 60fps, iPhone 18 Pro Simulator)**
+   - **Scene 1 (`0s–5.8s`, Hook + Cover)**: `听` → `挑一张` → `冲天抛洒` (`.toss`) with the ShowStart artist's real album covers tumbling upward, including an interactive hold-and-catch pause (`~2.1s–3.2s`) where covers turn face-front; the sharpest face-front frame is extracted as both `cover-3x4.png` (`1080x1440` Xiaohongshu feed cover) and `cover-full.png`.
+   - **Scene 2 (`5.8s–9.8s`, Concert Context)**: `当前现场` home screen displaying the ShowStart show's real poster, title, countdown, date, and venue.
+   - **Scene 3 (`9.8s–15.6s`, Retention Value)**: `足迹` smoothly scrolling down into the `全部现场` multi-year concert poster wall.
+   - **Audio**: Clean native recording muxed with the artist's real iTunes 30-second song preview (fade-in / fade-out, H.264/AAC MP4 `+faststart`).
 3. **Channel Formatting Rules**
-   - **Xiaohongshu (`mode: "xhs"`)**: Poster PNGs, title, and body contain zero QR codes, zero external links, and zero store-download keywords. Use `pinned-comment.txt` for the author's first comment (`App Store 搜「开场前」`).
-   - **Weibo**: Use `weibo.txt` (includes hashtags and single-show web card path `/s/<showId>`) with up to 9 poster PNGs.
+   - **Xiaohongshu (视频笔记)**: Upload `videoPath` on the video publish tab (`上传视频`), set `coverPath` (`cover-3x4.png`, `冲天抛洒`) as the cover, keep title `<= 20` weighted units (`CJK = 1`, `ASCII = 0.5`) and body free of URLs / QR codes / store-download words, then post `commentFilePath` (`App Store 搜「开场前」`) as the author's first comment.
+   - **Weibo (视频博文)**: Upload `videoPath` (and `coverFullPath` if cover upload is present) with `weiboFilePath` (includes hashtags + `https://beforeshow.doublewaterapps.com`).
 
-## 2. CLI Commands
+## 2. CLI & Bridge Commands
 
 Run from `/Users/yangpan/Desktop/dev/beforeshow`:
 
 ```bash
-# Generate next unpublished (showId, persona) pack in shared staging
-npm --prefix apps/web run xhs:next
+# Start unsandboxed local agy + ego lite worker in macOS Terminal
+npm run social:worker
 
-# Optional overrides by persona or showId
-node apps/web/scripts/select-next-xhs-post.mjs --persona ticket
-node apps/web/scripts/select-next-xhs-post.mjs --show sh-jaychou-20261009 --persona lineup
+# Enqueue a ShowStart video publish job and wait for local agy + ego lite result
+npm run social:enqueue -- --wait
 
-# Record completed publication in /Users/yangpan/.local/share/beforeshow-social/publish-ledger.json
-node apps/web/scripts/select-next-xhs-post.mjs --mark-posted --show <showId> --persona <persona> --note-id <optionalNoteId>
+# Optional city / activity overrides
+node scripts/agy-social-bridge.mjs enqueue --city 成都 --wait
+node scripts/social-video/select-next-showstart-video.mjs --dry-run
+npm run social:next-video
+
+# Record completed publication in /Users/yangpan/.local/share/beforeshow-social/showstart-video-ledger.json
+node scripts/social-video/select-next-showstart-video.mjs --mark-posted --activity-id <activityId> --note-id <optionalXhsNoteId> --weibo-url <optionalWeiboUrl>
 ```
 
 ## 3. Browser Workflow with `ego-browser`
 
-1. Read the `ego-browser` skill (`.agents/skills/ego-browser/SKILL.md`) and run `/Users/yangpan/.local/bin/ego-browser skill`.
-2. Reuse TaskSpace `'beforeshow-social'` so existing logged-in sessions in `ego lite.app` are preserved.
-3. Open the Xiaohongshu creator image-note editor and Weibo composer in separate tabs within `'beforeshow-social'`, upload `imageFiles`, fill `title` + `body.txt` (plus `pinned-comment.txt` after note creation) and `weibo.txt`, then run `--mark-posted` to update the shared ledger.
+1. Read `.agents/skills/ego-browser/SKILL.md` and run `/Users/yangpan/.local/bin/ego-browser skill`.
+2. Reuse TaskSpace `'beforeshow-social'` so logged-in sessions in `ego lite.app` are preserved.
+3. Open Xiaohongshu Creator Center video publisher (`https://creator.xiaohongshu.com/publish/publish`), upload `videoPath`, set `coverPath` (`冲天抛洒` 3:4 cover), fill `title` + `bodyFilePath`, publish, and post `commentFilePath` as the author's first comment.
+4. Open Weibo composer (`https://weibo.com`) in the same TaskSpace, upload `videoPath` (and cover if available), fill `weiboFilePath`, and publish.
+5. Run `--mark-posted` to record the published `activityId` and advance the hot-city rotation cursor.

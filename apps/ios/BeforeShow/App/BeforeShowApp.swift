@@ -28,12 +28,21 @@ struct BeforeShowApp: App {
             || NSClassFromString("XCTestCase") != nil
     }
 
+    private static var isSocialVideoShowcase: Bool {
+        #if DEBUG
+        SocialVideoShowcaseController.shared.isActive
+        #else
+        false
+        #endif
+    }
+
     init() {
         MainActor.assumeIsolated {
             ListeningIntentBridge.handler = ListeningIntentHandler.shared
         }
 
         let isRunningHostedUnitTests = Self.isRunningHostedUnitTests
+        let isSocialVideoShowcase = Self.isSocialVideoShowcase
 
         let startup = PersistenceStartup.live()
         _persistence = State(initialValue: startup)
@@ -47,13 +56,13 @@ struct BeforeShowApp: App {
                 fatalError("Failed to create ModelContainer: \(error)")
             }
 
-            let posthogAPIKey = Bundle.main.object(forInfoDictionaryKey: "PostHogAPIKey") as? String ?? ""
-            let posthogHost = Bundle.main.object(forInfoDictionaryKey: "PostHogHost") as? String ?? ""
+            let posthogAPIKey = isSocialVideoShowcase ? "" : (Bundle.main.object(forInfoDictionaryKey: "PostHogAPIKey") as? String ?? "")
+            let posthogHost = isSocialVideoShowcase ? "" : (Bundle.main.object(forInfoDictionaryKey: "PostHogHost") as? String ?? "")
             #if DEBUG
-            if posthogAPIKey.isEmpty {
+            if !isSocialVideoShowcase, posthogAPIKey.isEmpty {
                 assertionFailure("PostHogAPIKey variable required by PostHog is missing or un-configured, this causes events to be silently missed. This error stops appearing once PostHogAPIKey is configured")
             }
-            if posthogHost.isEmpty {
+            if !isSocialVideoShowcase, posthogHost.isEmpty {
                 assertionFailure("PostHogHost variable required by PostHog is missing or un-configured, this causes events to be silently missed. This error stops appearing once PostHogHost is configured")
             }
             #endif
@@ -76,7 +85,7 @@ struct BeforeShowApp: App {
         }
 
 
-        if !isRunningHostedUnitTests {
+        if !isRunningHostedUnitTests, !isSocialVideoShowcase {
             AppAudioSession.applyPolicy()
 
             let revenueCatAPIKey = Bundle.main.object(forInfoDictionaryKey: "RevenueCatAPIKey") as? String ?? ""
@@ -106,6 +115,7 @@ struct BeforeShowApp: App {
                 RootView()
                     .modelContainer(modelContainer)
                     .task {
+                        guard !Self.isSocialVideoShowcase else { return }
                         await Task.yield()
                         synchronizeFreeShowCapacity(
                             in: modelContainer.mainContext,
@@ -130,7 +140,7 @@ struct BeforeShowApp: App {
                         )
                     }
                     .onChange(of: scenePhase) { _, newPhase in
-                        guard newPhase == .active else { return }
+                        guard newPhase == .active, !Self.isSocialVideoShowcase else { return }
                         let shouldRunMediaMaintenance = ForegroundMediaMaintenancePolicy.shouldRun(
                             lastRun: lastLocalMediaMaintenanceAt,
                             isRunning: isLocalMediaMaintenanceRunning

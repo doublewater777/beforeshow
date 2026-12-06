@@ -14,9 +14,17 @@ struct RootView: View {
     @State private var notificationRouter = NotificationDeepLinkRouter.shared
 
     init() {
-        let isReturning = OnboardingCompletionStore.hasCompleted()
+        #if DEBUG
+        let isShowcase = SocialVideoShowcaseController.shared.isActive
+        #else
+        let isShowcase = false
+        #endif
+        let isReturning = isShowcase || OnboardingCompletionStore.hasCompleted()
         _hasFinishedSplash = State(initialValue: isReturning)
         _hasResolvedOnboardingRoute = State(initialValue: isReturning)
+        if isShowcase {
+            _selectedTab = State(initialValue: .listen)
+        }
     }
 
     var body: some View {
@@ -69,6 +77,12 @@ struct RootView: View {
         }
         #if DEBUG
         .task {
+            if SocialVideoShowcaseController.shared.isActive {
+                await SocialVideoShowcaseController.shared.runChoreography { tab in
+                    selectedTab = tab
+                }
+                return
+            }
             DebugSampleShowSeeder.seedIfRequested(in: modelContext)
             TimetableDebugSeeder.seedIfRequested(in: modelContext)
             FootprintDebugSeeder.seedIfRequested(in: modelContext)
