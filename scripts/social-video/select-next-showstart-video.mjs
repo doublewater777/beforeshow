@@ -24,6 +24,7 @@ import {
   normalizeText,
   resolveShowITunesAssets,
 } from "./showstart-client.mjs";
+import { evaluateSystemHealth, sampleSystemHealth } from "./system-health.mjs";
 import { recordShowcaseVideo } from "./video-recorder.mjs";
 
 const SHARED_LOCAL_SHARE = "/Users/yangpan/.local/share";
@@ -163,14 +164,15 @@ async function downloadShowMediaAssets({ stagingDir, show, itunes }) {
   const coverExt = show.coverImageURL.toLowerCase().includes(".png") ? "png" : "jpg";
   const localShowCover = await downloadAssetToFile(
     show.coverImageURL,
-    path.join(mediaDir, `show-cover.${coverExt}`)
+    path.join(mediaDir, `show-cover.${coverExt}`),
+    { maxImageDimension: 1000 }
   );
 
   const localArtists = [];
   for (let i = 0; i < itunes.artists.length; i += 1) {
     const artist = itunes.artists[i];
     const localAvatar = artist.avatarURL
-      ? await downloadAssetToFile(artist.avatarURL, path.join(mediaDir, `artist-${i}.jpg`))
+      ? await downloadAssetToFile(artist.avatarURL, path.join(mediaDir, `artist-${i}.jpg`), { maxImageDimension: 240 })
       : null;
     localArtists.push({
       name: artist.name,
@@ -182,7 +184,7 @@ async function downloadShowMediaAssets({ stagingDir, show, itunes }) {
   const localAlbums = [];
   for (let i = 0; i < itunes.albums.length; i += 1) {
     const album = itunes.albums[i];
-    const localArt = await downloadAssetToFile(album.artworkURL, path.join(mediaDir, `album-${i}.jpg`));
+    const localArt = await downloadAssetToFile(album.artworkURL, path.join(mediaDir, `album-${i}.jpg`), { maxImageDimension: 512 });
     if (!localArt) continue;
     localAlbums.push({
       id: album.id,
@@ -271,11 +273,20 @@ async function main() {
     return;
   }
 
+  if (args.includes("--check-health")) {
+    const snapshot = await sampleSystemHealth();
+    const verdict = evaluateSystemHealth(snapshot);
+    console.log(JSON.stringify({ ok: verdict.ok, reasons: verdict.reasons, snapshot }, null, 2));
+    process.exit(verdict.ok ? 0 : 1);
+  }
+
   const forcedCity = getOpt("--city");
   const forcedActivityId = getOpt("--activity-id");
   const minAlbums = Number(getOpt("--min-albums") || "4");
   const dryRun = args.includes("--dry-run");
   const rebuild = args.includes("--rebuild");
+  const forceRecord = args.includes("--force-record");
+  const keepSimulatorBooted = args.includes("--keep-sim-booted");
 
   const selection = await selectNextShowStartCandidate({
     ledger,
@@ -362,9 +373,9 @@ async function main() {
     albums: downloaded.localAlbums,
     footprints,
     timing: {
-      tossDuration: 5.8,
+      tossDuration: 5.6,
       tossPressAt: 2.1,
-      tossHoldDuration: 1.1,
+      tossHoldDuration: 0.55,
       currentShowDuration: 4.0,
       footprintsTopHold: 0.9,
       footprintsScrollDuration: 3.8,
@@ -378,6 +389,8 @@ async function main() {
     payload: showcasePayload,
     audioPath: downloaded.audioPath,
     rebuild,
+    forceRecord,
+    keepSimulatorBooted,
   });
 
   const bodyFilePath = path.join(stagingDir, "body.txt");
@@ -408,6 +421,8 @@ async function main() {
     coverPath: recording.coverPath,
     coverFullPath: recording.coverFullPath,
     durationSec: recording.durationSec,
+    smoothness: recording.smoothness,
+    systemHealth: recording.systemHealth,
     qaFrames: recording.qaFrames,
     stagingDir,
   };

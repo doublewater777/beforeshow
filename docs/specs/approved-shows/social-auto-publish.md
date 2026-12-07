@@ -6,7 +6,7 @@
 
 1. **秀动选品、iTunes 曲库校验与去重引擎（`scripts/social-video/`）**
    - `showstart-client.mjs`：拉取秀动 10 座热门演出城市（上海、北京、广州、深圳、成都、杭州、南京、武汉、重庆、西安）的即将开演音乐现场列表（`独立 / 摇滚 / 流行 / 民谣 / HipHop / 电子`），过滤话剧/脱口秀/魔术/展览/粉丝派对等非乐队现场，调用 `showstartParser.js` 获取演出详情，并通过 Apple iTunes 公开接口校验艺人真实专辑数（`>= 4` 张高清封面）与 30 秒原声试听（`previewUrl`），自动跳过搜不到专辑的冷门场。
-   - `video-recorder.mjs`：通过 `#if DEBUG` 专属演播参数 `--social-video-payload` 拉起 `iPhone 18 Pro` 模拟器上的《开场前》（完全使用内存 `ModelContainer`，不污染本地数据库），录下 15 秒 60fps 三段实录视频，用 `ffmpeg` 混入艺人 30 秒试听原声并截取 `1080x1440`（`3:4`）与全屏两版「冲天抛洒」封面。
+   - `video-recorder.mjs`：录屏前先做系统负载体检（`system-health.mjs`，检查 CPU 空闲率、单核负载、内存余量与 `xcodebuild`/`ffmpeg` 等重任务；过载时自动等待回落，仍过载则直接报 `SYSTEM_OVERLOADED` 拒绝拍卡顿视频）。通过 `#if DEBUG` 专属演播参数 `--social-video-payload` 拉起独立干净的 `BeforeShow Social Video`（iPhone 18 Pro）模拟器，采用硬件 HEVC 采集并预压缩海报纹理至 Retina 尺寸，录完自动执行帧率/卡顿质检（要求动效与足迹滚动有效帧率 `>= 48fps` 且最大卡顿 `<= 120ms`，不达标自动冷却重试一次，仍不达标报 `VIDEO_STUTTER_DETECTED` 拒发），结束后自动关闭录制模拟器释放约 2.5GB 内存。
    - `copy-builder.mjs`：生成小红书视频标题（严格 `<= 20` 权重字）、零外链正文、首评引导（`App Store 搜「开场前」`）与微博视频文案。
    - `select-next-showstart-video.mjs`：主入口（快捷命令 `npm run social:next-video`），维护共享去重台账 `/Users/yangpan/.local/share/beforeshow-social/showstart-video-ledger.json`（按 `activityId` 与 `(城市, 主艺人)` 双重排重，同时缓存已跳过的冷门场与热门城市轮询游标 `cityCursor`）。
 2. **iOS App 演播模式（`apps/ios/BeforeShow/Supporting/Debug/SocialVideoShowcase.swift`）**

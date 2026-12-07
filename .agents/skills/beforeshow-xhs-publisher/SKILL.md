@@ -17,6 +17,7 @@ Autonomously turns trending upcoming ShowStart (`秀动`) live-music shows acros
    - **Scene 1 (`冲天抛洒`)**: Opens directly on `听 → 挑一张 → 冲天抛洒` with the show artist's real album covers flying and catching mid-air; extracts a sharp face-front frame as `cover-3x4.png` (`1080x1440`) and `cover-full.png`.
    - **Scene 2 (`当前现场`)**: Switches smoothly to the show's real countdown, poster, date, and venue.
    - **Scene 3 (`足迹 · 全部现场`)**: Switches to `足迹` and smoothly scrolls down through the multi-year `全部现场` poster wall to convey long-term retention value.
+   - **System Health & Smoothness Gate**: Automatically checks macOS CPU/memory load before recording (waits for load spikes to clear; aborts with `SYSTEM_OVERLOADED` if overloaded), audits rendered FPS & max stutter after recording (aborts with `VIDEO_STUTTER_DETECTED` if still choppy after 1 retry), and shuts down the dedicated `BeforeShow Social Video` simulator right after capture to free RAM. Never publish if `social:next-video` reports `SYSTEM_OVERLOADED` or `VIDEO_STUTTER_DETECTED`.
    - **BGM**: Muxes the artist's real iTunes 30-second song preview with smooth fade-in/out.
 3. **Dual-Platform Anti-Throttling Rules**:
    - **Xiaohongshu**: Video note (`videoPath`) + `冲天抛洒` 3:4 cover (`coverPath`), title `<= 20` weighted units, link-free body (`bodyFilePath`), and `App Store 搜「开场前」` posted in the author's first comment (`commentFilePath`).

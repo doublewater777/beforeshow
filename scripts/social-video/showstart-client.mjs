@@ -1,6 +1,10 @@
+import { execFile } from "node:child_process";
 import fs from "node:fs/promises";
 import path from "node:path";
+import { promisify } from "node:util";
 import vm from "node:vm";
+
+const execFileAsync = promisify(execFile);
 import {
   fetchShowStartDetail,
   parseShowStartDetail,
@@ -364,7 +368,31 @@ export async function resolveShowITunesAssets(show, { minAlbums = 4, maxAlbums =
   };
 }
 
-export async function downloadAssetToFile(url, destPath) {
+export async function optimizeImageForSimulator(srcPath, { maxDimension = 640 } = {}) {
+  if (!srcPath) return null;
+  const outPath = srcPath.replace(/\.(png|webp|jpeg|jpg)$/i, ".opt.jpg");
+  try {
+    await execFileAsync("sips", [
+      "-s",
+      "format",
+      "jpeg",
+      "-s",
+      "formatOptions",
+      "88",
+      "-Z",
+      String(maxDimension),
+      srcPath,
+      "--out",
+      outPath,
+    ]);
+    await fs.rm(srcPath, { force: true });
+    return outPath;
+  } catch {
+    return srcPath;
+  }
+}
+
+export async function downloadAssetToFile(url, destPath, { maxImageDimension = null } = {}) {
   if (!url) return null;
   await fs.mkdir(path.dirname(destPath), { recursive: true });
   const res = await fetch(url, { headers: { "user-agent": WEB_HEADERS["user-agent"] } });
@@ -372,6 +400,9 @@ export async function downloadAssetToFile(url, destPath) {
   const buf = Buffer.from(await res.arrayBuffer());
   if (buf.length < 512) return null;
   await fs.writeFile(destPath, buf);
+  if (maxImageDimension) {
+    return optimizeImageForSimulator(destPath, { maxDimension: maxImageDimension });
+  }
   return destPath;
 }
 
@@ -419,13 +450,22 @@ export async function loadOrBuildFootprintsPool({
         if (item.localCoverPath) {
           try {
             const stat = await fs.stat(item.localCoverPath);
-            if (stat.size > 1000) valid.push(item);
+            if (stat.size > 1000) {
+              // Auto-downscale legacy multi-MB PNGs to crisp Retina-sized JPEGs so simulator scrolling stays 60fps.
+              if (stat.size > 250_000 || !item.localCoverPath.endsWith(".opt.jpg")) {
+                item.localCoverPath = await optimizeImageForSimulator(item.localCoverPath, { maxDimension: 640 });
+              }
+              valid.push(item);
+            }
           } catch {
             // missing file, drop
           }
         }
       }
       pool = valid;
+      if (pool.length > 0) {
+        await fs.writeFile(manifestPath, JSON.stringify(pool, null, 2) + "\n", "utf8");
+      }
     }
   } catch {
     pool = [];
@@ -449,7 +489,7 @@ export async function loadOrBuildFootprintsPool({
           if (!id || existingIds.has(id) || !title || !poster || isNonMusicNoise(title)) continue;
           const ext = poster.toLowerCase().includes(".png") ? "png" : "jpg";
           const localCoverPath = path.join(cacheDir, `fp-${id}.${ext}`);
-          const saved = await downloadAssetToFile(poster, localCoverPath);
+          const saved = await downloadAssetToFile(poster, localCoverPath, { maxImageDimension: 640 });
           if (!saved) continue;
           existingIds.add(id);
           const artistNames = String(row?.performers || "")

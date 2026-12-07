@@ -8,6 +8,12 @@ import {
   parseShowStartDateTime,
 } from "./showstart-client.mjs";
 import { buildCityScanOrder } from "./select-next-showstart-video.mjs";
+import {
+  evaluateSystemHealth,
+  parseMemoryFreePercent,
+  parseTopCpuSample,
+  parseTopProcesses,
+} from "./system-health.mjs";
 
 test("isNonMusicNoise filters theater, standup, magic, exhibitions, and tribute parties", () => {
   assert.equal(isNonMusicNoise("舞台剧《长恨歌》（上海话版）"), true);
@@ -100,4 +106,39 @@ test("generateShowStartVideoCopy respects XHS <= 20 weighted units, zero links i
   assert.match(copy.pinnedComment, /App Store.*开场前/);
   assert.match(copy.weiboText, /https:\/\/beforeshow\.doublewaterapps\.com/);
   assert.equal(truncateXhsTitle("一二三四五六七八九十一二三四五六七八九十超长", 20).length, 20);
+});
+
+test("system-health parses macOS memory_pressure, top CPU delta, ps processes, and enforces overload guard", () => {
+  assert.equal(parseMemoryFreePercent("System-wide memory free percentage: 42%\n"), 42);
+
+  const topOut = [
+    "CPU usage: 30.0% user, 25.0% sys, 45.0% idle",
+    "CPU usage: 10.2% user, 7.18% sys, 82.62% idle",
+  ].join("\n");
+  assert.deepEqual(parseTopCpuSample(topOut), { userPct: 10.2, sysPct: 7.18, idlePct: 82.62 });
+
+  const procs = parseTopProcesses("  PID  %CPU %MEM COMM\n 1234  45.2  3.1 xcodebuild\n  567   2.0  0.5 node\n");
+  assert.equal(procs.length, 2);
+  assert.equal(procs[0].comm, "xcodebuild");
+
+  const healthy = evaluateSystemHealth({
+    cpuCount: 8,
+    load1m: 2.4,
+    loadPerCore: 0.3,
+    cpu: { userPct: 12, sysPct: 8, idlePct: 80 },
+    memFreePct: 40,
+    heavyProcesses: [],
+  });
+  assert.equal(healthy.ok, true);
+
+  const overloaded = evaluateSystemHealth({
+    cpuCount: 8,
+    load1m: 7.2,
+    loadPerCore: 0.9,
+    cpu: { userPct: 55, sysPct: 25, idlePct: 20 },
+    memFreePct: 10,
+    heavyProcesses: [{ comm: "xcodebuild", cpuPct: 90 }],
+  });
+  assert.equal(overloaded.ok, false);
+  assert.equal(overloaded.reasons.length, 4);
 });
