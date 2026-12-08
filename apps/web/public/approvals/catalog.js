@@ -627,134 +627,6 @@ window.__BS_APPROVALS_CATALOG__ = [
     "posterAssets": null
   },
   {
-    "_id": "mct-59601d9f209e",
-    "region": "华东",
-    "city": "上海",
-    "name": "维也纳古典乐派专场音乐会",
-    "artists": [
-      {
-        "name": "维也纳古典乐派",
-        "tier": "headliner",
-        "isNewlyAdded": false
-      }
-    ],
-    "date": "2026-12-07",
-    "endDate": null,
-    "startTime": "19:30",
-    "hasExactStartTime": false,
-    "timeZoneIdentifier": "Asia/Shanghai",
-    "timeZoneSecondsFromGMT": 28800,
-    "venueName": "贺绿汀音乐厅",
-    "venueAddress": null,
-    "eventCategory": "concert",
-    "isWorthPublishing": true,
-    "changeStatus": "scheduled",
-    "approvalNo": "沪文旅许[2026]6768号",
-    "parentApprovalNo": null,
-    "approvalType": "new",
-    "amendmentSummary": null,
-    "approvalDate": "2026-11-25",
-    "approvalSourcePlatform": "上海市文化和旅游局",
-    "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=59601d9f209e5a5c1fb6df46fc05984d",
-    "setlist": [],
-    "artistAvatarURL": null,
-    "artistAvatars": null,
-    "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-59601d9f209e.jpg",
-    "startDayUnix": 1796572800,
-    "startTimeUnix": 1796643000,
-    "endDayUnix": null,
-    "endTimeUnix": null,
-    "shareUrl": "https://beforeshow.doublewaterapps.com/s/eyJ2IjoxLCJuIjoi57u05Lmf57qz5Y-k5YW45LmQ5rS-5LiT5Zy66Z-z5LmQ5LyaIiwiZCI6MTc5NjU3MjgwMCwidCI6MTc5NjY0MzAwMCwieiI6IkFzaWEvU2hhbmdoYWkiLCJzIjoyODgwMCwiYyI6IuS4iua1tyIsImwiOiLotLrnu7_msYDpn7PkuZDljoUiLCJhIjpbIue7tOS5n-e6s-WPpOWFuOS5kOa0viJdLCJhaWQiOiJtY3QtNTk2MDFkOWYyMDllIn0",
-    "shareToken": "eyJ2IjoxLCJuIjoi57u05Lmf57qz5Y-k5YW45LmQ5rS-5LiT5Zy66Z-z5LmQ5LyaIiwiZCI6MTc5NjU3MjgwMCwidCI6MTc5NjY0MzAwMCwieiI6IkFzaWEvU2hhbmdoYWkiLCJzIjoyODgwMCwiYyI6IuS4iua1tyIsImwiOiLotLrnu7_msYDpn7PkuZDljoUiLCJhIjpbIue7tOS5n-e6s-WPpOWFuOS5kOa0viJdLCJhaWQiOiJtY3QtNTk2MDFkOWYyMDllIn0",
-    "posterMeta": {
-      "hero": {
-        "kicker": "✦ 政务双公示 · 准予行政许可",
-        "heroLine1": "维也纳古典乐派 · 上海站",
-        "heroLine2": "正式过审！政务批文已公示"
-      },
-      "dateDisplay": "2026.12.07",
-      "venueDisplay": "上海 · 贺绿汀音乐厅",
-      "featuredSongs": [],
-      "qrSize": 61,
-      "qrBits": "1111111010100010001010011000011111011010111011001101101111111100000101000001101101111100110101110010111110011100110100000110111010110011011100111110111000010110011110111100111010111011011101011101101100100101101010010100110101100100110101011101101110100111111100001011100111111100011001100000101100101110110000010111000111100100010001000100000010010111011100010000011111111010101010101010101010101010101010101010101010101111111000000000010111111110010010110001100110000011001000000000000011001110010000110101110010111111110111100010111111000001011111011010100101111001111111110100011011011111011011011001001010100101110101101011100111111110010110001111100111101111111010001101100001010111000011111101001101111110110100001000111101100010101011011011101111001010101111111111011011111101111011100110000011111010000001011110000110101101001101101101001100001011011111010011111110100001010001000100001001001011010001010001110000011011010100010100100100111110001011010011000101010111101101110011100000110101001011000111100001101111100111001010001101101101101111100100111100101010110111110010000110111100100011111100001011001100000101010101111011101100001000000101110100111000011011001010011110010010001110100111010110000001010011100110000111100110010011100011011110110100110110101010101110010010001000101000110111001001001011010111011001110011111010110110111000110111001010010100110100100101101111011101011111011001101010111100000100110001001110110101000101011000010101000111101111001000101001010011001000111011011010011010010111101000011001011110101111001111011000001001101100101001101110000001101011111001010010100000100100000011101011010011101110110000110000010110101000111001101100100100000111110111011000110110100111111000010111101001011111111111100100011111110111111100000111000101010100000111010011000110100110110010011111000101001100101011010100000100110111101011100000010001101011101011100101010001100000011110111001010001100111001111011101110001010010101111100010110111010110111111110110010110110011011111101000010000001011110001010111101100101001010011001010010001110011000011101001010011110010110110000100001111000100011011010100011000000001011011110110001110101010101111100100001000011001110001001100101010011000011011111011011101011010011100000100011100011011011101100001111101010110101001100101101001111101101101001011011010101011000011010100111100110010100001111001011001000100100000111011000110011001101111100010110111000000110100101001110011010111010100101101100010101100001111100011011111001111100010100110010100111001010110100110110110000101100100101100101111011101011100110101011011110011011100011011100100010010010010111010010101001010100010000001111010011011000010110001100011101000110010010101100011010111010100101110101010001010001110001000111010011001001110101011010111001011011000110101001101111001111011111000001110110111001011011000011000011110010010100110011010000111000110011000011100110011010100110001100010011111101010011101011010011111011011011010111100011100100000010001100010110001011101011001101111000101101001101101011000111111010111010011101011111010100100111011110010001001001001110100000000010001100101111011101001011010001000000000100100111100110111011011100001001011111010110100101101100011111111100000000110100010110111111001000110110101110110111111000100001111111000100100110111100011101010000100101001001011101011100100000101000100010010000111010001100100111001011101010001011010111010100011000011110100101111110110110110111111101111111101011101000001001011011101110111001010110111111011011111101101101110100010010000000110010010010100111010111111101110110011010000010101110010001111111100111111110100110001010100000111101111111011110111011101010011000011111110011011001100000111111"
-    },
-    "copyPack": {
-      "id": "mct-59601d9f209e",
-      "shareUrl": "https://beforeshow.doublewaterapps.com/s/eyJ2IjoxLCJuIjoi57u05Lmf57qz5Y-k5YW45LmQ5rS-5LiT5Zy66Z-z5LmQ5LyaIiwiZCI6MTc5NjU3MjgwMCwidCI6MTc5NjY0MzAwMCwieiI6IkFzaWEvU2hhbmdoYWkiLCJzIjoyODgwMCwiYyI6IuS4iua1tyIsImwiOiLotLrnu7_msYDpn7PkuZDljoUiLCJhIjpbIue7tOS5n-e6s-WPpOWFuOS5kOa0viJdLCJhaWQiOiJtY3QtNTk2MDFkOWYyMDllIn0",
-      "xiaohongshu": {
-        "titles": [
-          "蹲维也纳古典乐派上海抢票党！批文已落槌",
-          "上海演唱会获批！维也纳古典乐派排期场馆公",
-          "去维也纳古典乐派上海攻略党！官方排期出炉"
-        ],
-        "body": "这篇专门给还在蹲【维也纳古典乐派上海站】开票和回流票的朋友报个信：政府文旅批文已经正式公示过审！\n\n📄 审批机关：上海市文化和旅游局\n🔢 许可文号：沪文旅许[2026]6768号\n📅 核准档期：2026.12.07\n📍 核准场馆：上海 · 贺绿汀音乐厅\n\n🎫 蹲票党关键时间节点提醒：\n・批文已下代表场馆与档期已获行政许可，可重点盯紧官宣开票时间\n・提前在购票平台填好实名观演人信息，核对证件有效期\n・若首轮没抢到，重点留意开票后 24-48 小时免手续费退票回流窗口与二开通知\n\n蹲上海站抢票搭子的朋友评论区互踢提醒！\n\n#维也纳古典乐派 #上海演唱会抢票 #演唱会批文 #演出过审快报 #开场前",
-        "pinnedComment": "已经抢到票或准备蹲这场的朋友，可以先去 App Store 搜「开场前」，在「全国过审演出库」一键把本场排期加进锁屏倒计时蹲点 ✨",
-        "tags": [
-          "#演唱会批文",
-          "#上海演唱会",
-          "#维也纳古典乐派",
-          "#演出审批公示",
-          "#看演出前先预习",
-          "#开场前"
-        ],
-        "personas": {
-          "lineup": {
-            "persona": "lineup",
-            "personaLabel": "冲阵容/歌单党",
-            "title": "阵容党速看！维也纳古典乐派上海站正式过审",
-            "body": "这篇专门写给准备冲【维也纳古典乐派上海站】看阵容和歌单的朋友！\n\n📅 核准排期：2026.12.07\n📍 核准场馆：上海 · 贺绿汀音乐厅\n📄 政务文号：上海市文化和旅游局 · 沪文旅许[2026]6768号\n\n🎸 官方过审演出阵容与备案信息：\n・获批参演：维也纳古典乐派\n・核准批文：沪文旅许[2026]6768号\n\n本批次政务双公示已锁死排期与参演主体，后续若有变更增补曲目会第一时间追更！\n\n你最想在上海现场听到哪一首？评论区点歌蹲同场！\n\n#维也纳古典乐派 #上海演唱会 #演唱会报批歌单 #看演出前先预习 #开场前",
-            "pinnedComment": "想提前刷维也纳古典乐派巡演常驻歌单、设手机锁屏倒计时的朋友，去 App Store 搜「开场前」，在「全国过审演出库」点一下就能导入本场啦 ✨"
-          },
-          "guide": {
-            "persona": "guide",
-            "personaLabel": "冲攻略实操党",
-            "title": "去维也纳古典乐派上海攻略党！进散场必查",
-            "body": "这篇专门给第一次去【上海 · 贺绿汀音乐厅】看维也纳古典乐派的攻略党，出发前照着核对不踩坑：\n\n📅 演出时间：2026.12.07（建议提前 90 分钟到场过安检）\n📍 场馆定位：上海 · 贺绿汀音乐厅\n\n🧳 进场与散场实操清单：\n・强实名核验：务必带好【实体身份证原件】，人证脸三合一入场\n・安检与饮水：瓶装水通常需去盖或场馆内购买，自带空折叠杯最稳妥\n・续航必带：满电充电宝 + 数据线 + 纸巾 + 润喉糖\n・散场交通：提前查好场馆最近地铁口末班车时间，网约车建议走出管控区再叫车\n\n同去上海站的朋友有熟悉的散场抄近道攻略欢迎评论区补充！\n\n#维也纳古典乐派 #上海演唱会攻略 #看演出必带清单 #上海演出 #开场前",
-            "pinnedComment": "怕忘带证件或错过开演时间的朋友，去 App Store 搜「开场前」把这场加进桌面/灵动岛锁屏倒计时，开演前会自动提醒 ✨"
-          },
-          "ticket": {
-            "persona": "ticket",
-            "personaLabel": "冲票务蹲票党",
-            "title": "蹲维也纳古典乐派上海抢票党！批文已落槌",
-            "body": "这篇专门给还在蹲【维也纳古典乐派上海站】开票和回流票的朋友报个信：政府文旅批文已经正式公示过审！\n\n📄 审批机关：上海市文化和旅游局\n🔢 许可文号：沪文旅许[2026]6768号\n📅 核准档期：2026.12.07\n📍 核准场馆：上海 · 贺绿汀音乐厅\n\n🎫 蹲票党关键时间节点提醒：\n・批文已下代表场馆与档期已获行政许可，可重点盯紧官宣开票时间\n・提前在购票平台填好实名观演人信息，核对证件有效期\n・若首轮没抢到，重点留意开票后 24-48 小时免手续费退票回流窗口与二开通知\n\n蹲上海站抢票搭子的朋友评论区互踢提醒！\n\n#维也纳古典乐派 #上海演唱会抢票 #演唱会批文 #演出过审快报 #开场前",
-            "pinnedComment": "已经抢到票或准备蹲这场的朋友，可以先去 App Store 搜「开场前」，在「全国过审演出库」一键把本场排期加进锁屏倒计时蹲点 ✨"
-          },
-          "stage": {
-            "persona": "stage",
-            "personaLabel": "冲现场体验党",
-            "title": "冲现场必看！维也纳古典乐派上海场馆体验",
-            "body": "这篇专门写给看重现场声场与舞台视野的朋友，提前了解【维也纳古典乐派上海站】这次的核准场馆：\n\n🏟 场馆类型：专业剧院/音乐厅（上海 · 贺绿汀音乐厅）\n📅 演出排期：2026.12.07\n\n🔊 现场体验与选区参考：\n・声场与氛围：声学混响细腻、人声乐器层次极清，沉浸感拉满\n・看台 vs 内场：想沉浸看完整灯光舞美选正面看台中前排；想近距离看清表情互动冲内场前区\n・现场氛围预警：建议提前把主打代表作练熟，万人合唱体验翻倍\n\n去过这个场馆看演出的朋友，评论区聊聊哪块区域体验最顶？\n\n#维也纳古典乐派 #上海演唱会 #演唱会选座视野 #演出现场体验 #开场前",
-            "pinnedComment": "喜欢记录每场演出真实体验的朋友，去 App Store 搜「开场前」，演完当晚可以打勾记录现场真唱曲目并留存专属票根 ✨"
-          },
-          "photo": {
-            "persona": "photo",
-            "personaLabel": "冲拍照出片党",
-            "title": "去维也纳古典乐派上海拍照党！穿搭机位参考",
-            "body": "这篇专门给准备去【维也纳古典乐派上海站】拍美照记录仪式感的朋友！\n\n📍 打卡场馆：上海 · 贺绿汀音乐厅\n📅 观演日期：2026.12.07\n\n📸 观演出片与穿搭小贴士：\n・穿搭建议：简约松弛感或复古通勤风，剧场长廊与台阶非常好拍\n・黄金时间：开场前 1 小时日落蓝调时刻，在场馆外巨幅海报墙与导视灯箱旁顺光拍最出片\n・道具加分：手幅、应援物或手机锁屏演出倒计时同框举拍，氛围感直接拉满\n\n准备去上海站拍照打卡的姐妹评论区约互拍呀！\n\n#维也纳古典乐派 #演唱会穿搭 #看演出拍照姿势 #上海看演出 #开场前",
-            "pinnedComment": "想要高颜值手机锁屏倒计时同框拍照、散场生成纪念票根手账的姐妹，去 App Store 搜「开场前」就能免费用啦 ✨"
-          },
-          "postshow": {
-            "persona": "postshow",
-            "personaLabel": "散场复盘/戒断党",
-            "title": "维也纳古典乐派上海散场戒断！实唱打勾复盘",
-            "body": "刚从【维也纳古典乐派上海站】（上海 · 贺绿汀音乐厅）散场出来的朋友集合！后劲实在太大了！\n\n📅 本站场次：2026.12.07\n🎵 今晚现场哪一首大合唱和舞美最让你惊艳？\n\n欢迎今晚在现场的朋友在评论区交作业：\n・今晚最惊喜的曲目 / 安可瞬间\n・给下一站准备去现场的朋友留一句选座或进散场真香建议！\n\n#维也纳古典乐派 #演唱会戒断反应 #上海演唱会 #演唱会现场歌单 #开场前",
-            "pinnedComment": "刚散场想把今晚听到的歌逐首打勾存成纪念票根、或者蹲下一站巡演过审排期的朋友，去 App Store 搜「开场前」就能直接记录啦 ✨"
-          }
-        }
-      },
-      "weibo": {
-        "text": "#维也纳古典乐派上海演唱会# #演出批文快报# 【官方过审实锤】维也纳古典乐派专场音乐会 已获 上海市文化和旅游局 准予许可（沪文旅许[2026]6768号）！\n⏰ 时间：2026.12.07 | 📍 场馆：上海 · 贺绿汀音乐厅\n👉 戳链接一键加入《开场前》锁屏倒计时并开启试听室预习：https://beforeshow.doublewaterapps.com/s/eyJ2IjoxLCJuIjoi57u05Lmf57qz5Y-k5YW45LmQ5rS-5LiT5Zy66Z-z5LmQ5LyaIiwiZCI6MTc5NjU3MjgwMCwidCI6MTc5NjY0MzAwMCwieiI6IkFzaWEvU2hhbmdoYWkiLCJzIjoyODgwMCwiYyI6IuS4iua1tyIsImwiOiLotLrnu7_msYDpn7PkuZDljoUiLCJhIjpbIue7tOS5n-e6s-WPpOWFuOS5kOa0viJdLCJhaWQiOiJtY3QtNTk2MDFkOWYyMDllIn0"
-      },
-      "wechatGroup": {
-        "text": "【过审快报】维也纳古典乐派专场音乐会\n📅 2026.12.07 · 上海 · 贺绿汀音乐厅\n长按识别海报右下角二维码（或点链接 https://beforeshow.doublewaterapps.com/s/eyJ2IjoxLCJuIjoi57u05Lmf57qz5Y-k5YW45LmQ5rS-5LiT5Zy66Z-z5LmQ5LyaIiwiZCI6MTc5NjU3MjgwMCwidCI6MTc5NjY0MzAwMCwieiI6IkFzaWEvU2hhbmdoYWkiLCJzIjoyODgwMCwiYyI6IuS4iua1tyIsImwiOiLotLrnu7_msYDpn7PkuZDljoUiLCJhIjpbIue7tOS5n-e6s-WPpOWFuOS5kOa0viJdLCJhaWQiOiJtY3QtNTk2MDFkOWYyMDllIn0 ），一键把本场官方排期导入「开场前」锁屏倒计时！"
-      }
-    },
-    "sharePageHref": "/s/eyJ2IjoxLCJuIjoi57u05Lmf57qz5Y-k5YW45LmQ5rS-5LiT5Zy66Z-z5LmQ5LyaIiwiZCI6MTc5NjU3MjgwMCwidCI6MTc5NjY0MzAwMCwieiI6IkFzaWEvU2hhbmdoYWkiLCJzIjoyODgwMCwiYyI6IuS4iua1tyIsImwiOiLotLrnu7_msYDpn7PkuZDljoUiLCJhIjpbIue7tOS5n-e6s-WPpOWFuOS5kOa0viJdLCJhaWQiOiJtY3QtNTk2MDFkOWYyMDllIn0",
-    "guideHref": "/playlist-guide/",
-    "pageCount": 1,
-    "posterAssets": null
-  },
-  {
     "_id": "bj-2026-0241",
     "region": "华北",
     "city": "北京",
@@ -6325,11 +6197,11 @@ window.__BS_APPROVALS_CATALOG__ = [
     "eventCategory": "concert",
     "isWorthPublishing": true,
     "changeStatus": "scheduled",
-    "approvalNo": "440000522026000737",
+    "approvalNo": "440000522026001275",
     "parentApprovalNo": null,
     "approvalType": "new",
     "amendmentSummary": null,
-    "approvalDate": "2026-07-17",
+    "approvalDate": "2026-12-07",
     "approvalSourcePlatform": "广东省文化和旅游厅",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=c91ff7c8bab97ebccf2519867bfdd92b",
     "setlist": [],
@@ -6365,7 +6237,7 @@ window.__BS_APPROVALS_CATALOG__ = [
           "佛山演唱会获批！Dear Jane排期场馆公示",
           "去Dear Jane佛山攻略党！官方排期出炉"
         ],
-        "body": "这篇专门给还在蹲【Dear Jane佛山站】开票和回流票的朋友报个信：政府文旅批文已经正式公示过审！\n\n📄 审批机关：广东省文化和旅游厅\n🔢 许可文号：440000522026000737\n📅 核准档期：2026.12.12\n📍 核准场馆：佛山国际体育文化演艺中心\n\n🎫 蹲票党关键时间节点提醒：\n・批文已下代表场馆与档期已获行政许可，可重点盯紧官宣开票时间\n・提前在购票平台填好实名观演人信息，核对证件有效期\n・若首轮没抢到，重点留意开票后 24-48 小时免手续费退票回流窗口与二开通知\n\n蹲佛山站抢票搭子的朋友评论区互踢提醒！\n\n#DearJane #佛山演唱会抢票 #演唱会批文 #演出过审快报 #开场前",
+        "body": "这篇专门给还在蹲【Dear Jane佛山站】开票和回流票的朋友报个信：政府文旅批文已经正式公示过审！\n\n📄 审批机关：广东省文化和旅游厅\n🔢 许可文号：440000522026001275\n📅 核准档期：2026.12.12\n📍 核准场馆：佛山国际体育文化演艺中心\n\n🎫 蹲票党关键时间节点提醒：\n・批文已下代表场馆与档期已获行政许可，可重点盯紧官宣开票时间\n・提前在购票平台填好实名观演人信息，核对证件有效期\n・若首轮没抢到，重点留意开票后 24-48 小时免手续费退票回流窗口与二开通知\n\n蹲佛山站抢票搭子的朋友评论区互踢提醒！\n\n#DearJane #佛山演唱会抢票 #演唱会批文 #演出过审快报 #开场前",
         "pinnedComment": "已经抢到票或准备蹲这场的朋友，可以先去 App Store 搜「开场前」，在「全国过审演出库」一键把本场排期加进锁屏倒计时蹲点 ✨",
         "tags": [
           "#演唱会批文",
@@ -6380,7 +6252,7 @@ window.__BS_APPROVALS_CATALOG__ = [
             "persona": "lineup",
             "personaLabel": "冲阵容/歌单党",
             "title": "阵容党速看！Dear Jane佛山站正式过审",
-            "body": "这篇专门写给准备冲【Dear Jane佛山站】看阵容和歌单的朋友！\n\n📅 核准排期：2026.12.12\n📍 核准场馆：佛山国际体育文化演艺中心\n📄 政务文号：广东省文化和旅游厅 · 440000522026000737\n\n🎸 官方过审演出阵容与备案信息：\n・获批参演：Dear Jane\n・核准批文：440000522026000737\n\n本批次政务双公示已锁死排期与参演主体，后续若有变更增补曲目会第一时间追更！\n\n你最想在佛山现场听到哪一首？评论区点歌蹲同场！\n\n#DearJane #佛山演唱会 #演唱会报批歌单 #看演出前先预习 #开场前",
+            "body": "这篇专门写给准备冲【Dear Jane佛山站】看阵容和歌单的朋友！\n\n📅 核准排期：2026.12.12\n📍 核准场馆：佛山国际体育文化演艺中心\n📄 政务文号：广东省文化和旅游厅 · 440000522026001275\n\n🎸 官方过审演出阵容与备案信息：\n・获批参演：Dear Jane\n・核准批文：440000522026001275\n\n本批次政务双公示已锁死排期与参演主体，后续若有变更增补曲目会第一时间追更！\n\n你最想在佛山现场听到哪一首？评论区点歌蹲同场！\n\n#DearJane #佛山演唱会 #演唱会报批歌单 #看演出前先预习 #开场前",
             "pinnedComment": "想提前刷Dear Jane巡演常驻歌单、设手机锁屏倒计时的朋友，去 App Store 搜「开场前」，在「全国过审演出库」点一下就能导入本场啦 ✨"
           },
           "guide": {
@@ -6394,7 +6266,7 @@ window.__BS_APPROVALS_CATALOG__ = [
             "persona": "ticket",
             "personaLabel": "冲票务蹲票党",
             "title": "蹲Dear Jane佛山抢票党！批文已落槌",
-            "body": "这篇专门给还在蹲【Dear Jane佛山站】开票和回流票的朋友报个信：政府文旅批文已经正式公示过审！\n\n📄 审批机关：广东省文化和旅游厅\n🔢 许可文号：440000522026000737\n📅 核准档期：2026.12.12\n📍 核准场馆：佛山国际体育文化演艺中心\n\n🎫 蹲票党关键时间节点提醒：\n・批文已下代表场馆与档期已获行政许可，可重点盯紧官宣开票时间\n・提前在购票平台填好实名观演人信息，核对证件有效期\n・若首轮没抢到，重点留意开票后 24-48 小时免手续费退票回流窗口与二开通知\n\n蹲佛山站抢票搭子的朋友评论区互踢提醒！\n\n#DearJane #佛山演唱会抢票 #演唱会批文 #演出过审快报 #开场前",
+            "body": "这篇专门给还在蹲【Dear Jane佛山站】开票和回流票的朋友报个信：政府文旅批文已经正式公示过审！\n\n📄 审批机关：广东省文化和旅游厅\n🔢 许可文号：440000522026001275\n📅 核准档期：2026.12.12\n📍 核准场馆：佛山国际体育文化演艺中心\n\n🎫 蹲票党关键时间节点提醒：\n・批文已下代表场馆与档期已获行政许可，可重点盯紧官宣开票时间\n・提前在购票平台填好实名观演人信息，核对证件有效期\n・若首轮没抢到，重点留意开票后 24-48 小时免手续费退票回流窗口与二开通知\n\n蹲佛山站抢票搭子的朋友评论区互踢提醒！\n\n#DearJane #佛山演唱会抢票 #演唱会批文 #演出过审快报 #开场前",
             "pinnedComment": "已经抢到票或准备蹲这场的朋友，可以先去 App Store 搜「开场前」，在「全国过审演出库」一键把本场排期加进锁屏倒计时蹲点 ✨"
           },
           "stage": {
@@ -6421,7 +6293,7 @@ window.__BS_APPROVALS_CATALOG__ = [
         }
       },
       "weibo": {
-        "text": "#DearJane佛山演唱会# #演出批文快报# 【官方过审实锤】Dearest Dear Jane Live 佛山站 已获 广东省文化和旅游厅 准予许可（440000522026000737）！\n⏰ 时间：2026.12.12 | 📍 场馆：佛山国际体育文化演艺中心\n👉 戳链接一键加入《开场前》锁屏倒计时并开启试听室预习：https://beforeshow.doublewaterapps.com/s/eyJ2IjoxLCJuIjoiRGVhcmVzdCBEZWFyIEphbmUgTGl2ZSDkvZvlsbHnq5kiLCJkIjoxNzk3MDA0ODAwLCJ0IjoxNzk3MDc1MDAwLCJ6IjoiQXNpYS9TaGFuZ2hhaSIsInMiOjI4ODAwLCJjIjoi5L2b5bGxIiwibCI6IuS9m-WxseWbvemZheS9k-iCsuaWh-WMlua8lOiJuuS4reW_gyIsImEiOlsiRGVhciBKYW5lIl0sImFpZCI6Im1jdC1jOTFmZjdjOGJhYjkifQ"
+        "text": "#DearJane佛山演唱会# #演出批文快报# 【官方过审实锤】Dearest Dear Jane Live 佛山站 已获 广东省文化和旅游厅 准予许可（440000522026001275）！\n⏰ 时间：2026.12.12 | 📍 场馆：佛山国际体育文化演艺中心\n👉 戳链接一键加入《开场前》锁屏倒计时并开启试听室预习：https://beforeshow.doublewaterapps.com/s/eyJ2IjoxLCJuIjoiRGVhcmVzdCBEZWFyIEphbmUgTGl2ZSDkvZvlsbHnq5kiLCJkIjoxNzk3MDA0ODAwLCJ0IjoxNzk3MDc1MDAwLCJ6IjoiQXNpYS9TaGFuZ2hhaSIsInMiOjI4ODAwLCJjIjoi5L2b5bGxIiwibCI6IuS9m-WxseWbvemZheS9k-iCsuaWh-WMlua8lOiJuuS4reW_gyIsImEiOlsiRGVhciBKYW5lIl0sImFpZCI6Im1jdC1jOTFmZjdjOGJhYjkifQ"
       },
       "wechatGroup": {
         "text": "【过审快报】Dearest Dear Jane Live 佛山站\n📅 2026.12.12 · 佛山国际体育文化演艺中心\n长按识别海报右下角二维码（或点链接 https://beforeshow.doublewaterapps.com/s/eyJ2IjoxLCJuIjoiRGVhcmVzdCBEZWFyIEphbmUgTGl2ZSDkvZvlsbHnq5kiLCJkIjoxNzk3MDA0ODAwLCJ0IjoxNzk3MDc1MDAwLCJ6IjoiQXNpYS9TaGFuZ2hhaSIsInMiOjI4ODAwLCJjIjoi5L2b5bGxIiwibCI6IuS9m-WxseWbvemZheS9k-iCsuaWh-WMlua8lOiJuuS4reW_gyIsImEiOlsiRGVhciBKYW5lIl0sImFpZCI6Im1jdC1jOTFmZjdjOGJhYjkifQ ），一键把本场官方排期导入「开场前」锁屏倒计时！"
@@ -11863,11 +11735,11 @@ window.__BS_APPROVALS_CATALOG__ = [
     "eventCategory": "concert",
     "isWorthPublishing": true,
     "changeStatus": "scheduled",
-    "approvalNo": "440100522026001418",
+    "approvalNo": "440100522026001962",
     "parentApprovalNo": null,
     "approvalType": "new",
     "amendmentSummary": null,
-    "approvalDate": "2026-09-03",
+    "approvalDate": "2026-12-07",
     "approvalSourcePlatform": "广州市文化广电旅游局",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=6d2e3dcc375a5b4346150fed7da30e7c",
     "setlist": [],
@@ -11903,7 +11775,7 @@ window.__BS_APPROVALS_CATALOG__ = [
           "广州演唱会获批！林忆莲排期场馆公示",
           "去林忆莲广州攻略党！官方排期出炉"
         ],
-        "body": "这篇专门给还在蹲【林忆莲广州站】开票和回流票的朋友报个信：政府文旅批文已经正式公示过审！\n\n📄 审批机关：广州市文化广电旅游局\n🔢 许可文号：440100522026001418\n📅 核准档期：2026.12.19 – 12.20\n📍 核准场馆：广州大学城体育中心体育场\n\n🎫 蹲票党关键时间节点提醒：\n・批文已下代表场馆与档期已获行政许可，可重点盯紧官宣开票时间\n・提前在购票平台填好实名观演人信息，核对证件有效期\n・若首轮没抢到，重点留意开票后 24-48 小时免手续费退票回流窗口与二开通知\n\n蹲广州站抢票搭子的朋友评论区互踢提醒！\n\n#林忆莲 #广州演唱会抢票 #演唱会批文 #演出过审快报 #开场前",
+        "body": "这篇专门给还在蹲【林忆莲广州站】开票和回流票的朋友报个信：政府文旅批文已经正式公示过审！\n\n📄 审批机关：广州市文化广电旅游局\n🔢 许可文号：440100522026001962\n📅 核准档期：2026.12.19 – 12.20\n📍 核准场馆：广州大学城体育中心体育场\n\n🎫 蹲票党关键时间节点提醒：\n・批文已下代表场馆与档期已获行政许可，可重点盯紧官宣开票时间\n・提前在购票平台填好实名观演人信息，核对证件有效期\n・若首轮没抢到，重点留意开票后 24-48 小时免手续费退票回流窗口与二开通知\n\n蹲广州站抢票搭子的朋友评论区互踢提醒！\n\n#林忆莲 #广州演唱会抢票 #演唱会批文 #演出过审快报 #开场前",
         "pinnedComment": "已经抢到票或准备蹲这场的朋友，可以先去 App Store 搜「开场前」，在「全国过审演出库」一键把本场排期加进锁屏倒计时蹲点 ✨",
         "tags": [
           "#演唱会批文",
@@ -11918,7 +11790,7 @@ window.__BS_APPROVALS_CATALOG__ = [
             "persona": "lineup",
             "personaLabel": "冲阵容/歌单党",
             "title": "阵容党速看！林忆莲广州站正式过审",
-            "body": "这篇专门写给准备冲【林忆莲广州站】看阵容和歌单的朋友！\n\n📅 核准排期：2026.12.19 – 12.20\n📍 核准场馆：广州大学城体育中心体育场\n📄 政务文号：广州市文化广电旅游局 · 440100522026001418\n\n🎸 官方过审演出阵容与备案信息：\n・获批参演：林忆莲\n・核准批文：440100522026001418\n\n本批次政务双公示已锁死排期与参演主体，后续若有变更增补曲目会第一时间追更！\n\n你最想在广州现场听到哪一首？评论区点歌蹲同场！\n\n#林忆莲 #广州演唱会 #演唱会报批歌单 #看演出前先预习 #开场前",
+            "body": "这篇专门写给准备冲【林忆莲广州站】看阵容和歌单的朋友！\n\n📅 核准排期：2026.12.19 – 12.20\n📍 核准场馆：广州大学城体育中心体育场\n📄 政务文号：广州市文化广电旅游局 · 440100522026001962\n\n🎸 官方过审演出阵容与备案信息：\n・获批参演：林忆莲\n・核准批文：440100522026001962\n\n本批次政务双公示已锁死排期与参演主体，后续若有变更增补曲目会第一时间追更！\n\n你最想在广州现场听到哪一首？评论区点歌蹲同场！\n\n#林忆莲 #广州演唱会 #演唱会报批歌单 #看演出前先预习 #开场前",
             "pinnedComment": "想提前刷林忆莲巡演常驻歌单、设手机锁屏倒计时的朋友，去 App Store 搜「开场前」，在「全国过审演出库」点一下就能导入本场啦 ✨"
           },
           "guide": {
@@ -11932,7 +11804,7 @@ window.__BS_APPROVALS_CATALOG__ = [
             "persona": "ticket",
             "personaLabel": "冲票务蹲票党",
             "title": "蹲林忆莲广州抢票党！批文已落槌",
-            "body": "这篇专门给还在蹲【林忆莲广州站】开票和回流票的朋友报个信：政府文旅批文已经正式公示过审！\n\n📄 审批机关：广州市文化广电旅游局\n🔢 许可文号：440100522026001418\n📅 核准档期：2026.12.19 – 12.20\n📍 核准场馆：广州大学城体育中心体育场\n\n🎫 蹲票党关键时间节点提醒：\n・批文已下代表场馆与档期已获行政许可，可重点盯紧官宣开票时间\n・提前在购票平台填好实名观演人信息，核对证件有效期\n・若首轮没抢到，重点留意开票后 24-48 小时免手续费退票回流窗口与二开通知\n\n蹲广州站抢票搭子的朋友评论区互踢提醒！\n\n#林忆莲 #广州演唱会抢票 #演唱会批文 #演出过审快报 #开场前",
+            "body": "这篇专门给还在蹲【林忆莲广州站】开票和回流票的朋友报个信：政府文旅批文已经正式公示过审！\n\n📄 审批机关：广州市文化广电旅游局\n🔢 许可文号：440100522026001962\n📅 核准档期：2026.12.19 – 12.20\n📍 核准场馆：广州大学城体育中心体育场\n\n🎫 蹲票党关键时间节点提醒：\n・批文已下代表场馆与档期已获行政许可，可重点盯紧官宣开票时间\n・提前在购票平台填好实名观演人信息，核对证件有效期\n・若首轮没抢到，重点留意开票后 24-48 小时免手续费退票回流窗口与二开通知\n\n蹲广州站抢票搭子的朋友评论区互踢提醒！\n\n#林忆莲 #广州演唱会抢票 #演唱会批文 #演出过审快报 #开场前",
             "pinnedComment": "已经抢到票或准备蹲这场的朋友，可以先去 App Store 搜「开场前」，在「全国过审演出库」一键把本场排期加进锁屏倒计时蹲点 ✨"
           },
           "stage": {
@@ -11959,7 +11831,7 @@ window.__BS_APPROVALS_CATALOG__ = [
         }
       },
       "weibo": {
-        "text": "#林忆莲广州演唱会# #演出批文快报# 【官方过审实锤】林忆莲《回响：终章》2026 巡回演唱会-广州站 已获 广州市文化广电旅游局 准予许可（440100522026001418）！\n⏰ 时间：2026.12.19 – 12.20 | 📍 场馆：广州大学城体育中心体育场\n👉 戳链接一键加入《开场前》锁屏倒计时并开启试听室预习：https://beforeshow.doublewaterapps.com/s/eyJ2IjoxLCJuIjoi5p6X5b-G6I6y44CK5Zue5ZON77ya57uI56ug44CLMjAyNiDlt6Hlm57mvJTllLHkvJot5bm_5bee56uZIiwiZCI6MTc5NzYwOTYwMCwidCI6MTc5NzY3OTgwMCwiZSI6MTc5NzY5NjAwMCwieiI6IkFzaWEvU2hhbmdoYWkiLCJzIjoyODgwMCwiYyI6IuW5v-W3niIsImwiOiLlub_lt57lpKflrabln47kvZPogrLkuK3lv4PkvZPogrLlnLoiLCJhIjpbIuael-W_huiOsiJdLCJhaWQiOiJtY3QtNmQyZTNkY2MzNzVhIn0"
+        "text": "#林忆莲广州演唱会# #演出批文快报# 【官方过审实锤】林忆莲《回响：终章》2026 巡回演唱会-广州站 已获 广州市文化广电旅游局 准予许可（440100522026001962）！\n⏰ 时间：2026.12.19 – 12.20 | 📍 场馆：广州大学城体育中心体育场\n👉 戳链接一键加入《开场前》锁屏倒计时并开启试听室预习：https://beforeshow.doublewaterapps.com/s/eyJ2IjoxLCJuIjoi5p6X5b-G6I6y44CK5Zue5ZON77ya57uI56ug44CLMjAyNiDlt6Hlm57mvJTllLHkvJot5bm_5bee56uZIiwiZCI6MTc5NzYwOTYwMCwidCI6MTc5NzY3OTgwMCwiZSI6MTc5NzY5NjAwMCwieiI6IkFzaWEvU2hhbmdoYWkiLCJzIjoyODgwMCwiYyI6IuW5v-W3niIsImwiOiLlub_lt57lpKflrabln47kvZPogrLkuK3lv4PkvZPogrLlnLoiLCJhIjpbIuael-W_huiOsiJdLCJhaWQiOiJtY3QtNmQyZTNkY2MzNzVhIn0"
       },
       "wechatGroup": {
         "text": "【过审快报】林忆莲《回响：终章》2026 巡回演唱会-广州站\n📅 2026.12.19 – 12.20 · 广州大学城体育中心体育场\n长按识别海报右下角二维码（或点链接 https://beforeshow.doublewaterapps.com/s/eyJ2IjoxLCJuIjoi5p6X5b-G6I6y44CK5Zue5ZON77ya57uI56ug44CLMjAyNiDlt6Hlm57mvJTllLHkvJot5bm_5bee56uZIiwiZCI6MTc5NzYwOTYwMCwidCI6MTc5NzY3OTgwMCwiZSI6MTc5NzY5NjAwMCwieiI6IkFzaWEvU2hhbmdoYWkiLCJzIjoyODgwMCwiYyI6IuW5v-W3niIsImwiOiLlub_lt57lpKflrabln47kvZPogrLkuK3lv4PkvZPogrLlnLoiLCJhIjpbIuael-W_huiOsiJdLCJhaWQiOiJtY3QtNmQyZTNkY2MzNzVhIn0 ），一键把本场官方排期导入「开场前」锁屏倒计时！"
@@ -11993,11 +11865,11 @@ window.__BS_APPROVALS_CATALOG__ = [
     "eventCategory": "concert",
     "isWorthPublishing": true,
     "changeStatus": "scheduled",
-    "approvalNo": "440000522026000950",
+    "approvalNo": "440000522026001269",
     "parentApprovalNo": null,
     "approvalType": "new",
     "amendmentSummary": null,
-    "approvalDate": "2026-09-15",
+    "approvalDate": "2026-12-07",
     "approvalSourcePlatform": "广东省文化和旅游厅",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=876e43576c1b72dc70f095b5c8ecb1f7",
     "setlist": [],
@@ -12033,7 +11905,7 @@ window.__BS_APPROVALS_CATALOG__ = [
           "深圳演唱会获批！鹭卓排期场馆公示",
           "去鹭卓深圳攻略党！官方排期出炉"
         ],
-        "body": "这篇专门给还在蹲【鹭卓深圳站】开票和回流票的朋友报个信：政府文旅批文已经正式公示过审！\n\n📄 审批机关：广东省文化和旅游厅\n🔢 许可文号：440000522026000950\n📅 核准档期：2026.12.19 – 12.20\n📍 核准场馆：深圳大运中心体育馆\n\n🎫 蹲票党关键时间节点提醒：\n・批文已下代表场馆与档期已获行政许可，可重点盯紧官宣开票时间\n・提前在购票平台填好实名观演人信息，核对证件有效期\n・若首轮没抢到，重点留意开票后 24-48 小时免手续费退票回流窗口与二开通知\n\n蹲深圳站抢票搭子的朋友评论区互踢提醒！\n\n#鹭卓 #深圳演唱会抢票 #演唱会批文 #演出过审快报 #开场前",
+        "body": "这篇专门给还在蹲【鹭卓深圳站】开票和回流票的朋友报个信：政府文旅批文已经正式公示过审！\n\n📄 审批机关：广东省文化和旅游厅\n🔢 许可文号：440000522026001269\n📅 核准档期：2026.12.19 – 12.20\n📍 核准场馆：深圳大运中心体育馆\n\n🎫 蹲票党关键时间节点提醒：\n・批文已下代表场馆与档期已获行政许可，可重点盯紧官宣开票时间\n・提前在购票平台填好实名观演人信息，核对证件有效期\n・若首轮没抢到，重点留意开票后 24-48 小时免手续费退票回流窗口与二开通知\n\n蹲深圳站抢票搭子的朋友评论区互踢提醒！\n\n#鹭卓 #深圳演唱会抢票 #演唱会批文 #演出过审快报 #开场前",
         "pinnedComment": "已经抢到票或准备蹲这场的朋友，可以先去 App Store 搜「开场前」，在「全国过审演出库」一键把本场排期加进锁屏倒计时蹲点 ✨",
         "tags": [
           "#演唱会批文",
@@ -12048,7 +11920,7 @@ window.__BS_APPROVALS_CATALOG__ = [
             "persona": "lineup",
             "personaLabel": "冲阵容/歌单党",
             "title": "阵容党速看！鹭卓深圳站正式过审",
-            "body": "这篇专门写给准备冲【鹭卓深圳站】看阵容和歌单的朋友！\n\n📅 核准排期：2026.12.19 – 12.20\n📍 核准场馆：深圳大运中心体育馆\n📄 政务文号：广东省文化和旅游厅 · 440000522026000950\n\n🎸 官方过审演出阵容与备案信息：\n・获批参演：鹭卓\n・核准批文：440000522026000950\n\n本批次政务双公示已锁死排期与参演主体，后续若有变更增补曲目会第一时间追更！\n\n你最想在深圳现场听到哪一首？评论区点歌蹲同场！\n\n#鹭卓 #深圳演唱会 #演唱会报批歌单 #看演出前先预习 #开场前",
+            "body": "这篇专门写给准备冲【鹭卓深圳站】看阵容和歌单的朋友！\n\n📅 核准排期：2026.12.19 – 12.20\n📍 核准场馆：深圳大运中心体育馆\n📄 政务文号：广东省文化和旅游厅 · 440000522026001269\n\n🎸 官方过审演出阵容与备案信息：\n・获批参演：鹭卓\n・核准批文：440000522026001269\n\n本批次政务双公示已锁死排期与参演主体，后续若有变更增补曲目会第一时间追更！\n\n你最想在深圳现场听到哪一首？评论区点歌蹲同场！\n\n#鹭卓 #深圳演唱会 #演唱会报批歌单 #看演出前先预习 #开场前",
             "pinnedComment": "想提前刷鹭卓巡演常驻歌单、设手机锁屏倒计时的朋友，去 App Store 搜「开场前」，在「全国过审演出库」点一下就能导入本场啦 ✨"
           },
           "guide": {
@@ -12062,7 +11934,7 @@ window.__BS_APPROVALS_CATALOG__ = [
             "persona": "ticket",
             "personaLabel": "冲票务蹲票党",
             "title": "蹲鹭卓深圳抢票党！批文已落槌",
-            "body": "这篇专门给还在蹲【鹭卓深圳站】开票和回流票的朋友报个信：政府文旅批文已经正式公示过审！\n\n📄 审批机关：广东省文化和旅游厅\n🔢 许可文号：440000522026000950\n📅 核准档期：2026.12.19 – 12.20\n📍 核准场馆：深圳大运中心体育馆\n\n🎫 蹲票党关键时间节点提醒：\n・批文已下代表场馆与档期已获行政许可，可重点盯紧官宣开票时间\n・提前在购票平台填好实名观演人信息，核对证件有效期\n・若首轮没抢到，重点留意开票后 24-48 小时免手续费退票回流窗口与二开通知\n\n蹲深圳站抢票搭子的朋友评论区互踢提醒！\n\n#鹭卓 #深圳演唱会抢票 #演唱会批文 #演出过审快报 #开场前",
+            "body": "这篇专门给还在蹲【鹭卓深圳站】开票和回流票的朋友报个信：政府文旅批文已经正式公示过审！\n\n📄 审批机关：广东省文化和旅游厅\n🔢 许可文号：440000522026001269\n📅 核准档期：2026.12.19 – 12.20\n📍 核准场馆：深圳大运中心体育馆\n\n🎫 蹲票党关键时间节点提醒：\n・批文已下代表场馆与档期已获行政许可，可重点盯紧官宣开票时间\n・提前在购票平台填好实名观演人信息，核对证件有效期\n・若首轮没抢到，重点留意开票后 24-48 小时免手续费退票回流窗口与二开通知\n\n蹲深圳站抢票搭子的朋友评论区互踢提醒！\n\n#鹭卓 #深圳演唱会抢票 #演唱会批文 #演出过审快报 #开场前",
             "pinnedComment": "已经抢到票或准备蹲这场的朋友，可以先去 App Store 搜「开场前」，在「全国过审演出库」一键把本场排期加进锁屏倒计时蹲点 ✨"
           },
           "stage": {
@@ -12089,7 +11961,7 @@ window.__BS_APPROVALS_CATALOG__ = [
         }
       },
       "weibo": {
-        "text": "#鹭卓深圳演唱会# #演出批文快报# 【官方过审实锤】鹭卓 2026 Ready To The Top Ⅱ 巡回演唱会-深圳站 已获 广东省文化和旅游厅 准予许可（440000522026000950）！\n⏰ 时间：2026.12.19 – 12.20 | 📍 场馆：深圳大运中心体育馆\n👉 戳链接一键加入《开场前》锁屏倒计时并开启试听室预习：https://beforeshow.doublewaterapps.com/s/eyJ2IjoxLCJuIjoi6bmt5Y2TIDIwMjYgUmVhZHkgVG8gVGhlIFRvcCDihaEg5beh5Zue5ryU5ZSx5LyaLea3seWcs-ermSIsImQiOjE3OTc2MDk2MDAsInQiOjE3OTc2Nzk4MDAsImUiOjE3OTc2OTYwMDAsInoiOiJBc2lhL1NoYW5naGFpIiwicyI6Mjg4MDAsImMiOiLmt7HlnLMiLCJsIjoi5rex5Zyz5aSn6L-Q5Lit5b-D5L2T6IKy6aaGIiwiYSI6WyLpua3ljZMiXSwiYWlkIjoibWN0LTg3NmU0MzU3NmMxYiJ9"
+        "text": "#鹭卓深圳演唱会# #演出批文快报# 【官方过审实锤】鹭卓 2026 Ready To The Top Ⅱ 巡回演唱会-深圳站 已获 广东省文化和旅游厅 准予许可（440000522026001269）！\n⏰ 时间：2026.12.19 – 12.20 | 📍 场馆：深圳大运中心体育馆\n👉 戳链接一键加入《开场前》锁屏倒计时并开启试听室预习：https://beforeshow.doublewaterapps.com/s/eyJ2IjoxLCJuIjoi6bmt5Y2TIDIwMjYgUmVhZHkgVG8gVGhlIFRvcCDihaEg5beh5Zue5ryU5ZSx5LyaLea3seWcs-ermSIsImQiOjE3OTc2MDk2MDAsInQiOjE3OTc2Nzk4MDAsImUiOjE3OTc2OTYwMDAsInoiOiJBc2lhL1NoYW5naGFpIiwicyI6Mjg4MDAsImMiOiLmt7HlnLMiLCJsIjoi5rex5Zyz5aSn6L-Q5Lit5b-D5L2T6IKy6aaGIiwiYSI6WyLpua3ljZMiXSwiYWlkIjoibWN0LTg3NmU0MzU3NmMxYiJ9"
       },
       "wechatGroup": {
         "text": "【过审快报】鹭卓 2026 Ready To The Top Ⅱ 巡回演唱会-深圳站\n📅 2026.12.19 – 12.20 · 深圳大运中心体育馆\n长按识别海报右下角二维码（或点链接 https://beforeshow.doublewaterapps.com/s/eyJ2IjoxLCJuIjoi6bmt5Y2TIDIwMjYgUmVhZHkgVG8gVGhlIFRvcCDihaEg5beh5Zue5ryU5ZSx5LyaLea3seWcs-ermSIsImQiOjE3OTc2MDk2MDAsInQiOjE3OTc2Nzk4MDAsImUiOjE3OTc2OTYwMDAsInoiOiJBc2lhL1NoYW5naGFpIiwicyI6Mjg4MDAsImMiOiLmt7HlnLMiLCJsIjoi5rex5Zyz5aSn6L-Q5Lit5b-D5L2T6IKy6aaGIiwiYSI6WyLpua3ljZMiXSwiYWlkIjoibWN0LTg3NmU0MzU3NmMxYiJ9 ），一键把本场官方排期导入「开场前」锁屏倒计时！"
@@ -13535,11 +13407,11 @@ window.__BS_APPROVALS_CATALOG__ = [
     "eventCategory": "concert",
     "isWorthPublishing": true,
     "changeStatus": "scheduled",
-    "approvalNo": "330000522026002631",
+    "approvalNo": "330000522026002680",
     "parentApprovalNo": null,
     "approvalType": "new",
     "amendmentSummary": null,
-    "approvalDate": "2026-11-27",
+    "approvalDate": "2026-12-07",
     "approvalSourcePlatform": "浙江省文化广电和旅游厅",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=e43558173275140e2a7b2163cf48d371",
     "setlist": [],
@@ -13575,7 +13447,7 @@ window.__BS_APPROVALS_CATALOG__ = [
           "杭州演唱会获批！庾澄庆排期场馆公示",
           "去庾澄庆杭州攻略党！官方排期出炉"
         ],
-        "body": "这篇专门给还在蹲【庾澄庆杭州站】开票和回流票的朋友报个信：政府文旅批文已经正式公示过审！\n\n📄 审批机关：浙江省文化广电和旅游厅\n🔢 许可文号：330000522026002631\n📅 核准档期：2026.12.19\n📍 核准场馆：杭州奥体AT中心体育馆\n\n🎫 蹲票党关键时间节点提醒：\n・批文已下代表场馆与档期已获行政许可，可重点盯紧官宣开票时间\n・提前在购票平台填好实名观演人信息，核对证件有效期\n・若首轮没抢到，重点留意开票后 24-48 小时免手续费退票回流窗口与二开通知\n\n蹲杭州站抢票搭子的朋友评论区互踢提醒！\n\n#庾澄庆 #杭州演唱会抢票 #演唱会批文 #演出过审快报 #开场前",
+        "body": "这篇专门给还在蹲【庾澄庆杭州站】开票和回流票的朋友报个信：政府文旅批文已经正式公示过审！\n\n📄 审批机关：浙江省文化广电和旅游厅\n🔢 许可文号：330000522026002680\n📅 核准档期：2026.12.19\n📍 核准场馆：杭州奥体AT中心体育馆\n\n🎫 蹲票党关键时间节点提醒：\n・批文已下代表场馆与档期已获行政许可，可重点盯紧官宣开票时间\n・提前在购票平台填好实名观演人信息，核对证件有效期\n・若首轮没抢到，重点留意开票后 24-48 小时免手续费退票回流窗口与二开通知\n\n蹲杭州站抢票搭子的朋友评论区互踢提醒！\n\n#庾澄庆 #杭州演唱会抢票 #演唱会批文 #演出过审快报 #开场前",
         "pinnedComment": "已经抢到票或准备蹲这场的朋友，可以先去 App Store 搜「开场前」，在「全国过审演出库」一键把本场排期加进锁屏倒计时蹲点 ✨",
         "tags": [
           "#演唱会批文",
@@ -13590,7 +13462,7 @@ window.__BS_APPROVALS_CATALOG__ = [
             "persona": "lineup",
             "personaLabel": "冲阵容/歌单党",
             "title": "阵容党速看！庾澄庆杭州站正式过审",
-            "body": "这篇专门写给准备冲【庾澄庆杭州站】看阵容和歌单的朋友！\n\n📅 核准排期：2026.12.19\n📍 核准场馆：杭州奥体AT中心体育馆\n📄 政务文号：浙江省文化广电和旅游厅 · 330000522026002631\n\n🎸 官方过审演出阵容与备案信息：\n・获批参演：庾澄庆\n・核准批文：330000522026002631\n\n本批次政务双公示已锁死排期与参演主体，后续若有变更增补曲目会第一时间追更！\n\n你最想在杭州现场听到哪一首？评论区点歌蹲同场！\n\n#庾澄庆 #杭州演唱会 #演唱会报批歌单 #看演出前先预习 #开场前",
+            "body": "这篇专门写给准备冲【庾澄庆杭州站】看阵容和歌单的朋友！\n\n📅 核准排期：2026.12.19\n📍 核准场馆：杭州奥体AT中心体育馆\n📄 政务文号：浙江省文化广电和旅游厅 · 330000522026002680\n\n🎸 官方过审演出阵容与备案信息：\n・获批参演：庾澄庆\n・核准批文：330000522026002680\n\n本批次政务双公示已锁死排期与参演主体，后续若有变更增补曲目会第一时间追更！\n\n你最想在杭州现场听到哪一首？评论区点歌蹲同场！\n\n#庾澄庆 #杭州演唱会 #演唱会报批歌单 #看演出前先预习 #开场前",
             "pinnedComment": "想提前刷庾澄庆巡演常驻歌单、设手机锁屏倒计时的朋友，去 App Store 搜「开场前」，在「全国过审演出库」点一下就能导入本场啦 ✨"
           },
           "guide": {
@@ -13604,7 +13476,7 @@ window.__BS_APPROVALS_CATALOG__ = [
             "persona": "ticket",
             "personaLabel": "冲票务蹲票党",
             "title": "蹲庾澄庆杭州抢票党！批文已落槌",
-            "body": "这篇专门给还在蹲【庾澄庆杭州站】开票和回流票的朋友报个信：政府文旅批文已经正式公示过审！\n\n📄 审批机关：浙江省文化广电和旅游厅\n🔢 许可文号：330000522026002631\n📅 核准档期：2026.12.19\n📍 核准场馆：杭州奥体AT中心体育馆\n\n🎫 蹲票党关键时间节点提醒：\n・批文已下代表场馆与档期已获行政许可，可重点盯紧官宣开票时间\n・提前在购票平台填好实名观演人信息，核对证件有效期\n・若首轮没抢到，重点留意开票后 24-48 小时免手续费退票回流窗口与二开通知\n\n蹲杭州站抢票搭子的朋友评论区互踢提醒！\n\n#庾澄庆 #杭州演唱会抢票 #演唱会批文 #演出过审快报 #开场前",
+            "body": "这篇专门给还在蹲【庾澄庆杭州站】开票和回流票的朋友报个信：政府文旅批文已经正式公示过审！\n\n📄 审批机关：浙江省文化广电和旅游厅\n🔢 许可文号：330000522026002680\n📅 核准档期：2026.12.19\n📍 核准场馆：杭州奥体AT中心体育馆\n\n🎫 蹲票党关键时间节点提醒：\n・批文已下代表场馆与档期已获行政许可，可重点盯紧官宣开票时间\n・提前在购票平台填好实名观演人信息，核对证件有效期\n・若首轮没抢到，重点留意开票后 24-48 小时免手续费退票回流窗口与二开通知\n\n蹲杭州站抢票搭子的朋友评论区互踢提醒！\n\n#庾澄庆 #杭州演唱会抢票 #演唱会批文 #演出过审快报 #开场前",
             "pinnedComment": "已经抢到票或准备蹲这场的朋友，可以先去 App Store 搜「开场前」，在「全国过审演出库」一键把本场排期加进锁屏倒计时蹲点 ✨"
           },
           "stage": {
@@ -13631,7 +13503,7 @@ window.__BS_APPROVALS_CATALOG__ = [
         }
       },
       "weibo": {
-        "text": "#庾澄庆杭州演唱会# #演出批文快报# 【官方过审实锤】「整晚哈音乐」庾澄庆2026巡回演唱会-杭州站 已获 浙江省文化广电和旅游厅 准予许可（330000522026002631）！\n⏰ 时间：2026.12.19 | 📍 场馆：杭州奥体AT中心体育馆\n👉 戳链接一键加入《开场前》锁屏倒计时并开启试听室预习：https://beforeshow.doublewaterapps.com/s/eyJ2IjoxLCJuIjoi44CM5pW05pma5ZOI6Z-z5LmQ44CN5bq-5r6E5bqGMjAyNuW3oeWbnua8lOWUseS8mi3mna3lt57nq5kiLCJkIjoxNzk3NjA5NjAwLCJ0IjoxNzk3Njc5ODAwLCJ6IjoiQXNpYS9TaGFuZ2hhaSIsInMiOjI4ODAwLCJjIjoi5p2t5beeIiwibCI6IuadreW3nuWlpeS9k0FU5Lit5b-D5L2T6IKy6aaGIiwiYSI6WyLlur7mvoTluoYiXSwiYWlkIjoibWN0LWU0MzU1ODE3MzI3NSJ9"
+        "text": "#庾澄庆杭州演唱会# #演出批文快报# 【官方过审实锤】「整晚哈音乐」庾澄庆2026巡回演唱会-杭州站 已获 浙江省文化广电和旅游厅 准予许可（330000522026002680）！\n⏰ 时间：2026.12.19 | 📍 场馆：杭州奥体AT中心体育馆\n👉 戳链接一键加入《开场前》锁屏倒计时并开启试听室预习：https://beforeshow.doublewaterapps.com/s/eyJ2IjoxLCJuIjoi44CM5pW05pma5ZOI6Z-z5LmQ44CN5bq-5r6E5bqGMjAyNuW3oeWbnua8lOWUseS8mi3mna3lt57nq5kiLCJkIjoxNzk3NjA5NjAwLCJ0IjoxNzk3Njc5ODAwLCJ6IjoiQXNpYS9TaGFuZ2hhaSIsInMiOjI4ODAwLCJjIjoi5p2t5beeIiwibCI6IuadreW3nuWlpeS9k0FU5Lit5b-D5L2T6IKy6aaGIiwiYSI6WyLlur7mvoTluoYiXSwiYWlkIjoibWN0LWU0MzU1ODE3MzI3NSJ9"
       },
       "wechatGroup": {
         "text": "【过审快报】「整晚哈音乐」庾澄庆2026巡回演唱会-杭州站\n📅 2026.12.19 · 杭州奥体AT中心体育馆\n长按识别海报右下角二维码（或点链接 https://beforeshow.doublewaterapps.com/s/eyJ2IjoxLCJuIjoi44CM5pW05pma5ZOI6Z-z5LmQ44CN5bq-5r6E5bqGMjAyNuW3oeWbnua8lOWUseS8mi3mna3lt57nq5kiLCJkIjoxNzk3NjA5NjAwLCJ0IjoxNzk3Njc5ODAwLCJ6IjoiQXNpYS9TaGFuZ2hhaSIsInMiOjI4ODAwLCJjIjoi5p2t5beeIiwibCI6IuadreW3nuWlpeS9k0FU5Lit5b-D5L2T6IKy6aaGIiwiYSI6WyLlur7mvoTluoYiXSwiYWlkIjoibWN0LWU0MzU1ODE3MzI3NSJ9 ），一键把本场官方排期导入「开场前」锁屏倒计时！"
@@ -15851,11 +15723,11 @@ window.__BS_APPROVALS_CATALOG__ = [
     "eventCategory": "concert",
     "isWorthPublishing": true,
     "changeStatus": "scheduled",
-    "approvalNo": "440000522026000940",
+    "approvalNo": "440000522026001273",
     "parentApprovalNo": null,
     "approvalType": "new",
     "amendmentSummary": null,
-    "approvalDate": "2026-09-14",
+    "approvalDate": "2026-12-07",
     "approvalSourcePlatform": "广东省文化和旅游厅",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=98a3c2e465adc70021408660181610bb",
     "setlist": [],
@@ -15891,7 +15763,7 @@ window.__BS_APPROVALS_CATALOG__ = [
           "深圳演唱会获批！尤长靖排期场馆公示",
           "去尤长靖深圳攻略党！官方排期出炉"
         ],
-        "body": "这篇专门给还在蹲【尤长靖深圳站】开票和回流票的朋友报个信：政府文旅批文已经正式公示过审！\n\n📄 审批机关：广东省文化和旅游厅\n🔢 许可文号：440000522026000940\n📅 核准档期：2026.12.25\n📍 核准场馆：深圳市体育中心体育馆(主馆)\n\n🎫 蹲票党关键时间节点提醒：\n・批文已下代表场馆与档期已获行政许可，可重点盯紧官宣开票时间\n・提前在购票平台填好实名观演人信息，核对证件有效期\n・若首轮没抢到，重点留意开票后 24-48 小时免手续费退票回流窗口与二开通知\n\n蹲深圳站抢票搭子的朋友评论区互踢提醒！\n\n#尤长靖 #深圳演唱会抢票 #演唱会批文 #演出过审快报 #开场前",
+        "body": "这篇专门给还在蹲【尤长靖深圳站】开票和回流票的朋友报个信：政府文旅批文已经正式公示过审！\n\n📄 审批机关：广东省文化和旅游厅\n🔢 许可文号：440000522026001273\n📅 核准档期：2026.12.25\n📍 核准场馆：深圳市体育中心体育馆(主馆)\n\n🎫 蹲票党关键时间节点提醒：\n・批文已下代表场馆与档期已获行政许可，可重点盯紧官宣开票时间\n・提前在购票平台填好实名观演人信息，核对证件有效期\n・若首轮没抢到，重点留意开票后 24-48 小时免手续费退票回流窗口与二开通知\n\n蹲深圳站抢票搭子的朋友评论区互踢提醒！\n\n#尤长靖 #深圳演唱会抢票 #演唱会批文 #演出过审快报 #开场前",
         "pinnedComment": "已经抢到票或准备蹲这场的朋友，可以先去 App Store 搜「开场前」，在「全国过审演出库」一键把本场排期加进锁屏倒计时蹲点 ✨",
         "tags": [
           "#演唱会批文",
@@ -15906,7 +15778,7 @@ window.__BS_APPROVALS_CATALOG__ = [
             "persona": "lineup",
             "personaLabel": "冲阵容/歌单党",
             "title": "阵容党速看！尤长靖深圳站正式过审",
-            "body": "这篇专门写给准备冲【尤长靖深圳站】看阵容和歌单的朋友！\n\n📅 核准排期：2026.12.25\n📍 核准场馆：深圳市体育中心体育馆(主馆)\n📄 政务文号：广东省文化和旅游厅 · 440000522026000940\n\n🎸 官方过审演出阵容与备案信息：\n・获批参演：尤长靖\n・核准批文：440000522026000940\n\n本批次政务双公示已锁死排期与参演主体，后续若有变更增补曲目会第一时间追更！\n\n你最想在深圳现场听到哪一首？评论区点歌蹲同场！\n\n#尤长靖 #深圳演唱会 #演唱会报批歌单 #看演出前先预习 #开场前",
+            "body": "这篇专门写给准备冲【尤长靖深圳站】看阵容和歌单的朋友！\n\n📅 核准排期：2026.12.25\n📍 核准场馆：深圳市体育中心体育馆(主馆)\n📄 政务文号：广东省文化和旅游厅 · 440000522026001273\n\n🎸 官方过审演出阵容与备案信息：\n・获批参演：尤长靖\n・核准批文：440000522026001273\n\n本批次政务双公示已锁死排期与参演主体，后续若有变更增补曲目会第一时间追更！\n\n你最想在深圳现场听到哪一首？评论区点歌蹲同场！\n\n#尤长靖 #深圳演唱会 #演唱会报批歌单 #看演出前先预习 #开场前",
             "pinnedComment": "想提前刷尤长靖巡演常驻歌单、设手机锁屏倒计时的朋友，去 App Store 搜「开场前」，在「全国过审演出库」点一下就能导入本场啦 ✨"
           },
           "guide": {
@@ -15920,7 +15792,7 @@ window.__BS_APPROVALS_CATALOG__ = [
             "persona": "ticket",
             "personaLabel": "冲票务蹲票党",
             "title": "蹲尤长靖深圳抢票党！批文已落槌",
-            "body": "这篇专门给还在蹲【尤长靖深圳站】开票和回流票的朋友报个信：政府文旅批文已经正式公示过审！\n\n📄 审批机关：广东省文化和旅游厅\n🔢 许可文号：440000522026000940\n📅 核准档期：2026.12.25\n📍 核准场馆：深圳市体育中心体育馆(主馆)\n\n🎫 蹲票党关键时间节点提醒：\n・批文已下代表场馆与档期已获行政许可，可重点盯紧官宣开票时间\n・提前在购票平台填好实名观演人信息，核对证件有效期\n・若首轮没抢到，重点留意开票后 24-48 小时免手续费退票回流窗口与二开通知\n\n蹲深圳站抢票搭子的朋友评论区互踢提醒！\n\n#尤长靖 #深圳演唱会抢票 #演唱会批文 #演出过审快报 #开场前",
+            "body": "这篇专门给还在蹲【尤长靖深圳站】开票和回流票的朋友报个信：政府文旅批文已经正式公示过审！\n\n📄 审批机关：广东省文化和旅游厅\n🔢 许可文号：440000522026001273\n📅 核准档期：2026.12.25\n📍 核准场馆：深圳市体育中心体育馆(主馆)\n\n🎫 蹲票党关键时间节点提醒：\n・批文已下代表场馆与档期已获行政许可，可重点盯紧官宣开票时间\n・提前在购票平台填好实名观演人信息，核对证件有效期\n・若首轮没抢到，重点留意开票后 24-48 小时免手续费退票回流窗口与二开通知\n\n蹲深圳站抢票搭子的朋友评论区互踢提醒！\n\n#尤长靖 #深圳演唱会抢票 #演唱会批文 #演出过审快报 #开场前",
             "pinnedComment": "已经抢到票或准备蹲这场的朋友，可以先去 App Store 搜「开场前」，在「全国过审演出库」一键把本场排期加进锁屏倒计时蹲点 ✨"
           },
           "stage": {
@@ -15947,7 +15819,7 @@ window.__BS_APPROVALS_CATALOG__ = [
         }
       },
       "weibo": {
-        "text": "#尤长靖深圳演唱会# #演出批文快报# 【官方过审实锤】尤长靖2026巡回演唱会-深圳站 已获 广东省文化和旅游厅 准予许可（440000522026000940）！\n⏰ 时间：2026.12.25 | 📍 场馆：深圳市体育中心体育馆(主馆)\n👉 戳链接一键加入《开场前》锁屏倒计时并开启试听室预习：https://beforeshow.doublewaterapps.com/s/eyJ2IjoxLCJuIjoi5bCk6ZW_6Z2WMjAyNuW3oeWbnua8lOWUseS8mi3mt7HlnLPnq5kiLCJkIjoxNzk4MTI4MDAwLCJ0IjoxNzk4MTk4MjAwLCJ6IjoiQXNpYS9TaGFuZ2hhaSIsInMiOjI4ODAwLCJjIjoi5rex5ZyzIiwibCI6Iua3seWcs-W4guS9k-iCsuS4reW_g-S9k-iCsummhijkuLvppoYpIiwiYSI6WyLlsKTplb_pnZYiXSwiYWlkIjoibWN0LTk4YTNjMmU0NjVhZCJ9"
+        "text": "#尤长靖深圳演唱会# #演出批文快报# 【官方过审实锤】尤长靖2026巡回演唱会-深圳站 已获 广东省文化和旅游厅 准予许可（440000522026001273）！\n⏰ 时间：2026.12.25 | 📍 场馆：深圳市体育中心体育馆(主馆)\n👉 戳链接一键加入《开场前》锁屏倒计时并开启试听室预习：https://beforeshow.doublewaterapps.com/s/eyJ2IjoxLCJuIjoi5bCk6ZW_6Z2WMjAyNuW3oeWbnua8lOWUseS8mi3mt7HlnLPnq5kiLCJkIjoxNzk4MTI4MDAwLCJ0IjoxNzk4MTk4MjAwLCJ6IjoiQXNpYS9TaGFuZ2hhaSIsInMiOjI4ODAwLCJjIjoi5rex5ZyzIiwibCI6Iua3seWcs-W4guS9k-iCsuS4reW_g-S9k-iCsummhijkuLvppoYpIiwiYSI6WyLlsKTplb_pnZYiXSwiYWlkIjoibWN0LTk4YTNjMmU0NjVhZCJ9"
       },
       "wechatGroup": {
         "text": "【过审快报】尤长靖2026巡回演唱会-深圳站\n📅 2026.12.25 · 深圳市体育中心体育馆(主馆)\n长按识别海报右下角二维码（或点链接 https://beforeshow.doublewaterapps.com/s/eyJ2IjoxLCJuIjoi5bCk6ZW_6Z2WMjAyNuW3oeWbnua8lOWUseS8mi3mt7HlnLPnq5kiLCJkIjoxNzk4MTI4MDAwLCJ0IjoxNzk4MTk4MjAwLCJ6IjoiQXNpYS9TaGFuZ2hhaSIsInMiOjI4ODAwLCJjIjoi5rex5ZyzIiwibCI6Iua3seWcs-W4guS9k-iCsuS4reW_g-S9k-iCsummhijkuLvppoYpIiwiYSI6WyLlsKTplb_pnZYiXSwiYWlkIjoibWN0LTk4YTNjMmU0NjVhZCJ9 ），一键把本场官方排期导入「开场前」锁屏倒计时！"
@@ -19583,11 +19455,11 @@ window.__BS_APPROVALS_CATALOG__ = [
     "eventCategory": "concert",
     "isWorthPublishing": true,
     "changeStatus": "scheduled",
-    "approvalNo": "420100522026000562",
+    "approvalNo": "420100522026000640",
     "parentApprovalNo": null,
     "approvalType": "new",
     "amendmentSummary": null,
-    "approvalDate": "2026-10-23",
+    "approvalDate": "2026-12-07",
     "approvalSourcePlatform": "武汉市文化和旅游局",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=6e5235d05c4137abd940d6048abf8500",
     "setlist": [],
@@ -19621,7 +19493,7 @@ window.__BS_APPROVALS_CATALOG__ = [
           "武汉演唱会获批！澳洲爵士天后Simone Wadde",
           "去澳洲爵士天后Simone Waddell武汉攻略党！"
         ],
-        "body": "这篇专门给还在蹲【澳洲爵士天后Simone Waddell武汉站】开票和回流票的朋友报个信：政府文旅批文已经正式公示过审！\n\n📄 审批机关：武汉市文化和旅游局\n🔢 许可文号：420100522026000562\n📅 核准档期：2026.12.27\n📍 核准场馆：武汉 · 湖北省歌剧舞剧院有限责任公司\n\n🎫 蹲票党关键时间节点提醒：\n・批文已下代表场馆与档期已获行政许可，可重点盯紧官宣开票时间\n・提前在购票平台填好实名观演人信息，核对证件有效期\n・若首轮没抢到，重点留意开票后 24-48 小时免手续费退票回流窗口与二开通知\n\n蹲武汉站抢票搭子的朋友评论区互踢提醒！\n\n#澳洲爵士天后SimoneWaddell #武汉演唱会抢票 #演唱会批文 #演出过审快报 #开场前",
+        "body": "这篇专门给还在蹲【澳洲爵士天后Simone Waddell武汉站】开票和回流票的朋友报个信：政府文旅批文已经正式公示过审！\n\n📄 审批机关：武汉市文化和旅游局\n🔢 许可文号：420100522026000640\n📅 核准档期：2026.12.27\n📍 核准场馆：武汉 · 湖北省歌剧舞剧院有限责任公司\n\n🎫 蹲票党关键时间节点提醒：\n・批文已下代表场馆与档期已获行政许可，可重点盯紧官宣开票时间\n・提前在购票平台填好实名观演人信息，核对证件有效期\n・若首轮没抢到，重点留意开票后 24-48 小时免手续费退票回流窗口与二开通知\n\n蹲武汉站抢票搭子的朋友评论区互踢提醒！\n\n#澳洲爵士天后SimoneWaddell #武汉演唱会抢票 #演唱会批文 #演出过审快报 #开场前",
         "pinnedComment": "已经抢到票或准备蹲这场的朋友，可以先去 App Store 搜「开场前」，在「全国过审演出库」一键把本场排期加进锁屏倒计时蹲点 ✨",
         "tags": [
           "#演唱会批文",
@@ -19636,7 +19508,7 @@ window.__BS_APPROVALS_CATALOG__ = [
             "persona": "lineup",
             "personaLabel": "冲阵容/歌单党",
             "title": "阵容党速看！澳洲爵士天后Simone Waddell武",
-            "body": "这篇专门写给准备冲【澳洲爵士天后Simone Waddell武汉站】看阵容和歌单的朋友！\n\n📅 核准排期：2026.12.27\n📍 核准场馆：武汉 · 湖北省歌剧舞剧院有限责任公司\n📄 政务文号：武汉市文化和旅游局 · 420100522026000562\n\n🎸 官方过审演出阵容与备案信息：\n・获批参演：澳洲爵士天后Simone Waddell\n・核准批文：420100522026000562\n\n本批次政务双公示已锁死排期与参演主体，后续若有变更增补曲目会第一时间追更！\n\n你最想在武汉现场听到哪一首？评论区点歌蹲同场！\n\n#澳洲爵士天后SimoneWaddell #武汉演唱会 #演唱会报批歌单 #看演出前先预习 #开场前",
+            "body": "这篇专门写给准备冲【澳洲爵士天后Simone Waddell武汉站】看阵容和歌单的朋友！\n\n📅 核准排期：2026.12.27\n📍 核准场馆：武汉 · 湖北省歌剧舞剧院有限责任公司\n📄 政务文号：武汉市文化和旅游局 · 420100522026000640\n\n🎸 官方过审演出阵容与备案信息：\n・获批参演：澳洲爵士天后Simone Waddell\n・核准批文：420100522026000640\n\n本批次政务双公示已锁死排期与参演主体，后续若有变更增补曲目会第一时间追更！\n\n你最想在武汉现场听到哪一首？评论区点歌蹲同场！\n\n#澳洲爵士天后SimoneWaddell #武汉演唱会 #演唱会报批歌单 #看演出前先预习 #开场前",
             "pinnedComment": "想提前刷澳洲爵士天后Simone Waddell巡演常驻歌单、设手机锁屏倒计时的朋友，去 App Store 搜「开场前」，在「全国过审演出库」点一下就能导入本场啦 ✨"
           },
           "guide": {
@@ -19650,7 +19522,7 @@ window.__BS_APPROVALS_CATALOG__ = [
             "persona": "ticket",
             "personaLabel": "冲票务蹲票党",
             "title": "蹲澳洲爵士天后Simone Waddell武汉抢票党！",
-            "body": "这篇专门给还在蹲【澳洲爵士天后Simone Waddell武汉站】开票和回流票的朋友报个信：政府文旅批文已经正式公示过审！\n\n📄 审批机关：武汉市文化和旅游局\n🔢 许可文号：420100522026000562\n📅 核准档期：2026.12.27\n📍 核准场馆：武汉 · 湖北省歌剧舞剧院有限责任公司\n\n🎫 蹲票党关键时间节点提醒：\n・批文已下代表场馆与档期已获行政许可，可重点盯紧官宣开票时间\n・提前在购票平台填好实名观演人信息，核对证件有效期\n・若首轮没抢到，重点留意开票后 24-48 小时免手续费退票回流窗口与二开通知\n\n蹲武汉站抢票搭子的朋友评论区互踢提醒！\n\n#澳洲爵士天后SimoneWaddell #武汉演唱会抢票 #演唱会批文 #演出过审快报 #开场前",
+            "body": "这篇专门给还在蹲【澳洲爵士天后Simone Waddell武汉站】开票和回流票的朋友报个信：政府文旅批文已经正式公示过审！\n\n📄 审批机关：武汉市文化和旅游局\n🔢 许可文号：420100522026000640\n📅 核准档期：2026.12.27\n📍 核准场馆：武汉 · 湖北省歌剧舞剧院有限责任公司\n\n🎫 蹲票党关键时间节点提醒：\n・批文已下代表场馆与档期已获行政许可，可重点盯紧官宣开票时间\n・提前在购票平台填好实名观演人信息，核对证件有效期\n・若首轮没抢到，重点留意开票后 24-48 小时免手续费退票回流窗口与二开通知\n\n蹲武汉站抢票搭子的朋友评论区互踢提醒！\n\n#澳洲爵士天后SimoneWaddell #武汉演唱会抢票 #演唱会批文 #演出过审快报 #开场前",
             "pinnedComment": "已经抢到票或准备蹲这场的朋友，可以先去 App Store 搜「开场前」，在「全国过审演出库」一键把本场排期加进锁屏倒计时蹲点 ✨"
           },
           "stage": {
@@ -19677,7 +19549,7 @@ window.__BS_APPROVALS_CATALOG__ = [
         }
       },
       "weibo": {
-        "text": "#澳洲爵士天后SimoneWaddell武汉演唱会# #演出批文快报# 【官方过审实锤】澳洲爵士天后Simone Waddell“天籁之音”演唱会 已获 武汉市文化和旅游局 准予许可（420100522026000562）！\n⏰ 时间：2026.12.27 | 📍 场馆：武汉 · 湖北省歌剧舞剧院有限责任公司\n👉 戳链接一键加入《开场前》锁屏倒计时并开启试听室预习：https://beforeshow.doublewaterapps.com/s/eyJ2IjoxLCJuIjoi5r6z5rSy54i15aOr5aSp5ZCOU2ltb25lIFdhZGRlbGzigJzlpKnnsYHkuYvpn7PigJ3mvJTllLHkvJoiLCJkIjoxNzk4MzAwODAwLCJ0IjoxNzk4MzcxMDAwLCJ6IjoiQXNpYS9TaGFuZ2hhaSIsInMiOjI4ODAwLCJjIjoi5q2m5rGJIiwibCI6Iua5luWMl-ecgeatjOWJp-iInuWJp-mZouaciemZkOi0o-S7u-WFrOWPuCIsImEiOlsi5r6z5rSy54i15aOr5aSp5ZCOU2ltb25lIFdhZGRlbGwiXSwiYWlkIjoibWN0LTZlNTIzNWQwNWM0MSJ9"
+        "text": "#澳洲爵士天后SimoneWaddell武汉演唱会# #演出批文快报# 【官方过审实锤】澳洲爵士天后Simone Waddell“天籁之音”演唱会 已获 武汉市文化和旅游局 准予许可（420100522026000640）！\n⏰ 时间：2026.12.27 | 📍 场馆：武汉 · 湖北省歌剧舞剧院有限责任公司\n👉 戳链接一键加入《开场前》锁屏倒计时并开启试听室预习：https://beforeshow.doublewaterapps.com/s/eyJ2IjoxLCJuIjoi5r6z5rSy54i15aOr5aSp5ZCOU2ltb25lIFdhZGRlbGzigJzlpKnnsYHkuYvpn7PigJ3mvJTllLHkvJoiLCJkIjoxNzk4MzAwODAwLCJ0IjoxNzk4MzcxMDAwLCJ6IjoiQXNpYS9TaGFuZ2hhaSIsInMiOjI4ODAwLCJjIjoi5q2m5rGJIiwibCI6Iua5luWMl-ecgeatjOWJp-iInuWJp-mZouaciemZkOi0o-S7u-WFrOWPuCIsImEiOlsi5r6z5rSy54i15aOr5aSp5ZCOU2ltb25lIFdhZGRlbGwiXSwiYWlkIjoibWN0LTZlNTIzNWQwNWM0MSJ9"
       },
       "wechatGroup": {
         "text": "【过审快报】澳洲爵士天后Simone Waddell“天籁之音”演唱会\n📅 2026.12.27 · 武汉 · 湖北省歌剧舞剧院有限责任公司\n长按识别海报右下角二维码（或点链接 https://beforeshow.doublewaterapps.com/s/eyJ2IjoxLCJuIjoi5r6z5rSy54i15aOr5aSp5ZCOU2ltb25lIFdhZGRlbGzigJzlpKnnsYHkuYvpn7PigJ3mvJTllLHkvJoiLCJkIjoxNzk4MzAwODAwLCJ0IjoxNzk4MzcxMDAwLCJ6IjoiQXNpYS9TaGFuZ2hhaSIsInMiOjI4ODAwLCJjIjoi5q2m5rGJIiwibCI6Iua5luWMl-ecgeatjOWJp-iInuWJp-mZouaciemZkOi0o-S7u-WFrOWPuCIsImEiOlsi5r6z5rSy54i15aOr5aSp5ZCOU2ltb25lIFdhZGRlbGwiXSwiYWlkIjoibWN0LTZlNTIzNWQwNWM0MSJ9 ），一键把本场官方排期导入「开场前」锁屏倒计时！"
@@ -21889,7 +21761,7 @@ window.__BS_APPROVALS_CATALOG__ = [
       }
     ],
     "date": "2026-12-31",
-    "endDate": "2027-01-01",
+    "endDate": "2027-01-02",
     "startTime": "19:30",
     "hasExactStartTime": false,
     "timeZoneIdentifier": "Asia/Shanghai",
@@ -21899,11 +21771,11 @@ window.__BS_APPROVALS_CATALOG__ = [
     "eventCategory": "concert",
     "isWorthPublishing": true,
     "changeStatus": "scheduled",
-    "approvalNo": "440000522026001244",
+    "approvalNo": "440000522026001265",
     "parentApprovalNo": null,
     "approvalType": "new",
     "amendmentSummary": null,
-    "approvalDate": "2026-11-27",
+    "approvalDate": "2026-12-07",
     "approvalSourcePlatform": "广东省文化和旅游厅",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=5244d21d38cdbe1fc12e9499406f84db",
     "setlist": [],
@@ -21914,32 +21786,32 @@ window.__BS_APPROVALS_CATALOG__ = [
     "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-5244d21d38cd.jpg",
     "startDayUnix": 1798646400,
     "startTimeUnix": 1798716600,
-    "endDayUnix": 1798732800,
+    "endDayUnix": 1798819200,
     "endTimeUnix": null,
-    "shareUrl": "https://beforeshow.doublewaterapps.com/s/eyJ2IjoxLCJuIjoi546L5rqQMjAyNuWuh-Wumei2hee6p-aXoOaVjOWkp-Wkp-eLguasouW3oeWbnua8lOWUseS8mi3muIXov5znq5kiLCJkIjoxNzk4NjQ2NDAwLCJ0IjoxNzk4NzE2NjAwLCJlIjoxNzk4NzMyODAwLCJ6IjoiQXNpYS9TaGFuZ2hhaSIsInMiOjI4ODAwLCJjIjoi5riF6L-cIiwibCI6Iua4hei_nOW4gua4hei_nOS9k-iCsuS4reW_g-S9k-iCsuWcuiIsImEiOlsi546L5rqQIl0sImFpZCI6Im1jdC01MjQ0ZDIxZDM4Y2QifQ",
-    "shareToken": "eyJ2IjoxLCJuIjoi546L5rqQMjAyNuWuh-Wumei2hee6p-aXoOaVjOWkp-Wkp-eLguasouW3oeWbnua8lOWUseS8mi3muIXov5znq5kiLCJkIjoxNzk4NjQ2NDAwLCJ0IjoxNzk4NzE2NjAwLCJlIjoxNzk4NzMyODAwLCJ6IjoiQXNpYS9TaGFuZ2hhaSIsInMiOjI4ODAwLCJjIjoi5riF6L-cIiwibCI6Iua4hei_nOW4gua4hei_nOS9k-iCsuS4reW_g-S9k-iCsuWcuiIsImEiOlsi546L5rqQIl0sImFpZCI6Im1jdC01MjQ0ZDIxZDM4Y2QifQ",
+    "shareUrl": "https://beforeshow.doublewaterapps.com/s/eyJ2IjoxLCJuIjoi546L5rqQMjAyNuWuh-Wumei2hee6p-aXoOaVjOWkp-Wkp-eLguasouW3oeWbnua8lOWUseS8mi3muIXov5znq5kiLCJkIjoxNzk4NjQ2NDAwLCJ0IjoxNzk4NzE2NjAwLCJlIjoxNzk4ODE5MjAwLCJ6IjoiQXNpYS9TaGFuZ2hhaSIsInMiOjI4ODAwLCJjIjoi5riF6L-cIiwibCI6Iua4hei_nOW4gua4hei_nOS9k-iCsuS4reW_g-S9k-iCsuWcuiIsImEiOlsi546L5rqQIl0sImFpZCI6Im1jdC01MjQ0ZDIxZDM4Y2QifQ",
+    "shareToken": "eyJ2IjoxLCJuIjoi546L5rqQMjAyNuWuh-Wumei2hee6p-aXoOaVjOWkp-Wkp-eLguasouW3oeWbnua8lOWUseS8mi3muIXov5znq5kiLCJkIjoxNzk4NjQ2NDAwLCJ0IjoxNzk4NzE2NjAwLCJlIjoxNzk4ODE5MjAwLCJ6IjoiQXNpYS9TaGFuZ2hhaSIsInMiOjI4ODAwLCJjIjoi5riF6L-cIiwibCI6Iua4hei_nOW4gua4hei_nOS9k-iCsuS4reW_g-S9k-iCsuWcuiIsImEiOlsi546L5rqQIl0sImFpZCI6Im1jdC01MjQ0ZDIxZDM4Y2QifQ",
     "posterMeta": {
       "hero": {
         "kicker": "✦ 政务双公示 · 准予行政许可",
         "heroLine1": "王源 · 清远站",
-        "heroLine2": "连开 2 天！政务批文已公示"
+        "heroLine2": "连开 3 天！政务批文已公示"
       },
-      "dateDisplay": "2026.12.31 – 2027.01.01",
+      "dateDisplay": "2026.12.31 – 2027.01.02",
       "venueDisplay": "清远市清远体育中心体育场",
       "featuredSongs": [],
       "qrSize": 69,
-      "qrBits": "111111101001111010111010110100110010110001100001110101110111101111111100000100110110011000100101101100110000101000110010001000000001000001101110101010011110001110111010011111001100100010000001011010001011101101110101000100110101000010111111010101001010101110000010000101011101101110101111100011111100000001111111110101001100111100011010101011101100000100010010011000100011100011000110011100110001011101010001000001111111101010101010101010101010101010101010101010101010101010101111111000000000110011010110011100010011000111111100111110000100010100000000111100101001011001001101000010001111100011000100010110000010110011101111000000001110100110100101001110011100001110001010011101001110000000001010101101011101111110010110001111010010100011001101101010101000011110111001000101011010100000011001111000110111001111100110010011111010111100110000101101111000010011101000111101110110101101110001010000001001101011101001011011000000001110111011101000100011011011100001100010010010110010010110001110101111011001010011111000011111101110101110000111101001110011111101100101111110010000011011101000011001110100111110110001111100101101011101110001001000111101011011001100111001100100101010100011101000101010011010101100100110111001111000111000111000100001110110101101110111010000001111111001111110111110011100011110101011010100100010100010100001111101110011101101000010011000111000111111010001011110110000010101011111000001011000100110010001011010000100101110111011010000011000001100001101000011111100101110000110001100001110011000001110110110100010110000010100111000011101010000100110000101000001111000101000101000000011110010000100111000001010111110101011010100001001001010100111100001100100110101010100100001010001111001110001011001000010010000101011001011100101101011101001110010100111100011100011000111101111110101010110010100111010100101101100110101110011100111010111000000010010011101101010011010010100100011100111111110010101101110111110001100100111001010000100111011011110101111111110001100111100111101001100000001101001111100001010110110010100001011110100101000111010101011111010100010111001011010100000111001100011111100000010001101111010110011100010000011101111010011101101000111001000011101011101110011010011110011111101101001110111110111001111110111100111001110100100111111100111010001011111000111011110100101000110111101001000111101001100011001111010101110010010000111111101101010100101000000100001010110101010111011110001010001001101101100011011000101011110110001000101110100011001100111111110011101101000010011101111101000010101101000000010111111010011101001100100101111010000000000100110010001100011100010100011001010110111110111100110000101011100010000110100100010101000010110100100000101111011101000001001111010101101111110110001110001101111101101011110101100110000101000001110011001000100000100011101000100111111101110000011111000001001100000010011111001010100001000111000011001110011111000010110110111111110111101100011000011000110011101001000011100110101110011001010010000110110101010100010010001001001011101010101010100110011101010110111001101000111100001000110101011000111001111000110000110111111101010101000001010000111001101010110001100001100101111001101000111101101111010100111010010110100111100001001100010110010101011111101011001010010100010011001000011100101010011100111110101100111111001001001110111110010110110110000111101110001100100010111101001110010110111010101000010110110100001000001111110011011100011001111101011001101100010100010111101110110100110000001111101011001111100111111111001110101000001001011010111111000010010011001111100100000110000100110001111101110101110110110101010010001101100000110011101111100011100111101011010001111000011000110111110000001110100010110001011111110001000111011010110010011110001100000011100101011001100110101101010011000110011110111110010011001011111111101101000111111100010011000011100001000010100010011000100101100101110010010000101100110010110110001011111000110101001011001010011111010101010001001000101010100001100101010011100000001000001101011110010010100011101101100000010110011010110101110111111111110011100000011100101011011001101011110001011110101000010111001101101101001100110100111011111100001110111111111101001110111100001110100111110111000000001000000100011010010100111000101010010100001100001000100011000111111100111011101111101010110111010101110101000001000010101101011100100000100010100000001001110000001000110101100000000111100011100010100101110100010101000101100101100001111111100011010010101011010111110110101110101111100110001101000010000111000101011111000011001110000101010101110101010010110101011010001000111101100100100001000100111110101000100000101101110101010100100001110101010111011011111111100001111111001111111101100010000000111100011000101111011000011000011000101000011100"
+      "qrBits": "111111101001110110111010110100110010110001100001110101110111101111111100000100110110001000100101101100110000101000110010001000000001000001101110101010011010001110111010011111001100100010000001011010001011101101110101000100110101000010111111010101001010101110000010000101011101101110101111100011111100000001111111110101001100111100011010101011101100000100010010011000100011100011000110011100110001011101010001000001111111101010101010101010101010101010101010101010101010101010101111111000000000110011010110011100010011000111111100111110000100010100000000111100101110111001001101000010001111100011000100010110000010110011101111000000011110100110100101001110011100001110001010011101001110000000001010101100011101111110010110001111010010100011001101101010101000011110111001001001011010100000011001111000110111001111100110010011111010111111110000101101111000010011101000111101110110101101110001010000001001101011101001011011000000001110111011101000100011011011100001100010100010110010000110001110101111011001010011111000011111101110101110000101101001110000111101100101111110010000011011101000011001110100111110110001111100110101011101110001001000111101011011001100111001100100101000000011101001011010011010101100100110111001111000111000111000100001110010101101110011010000001111111001111110111110011100011110101011010100000011100010000001111101110011101101000010011000111000111111010001011110111000010101011111000001011000100110010001011010000100101110111011010001011000001100001101000011111100101110000110001100001110011000001110101110100010110000010100111000011101010000100110000101000001111000101000101000000011110010000100111000001010111110101011010100001001001010100110100001100100110101010100100001010001111001110001011001000010010000100111001011100101101011101001110010100111100011100011000111101111110100110110011100111010100101101100110101110011100111010111000000001010011001101001011010010100100011100111111110010101101110111110001100100111001010000100111011011110101111111110001100111100111101001100010001101001111100001010110110010100001011110100101000111010101011111011100010100001011010100000111001100011111100000010001101111010110011100010000001101111110011101101000111001000011101011101110011010011111011111101110001110111110111001111110111100111001110100100111111100100110001011100000111101110100101000110111101001000111101001100011001110110101110010010000111111101101010100101000000100001010110101010111010110001010001001101101100011011000101011110110001000101110100011001100111111110011101101000010011101111101000010101101000000010111111010011101001100100101111010000000000100110010001100011100010100011001010110111110011100110000101011100010000110100100010101000010110100100000101111011101000001001111010101101111110110001110001101111101101011110101100101011101000000110011001000100000100011101000100111111101110000011111011110001100000010011111001010100001000111000011001110011111000010110110110011110110101100011000011000110011101001000011100110101110011001001011100110110101010100010010001001001011101010101010100110011101010110111001101000111100001000110101011000111001111000110000110111111101010101000001010000111001101010110001100001100101111001101000111111101111010101111010100110100111100001001100010110010101011111101011011010010100001011001010011100101010011100111110101100111111001001001000001110010100110110000111101110001100100010111101001110010110111010010001010110111100001000001111110011011100011001111101011001101100010100101111101110110100110000001111101011001111100111111111001110101000001000011010111111000010010011001111100100000110000100110001111101110101110110110101010010001101100000110011101111100011100111101011010001111000011000110111110000001110100010110001011111110001000111011010110010011110111100000011100101011001100110101101010011000110011110111110010011001011111111101101000111111100010011000011100001000010100010011000100111001101110010010000101100110010110110001011111000110101001011001010000010110101010001001000101010100001100101010011100000001000001101011101011010100011101101100000010110011010110101110111111111110011100000011101101011000001101011110001011110101000010111001101101101001100110100111011111100001110111111111101001110111100001110100111110111000000001000000100011010010100111000101010010100001100001000100011000111111100111011101111111010110111010101110101000001000010101101011100100000100010101000001001110000001000110101100000000111100011100010100101110100010101000101000101100001111111100011010010101011010111110110101110101111101110001101000010000111000101011111000011001110000101010101110101010010110101011010001000111101100100100001000100111110101000100000101101110101010100100001110101010111011011111111100001111111001111111101100010000000111100011000101111011000011000011000101000011100"
     },
     "copyPack": {
       "id": "mct-5244d21d38cd",
-      "shareUrl": "https://beforeshow.doublewaterapps.com/s/eyJ2IjoxLCJuIjoi546L5rqQMjAyNuWuh-Wumei2hee6p-aXoOaVjOWkp-Wkp-eLguasouW3oeWbnua8lOWUseS8mi3muIXov5znq5kiLCJkIjoxNzk4NjQ2NDAwLCJ0IjoxNzk4NzE2NjAwLCJlIjoxNzk4NzMyODAwLCJ6IjoiQXNpYS9TaGFuZ2hhaSIsInMiOjI4ODAwLCJjIjoi5riF6L-cIiwibCI6Iua4hei_nOW4gua4hei_nOS9k-iCsuS4reW_g-S9k-iCsuWcuiIsImEiOlsi546L5rqQIl0sImFpZCI6Im1jdC01MjQ0ZDIxZDM4Y2QifQ",
+      "shareUrl": "https://beforeshow.doublewaterapps.com/s/eyJ2IjoxLCJuIjoi546L5rqQMjAyNuWuh-Wumei2hee6p-aXoOaVjOWkp-Wkp-eLguasouW3oeWbnua8lOWUseS8mi3muIXov5znq5kiLCJkIjoxNzk4NjQ2NDAwLCJ0IjoxNzk4NzE2NjAwLCJlIjoxNzk4ODE5MjAwLCJ6IjoiQXNpYS9TaGFuZ2hhaSIsInMiOjI4ODAwLCJjIjoi5riF6L-cIiwibCI6Iua4hei_nOW4gua4hei_nOS9k-iCsuS4reW_g-S9k-iCsuWcuiIsImEiOlsi546L5rqQIl0sImFpZCI6Im1jdC01MjQ0ZDIxZDM4Y2QifQ",
       "xiaohongshu": {
         "titles": [
           "蹲王源清远抢票党！批文已落槌",
           "清远演唱会获批！王源排期场馆公示",
           "去王源清远攻略党！官方排期出炉"
         ],
-        "body": "这篇专门给还在蹲【王源清远站】开票和回流票的朋友报个信：政府文旅批文已经正式公示过审！\n\n📄 审批机关：广东省文化和旅游厅\n🔢 许可文号：440000522026001244\n📅 核准档期：2026.12.31 – 2027.01.01\n📍 核准场馆：清远市清远体育中心体育场\n\n🎫 蹲票党关键时间节点提醒：\n・批文已下代表场馆与档期已获行政许可，可重点盯紧官宣开票时间\n・提前在购票平台填好实名观演人信息，核对证件有效期\n・若首轮没抢到，重点留意开票后 24-48 小时免手续费退票回流窗口与二开通知\n\n蹲清远站抢票搭子的朋友评论区互踢提醒！\n\n#王源 #清远演唱会抢票 #演唱会批文 #演出过审快报 #开场前",
+        "body": "这篇专门给还在蹲【王源清远站】开票和回流票的朋友报个信：政府文旅批文已经正式公示过审！\n\n📄 审批机关：广东省文化和旅游厅\n🔢 许可文号：440000522026001265\n📅 核准档期：2026.12.31 – 2027.01.02\n📍 核准场馆：清远市清远体育中心体育场\n\n🎫 蹲票党关键时间节点提醒：\n・批文已下代表场馆与档期已获行政许可，可重点盯紧官宣开票时间\n・提前在购票平台填好实名观演人信息，核对证件有效期\n・若首轮没抢到，重点留意开票后 24-48 小时免手续费退票回流窗口与二开通知\n\n蹲清远站抢票搭子的朋友评论区互踢提醒！\n\n#王源 #清远演唱会抢票 #演唱会批文 #演出过审快报 #开场前",
         "pinnedComment": "已经抢到票或准备蹲这场的朋友，可以先去 App Store 搜「开场前」，在「全国过审演出库」一键把本场排期加进锁屏倒计时蹲点 ✨",
         "tags": [
           "#演唱会批文",
@@ -21954,54 +21826,54 @@ window.__BS_APPROVALS_CATALOG__ = [
             "persona": "lineup",
             "personaLabel": "冲阵容/歌单党",
             "title": "阵容党速看！王源清远站正式过审",
-            "body": "这篇专门写给准备冲【王源清远站】看阵容和歌单的朋友！\n\n📅 核准排期：2026.12.31 – 2027.01.01\n📍 核准场馆：清远市清远体育中心体育场\n📄 政务文号：广东省文化和旅游厅 · 440000522026001244\n\n🎸 官方过审演出阵容与备案信息：\n・获批参演：王源\n・核准批文：440000522026001244\n\n本批次政务双公示已锁死排期与参演主体，后续若有变更增补曲目会第一时间追更！\n\n你最想在清远现场听到哪一首？评论区点歌蹲同场！\n\n#王源 #清远演唱会 #演唱会报批歌单 #看演出前先预习 #开场前",
+            "body": "这篇专门写给准备冲【王源清远站】看阵容和歌单的朋友！\n\n📅 核准排期：2026.12.31 – 2027.01.02\n📍 核准场馆：清远市清远体育中心体育场\n📄 政务文号：广东省文化和旅游厅 · 440000522026001265\n\n🎸 官方过审演出阵容与备案信息：\n・获批参演：王源\n・核准批文：440000522026001265\n\n本批次政务双公示已锁死排期与参演主体，后续若有变更增补曲目会第一时间追更！\n\n你最想在清远现场听到哪一首？评论区点歌蹲同场！\n\n#王源 #清远演唱会 #演唱会报批歌单 #看演出前先预习 #开场前",
             "pinnedComment": "想提前刷王源巡演常驻歌单、设手机锁屏倒计时的朋友，去 App Store 搜「开场前」，在「全国过审演出库」点一下就能导入本场啦 ✨"
           },
           "guide": {
             "persona": "guide",
             "personaLabel": "冲攻略实操党",
             "title": "去王源清远攻略党！进散场必查",
-            "body": "这篇专门给第一次去【清远市清远体育中心体育场】看王源的攻略党，出发前照着核对不踩坑：\n\n📅 演出时间：2026.12.31 – 2027.01.01（建议提前 90 分钟到场过安检）\n📍 场馆定位：清远市清远体育中心体育场\n\n🧳 进场与散场实操清单：\n・强实名核验：务必带好【实体身份证原件】，人证脸三合一入场\n・安检与饮水：瓶装水通常需去盖或场馆内购买，自带空折叠杯最稳妥\n・续航必带：满电充电宝 + 数据线 + 纸巾 + 润喉糖\n・散场交通：提前查好场馆最近地铁口末班车时间，网约车建议走出管控区再叫车\n\n同去清远站的朋友有熟悉的散场抄近道攻略欢迎评论区补充！\n\n#王源 #清远演唱会攻略 #看演出必带清单 #清远演出 #开场前",
+            "body": "这篇专门给第一次去【清远市清远体育中心体育场】看王源的攻略党，出发前照着核对不踩坑：\n\n📅 演出时间：2026.12.31 – 2027.01.02（建议提前 90 分钟到场过安检）\n📍 场馆定位：清远市清远体育中心体育场\n\n🧳 进场与散场实操清单：\n・强实名核验：务必带好【实体身份证原件】，人证脸三合一入场\n・安检与饮水：瓶装水通常需去盖或场馆内购买，自带空折叠杯最稳妥\n・续航必带：满电充电宝 + 数据线 + 纸巾 + 润喉糖\n・散场交通：提前查好场馆最近地铁口末班车时间，网约车建议走出管控区再叫车\n\n同去清远站的朋友有熟悉的散场抄近道攻略欢迎评论区补充！\n\n#王源 #清远演唱会攻略 #看演出必带清单 #清远演出 #开场前",
             "pinnedComment": "怕忘带证件或错过开演时间的朋友，去 App Store 搜「开场前」把这场加进桌面/灵动岛锁屏倒计时，开演前会自动提醒 ✨"
           },
           "ticket": {
             "persona": "ticket",
             "personaLabel": "冲票务蹲票党",
             "title": "蹲王源清远抢票党！批文已落槌",
-            "body": "这篇专门给还在蹲【王源清远站】开票和回流票的朋友报个信：政府文旅批文已经正式公示过审！\n\n📄 审批机关：广东省文化和旅游厅\n🔢 许可文号：440000522026001244\n📅 核准档期：2026.12.31 – 2027.01.01\n📍 核准场馆：清远市清远体育中心体育场\n\n🎫 蹲票党关键时间节点提醒：\n・批文已下代表场馆与档期已获行政许可，可重点盯紧官宣开票时间\n・提前在购票平台填好实名观演人信息，核对证件有效期\n・若首轮没抢到，重点留意开票后 24-48 小时免手续费退票回流窗口与二开通知\n\n蹲清远站抢票搭子的朋友评论区互踢提醒！\n\n#王源 #清远演唱会抢票 #演唱会批文 #演出过审快报 #开场前",
+            "body": "这篇专门给还在蹲【王源清远站】开票和回流票的朋友报个信：政府文旅批文已经正式公示过审！\n\n📄 审批机关：广东省文化和旅游厅\n🔢 许可文号：440000522026001265\n📅 核准档期：2026.12.31 – 2027.01.02\n📍 核准场馆：清远市清远体育中心体育场\n\n🎫 蹲票党关键时间节点提醒：\n・批文已下代表场馆与档期已获行政许可，可重点盯紧官宣开票时间\n・提前在购票平台填好实名观演人信息，核对证件有效期\n・若首轮没抢到，重点留意开票后 24-48 小时免手续费退票回流窗口与二开通知\n\n蹲清远站抢票搭子的朋友评论区互踢提醒！\n\n#王源 #清远演唱会抢票 #演唱会批文 #演出过审快报 #开场前",
             "pinnedComment": "已经抢到票或准备蹲这场的朋友，可以先去 App Store 搜「开场前」，在「全国过审演出库」一键把本场排期加进锁屏倒计时蹲点 ✨"
           },
           "stage": {
             "persona": "stage",
             "personaLabel": "冲现场体验党",
             "title": "冲现场必看！王源清远场馆体验",
-            "body": "这篇专门写给看重现场声场与舞台视野的朋友，提前了解【王源清远站】这次的核准场馆：\n\n🏟 场馆类型：大型户外体育场（清远市清远体育中心体育场）\n📅 演出排期：2026.12.31 – 2027.01.01\n\n🔊 现场体验与选区参考：\n・声场与氛围：户外万人大合唱氛围拉满，建议关注看台前排或内场中前区\n・看台 vs 内场：想沉浸看完整灯光舞美选正面看台中前排；想近距离看清表情互动冲内场前区\n・现场氛围预警：建议提前把主打代表作练熟，万人合唱体验翻倍\n\n去过这个场馆看演出的朋友，评论区聊聊哪块区域体验最顶？\n\n#王源 #清远演唱会 #演唱会选座视野 #演出现场体验 #开场前",
+            "body": "这篇专门写给看重现场声场与舞台视野的朋友，提前了解【王源清远站】这次的核准场馆：\n\n🏟 场馆类型：大型户外体育场（清远市清远体育中心体育场）\n📅 演出排期：2026.12.31 – 2027.01.02\n\n🔊 现场体验与选区参考：\n・声场与氛围：户外万人大合唱氛围拉满，建议关注看台前排或内场中前区\n・看台 vs 内场：想沉浸看完整灯光舞美选正面看台中前排；想近距离看清表情互动冲内场前区\n・现场氛围预警：建议提前把主打代表作练熟，万人合唱体验翻倍\n\n去过这个场馆看演出的朋友，评论区聊聊哪块区域体验最顶？\n\n#王源 #清远演唱会 #演唱会选座视野 #演出现场体验 #开场前",
             "pinnedComment": "喜欢记录每场演出真实体验的朋友，去 App Store 搜「开场前」，演完当晚可以打勾记录现场真唱曲目并留存专属票根 ✨"
           },
           "photo": {
             "persona": "photo",
             "personaLabel": "冲拍照出片党",
             "title": "去王源清远拍照党！穿搭机位参考",
-            "body": "这篇专门给准备去【王源清远站】拍美照记录仪式感的朋友！\n\n📍 打卡场馆：清远市清远体育中心体育场\n📅 观演日期：2026.12.31 – 2027.01.01\n\n📸 观演出片与穿搭小贴士：\n・穿搭建议：轻便透气+防风外套，夜场温差大注意保暖\n・黄金时间：开场前 1 小时日落蓝调时刻，在场馆外巨幅海报墙与导视灯箱旁顺光拍最出片\n・道具加分：手幅、应援物或手机锁屏演出倒计时同框举拍，氛围感直接拉满\n\n准备去清远站拍照打卡的姐妹评论区约互拍呀！\n\n#王源 #演唱会穿搭 #看演出拍照姿势 #清远看演出 #开场前",
+            "body": "这篇专门给准备去【王源清远站】拍美照记录仪式感的朋友！\n\n📍 打卡场馆：清远市清远体育中心体育场\n📅 观演日期：2026.12.31 – 2027.01.02\n\n📸 观演出片与穿搭小贴士：\n・穿搭建议：轻便透气+防风外套，夜场温差大注意保暖\n・黄金时间：开场前 1 小时日落蓝调时刻，在场馆外巨幅海报墙与导视灯箱旁顺光拍最出片\n・道具加分：手幅、应援物或手机锁屏演出倒计时同框举拍，氛围感直接拉满\n\n准备去清远站拍照打卡的姐妹评论区约互拍呀！\n\n#王源 #演唱会穿搭 #看演出拍照姿势 #清远看演出 #开场前",
             "pinnedComment": "想要高颜值手机锁屏倒计时同框拍照、散场生成纪念票根手账的姐妹，去 App Store 搜「开场前」就能免费用啦 ✨"
           },
           "postshow": {
             "persona": "postshow",
             "personaLabel": "散场复盘/戒断党",
             "title": "王源清远散场戒断！实唱打勾复盘",
-            "body": "刚从【王源清远站】（清远市清远体育中心体育场）散场出来的朋友集合！后劲实在太大了！\n\n📅 本站场次：2026.12.31 – 2027.01.01\n🎵 今晚现场哪一首大合唱和舞美最让你惊艳？\n\n欢迎今晚在现场的朋友在评论区交作业：\n・今晚最惊喜的曲目 / 安可瞬间\n・给下一站准备去现场的朋友留一句选座或进散场真香建议！\n\n#王源 #演唱会戒断反应 #清远演唱会 #演唱会现场歌单 #开场前",
+            "body": "刚从【王源清远站】（清远市清远体育中心体育场）散场出来的朋友集合！后劲实在太大了！\n\n📅 本站场次：2026.12.31 – 2027.01.02\n🎵 今晚现场哪一首大合唱和舞美最让你惊艳？\n\n欢迎今晚在现场的朋友在评论区交作业：\n・今晚最惊喜的曲目 / 安可瞬间\n・给下一站准备去现场的朋友留一句选座或进散场真香建议！\n\n#王源 #演唱会戒断反应 #清远演唱会 #演唱会现场歌单 #开场前",
             "pinnedComment": "刚散场想把今晚听到的歌逐首打勾存成纪念票根、或者蹲下一站巡演过审排期的朋友，去 App Store 搜「开场前」就能直接记录啦 ✨"
           }
         }
       },
       "weibo": {
-        "text": "#王源清远演唱会# #演出批文快报# 【官方过审实锤】王源2026宇宙超级无敌大大狂欢巡回演唱会-清远站 已获 广东省文化和旅游厅 准予许可（440000522026001244）！\n⏰ 时间：2026.12.31 – 2027.01.01 | 📍 场馆：清远市清远体育中心体育场\n👉 戳链接一键加入《开场前》锁屏倒计时并开启试听室预习：https://beforeshow.doublewaterapps.com/s/eyJ2IjoxLCJuIjoi546L5rqQMjAyNuWuh-Wumei2hee6p-aXoOaVjOWkp-Wkp-eLguasouW3oeWbnua8lOWUseS8mi3muIXov5znq5kiLCJkIjoxNzk4NjQ2NDAwLCJ0IjoxNzk4NzE2NjAwLCJlIjoxNzk4NzMyODAwLCJ6IjoiQXNpYS9TaGFuZ2hhaSIsInMiOjI4ODAwLCJjIjoi5riF6L-cIiwibCI6Iua4hei_nOW4gua4hei_nOS9k-iCsuS4reW_g-S9k-iCsuWcuiIsImEiOlsi546L5rqQIl0sImFpZCI6Im1jdC01MjQ0ZDIxZDM4Y2QifQ"
+        "text": "#王源清远演唱会# #演出批文快报# 【官方过审实锤】王源2026宇宙超级无敌大大狂欢巡回演唱会-清远站 已获 广东省文化和旅游厅 准予许可（440000522026001265）！\n⏰ 时间：2026.12.31 – 2027.01.02 | 📍 场馆：清远市清远体育中心体育场\n👉 戳链接一键加入《开场前》锁屏倒计时并开启试听室预习：https://beforeshow.doublewaterapps.com/s/eyJ2IjoxLCJuIjoi546L5rqQMjAyNuWuh-Wumei2hee6p-aXoOaVjOWkp-Wkp-eLguasouW3oeWbnua8lOWUseS8mi3muIXov5znq5kiLCJkIjoxNzk4NjQ2NDAwLCJ0IjoxNzk4NzE2NjAwLCJlIjoxNzk4ODE5MjAwLCJ6IjoiQXNpYS9TaGFuZ2hhaSIsInMiOjI4ODAwLCJjIjoi5riF6L-cIiwibCI6Iua4hei_nOW4gua4hei_nOS9k-iCsuS4reW_g-S9k-iCsuWcuiIsImEiOlsi546L5rqQIl0sImFpZCI6Im1jdC01MjQ0ZDIxZDM4Y2QifQ"
       },
       "wechatGroup": {
-        "text": "【过审快报】王源2026宇宙超级无敌大大狂欢巡回演唱会-清远站\n📅 2026.12.31 – 2027.01.01 · 清远市清远体育中心体育场\n长按识别海报右下角二维码（或点链接 https://beforeshow.doublewaterapps.com/s/eyJ2IjoxLCJuIjoi546L5rqQMjAyNuWuh-Wumei2hee6p-aXoOaVjOWkp-Wkp-eLguasouW3oeWbnua8lOWUseS8mi3muIXov5znq5kiLCJkIjoxNzk4NjQ2NDAwLCJ0IjoxNzk4NzE2NjAwLCJlIjoxNzk4NzMyODAwLCJ6IjoiQXNpYS9TaGFuZ2hhaSIsInMiOjI4ODAwLCJjIjoi5riF6L-cIiwibCI6Iua4hei_nOW4gua4hei_nOS9k-iCsuS4reW_g-S9k-iCsuWcuiIsImEiOlsi546L5rqQIl0sImFpZCI6Im1jdC01MjQ0ZDIxZDM4Y2QifQ ），一键把本场官方排期导入「开场前」锁屏倒计时！"
+        "text": "【过审快报】王源2026宇宙超级无敌大大狂欢巡回演唱会-清远站\n📅 2026.12.31 – 2027.01.02 · 清远市清远体育中心体育场\n长按识别海报右下角二维码（或点链接 https://beforeshow.doublewaterapps.com/s/eyJ2IjoxLCJuIjoi546L5rqQMjAyNuWuh-Wumei2hee6p-aXoOaVjOWkp-Wkp-eLguasouW3oeWbnua8lOWUseS8mi3muIXov5znq5kiLCJkIjoxNzk4NjQ2NDAwLCJ0IjoxNzk4NzE2NjAwLCJlIjoxNzk4ODE5MjAwLCJ6IjoiQXNpYS9TaGFuZ2hhaSIsInMiOjI4ODAwLCJjIjoi5riF6L-cIiwibCI6Iua4hei_nOW4gua4hei_nOS9k-iCsuS4reW_g-S9k-iCsuWcuiIsImEiOlsi546L5rqQIl0sImFpZCI6Im1jdC01MjQ0ZDIxZDM4Y2QifQ ），一键把本场官方排期导入「开场前」锁屏倒计时！"
       }
     },
-    "sharePageHref": "/s/eyJ2IjoxLCJuIjoi546L5rqQMjAyNuWuh-Wumei2hee6p-aXoOaVjOWkp-Wkp-eLguasouW3oeWbnua8lOWUseS8mi3muIXov5znq5kiLCJkIjoxNzk4NjQ2NDAwLCJ0IjoxNzk4NzE2NjAwLCJlIjoxNzk4NzMyODAwLCJ6IjoiQXNpYS9TaGFuZ2hhaSIsInMiOjI4ODAwLCJjIjoi5riF6L-cIiwibCI6Iua4hei_nOW4gua4hei_nOS9k-iCsuS4reW_g-S9k-iCsuWcuiIsImEiOlsi546L5rqQIl0sImFpZCI6Im1jdC01MjQ0ZDIxZDM4Y2QifQ",
+    "sharePageHref": "/s/eyJ2IjoxLCJuIjoi546L5rqQMjAyNuWuh-Wumei2hee6p-aXoOaVjOWkp-Wkp-eLguasouW3oeWbnua8lOWUseS8mi3muIXov5znq5kiLCJkIjoxNzk4NjQ2NDAwLCJ0IjoxNzk4NzE2NjAwLCJlIjoxNzk4ODE5MjAwLCJ6IjoiQXNpYS9TaGFuZ2hhaSIsInMiOjI4ODAwLCJjIjoi5riF6L-cIiwibCI6Iua4hei_nOW4gua4hei_nOS9k-iCsuS4reW_g-S9k-iCsuWcuiIsImEiOlsi546L5rqQIl0sImFpZCI6Im1jdC01MjQ0ZDIxZDM4Y2QifQ",
     "guideHref": "/playlist-guide/",
     "pageCount": 1,
     "posterAssets": null
@@ -24591,11 +24463,11 @@ window.__BS_APPROVALS_CATALOG__ = [
     "eventCategory": "concert",
     "isWorthPublishing": true,
     "changeStatus": "scheduled",
-    "approvalNo": "370000522026000871",
+    "approvalNo": "370000522026000939",
     "parentApprovalNo": null,
     "approvalType": "new",
     "amendmentSummary": null,
-    "approvalDate": "2026-11-09",
+    "approvalDate": "2026-12-07",
     "approvalSourcePlatform": "山东省文化和旅游厅",
     "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=3494b7122eaf07273f097e8aa8d3eec5",
     "setlist": [],
@@ -24631,7 +24503,7 @@ window.__BS_APPROVALS_CATALOG__ = [
           "青岛演唱会获批！ONER排期场馆公示",
           "去ONER青岛攻略党！官方排期出炉"
         ],
-        "body": "这篇专门给还在蹲【ONER青岛站】开票和回流票的朋友报个信：政府文旅批文已经正式公示过审！\n\n📄 审批机关：山东省文化和旅游厅\n🔢 许可文号：370000522026000871\n📅 核准档期：2027.01.01 – 01.02\n📍 核准场馆：青岛市民健身中心\n\n🎫 蹲票党关键时间节点提醒：\n・批文已下代表场馆与档期已获行政许可，可重点盯紧官宣开票时间\n・提前在购票平台填好实名观演人信息，核对证件有效期\n・若首轮没抢到，重点留意开票后 24-48 小时免手续费退票回流窗口与二开通知\n\n蹲青岛站抢票搭子的朋友评论区互踢提醒！\n\n#ONER #青岛演唱会抢票 #演唱会批文 #演出过审快报 #开场前",
+        "body": "这篇专门给还在蹲【ONER青岛站】开票和回流票的朋友报个信：政府文旅批文已经正式公示过审！\n\n📄 审批机关：山东省文化和旅游厅\n🔢 许可文号：370000522026000939\n📅 核准档期：2027.01.01 – 01.02\n📍 核准场馆：青岛市民健身中心\n\n🎫 蹲票党关键时间节点提醒：\n・批文已下代表场馆与档期已获行政许可，可重点盯紧官宣开票时间\n・提前在购票平台填好实名观演人信息，核对证件有效期\n・若首轮没抢到，重点留意开票后 24-48 小时免手续费退票回流窗口与二开通知\n\n蹲青岛站抢票搭子的朋友评论区互踢提醒！\n\n#ONER #青岛演唱会抢票 #演唱会批文 #演出过审快报 #开场前",
         "pinnedComment": "已经抢到票或准备蹲这场的朋友，可以先去 App Store 搜「开场前」，在「全国过审演出库」一键把本场排期加进锁屏倒计时蹲点 ✨",
         "tags": [
           "#演唱会批文",
@@ -24646,7 +24518,7 @@ window.__BS_APPROVALS_CATALOG__ = [
             "persona": "lineup",
             "personaLabel": "冲阵容/歌单党",
             "title": "阵容党速看！ONER青岛站正式过审",
-            "body": "这篇专门写给准备冲【ONER青岛站】看阵容和歌单的朋友！\n\n📅 核准排期：2027.01.01 – 01.02\n📍 核准场馆：青岛市民健身中心\n📄 政务文号：山东省文化和旅游厅 · 370000522026000871\n\n🎸 官方过审演出阵容与备案信息：\n・获批参演：ONER\n・核准批文：370000522026000871\n\n本批次政务双公示已锁死排期与参演主体，后续若有变更增补曲目会第一时间追更！\n\n你最想在青岛现场听到哪一首？评论区点歌蹲同场！\n\n#ONER #青岛演唱会 #演唱会报批歌单 #看演出前先预习 #开场前",
+            "body": "这篇专门写给准备冲【ONER青岛站】看阵容和歌单的朋友！\n\n📅 核准排期：2027.01.01 – 01.02\n📍 核准场馆：青岛市民健身中心\n📄 政务文号：山东省文化和旅游厅 · 370000522026000939\n\n🎸 官方过审演出阵容与备案信息：\n・获批参演：ONER\n・核准批文：370000522026000939\n\n本批次政务双公示已锁死排期与参演主体，后续若有变更增补曲目会第一时间追更！\n\n你最想在青岛现场听到哪一首？评论区点歌蹲同场！\n\n#ONER #青岛演唱会 #演唱会报批歌单 #看演出前先预习 #开场前",
             "pinnedComment": "想提前刷ONER巡演常驻歌单、设手机锁屏倒计时的朋友，去 App Store 搜「开场前」，在「全国过审演出库」点一下就能导入本场啦 ✨"
           },
           "guide": {
@@ -24660,7 +24532,7 @@ window.__BS_APPROVALS_CATALOG__ = [
             "persona": "ticket",
             "personaLabel": "冲票务蹲票党",
             "title": "蹲ONER青岛抢票党！批文已落槌",
-            "body": "这篇专门给还在蹲【ONER青岛站】开票和回流票的朋友报个信：政府文旅批文已经正式公示过审！\n\n📄 审批机关：山东省文化和旅游厅\n🔢 许可文号：370000522026000871\n📅 核准档期：2027.01.01 – 01.02\n📍 核准场馆：青岛市民健身中心\n\n🎫 蹲票党关键时间节点提醒：\n・批文已下代表场馆与档期已获行政许可，可重点盯紧官宣开票时间\n・提前在购票平台填好实名观演人信息，核对证件有效期\n・若首轮没抢到，重点留意开票后 24-48 小时免手续费退票回流窗口与二开通知\n\n蹲青岛站抢票搭子的朋友评论区互踢提醒！\n\n#ONER #青岛演唱会抢票 #演唱会批文 #演出过审快报 #开场前",
+            "body": "这篇专门给还在蹲【ONER青岛站】开票和回流票的朋友报个信：政府文旅批文已经正式公示过审！\n\n📄 审批机关：山东省文化和旅游厅\n🔢 许可文号：370000522026000939\n📅 核准档期：2027.01.01 – 01.02\n📍 核准场馆：青岛市民健身中心\n\n🎫 蹲票党关键时间节点提醒：\n・批文已下代表场馆与档期已获行政许可，可重点盯紧官宣开票时间\n・提前在购票平台填好实名观演人信息，核对证件有效期\n・若首轮没抢到，重点留意开票后 24-48 小时免手续费退票回流窗口与二开通知\n\n蹲青岛站抢票搭子的朋友评论区互踢提醒！\n\n#ONER #青岛演唱会抢票 #演唱会批文 #演出过审快报 #开场前",
             "pinnedComment": "已经抢到票或准备蹲这场的朋友，可以先去 App Store 搜「开场前」，在「全国过审演出库」一键把本场排期加进锁屏倒计时蹲点 ✨"
           },
           "stage": {
@@ -24687,7 +24559,7 @@ window.__BS_APPROVALS_CATALOG__ = [
         }
       },
       "weibo": {
-        "text": "#ONER青岛演唱会# #演出批文快报# 【官方过审实锤】ONER「极尽声色」巡回演唱会—来青岛吃顿好的 已获 山东省文化和旅游厅 准予许可（370000522026000871）！\n⏰ 时间：2027.01.01 – 01.02 | 📍 场馆：青岛市民健身中心\n👉 戳链接一键加入《开场前》锁屏倒计时并开启试听室预习：https://beforeshow.doublewaterapps.com/s/eyJ2IjoxLCJuIjoiT05FUuOAjOaegeWwveWjsOiJsuOAjeW3oeWbnua8lOWUseS8muKAlOadpemdkuWym-WQg-mhv-WlveeahCIsImQiOjE3OTg3MzI4MDAsInQiOjE3OTg4MDMwMDAsImUiOjE3OTg4MTkyMDAsInoiOiJBc2lhL1NoYW5naGFpIiwicyI6Mjg4MDAsImMiOiLpnZLlspsiLCJsIjoi6Z2S5bKb5biC5rCR5YGl6Lqr5Lit5b-DIiwiYSI6WyJPTkVSIl0sImFpZCI6Im1jdC0zNDk0YjcxMjJlYWYifQ"
+        "text": "#ONER青岛演唱会# #演出批文快报# 【官方过审实锤】ONER「极尽声色」巡回演唱会—来青岛吃顿好的 已获 山东省文化和旅游厅 准予许可（370000522026000939）！\n⏰ 时间：2027.01.01 – 01.02 | 📍 场馆：青岛市民健身中心\n👉 戳链接一键加入《开场前》锁屏倒计时并开启试听室预习：https://beforeshow.doublewaterapps.com/s/eyJ2IjoxLCJuIjoiT05FUuOAjOaegeWwveWjsOiJsuOAjeW3oeWbnua8lOWUseS8muKAlOadpemdkuWym-WQg-mhv-WlveeahCIsImQiOjE3OTg3MzI4MDAsInQiOjE3OTg4MDMwMDAsImUiOjE3OTg4MTkyMDAsInoiOiJBc2lhL1NoYW5naGFpIiwicyI6Mjg4MDAsImMiOiLpnZLlspsiLCJsIjoi6Z2S5bKb5biC5rCR5YGl6Lqr5Lit5b-DIiwiYSI6WyJPTkVSIl0sImFpZCI6Im1jdC0zNDk0YjcxMjJlYWYifQ"
       },
       "wechatGroup": {
         "text": "【过审快报】ONER「极尽声色」巡回演唱会—来青岛吃顿好的\n📅 2027.01.01 – 01.02 · 青岛市民健身中心\n长按识别海报右下角二维码（或点链接 https://beforeshow.doublewaterapps.com/s/eyJ2IjoxLCJuIjoiT05FUuOAjOaegeWwveWjsOiJsuOAjeW3oeWbnua8lOWUseS8muKAlOadpemdkuWym-WQg-mhv-WlveeahCIsImQiOjE3OTg3MzI4MDAsInQiOjE3OTg4MDMwMDAsImUiOjE3OTg4MTkyMDAsInoiOiJBc2lhL1NoYW5naGFpIiwicyI6Mjg4MDAsImMiOiLpnZLlspsiLCJsIjoi6Z2S5bKb5biC5rCR5YGl6Lqr5Lit5b-DIiwiYSI6WyJPTkVSIl0sImFpZCI6Im1jdC0zNDk0YjcxMjJlYWYifQ ），一键把本场官方排期导入「开场前」锁屏倒计时！"
@@ -27657,6 +27529,134 @@ window.__BS_APPROVALS_CATALOG__ = [
     "posterAssets": null
   },
   {
+    "_id": "mct-898c7c642275",
+    "region": "华东",
+    "city": "义乌",
+    "name": "华流时代超级演唱会",
+    "artists": [
+      {
+        "name": "华流时代超级",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "date": "2027-01-03",
+    "endDate": null,
+    "startTime": "19:30",
+    "hasExactStartTime": false,
+    "timeZoneIdentifier": "Asia/Shanghai",
+    "timeZoneSecondsFromGMT": 28800,
+    "venueName": "义乌梅湖体育中心体育场",
+    "venueAddress": null,
+    "eventCategory": "concert",
+    "isWorthPublishing": true,
+    "changeStatus": "scheduled",
+    "approvalNo": "339800522026000061",
+    "parentApprovalNo": null,
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "approvalDate": "2026-11-05",
+    "approvalSourcePlatform": "义乌市文化和广电旅游体育局",
+    "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=898c7c6422750003effc7b6fe88ca828",
+    "setlist": [],
+    "artistAvatarURL": null,
+    "artistAvatars": null,
+    "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-898c7c642275.jpg",
+    "startDayUnix": 1798905600,
+    "startTimeUnix": 1798975800,
+    "endDayUnix": null,
+    "endTimeUnix": null,
+    "shareUrl": "https://beforeshow.doublewaterapps.com/s/eyJ2IjoxLCJuIjoi5Y2O5rWB5pe25Luj6LaF57qn5ryU5ZSx5LyaIiwiZCI6MTc5ODkwNTYwMCwidCI6MTc5ODk3NTgwMCwieiI6IkFzaWEvU2hhbmdoYWkiLCJzIjoyODgwMCwiYyI6IuS5ieS5jCIsImwiOiLkuYnkuYzmooXmuZbkvZPogrLkuK3lv4PkvZPogrLlnLoiLCJhIjpbIuWNjua1geaXtuS7o-i2hee6pyJdLCJhaWQiOiJtY3QtODk4YzdjNjQyMjc1In0",
+    "shareToken": "eyJ2IjoxLCJuIjoi5Y2O5rWB5pe25Luj6LaF57qn5ryU5ZSx5LyaIiwiZCI6MTc5ODkwNTYwMCwidCI6MTc5ODk3NTgwMCwieiI6IkFzaWEvU2hhbmdoYWkiLCJzIjoyODgwMCwiYyI6IuS5ieS5jCIsImwiOiLkuYnkuYzmooXmuZbkvZPogrLkuK3lv4PkvZPogrLlnLoiLCJhIjpbIuWNjua1geaXtuS7o-i2hee6pyJdLCJhaWQiOiJtY3QtODk4YzdjNjQyMjc1In0",
+    "posterMeta": {
+      "hero": {
+        "kicker": "✦ 政务双公示 · 准予行政许可",
+        "heroLine1": "华流时代超级 · 义乌站",
+        "heroLine2": "正式过审！政务批文已公示"
+      },
+      "dateDisplay": "2027.01.03",
+      "venueDisplay": "义乌梅湖体育中心体育场",
+      "featuredSongs": [],
+      "qrSize": 61,
+      "qrBits": "1111111000111101000101011010010000000101111100001001101111111100000101110010000101100001010010111001010010111110110100000110111010011101010010011001100110011001001101100000111010111011011101011001001011000000101111011011110010101111110101011101101110100010111000010001111011111000110110111001001100101110110000010100011011011000011111000111110100000110111100010000011111111010101010101010101010101010101010101010101010101111111000000000111111101110111011110001111001111111110100000000000011111011110011000111100011001111100111000011000110110101010100000110011101010001000111001110000011100111100000100001110010001000101010011001011111011101010101100000000011101000011001101100100010110011010001001100111010000001110100100101010000010011101000100100111100010101011010111000010100001101010100100111000000000001101010011101000001100010011111001110001100100000011011110001111000001110111001001001110011011000100100101111011100000100010001101111100011111100001100110100001000110001011111100000111101111000010111011011111100000011111011110101010000000111110001000011110110100000111001111100001000111101010000111101110001100100001100101100100011001000110110101110111111110010110110011010011101001111101101011001010010010010000101011111000001001111100011001010000111010111000111101111011101101100100010010010001011101011110011100011000011100011010010111111100111011010001110010110110001001000010000100000001100100011001101110000110011010000111111001101110100101011100100001110111000001100011010000100000111111110011100001101010000110101111011100000000010111101110001101010001111001110001101100000101011110010101110100110101011001100101101000001101000111111001010111101100111010000100011110001011010111001010000010001110011111011110101111001000011111001110000000001110111111011000111000110011100000010011111000100101000111100101001000111010100101010000110000011110101101011001000111000001110101011111001110001101110100110111010110001001111010110000010110001000001111111111011000111000001011111100111100101000011101111101100100010000011101000100011010100110011101011100010101001101101100001110111100001101100001101101001101100110111101000101001101101001110010110001011000100011000011011000000101101100100110101001000010101111111010100011100111000011101001011010011000111110010001110001100011110111111000010000111001110011010000000110110111110101101010100111011100110000101111010110110110111100110111011110100100011111110001000011101111001001101010011110001111001100110101000100001111110110000010011111100010010110111101000110000101000111111010100101000111010111000001011101000101101010111000101100101111011001001100100100011111100001111101001001111000011011110111010010101101110110110011010001101100111110101011011110011011110101110100011010111111011100011110010011100100010100111101110010001100111100000100100001100110001101000000100100100001111000101001001110010001111111111110000000011001101001100011000111011101101000110100101000000011100011011000101011110010101111100011100011101111101011001010100111000100001010010011100111001001000101110001010111110010000111110101001011001000110011000101000110100111101000111110111110100100010110100100000001111101010001101001000010101000010111100101101001111101000010111111000111000010011101111111100000000000111011100111001110111000100111010111010111001000110101111111010110001001000010101101011100001100100111111101011011100000100001011100100011000010001111011100101001001010001001010111010110110111010000101011111100110000111000110011111101111011101010101010001101001100101010010100111000011101111010001101110101111000001110101101001001111001101011110001000110000110000010100010001000101001001000100011001001100110110111010011111111011101101011010010000000101011000011101011101000010111"
+    },
+    "copyPack": {
+      "id": "mct-898c7c642275",
+      "shareUrl": "https://beforeshow.doublewaterapps.com/s/eyJ2IjoxLCJuIjoi5Y2O5rWB5pe25Luj6LaF57qn5ryU5ZSx5LyaIiwiZCI6MTc5ODkwNTYwMCwidCI6MTc5ODk3NTgwMCwieiI6IkFzaWEvU2hhbmdoYWkiLCJzIjoyODgwMCwiYyI6IuS5ieS5jCIsImwiOiLkuYnkuYzmooXmuZbkvZPogrLkuK3lv4PkvZPogrLlnLoiLCJhIjpbIuWNjua1geaXtuS7o-i2hee6pyJdLCJhaWQiOiJtY3QtODk4YzdjNjQyMjc1In0",
+      "xiaohongshu": {
+        "titles": [
+          "蹲华流时代超级义乌抢票党！批文已落槌",
+          "义乌演唱会获批！华流时代超级排期场馆公示",
+          "去华流时代超级义乌攻略党！官方排期出炉"
+        ],
+        "body": "这篇专门给还在蹲【华流时代超级义乌站】开票和回流票的朋友报个信：政府文旅批文已经正式公示过审！\n\n📄 审批机关：义乌市文化和广电旅游体育局\n🔢 许可文号：339800522026000061\n📅 核准档期：2027.01.03\n📍 核准场馆：义乌梅湖体育中心体育场\n\n🎫 蹲票党关键时间节点提醒：\n・批文已下代表场馆与档期已获行政许可，可重点盯紧官宣开票时间\n・提前在购票平台填好实名观演人信息，核对证件有效期\n・若首轮没抢到，重点留意开票后 24-48 小时免手续费退票回流窗口与二开通知\n\n蹲义乌站抢票搭子的朋友评论区互踢提醒！\n\n#华流时代超级 #义乌演唱会抢票 #演唱会批文 #演出过审快报 #开场前",
+        "pinnedComment": "已经抢到票或准备蹲这场的朋友，可以先去 App Store 搜「开场前」，在「全国过审演出库」一键把本场排期加进锁屏倒计时蹲点 ✨",
+        "tags": [
+          "#演唱会批文",
+          "#义乌演唱会",
+          "#华流时代超级",
+          "#演出审批公示",
+          "#看演出前先预习",
+          "#开场前"
+        ],
+        "personas": {
+          "lineup": {
+            "persona": "lineup",
+            "personaLabel": "冲阵容/歌单党",
+            "title": "阵容党速看！华流时代超级义乌站正式过审",
+            "body": "这篇专门写给准备冲【华流时代超级义乌站】看阵容和歌单的朋友！\n\n📅 核准排期：2027.01.03\n📍 核准场馆：义乌梅湖体育中心体育场\n📄 政务文号：义乌市文化和广电旅游体育局 · 339800522026000061\n\n🎸 官方过审演出阵容与备案信息：\n・获批参演：华流时代超级\n・核准批文：339800522026000061\n\n本批次政务双公示已锁死排期与参演主体，后续若有变更增补曲目会第一时间追更！\n\n你最想在义乌现场听到哪一首？评论区点歌蹲同场！\n\n#华流时代超级 #义乌演唱会 #演唱会报批歌单 #看演出前先预习 #开场前",
+            "pinnedComment": "想提前刷华流时代超级巡演常驻歌单、设手机锁屏倒计时的朋友，去 App Store 搜「开场前」，在「全国过审演出库」点一下就能导入本场啦 ✨"
+          },
+          "guide": {
+            "persona": "guide",
+            "personaLabel": "冲攻略实操党",
+            "title": "去华流时代超级义乌攻略党！进散场必查",
+            "body": "这篇专门给第一次去【义乌梅湖体育中心体育场】看华流时代超级的攻略党，出发前照着核对不踩坑：\n\n📅 演出时间：2027.01.03（建议提前 90 分钟到场过安检）\n📍 场馆定位：义乌梅湖体育中心体育场\n\n🧳 进场与散场实操清单：\n・强实名核验：务必带好【实体身份证原件】，人证脸三合一入场\n・安检与饮水：瓶装水通常需去盖或场馆内购买，自带空折叠杯最稳妥\n・续航必带：满电充电宝 + 数据线 + 纸巾 + 润喉糖\n・散场交通：提前查好场馆最近地铁口末班车时间，网约车建议走出管控区再叫车\n\n同去义乌站的朋友有熟悉的散场抄近道攻略欢迎评论区补充！\n\n#华流时代超级 #义乌演唱会攻略 #看演出必带清单 #义乌演出 #开场前",
+            "pinnedComment": "怕忘带证件或错过开演时间的朋友，去 App Store 搜「开场前」把这场加进桌面/灵动岛锁屏倒计时，开演前会自动提醒 ✨"
+          },
+          "ticket": {
+            "persona": "ticket",
+            "personaLabel": "冲票务蹲票党",
+            "title": "蹲华流时代超级义乌抢票党！批文已落槌",
+            "body": "这篇专门给还在蹲【华流时代超级义乌站】开票和回流票的朋友报个信：政府文旅批文已经正式公示过审！\n\n📄 审批机关：义乌市文化和广电旅游体育局\n🔢 许可文号：339800522026000061\n📅 核准档期：2027.01.03\n📍 核准场馆：义乌梅湖体育中心体育场\n\n🎫 蹲票党关键时间节点提醒：\n・批文已下代表场馆与档期已获行政许可，可重点盯紧官宣开票时间\n・提前在购票平台填好实名观演人信息，核对证件有效期\n・若首轮没抢到，重点留意开票后 24-48 小时免手续费退票回流窗口与二开通知\n\n蹲义乌站抢票搭子的朋友评论区互踢提醒！\n\n#华流时代超级 #义乌演唱会抢票 #演唱会批文 #演出过审快报 #开场前",
+            "pinnedComment": "已经抢到票或准备蹲这场的朋友，可以先去 App Store 搜「开场前」，在「全国过审演出库」一键把本场排期加进锁屏倒计时蹲点 ✨"
+          },
+          "stage": {
+            "persona": "stage",
+            "personaLabel": "冲现场体验党",
+            "title": "冲现场必看！华流时代超级义乌场馆体验",
+            "body": "这篇专门写给看重现场声场与舞台视野的朋友，提前了解【华流时代超级义乌站】这次的核准场馆：\n\n🏟 场馆类型：大型户外体育场（义乌梅湖体育中心体育场）\n📅 演出排期：2027.01.03\n\n🔊 现场体验与选区参考：\n・声场与氛围：户外万人大合唱氛围拉满，建议关注看台前排或内场中前区\n・看台 vs 内场：想沉浸看完整灯光舞美选正面看台中前排；想近距离看清表情互动冲内场前区\n・现场氛围预警：建议提前把主打代表作练熟，万人合唱体验翻倍\n\n去过这个场馆看演出的朋友，评论区聊聊哪块区域体验最顶？\n\n#华流时代超级 #义乌演唱会 #演唱会选座视野 #演出现场体验 #开场前",
+            "pinnedComment": "喜欢记录每场演出真实体验的朋友，去 App Store 搜「开场前」，演完当晚可以打勾记录现场真唱曲目并留存专属票根 ✨"
+          },
+          "photo": {
+            "persona": "photo",
+            "personaLabel": "冲拍照出片党",
+            "title": "去华流时代超级义乌拍照党！穿搭机位参考",
+            "body": "这篇专门给准备去【华流时代超级义乌站】拍美照记录仪式感的朋友！\n\n📍 打卡场馆：义乌梅湖体育中心体育场\n📅 观演日期：2027.01.03\n\n📸 观演出片与穿搭小贴士：\n・穿搭建议：轻便透气+防风外套，夜场温差大注意保暖\n・黄金时间：开场前 1 小时日落蓝调时刻，在场馆外巨幅海报墙与导视灯箱旁顺光拍最出片\n・道具加分：手幅、应援物或手机锁屏演出倒计时同框举拍，氛围感直接拉满\n\n准备去义乌站拍照打卡的姐妹评论区约互拍呀！\n\n#华流时代超级 #演唱会穿搭 #看演出拍照姿势 #义乌看演出 #开场前",
+            "pinnedComment": "想要高颜值手机锁屏倒计时同框拍照、散场生成纪念票根手账的姐妹，去 App Store 搜「开场前」就能免费用啦 ✨"
+          },
+          "postshow": {
+            "persona": "postshow",
+            "personaLabel": "散场复盘/戒断党",
+            "title": "华流时代超级义乌散场戒断！实唱打勾复盘",
+            "body": "刚从【华流时代超级义乌站】（义乌梅湖体育中心体育场）散场出来的朋友集合！后劲实在太大了！\n\n📅 本站场次：2027.01.03\n🎵 今晚现场哪一首大合唱和舞美最让你惊艳？\n\n欢迎今晚在现场的朋友在评论区交作业：\n・今晚最惊喜的曲目 / 安可瞬间\n・给下一站准备去现场的朋友留一句选座或进散场真香建议！\n\n#华流时代超级 #演唱会戒断反应 #义乌演唱会 #演唱会现场歌单 #开场前",
+            "pinnedComment": "刚散场想把今晚听到的歌逐首打勾存成纪念票根、或者蹲下一站巡演过审排期的朋友，去 App Store 搜「开场前」就能直接记录啦 ✨"
+          }
+        }
+      },
+      "weibo": {
+        "text": "#华流时代超级义乌演唱会# #演出批文快报# 【官方过审实锤】华流时代超级演唱会 已获 义乌市文化和广电旅游体育局 准予许可（339800522026000061）！\n⏰ 时间：2027.01.03 | 📍 场馆：义乌梅湖体育中心体育场\n👉 戳链接一键加入《开场前》锁屏倒计时并开启试听室预习：https://beforeshow.doublewaterapps.com/s/eyJ2IjoxLCJuIjoi5Y2O5rWB5pe25Luj6LaF57qn5ryU5ZSx5LyaIiwiZCI6MTc5ODkwNTYwMCwidCI6MTc5ODk3NTgwMCwieiI6IkFzaWEvU2hhbmdoYWkiLCJzIjoyODgwMCwiYyI6IuS5ieS5jCIsImwiOiLkuYnkuYzmooXmuZbkvZPogrLkuK3lv4PkvZPogrLlnLoiLCJhIjpbIuWNjua1geaXtuS7o-i2hee6pyJdLCJhaWQiOiJtY3QtODk4YzdjNjQyMjc1In0"
+      },
+      "wechatGroup": {
+        "text": "【过审快报】华流时代超级演唱会\n📅 2027.01.03 · 义乌梅湖体育中心体育场\n长按识别海报右下角二维码（或点链接 https://beforeshow.doublewaterapps.com/s/eyJ2IjoxLCJuIjoi5Y2O5rWB5pe25Luj6LaF57qn5ryU5ZSx5LyaIiwiZCI6MTc5ODkwNTYwMCwidCI6MTc5ODk3NTgwMCwieiI6IkFzaWEvU2hhbmdoYWkiLCJzIjoyODgwMCwiYyI6IuS5ieS5jCIsImwiOiLkuYnkuYzmooXmuZbkvZPogrLkuK3lv4PkvZPogrLlnLoiLCJhIjpbIuWNjua1geaXtuS7o-i2hee6pyJdLCJhaWQiOiJtY3QtODk4YzdjNjQyMjc1In0 ），一键把本场官方排期导入「开场前」锁屏倒计时！"
+      }
+    },
+    "sharePageHref": "/s/eyJ2IjoxLCJuIjoi5Y2O5rWB5pe25Luj6LaF57qn5ryU5ZSx5LyaIiwiZCI6MTc5ODkwNTYwMCwidCI6MTc5ODk3NTgwMCwieiI6IkFzaWEvU2hhbmdoYWkiLCJzIjoyODgwMCwiYyI6IuS5ieS5jCIsImwiOiLkuYnkuYzmooXmuZbkvZPogrLkuK3lv4PkvZPogrLlnLoiLCJhIjpbIuWNjua1geaXtuS7o-i2hee6pyJdLCJhaWQiOiJtY3QtODk4YzdjNjQyMjc1In0",
+    "guideHref": "/playlist-guide/",
+    "pageCount": 1,
+    "posterAssets": null
+  },
+  {
     "_id": "mct-bac6916806e6",
     "region": "华中",
     "city": "郑州",
@@ -29463,6 +29463,136 @@ window.__BS_APPROVALS_CATALOG__ = [
     "posterAssets": null
   },
   {
+    "_id": "mct-0a251f79ccd0",
+    "region": "华东",
+    "city": "福州",
+    "name": "狼说 · BEYOND classic 时光演唱会 福州站",
+    "artists": [
+      {
+        "name": "Beyond",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "date": "2027-01-09",
+    "endDate": null,
+    "startTime": "19:30",
+    "hasExactStartTime": false,
+    "timeZoneIdentifier": "Asia/Shanghai",
+    "timeZoneSecondsFromGMT": 28800,
+    "venueName": "福州海峡国际会展中心综合馆（6、7号馆）",
+    "venueAddress": null,
+    "eventCategory": "concert",
+    "isWorthPublishing": true,
+    "changeStatus": "scheduled",
+    "approvalNo": "350000522026000444",
+    "parentApprovalNo": null,
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "approvalDate": "2026-12-07",
+    "approvalSourcePlatform": "福建省文化和旅游厅",
+    "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=0a251f79ccd00a3c09ecd897d39023a3",
+    "setlist": [],
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Features126/v4/76/53/3d/76533d87-e20e-eb3e-3790-a13839565afd/mzl.wpoprgli.jpg/800x800cc.jpg",
+    "artistAvatars": {
+      "Beyond": "https://is1-ssl.mzstatic.com/image/thumb/Features126/v4/76/53/3d/76533d87-e20e-eb3e-3790-a13839565afd/mzl.wpoprgli.jpg/800x800cc.jpg"
+    },
+    "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-0a251f79ccd0.jpg",
+    "startDayUnix": 1799424000,
+    "startTimeUnix": 1799494200,
+    "endDayUnix": null,
+    "endTimeUnix": null,
+    "shareUrl": "https://beforeshow.doublewaterapps.com/s/eyJ2IjoxLCJuIjoi54u86K-0IMK3IEJFWU9ORCBjbGFzc2ljIOaXtuWFiea8lOWUseS8miDnpo_lt57nq5kiLCJkIjoxNzk5NDI0MDAwLCJ0IjoxNzk5NDk0MjAwLCJ6IjoiQXNpYS9TaGFuZ2hhaSIsInMiOjI4ODAwLCJjIjoi56aP5beeIiwibCI6Iuemj-W3nua1t-WzoeWbvemZheS8muWxleS4reW_g-e7vOWQiOmmhu-8iDbjgIE35Y-36aaG77yJIiwiYSI6WyJCZXlvbmQiXSwiYWlkIjoibWN0LTBhMjUxZjc5Y2NkMCJ9",
+    "shareToken": "eyJ2IjoxLCJuIjoi54u86K-0IMK3IEJFWU9ORCBjbGFzc2ljIOaXtuWFiea8lOWUseS8miDnpo_lt57nq5kiLCJkIjoxNzk5NDI0MDAwLCJ0IjoxNzk5NDk0MjAwLCJ6IjoiQXNpYS9TaGFuZ2hhaSIsInMiOjI4ODAwLCJjIjoi56aP5beeIiwibCI6Iuemj-W3nua1t-WzoeWbvemZheS8muWxleS4reW_g-e7vOWQiOmmhu-8iDbjgIE35Y-36aaG77yJIiwiYSI6WyJCZXlvbmQiXSwiYWlkIjoibWN0LTBhMjUxZjc5Y2NkMCJ9",
+    "posterMeta": {
+      "hero": {
+        "kicker": "✦ 政务双公示 · 准予行政许可",
+        "heroLine1": "Beyond",
+        "heroLine2": "福州站过审！政务批文已公示"
+      },
+      "dateDisplay": "2027.01.09",
+      "venueDisplay": "福州海峡国际会展中心综合馆（6、7号馆）",
+      "featuredSongs": [],
+      "qrSize": 65,
+      "qrBits": "1111111011011000101010101100111010101011001000101011010100111111110000010111110001011000100010111010010100111001010110100101000001101110100111100101001000110010010101010110011110001111101010111011011101000101011100000000100111101010101010100100101011100101110110111010110010000000100011001111111000110110101010100000101011101100000101101011101000011101001100010001100110010101101100010000011111111010101010101010101010101010101010101010101010101010111111100000000110111101010110001110110001001100010000110011001000000000111001101010110010111010011110111110110010101010111010011111100111011000110001010111100000111010111011101010110001100110100010101100110111011001011000010011001000010011101101000001000100000000101101111011001111100110011011111010110001000101101111111110110010000000101100001000001111110111100011101010101010101110100110001011010010100001000011111011101110011010101001101100101011101010110111111100111100100010100011000110100110100111000000111001001101101010000000000010000011001101101010011110110101100100001101010001100000100111100101110011001000110100110010101010101010111010001011110001011001000010001010111010100101101010011001100110111010001010010111001100010111010100101101011100010010111010010101111010001110110100000111010101100010110010001110110111110100010011001001011010000000100011010011101011101110001001110110001010110010010011100111001110101101010000101010001001001011101010101011101010101011101101011111111101101100100111110110110011010000100001011101000001101100001001101110000100111111111001011110110101100111011000010110010010001100011001101110101011111011001111110010101000101101111000100011100001000110011010100010010110101011100110111000101010100110010111101001011101110010011011010101111101010100101010110100110011010110001011011000000110000110010011101101011001000101010010001001110011010111011011101100101101100010111010110010001101010010011101110001100101111010001000100000100110011011100010001010101011010101111110010001000011010101101111110101000111001110111011111000101111000100000011111100010111010001010011011110000011100100011010001010101011000000100011001001101010101011011000101110101010110101000100011011111001100110011011000111100010101010101000110001101010111111100010000001110110010111111011000111010101100000111111101111011000100100100110100110000110001011000001000111000101010010110100101101111001000011111011100100101000100011101110111101010000100101001010011010001011100110001010101011000110011000101100101000011000101111011111101110010011001010000111011001010011010010101010001000011010101011010110101010010100010111000111110000110101101111001110110010011111001010111000000010101000100110001001011100101101011010001000101110001000100000000000011011101010100011110000011101111001000101010101010001100010101001000111001101000010110100101011101111101001100110101000111001001000100100110101011100011011011111100100000010111010101110010000101010001010110010111100010000011000011101010010100110011001101111101010011010100100101010110111110010111111101010000111011000101111010100001111000001101110101101101000000101001101000100000001011101010000011110010001000110100010101010011010011000100011000001001010100010101001100110110101111100101111101100010001000110011001111000101110110010001110100010111000101010001011100110010001001111101100111010100100000011111011100000000101101010000100011010001101010011010001100011010101101100111010100100001111001000100011111111101000111010101001000100000110100010010100101010001010000110100110011010101010111011001010000011011011000010111001101010001111110111110010010000000010110000110010001101000101011111001001100011000011010001111101011100101010011010111001110100110011101001111110111011101011111011111111111110000000011100101001100010000011000110100110001000101010010001010011111110010001111111010101001110101001100110011010000100101011101100000101000010111100010101110100010011110101000101011011000110101011101000100111111100100010001111101010101111101101111111111101010111010010101011111001100000011101001010101100111011100101111100101110101011000100010010101100111000010011011000111011101011101111000001010001001110111010101110101010011001100111101010001011100011111110110000010010101010101011011011101100101110001010110111001"
+    },
+    "copyPack": {
+      "id": "mct-0a251f79ccd0",
+      "shareUrl": "https://beforeshow.doublewaterapps.com/s/eyJ2IjoxLCJuIjoi54u86K-0IMK3IEJFWU9ORCBjbGFzc2ljIOaXtuWFiea8lOWUseS8miDnpo_lt57nq5kiLCJkIjoxNzk5NDI0MDAwLCJ0IjoxNzk5NDk0MjAwLCJ6IjoiQXNpYS9TaGFuZ2hhaSIsInMiOjI4ODAwLCJjIjoi56aP5beeIiwibCI6Iuemj-W3nua1t-WzoeWbvemZheS8muWxleS4reW_g-e7vOWQiOmmhu-8iDbjgIE35Y-36aaG77yJIiwiYSI6WyJCZXlvbmQiXSwiYWlkIjoibWN0LTBhMjUxZjc5Y2NkMCJ9",
+      "xiaohongshu": {
+        "titles": [
+          "蹲Beyond福州抢票党！批文已落槌",
+          "福州演唱会获批！Beyond排期场馆公示",
+          "去Beyond福州攻略党！官方排期出炉"
+        ],
+        "body": "这篇专门给还在蹲【Beyond福州站】开票和回流票的朋友报个信：政府文旅批文已经正式公示过审！\n\n📄 审批机关：福建省文化和旅游厅\n🔢 许可文号：350000522026000444\n📅 核准档期：2027.01.09\n📍 核准场馆：福州海峡国际会展中心综合馆（6、7号馆）\n\n🎫 蹲票党关键时间节点提醒：\n・批文已下代表场馆与档期已获行政许可，可重点盯紧官宣开票时间\n・提前在购票平台填好实名观演人信息，核对证件有效期\n・若首轮没抢到，重点留意开票后 24-48 小时免手续费退票回流窗口与二开通知\n\n蹲福州站抢票搭子的朋友评论区互踢提醒！\n\n#Beyond #福州演唱会抢票 #演唱会批文 #演出过审快报 #开场前",
+        "pinnedComment": "已经抢到票或准备蹲这场的朋友，可以先去 App Store 搜「开场前」，在「全国过审演出库」一键把本场排期加进锁屏倒计时蹲点 ✨",
+        "tags": [
+          "#演唱会批文",
+          "#福州演唱会",
+          "#Beyond",
+          "#演出审批公示",
+          "#看演出前先预习",
+          "#开场前"
+        ],
+        "personas": {
+          "lineup": {
+            "persona": "lineup",
+            "personaLabel": "冲阵容/歌单党",
+            "title": "阵容党速看！Beyond福州站正式过审",
+            "body": "这篇专门写给准备冲【Beyond福州站】看阵容和歌单的朋友！\n\n📅 核准排期：2027.01.09\n📍 核准场馆：福州海峡国际会展中心综合馆（6、7号馆）\n📄 政务文号：福建省文化和旅游厅 · 350000522026000444\n\n🎸 官方过审演出阵容与备案信息：\n・获批参演：Beyond\n・核准批文：350000522026000444\n\n本批次政务双公示已锁死排期与参演主体，后续若有变更增补曲目会第一时间追更！\n\n你最想在福州现场听到哪一首？评论区点歌蹲同场！\n\n#Beyond #福州演唱会 #演唱会报批歌单 #看演出前先预习 #开场前",
+            "pinnedComment": "想提前刷Beyond巡演常驻歌单、设手机锁屏倒计时的朋友，去 App Store 搜「开场前」，在「全国过审演出库」点一下就能导入本场啦 ✨"
+          },
+          "guide": {
+            "persona": "guide",
+            "personaLabel": "冲攻略实操党",
+            "title": "去Beyond福州攻略党！进散场必查",
+            "body": "这篇专门给第一次去【福州海峡国际会展中心综合馆（6、7号馆）】看Beyond的攻略党，出发前照着核对不踩坑：\n\n📅 演出时间：2027.01.09（建议提前 90 分钟到场过安检）\n📍 场馆定位：福州海峡国际会展中心综合馆（6、7号馆）\n\n🧳 进场与散场实操清单：\n・强实名核验：务必带好【实体身份证原件】，人证脸三合一入场\n・安检与饮水：瓶装水通常需去盖或场馆内购买，自带空折叠杯最稳妥\n・续航必带：满电充电宝 + 数据线 + 纸巾 + 润喉糖\n・散场交通：提前查好场馆最近地铁口末班车时间，网约车建议走出管控区再叫车\n\n同去福州站的朋友有熟悉的散场抄近道攻略欢迎评论区补充！\n\n#Beyond #福州演唱会攻略 #看演出必带清单 #福州演出 #开场前",
+            "pinnedComment": "怕忘带证件或错过开演时间的朋友，去 App Store 搜「开场前」把这场加进桌面/灵动岛锁屏倒计时，开演前会自动提醒 ✨"
+          },
+          "ticket": {
+            "persona": "ticket",
+            "personaLabel": "冲票务蹲票党",
+            "title": "蹲Beyond福州抢票党！批文已落槌",
+            "body": "这篇专门给还在蹲【Beyond福州站】开票和回流票的朋友报个信：政府文旅批文已经正式公示过审！\n\n📄 审批机关：福建省文化和旅游厅\n🔢 许可文号：350000522026000444\n📅 核准档期：2027.01.09\n📍 核准场馆：福州海峡国际会展中心综合馆（6、7号馆）\n\n🎫 蹲票党关键时间节点提醒：\n・批文已下代表场馆与档期已获行政许可，可重点盯紧官宣开票时间\n・提前在购票平台填好实名观演人信息，核对证件有效期\n・若首轮没抢到，重点留意开票后 24-48 小时免手续费退票回流窗口与二开通知\n\n蹲福州站抢票搭子的朋友评论区互踢提醒！\n\n#Beyond #福州演唱会抢票 #演唱会批文 #演出过审快报 #开场前",
+            "pinnedComment": "已经抢到票或准备蹲这场的朋友，可以先去 App Store 搜「开场前」，在「全国过审演出库」一键把本场排期加进锁屏倒计时蹲点 ✨"
+          },
+          "stage": {
+            "persona": "stage",
+            "personaLabel": "冲现场体验党",
+            "title": "冲现场必看！Beyond福州场馆体验",
+            "body": "这篇专门写给看重现场声场与舞台视野的朋友，提前了解【Beyond福州站】这次的核准场馆：\n\n🏟 场馆类型：城市演艺空间 / Livehouse（福州海峡国际会展中心综合馆（6、7号馆））\n📅 演出排期：2027.01.09\n\n🔊 现场体验与选区参考：\n・声场与氛围：近距离前排互动感极强，鼓点低频震撼，建议早到占好视野位\n・看台 vs 内场：想沉浸看完整灯光舞美选正面看台中前排；想近距离看清表情互动冲内场前区\n・现场氛围预警：建议提前把主打代表作练熟，万人合唱体验翻倍\n\n去过这个场馆看演出的朋友，评论区聊聊哪块区域体验最顶？\n\n#Beyond #福州演唱会 #演唱会选座视野 #演出现场体验 #开场前",
+            "pinnedComment": "喜欢记录每场演出真实体验的朋友，去 App Store 搜「开场前」，演完当晚可以打勾记录现场真唱曲目并留存专属票根 ✨"
+          },
+          "photo": {
+            "persona": "photo",
+            "personaLabel": "冲拍照出片党",
+            "title": "去Beyond福州拍照党！穿搭机位参考",
+            "body": "这篇专门给准备去【Beyond福州站】拍美照记录仪式感的朋友！\n\n📍 打卡场馆：福州海峡国际会展中心综合馆（6、7号馆）\n📅 观演日期：2027.01.09\n\n📸 观演出片与穿搭小贴士：\n・穿搭建议：轻便好蹦的街头风，尽量少背大包方便寄存\n・黄金时间：开场前 1 小时日落蓝调时刻，在场馆外巨幅海报墙与导视灯箱旁顺光拍最出片\n・道具加分：手幅、应援物或手机锁屏演出倒计时同框举拍，氛围感直接拉满\n\n准备去福州站拍照打卡的姐妹评论区约互拍呀！\n\n#Beyond #演唱会穿搭 #看演出拍照姿势 #福州看演出 #开场前",
+            "pinnedComment": "想要高颜值手机锁屏倒计时同框拍照、散场生成纪念票根手账的姐妹，去 App Store 搜「开场前」就能免费用啦 ✨"
+          },
+          "postshow": {
+            "persona": "postshow",
+            "personaLabel": "散场复盘/戒断党",
+            "title": "Beyond福州散场戒断！实唱打勾复盘",
+            "body": "刚从【Beyond福州站】（福州海峡国际会展中心综合馆（6、7号馆））散场出来的朋友集合！后劲实在太大了！\n\n📅 本站场次：2027.01.09\n🎵 今晚现场哪一首大合唱和舞美最让你惊艳？\n\n欢迎今晚在现场的朋友在评论区交作业：\n・今晚最惊喜的曲目 / 安可瞬间\n・给下一站准备去现场的朋友留一句选座或进散场真香建议！\n\n#Beyond #演唱会戒断反应 #福州演唱会 #演唱会现场歌单 #开场前",
+            "pinnedComment": "刚散场想把今晚听到的歌逐首打勾存成纪念票根、或者蹲下一站巡演过审排期的朋友，去 App Store 搜「开场前」就能直接记录啦 ✨"
+          }
+        }
+      },
+      "weibo": {
+        "text": "#Beyond福州演唱会# #演出批文快报# 【官方过审实锤】狼说 · BEYOND classic 时光演唱会 福州站 已获 福建省文化和旅游厅 准予许可（350000522026000444）！\n⏰ 时间：2027.01.09 | 📍 场馆：福州海峡国际会展中心综合馆（6、7号馆）\n👉 戳链接一键加入《开场前》锁屏倒计时并开启试听室预习：https://beforeshow.doublewaterapps.com/s/eyJ2IjoxLCJuIjoi54u86K-0IMK3IEJFWU9ORCBjbGFzc2ljIOaXtuWFiea8lOWUseS8miDnpo_lt57nq5kiLCJkIjoxNzk5NDI0MDAwLCJ0IjoxNzk5NDk0MjAwLCJ6IjoiQXNpYS9TaGFuZ2hhaSIsInMiOjI4ODAwLCJjIjoi56aP5beeIiwibCI6Iuemj-W3nua1t-WzoeWbvemZheS8muWxleS4reW_g-e7vOWQiOmmhu-8iDbjgIE35Y-36aaG77yJIiwiYSI6WyJCZXlvbmQiXSwiYWlkIjoibWN0LTBhMjUxZjc5Y2NkMCJ9"
+      },
+      "wechatGroup": {
+        "text": "【过审快报】狼说 · BEYOND classic 时光演唱会 福州站\n📅 2027.01.09 · 福州海峡国际会展中心综合馆（6、7号馆）\n长按识别海报右下角二维码（或点链接 https://beforeshow.doublewaterapps.com/s/eyJ2IjoxLCJuIjoi54u86K-0IMK3IEJFWU9ORCBjbGFzc2ljIOaXtuWFiea8lOWUseS8miDnpo_lt57nq5kiLCJkIjoxNzk5NDI0MDAwLCJ0IjoxNzk5NDk0MjAwLCJ6IjoiQXNpYS9TaGFuZ2hhaSIsInMiOjI4ODAwLCJjIjoi56aP5beeIiwibCI6Iuemj-W3nua1t-WzoeWbvemZheS8muWxleS4reW_g-e7vOWQiOmmhu-8iDbjgIE35Y-36aaG77yJIiwiYSI6WyJCZXlvbmQiXSwiYWlkIjoibWN0LTBhMjUxZjc5Y2NkMCJ9 ），一键把本场官方排期导入「开场前」锁屏倒计时！"
+      }
+    },
+    "sharePageHref": "/s/eyJ2IjoxLCJuIjoi54u86K-0IMK3IEJFWU9ORCBjbGFzc2ljIOaXtuWFiea8lOWUseS8miDnpo_lt57nq5kiLCJkIjoxNzk5NDI0MDAwLCJ0IjoxNzk5NDk0MjAwLCJ6IjoiQXNpYS9TaGFuZ2hhaSIsInMiOjI4ODAwLCJjIjoi56aP5beeIiwibCI6Iuemj-W3nua1t-WzoeWbvemZheS8muWxleS4reW_g-e7vOWQiOmmhu-8iDbjgIE35Y-36aaG77yJIiwiYSI6WyJCZXlvbmQiXSwiYWlkIjoibWN0LTBhMjUxZjc5Y2NkMCJ9",
+    "guideHref": "/playlist-guide/",
+    "pageCount": 1,
+    "posterAssets": null
+  },
+  {
     "_id": "mct-0fae9c557c98",
     "region": "华东",
     "city": "上海",
@@ -29588,134 +29718,6 @@ window.__BS_APPROVALS_CATALOG__ = [
       }
     },
     "sharePageHref": "/s/eyJ2IjoxLCJuIjoiTUlMTEkg57Gz57KS5aSq5ZeowrcyMDI35beh5ryU5LiK5rW356uZIiwiZCI6MTc5OTQyNDAwMCwidCI6MTc5OTQ5NDIwMCwieiI6IkFzaWEvU2hhbmdoYWkiLCJzIjoyODgwMCwiYyI6IuS4iua1tyIsImwiOiLkuIrmtbfomY7nq57kv6Hmga_np5HmioDmnInpmZDlhazlj7jvvIjomY7niZnkuIrmtbfnq57mvJTkuK3lv4PvvIkiLCJhIjpbIk1JTExJIOexs-eykuWkquWXqCJdLCJhaWQiOiJtY3QtMGZhZTljNTU3Yzk4In0",
-    "guideHref": "/playlist-guide/",
-    "pageCount": 1,
-    "posterAssets": null
-  },
-  {
-    "_id": "mct-1c8f5835cb35",
-    "region": "华东",
-    "city": "杭州",
-    "name": "魔力sir家族演唱会-杭州站",
-    "artists": [
-      {
-        "name": "魔力sir家族",
-        "tier": "headliner",
-        "isNewlyAdded": false
-      }
-    ],
-    "date": "2027-01-09",
-    "endDate": null,
-    "startTime": "19:30",
-    "hasExactStartTime": false,
-    "timeZoneIdentifier": "Asia/Shanghai",
-    "timeZoneSecondsFromGMT": 28800,
-    "venueName": "杭州乐动力钱塘体育中心篮球赛馆",
-    "venueAddress": null,
-    "eventCategory": "concert",
-    "isWorthPublishing": true,
-    "changeStatus": "scheduled",
-    "approvalNo": "330000522026002278",
-    "parentApprovalNo": null,
-    "approvalType": "new",
-    "amendmentSummary": null,
-    "approvalDate": "2026-10-20",
-    "approvalSourcePlatform": "浙江省文化广电和旅游厅",
-    "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=1c8f5835cb3578fdc543f22231346a01",
-    "setlist": [],
-    "artistAvatarURL": null,
-    "artistAvatars": null,
-    "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-1c8f5835cb35.jpg",
-    "startDayUnix": 1799424000,
-    "startTimeUnix": 1799494200,
-    "endDayUnix": null,
-    "endTimeUnix": null,
-    "shareUrl": "https://beforeshow.doublewaterapps.com/s/eyJ2IjoxLCJuIjoi6a2U5Yqbc2ly5a625peP5ryU5ZSx5LyaLeadreW3nuermSIsImQiOjE3OTk0MjQwMDAsInQiOjE3OTk0OTQyMDAsInoiOiJBc2lhL1NoYW5naGFpIiwicyI6Mjg4MDAsImMiOiLmna3lt54iLCJsIjoi5p2t5bee5LmQ5Yqo5Yqb6ZKx5aGY5L2T6IKy5Lit5b-D56-u55CD6LWb6aaGIiwiYSI6WyLprZTliptzaXLlrrbml48iXSwiYWlkIjoibWN0LTFjOGY1ODM1Y2IzNSJ9",
-    "shareToken": "eyJ2IjoxLCJuIjoi6a2U5Yqbc2ly5a625peP5ryU5ZSx5LyaLeadreW3nuermSIsImQiOjE3OTk0MjQwMDAsInQiOjE3OTk0OTQyMDAsInoiOiJBc2lhL1NoYW5naGFpIiwicyI6Mjg4MDAsImMiOiLmna3lt54iLCJsIjoi5p2t5bee5LmQ5Yqo5Yqb6ZKx5aGY5L2T6IKy5Lit5b-D56-u55CD6LWb6aaGIiwiYSI6WyLprZTliptzaXLlrrbml48iXSwiYWlkIjoibWN0LTFjOGY1ODM1Y2IzNSJ9",
-    "posterMeta": {
-      "hero": {
-        "kicker": "✦ 政务双公示 · 准予行政许可",
-        "heroLine1": "魔力sir家族 · 杭州站",
-        "heroLine2": "正式过审！政务批文已公示"
-      },
-      "dateDisplay": "2027.01.09",
-      "venueDisplay": "杭州乐动力钱塘体育中心篮球赛馆",
-      "featuredSongs": [],
-      "qrSize": 65,
-      "qrBits": "1111111001000010000101011011011011011100111010011001000100111111110000010100111010101001111111110001000001110000001101100101000001101110100001010100000111101100011111001011011101010100101010111011011101010011010110000101111000000001101011001101100011100101110110111010011101101011010110000011111111011011000011001100101011101100000101001100010110001011001100010001100000111101101100010000011111111010101010101010101010101010101010101010101010101010111111100000000001110001100100110010010001011110100001011110001000000000111110111011100111110000010110111111111001010001111001110101010101000000100011100110100011110000010010101011100010100111100001000110010111111010100000100011111100111011010000110111010001011111100011100011111100101101110101101100110110101101001001011100010110100001111111100010101100011100010100011010011100011100001110111000001011001011101110100001010110001000111011111100111001011000111001110000101010011110110101111001101111110101111111101011000110011000101010101110101111000101101001000011101011010011101100110000101000010010100001100110100101011011000111100101001110000010000111111000111011011010110110100100001110001110111110001100001110001110001000111101000101101011011000011011001101101011100110101110111000011010001111001110111000111000011110110111101010100001010001001011111111110101100000111100100011000111101001010001101001001100111000110000101001111011100011101001100010100011100000101111100010000100011010011111100001110110110000010110110101101010111000111100100100011011000110100100100110011100111010010001001010011000011110001000001100100100001101010000100101111001000101011001011011011011001001001101111000101001111110001100111001111000111000111000000111001010101111100001110101111011100110110110100100101001101110010000100010001011101100101011111001000110010100011000011111011000100011100110000100110110000011010101011110110111011110100110111110110101001011011001010111101010011001000010111111000110100110001001110011111110111111111010000101111111100001110001111010010111111100001111000110000001101110100001010001100111100101000111101100011000001010101101100001111101000011101010110000010101100000101010100101111100010110100001000101111011000111001101110010101111010001100111111111101101100100101111110011111101100101111110110001111110010101110011111010110000111101000110110111010101101011100011111010001011001100100001010010100111000010111110010101001000001011010111101010001010010000011010110000001010111000010000011001110011111010000000101110111101110000010100011100111110011010101100011000010001001100010000110011010010101100110101001111101011011001111110101000010111001010110111100101011110111111000111000111100110101001000110101001001101000100010101000010000110100101000000111111000111111101011010100110010101100011111010011110010110100111100110000100010111101000111010111000011010001001010110010100101111111111001000100100101111001001110001110000010011111001110001111000100111100000100000100111101000001101101000100110100011010011101111010011110000010010111100100001000111000000100011111001111010101000100000000101000000000011101100110110100111110100100101111001111010010110000000111010000001111010010000101110111100001100111100001010001111010111101101111100001010111100000001011010110100101011110000110010100101111011000010111101100000100001100000101100110101000001100001111110011000110011100010101110101100010010001010101010011100100110000010011010001010110000011010010110000101010111000100101001110000010010110110101110001110000010111110001110001110101110001110100011011010100110110111011001010100011000000100111110110000010110010010001100110100011011111001000100010100010110000011001100010000011010100100111111110001000110111111110001010011100001101111111010000000011110000010100101110011000111100111100011100111010001111111111110100011100001011001000010101100001010110100001011101011000100000100010000110001001111100100010101011001000001110011000110101011101010001111011000001001011111111000010000011101011011111010110111010101010001001101101101001111010000011110100001111101100010101110101111111110001010010111000111011001000011111000110110100101000001010000000111111010010101100001110010011111010101000010101011111110100011001111000000011110110111100011000110000000011011100"
-    },
-    "copyPack": {
-      "id": "mct-1c8f5835cb35",
-      "shareUrl": "https://beforeshow.doublewaterapps.com/s/eyJ2IjoxLCJuIjoi6a2U5Yqbc2ly5a625peP5ryU5ZSx5LyaLeadreW3nuermSIsImQiOjE3OTk0MjQwMDAsInQiOjE3OTk0OTQyMDAsInoiOiJBc2lhL1NoYW5naGFpIiwicyI6Mjg4MDAsImMiOiLmna3lt54iLCJsIjoi5p2t5bee5LmQ5Yqo5Yqb6ZKx5aGY5L2T6IKy5Lit5b-D56-u55CD6LWb6aaGIiwiYSI6WyLprZTliptzaXLlrrbml48iXSwiYWlkIjoibWN0LTFjOGY1ODM1Y2IzNSJ9",
-      "xiaohongshu": {
-        "titles": [
-          "蹲魔力sir家族杭州抢票党！批文已落槌",
-          "杭州演唱会获批！魔力sir家族排期场馆公示",
-          "去魔力sir家族杭州攻略党！官方排期出炉"
-        ],
-        "body": "这篇专门给还在蹲【魔力sir家族杭州站】开票和回流票的朋友报个信：政府文旅批文已经正式公示过审！\n\n📄 审批机关：浙江省文化广电和旅游厅\n🔢 许可文号：330000522026002278\n📅 核准档期：2027.01.09\n📍 核准场馆：杭州乐动力钱塘体育中心篮球赛馆\n\n🎫 蹲票党关键时间节点提醒：\n・批文已下代表场馆与档期已获行政许可，可重点盯紧官宣开票时间\n・提前在购票平台填好实名观演人信息，核对证件有效期\n・若首轮没抢到，重点留意开票后 24-48 小时免手续费退票回流窗口与二开通知\n\n蹲杭州站抢票搭子的朋友评论区互踢提醒！\n\n#魔力sir家族 #杭州演唱会抢票 #演唱会批文 #演出过审快报 #开场前",
-        "pinnedComment": "已经抢到票或准备蹲这场的朋友，可以先去 App Store 搜「开场前」，在「全国过审演出库」一键把本场排期加进锁屏倒计时蹲点 ✨",
-        "tags": [
-          "#演唱会批文",
-          "#杭州演唱会",
-          "#魔力sir家族",
-          "#演出审批公示",
-          "#看演出前先预习",
-          "#开场前"
-        ],
-        "personas": {
-          "lineup": {
-            "persona": "lineup",
-            "personaLabel": "冲阵容/歌单党",
-            "title": "阵容党速看！魔力sir家族杭州站正式过审",
-            "body": "这篇专门写给准备冲【魔力sir家族杭州站】看阵容和歌单的朋友！\n\n📅 核准排期：2027.01.09\n📍 核准场馆：杭州乐动力钱塘体育中心篮球赛馆\n📄 政务文号：浙江省文化广电和旅游厅 · 330000522026002278\n\n🎸 官方过审演出阵容与备案信息：\n・获批参演：魔力sir家族\n・核准批文：330000522026002278\n\n本批次政务双公示已锁死排期与参演主体，后续若有变更增补曲目会第一时间追更！\n\n你最想在杭州现场听到哪一首？评论区点歌蹲同场！\n\n#魔力sir家族 #杭州演唱会 #演唱会报批歌单 #看演出前先预习 #开场前",
-            "pinnedComment": "想提前刷魔力sir家族巡演常驻歌单、设手机锁屏倒计时的朋友，去 App Store 搜「开场前」，在「全国过审演出库」点一下就能导入本场啦 ✨"
-          },
-          "guide": {
-            "persona": "guide",
-            "personaLabel": "冲攻略实操党",
-            "title": "去魔力sir家族杭州攻略党！进散场必查",
-            "body": "这篇专门给第一次去【杭州乐动力钱塘体育中心篮球赛馆】看魔力sir家族的攻略党，出发前照着核对不踩坑：\n\n📅 演出时间：2027.01.09（建议提前 90 分钟到场过安检）\n📍 场馆定位：杭州乐动力钱塘体育中心篮球赛馆\n\n🧳 进场与散场实操清单：\n・强实名核验：务必带好【实体身份证原件】，人证脸三合一入场\n・安检与饮水：瓶装水通常需去盖或场馆内购买，自带空折叠杯最稳妥\n・续航必带：满电充电宝 + 数据线 + 纸巾 + 润喉糖\n・散场交通：提前查好场馆最近地铁口末班车时间，网约车建议走出管控区再叫车\n\n同去杭州站的朋友有熟悉的散场抄近道攻略欢迎评论区补充！\n\n#魔力sir家族 #杭州演唱会攻略 #看演出必带清单 #杭州演出 #开场前",
-            "pinnedComment": "怕忘带证件或错过开演时间的朋友，去 App Store 搜「开场前」把这场加进桌面/灵动岛锁屏倒计时，开演前会自动提醒 ✨"
-          },
-          "ticket": {
-            "persona": "ticket",
-            "personaLabel": "冲票务蹲票党",
-            "title": "蹲魔力sir家族杭州抢票党！批文已落槌",
-            "body": "这篇专门给还在蹲【魔力sir家族杭州站】开票和回流票的朋友报个信：政府文旅批文已经正式公示过审！\n\n📄 审批机关：浙江省文化广电和旅游厅\n🔢 许可文号：330000522026002278\n📅 核准档期：2027.01.09\n📍 核准场馆：杭州乐动力钱塘体育中心篮球赛馆\n\n🎫 蹲票党关键时间节点提醒：\n・批文已下代表场馆与档期已获行政许可，可重点盯紧官宣开票时间\n・提前在购票平台填好实名观演人信息，核对证件有效期\n・若首轮没抢到，重点留意开票后 24-48 小时免手续费退票回流窗口与二开通知\n\n蹲杭州站抢票搭子的朋友评论区互踢提醒！\n\n#魔力sir家族 #杭州演唱会抢票 #演唱会批文 #演出过审快报 #开场前",
-            "pinnedComment": "已经抢到票或准备蹲这场的朋友，可以先去 App Store 搜「开场前」，在「全国过审演出库」一键把本场排期加进锁屏倒计时蹲点 ✨"
-          },
-          "stage": {
-            "persona": "stage",
-            "personaLabel": "冲现场体验党",
-            "title": "冲现场必看！魔力sir家族杭州场馆体验",
-            "body": "这篇专门写给看重现场声场与舞台视野的朋友，提前了解【魔力sir家族杭州站】这次的核准场馆：\n\n🏟 场馆类型：城市演艺空间 / Livehouse（杭州乐动力钱塘体育中心篮球赛馆）\n📅 演出排期：2027.01.09\n\n🔊 现场体验与选区参考：\n・声场与氛围：近距离前排互动感极强，鼓点低频震撼，建议早到占好视野位\n・看台 vs 内场：想沉浸看完整灯光舞美选正面看台中前排；想近距离看清表情互动冲内场前区\n・现场氛围预警：建议提前把主打代表作练熟，万人合唱体验翻倍\n\n去过这个场馆看演出的朋友，评论区聊聊哪块区域体验最顶？\n\n#魔力sir家族 #杭州演唱会 #演唱会选座视野 #演出现场体验 #开场前",
-            "pinnedComment": "喜欢记录每场演出真实体验的朋友，去 App Store 搜「开场前」，演完当晚可以打勾记录现场真唱曲目并留存专属票根 ✨"
-          },
-          "photo": {
-            "persona": "photo",
-            "personaLabel": "冲拍照出片党",
-            "title": "去魔力sir家族杭州拍照党！穿搭机位参考",
-            "body": "这篇专门给准备去【魔力sir家族杭州站】拍美照记录仪式感的朋友！\n\n📍 打卡场馆：杭州乐动力钱塘体育中心篮球赛馆\n📅 观演日期：2027.01.09\n\n📸 观演出片与穿搭小贴士：\n・穿搭建议：轻便好蹦的街头风，尽量少背大包方便寄存\n・黄金时间：开场前 1 小时日落蓝调时刻，在场馆外巨幅海报墙与导视灯箱旁顺光拍最出片\n・道具加分：手幅、应援物或手机锁屏演出倒计时同框举拍，氛围感直接拉满\n\n准备去杭州站拍照打卡的姐妹评论区约互拍呀！\n\n#魔力sir家族 #演唱会穿搭 #看演出拍照姿势 #杭州看演出 #开场前",
-            "pinnedComment": "想要高颜值手机锁屏倒计时同框拍照、散场生成纪念票根手账的姐妹，去 App Store 搜「开场前」就能免费用啦 ✨"
-          },
-          "postshow": {
-            "persona": "postshow",
-            "personaLabel": "散场复盘/戒断党",
-            "title": "魔力sir家族杭州散场戒断！实唱打勾复盘",
-            "body": "刚从【魔力sir家族杭州站】（杭州乐动力钱塘体育中心篮球赛馆）散场出来的朋友集合！后劲实在太大了！\n\n📅 本站场次：2027.01.09\n🎵 今晚现场哪一首大合唱和舞美最让你惊艳？\n\n欢迎今晚在现场的朋友在评论区交作业：\n・今晚最惊喜的曲目 / 安可瞬间\n・给下一站准备去现场的朋友留一句选座或进散场真香建议！\n\n#魔力sir家族 #演唱会戒断反应 #杭州演唱会 #演唱会现场歌单 #开场前",
-            "pinnedComment": "刚散场想把今晚听到的歌逐首打勾存成纪念票根、或者蹲下一站巡演过审排期的朋友，去 App Store 搜「开场前」就能直接记录啦 ✨"
-          }
-        }
-      },
-      "weibo": {
-        "text": "#魔力sir家族杭州演唱会# #演出批文快报# 【官方过审实锤】魔力sir家族演唱会-杭州站 已获 浙江省文化广电和旅游厅 准予许可（330000522026002278）！\n⏰ 时间：2027.01.09 | 📍 场馆：杭州乐动力钱塘体育中心篮球赛馆\n👉 戳链接一键加入《开场前》锁屏倒计时并开启试听室预习：https://beforeshow.doublewaterapps.com/s/eyJ2IjoxLCJuIjoi6a2U5Yqbc2ly5a625peP5ryU5ZSx5LyaLeadreW3nuermSIsImQiOjE3OTk0MjQwMDAsInQiOjE3OTk0OTQyMDAsInoiOiJBc2lhL1NoYW5naGFpIiwicyI6Mjg4MDAsImMiOiLmna3lt54iLCJsIjoi5p2t5bee5LmQ5Yqo5Yqb6ZKx5aGY5L2T6IKy5Lit5b-D56-u55CD6LWb6aaGIiwiYSI6WyLprZTliptzaXLlrrbml48iXSwiYWlkIjoibWN0LTFjOGY1ODM1Y2IzNSJ9"
-      },
-      "wechatGroup": {
-        "text": "【过审快报】魔力sir家族演唱会-杭州站\n📅 2027.01.09 · 杭州乐动力钱塘体育中心篮球赛馆\n长按识别海报右下角二维码（或点链接 https://beforeshow.doublewaterapps.com/s/eyJ2IjoxLCJuIjoi6a2U5Yqbc2ly5a625peP5ryU5ZSx5LyaLeadreW3nuermSIsImQiOjE3OTk0MjQwMDAsInQiOjE3OTk0OTQyMDAsInoiOiJBc2lhL1NoYW5naGFpIiwicyI6Mjg4MDAsImMiOiLmna3lt54iLCJsIjoi5p2t5bee5LmQ5Yqo5Yqb6ZKx5aGY5L2T6IKy5Lit5b-D56-u55CD6LWb6aaGIiwiYSI6WyLprZTliptzaXLlrrbml48iXSwiYWlkIjoibWN0LTFjOGY1ODM1Y2IzNSJ9 ），一键把本场官方排期导入「开场前」锁屏倒计时！"
-      }
-    },
-    "sharePageHref": "/s/eyJ2IjoxLCJuIjoi6a2U5Yqbc2ly5a625peP5ryU5ZSx5LyaLeadreW3nuermSIsImQiOjE3OTk0MjQwMDAsInQiOjE3OTk0OTQyMDAsInoiOiJBc2lhL1NoYW5naGFpIiwicyI6Mjg4MDAsImMiOiLmna3lt54iLCJsIjoi5p2t5bee5LmQ5Yqo5Yqb6ZKx5aGY5L2T6IKy5Lit5b-D56-u55CD6LWb6aaGIiwiYSI6WyLprZTliptzaXLlrrbml48iXSwiYWlkIjoibWN0LTFjOGY1ODM1Y2IzNSJ9",
     "guideHref": "/playlist-guide/",
     "pageCount": 1,
     "posterAssets": null
@@ -32162,6 +32164,134 @@ window.__BS_APPROVALS_CATALOG__ = [
       }
     },
     "sharePageHref": "/s/eyJ2IjoxLCJuIjoi5qC85aWl5bCU5Z-65beh5ryU5p2t5bee56uZIiwiZCI6MTgwMDAyODgwMCwidCI6MTgwMDA5OTAwMCwieiI6IkFzaWEvU2hhbmdoYWkiLCJzIjoyODgwMCwiYyI6IuadreW3niIsImwiOiLmna3lt57oipzmgJ3mlofljJboibrmnK_nrZbliJLmnInpmZDlhazlj7giLCJhIjpbIuagvOWlpeWwlOWfuiJdLCJhaWQiOiJtY3QtNGNkOTZlYzA3OWNjIn0",
+    "guideHref": "/playlist-guide/",
+    "pageCount": 1,
+    "posterAssets": null
+  },
+  {
+    "_id": "mct-5ab5b9624cc2",
+    "region": "华南",
+    "city": "深圳",
+    "name": "迪玛希2027年《声临万境》巡回演唱会-深圳站",
+    "artists": [
+      {
+        "name": "迪玛希",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "date": "2027-01-16",
+    "endDate": null,
+    "startTime": "19:30",
+    "hasExactStartTime": false,
+    "timeZoneIdentifier": "Asia/Shanghai",
+    "timeZoneSecondsFromGMT": 28800,
+    "venueName": "深圳湾体育中心“春茧”体育场",
+    "venueAddress": null,
+    "eventCategory": "concert",
+    "isWorthPublishing": true,
+    "changeStatus": "scheduled",
+    "approvalNo": "440000522026001263",
+    "parentApprovalNo": null,
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "approvalDate": "2026-12-07",
+    "approvalSourcePlatform": "广东省文化和旅游厅",
+    "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=5ab5b9624cc261d14a637e7b057874d1",
+    "setlist": [],
+    "artistAvatarURL": null,
+    "artistAvatars": null,
+    "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-5ab5b9624cc2.jpg",
+    "startDayUnix": 1800028800,
+    "startTimeUnix": 1800099000,
+    "endDayUnix": null,
+    "endTimeUnix": null,
+    "shareUrl": "https://beforeshow.doublewaterapps.com/s/eyJ2IjoxLCJuIjoi6L-q546b5biMMjAyN-W5tOOAiuWjsOS4tOS4h-Wig-OAi-W3oeWbnua8lOWUseS8mi3mt7HlnLPnq5kiLCJkIjoxODAwMDI4ODAwLCJ0IjoxODAwMDk5MDAwLCJ6IjoiQXNpYS9TaGFuZ2hhaSIsInMiOjI4ODAwLCJjIjoi5rex5ZyzIiwibCI6Iua3seWcs-a5vuS9k-iCsuS4reW_g-KAnOaYpeiMp-KAneS9k-iCsuWcuiIsImEiOlsi6L-q546b5biMIl0sImFpZCI6Im1jdC01YWI1Yjk2MjRjYzIifQ",
+    "shareToken": "eyJ2IjoxLCJuIjoi6L-q546b5biMMjAyN-W5tOOAiuWjsOS4tOS4h-Wig-OAi-W3oeWbnua8lOWUseS8mi3mt7HlnLPnq5kiLCJkIjoxODAwMDI4ODAwLCJ0IjoxODAwMDk5MDAwLCJ6IjoiQXNpYS9TaGFuZ2hhaSIsInMiOjI4ODAwLCJjIjoi5rex5ZyzIiwibCI6Iua3seWcs-a5vuS9k-iCsuS4reW_g-KAnOaYpeiMp-KAneS9k-iCsuWcuiIsImEiOlsi6L-q546b5biMIl0sImFpZCI6Im1jdC01YWI1Yjk2MjRjYzIifQ",
+    "posterMeta": {
+      "hero": {
+        "kicker": "✦ 政务双公示 · 准予行政许可",
+        "heroLine1": "迪玛希 · 深圳站",
+        "heroLine2": "正式过审！政务批文已公示"
+      },
+      "dateDisplay": "2027.01.16",
+      "venueDisplay": "深圳湾体育中心“春茧”体育场",
+      "featuredSongs": [],
+      "qrSize": 65,
+      "qrBits": "1111111000000101111101111010011100000100001100010100000100111111110000010100101001101010110100101110000111101011100100100101000001101110100010101100010111010010001110001011000100110100101010111011011101010110101010000001001011100011101011101111100011100101110110111010011010100011011111100011111111010010100011001100101011101100000101110111001100000101010100010001110001111101101100010000011111111010101010101010101010101010101010101010101010101010111111100000000001001101101001111010110001011110100101001111101000000000111110111110001011110101110111111111100000010001100001001101010101100010110110000000100111000001100001100011000001101011000010011101000111101011011011010110111110011000011011111000011001110001000000110000110101111110001001100101010110100001011001010001011010100010011000011101111000011001010100111100011100111100000100101100001000101101001111100001111100001000111011111100111001011000100001110101100010101111110110000010010101110100011101101011010110100000011110110100011010000000100011001011111011110101010110100101101011011011111110111110100000011001011110000010010111000110101110111111010000010100011110100111100100000100000110001110011110001110010101111010101101101011110000111101001110110000100001000111010000010101001101111110110011001010010110000101100110100001010011001000111101110011010000100000110101000011101001010000101001001000111110010010011001001011100011100011000010100011010011100011100010011110100010111010100001000101110011110110100100101000111000100100000100100000111000100011001010011111111000111001111011011100100100010111101101001101011110000101101001111110001100001111011010011010101110001101011100101001010000011000101001110010101000111000110001110111110001100111110000000001011111000111101010110101110111010100000010101111100110010110000011110010010100010000111101011011100101011110001011110111000001000101010110110001010110100001111111010111110001010010010110101100001110000010111111000110101110001110111001111111110111110011011100001111100111100001011000000011111100010011000101101101101001101011010001100010111110000111001100011001110010101100010111111000010010101011100000010011110001111010101000000100011000000000100111110011000100100011100011100111010001100011111111111101000100011110101011111111111001111111100011111110000101110001001111100010000010100101101011110100100111100010110010001010101000010011010000001101000001011110010101011000001011000111001010000001111000011001110100001001111011011100001001111100011111010111110100011110110000111011110000011100000010001100001001010001001100110111100010101000100010111000011101001011101111111111101101110010110101001110100011001100011110100011001111100100100001011000101010011010000110101101100010000010001111001110001111100101000111001100100101010100111011100011000010000101111100000110000000000110100100110100010000001010011001010110100110101111001011001001110000100100010001101000110001101011110001010001110000101010000011000010000101011001101011010000100110100011010011101111101101011100110011000111000111010001000101000011111001101010101000000011000010100011000010101001010101100101110100110101110100000101110110000100101000101111001110010101111001011110000000011110010010011001010011001001111100000001011100001000111011010010111000111100110011111111101011100010111111001011101001000101011011000001001000100001101000000100011111001101010000100100010110001000100010011101100100001111000000001011100101001000011110000101010111000100111001101101011011010100101100101101000110001110001100001010001101001110110011011101010011110110110010011111000000000110110111010101011110010010001001101011100101100110001001000101101101001001011111001000011010101111100011100001010111111111111100000001110000001111101110000000010100111011101011000001000111100011000010101111010001111011111110111101001011100110111010101000010101001011101001101010100100000100110001101011100101000100010101010001000001110011000110101011101011100011011010010100111111111010011000111101001011111110010111010110000001011011010110011100011000011100101001111010101110101110101000001111010001010101100111000001000101100000010000110101000001010011100111010000101011100000011111000000010101100010101011111110111010010111000111000110110111000111011111000101010011100"
+    },
+    "copyPack": {
+      "id": "mct-5ab5b9624cc2",
+      "shareUrl": "https://beforeshow.doublewaterapps.com/s/eyJ2IjoxLCJuIjoi6L-q546b5biMMjAyN-W5tOOAiuWjsOS4tOS4h-Wig-OAi-W3oeWbnua8lOWUseS8mi3mt7HlnLPnq5kiLCJkIjoxODAwMDI4ODAwLCJ0IjoxODAwMDk5MDAwLCJ6IjoiQXNpYS9TaGFuZ2hhaSIsInMiOjI4ODAwLCJjIjoi5rex5ZyzIiwibCI6Iua3seWcs-a5vuS9k-iCsuS4reW_g-KAnOaYpeiMp-KAneS9k-iCsuWcuiIsImEiOlsi6L-q546b5biMIl0sImFpZCI6Im1jdC01YWI1Yjk2MjRjYzIifQ",
+      "xiaohongshu": {
+        "titles": [
+          "蹲迪玛希深圳抢票党！批文已落槌",
+          "深圳演唱会获批！迪玛希排期场馆公示",
+          "去迪玛希深圳攻略党！官方排期出炉"
+        ],
+        "body": "这篇专门给还在蹲【迪玛希深圳站】开票和回流票的朋友报个信：政府文旅批文已经正式公示过审！\n\n📄 审批机关：广东省文化和旅游厅\n🔢 许可文号：440000522026001263\n📅 核准档期：2027.01.16\n📍 核准场馆：深圳湾体育中心“春茧”体育场\n\n🎫 蹲票党关键时间节点提醒：\n・批文已下代表场馆与档期已获行政许可，可重点盯紧官宣开票时间\n・提前在购票平台填好实名观演人信息，核对证件有效期\n・若首轮没抢到，重点留意开票后 24-48 小时免手续费退票回流窗口与二开通知\n\n蹲深圳站抢票搭子的朋友评论区互踢提醒！\n\n#迪玛希 #深圳演唱会抢票 #演唱会批文 #演出过审快报 #开场前",
+        "pinnedComment": "已经抢到票或准备蹲这场的朋友，可以先去 App Store 搜「开场前」，在「全国过审演出库」一键把本场排期加进锁屏倒计时蹲点 ✨",
+        "tags": [
+          "#演唱会批文",
+          "#深圳演唱会",
+          "#迪玛希",
+          "#演出审批公示",
+          "#看演出前先预习",
+          "#开场前"
+        ],
+        "personas": {
+          "lineup": {
+            "persona": "lineup",
+            "personaLabel": "冲阵容/歌单党",
+            "title": "阵容党速看！迪玛希深圳站正式过审",
+            "body": "这篇专门写给准备冲【迪玛希深圳站】看阵容和歌单的朋友！\n\n📅 核准排期：2027.01.16\n📍 核准场馆：深圳湾体育中心“春茧”体育场\n📄 政务文号：广东省文化和旅游厅 · 440000522026001263\n\n🎸 官方过审演出阵容与备案信息：\n・获批参演：迪玛希\n・核准批文：440000522026001263\n\n本批次政务双公示已锁死排期与参演主体，后续若有变更增补曲目会第一时间追更！\n\n你最想在深圳现场听到哪一首？评论区点歌蹲同场！\n\n#迪玛希 #深圳演唱会 #演唱会报批歌单 #看演出前先预习 #开场前",
+            "pinnedComment": "想提前刷迪玛希巡演常驻歌单、设手机锁屏倒计时的朋友，去 App Store 搜「开场前」，在「全国过审演出库」点一下就能导入本场啦 ✨"
+          },
+          "guide": {
+            "persona": "guide",
+            "personaLabel": "冲攻略实操党",
+            "title": "去迪玛希深圳攻略党！进散场必查",
+            "body": "这篇专门给第一次去【深圳湾体育中心“春茧”体育场】看迪玛希的攻略党，出发前照着核对不踩坑：\n\n📅 演出时间：2027.01.16（建议提前 90 分钟到场过安检）\n📍 场馆定位：深圳湾体育中心“春茧”体育场\n\n🧳 进场与散场实操清单：\n・强实名核验：务必带好【实体身份证原件】，人证脸三合一入场\n・安检与饮水：瓶装水通常需去盖或场馆内购买，自带空折叠杯最稳妥\n・续航必带：满电充电宝 + 数据线 + 纸巾 + 润喉糖\n・散场交通：提前查好场馆最近地铁口末班车时间，网约车建议走出管控区再叫车\n\n同去深圳站的朋友有熟悉的散场抄近道攻略欢迎评论区补充！\n\n#迪玛希 #深圳演唱会攻略 #看演出必带清单 #深圳演出 #开场前",
+            "pinnedComment": "怕忘带证件或错过开演时间的朋友，去 App Store 搜「开场前」把这场加进桌面/灵动岛锁屏倒计时，开演前会自动提醒 ✨"
+          },
+          "ticket": {
+            "persona": "ticket",
+            "personaLabel": "冲票务蹲票党",
+            "title": "蹲迪玛希深圳抢票党！批文已落槌",
+            "body": "这篇专门给还在蹲【迪玛希深圳站】开票和回流票的朋友报个信：政府文旅批文已经正式公示过审！\n\n📄 审批机关：广东省文化和旅游厅\n🔢 许可文号：440000522026001263\n📅 核准档期：2027.01.16\n📍 核准场馆：深圳湾体育中心“春茧”体育场\n\n🎫 蹲票党关键时间节点提醒：\n・批文已下代表场馆与档期已获行政许可，可重点盯紧官宣开票时间\n・提前在购票平台填好实名观演人信息，核对证件有效期\n・若首轮没抢到，重点留意开票后 24-48 小时免手续费退票回流窗口与二开通知\n\n蹲深圳站抢票搭子的朋友评论区互踢提醒！\n\n#迪玛希 #深圳演唱会抢票 #演唱会批文 #演出过审快报 #开场前",
+            "pinnedComment": "已经抢到票或准备蹲这场的朋友，可以先去 App Store 搜「开场前」，在「全国过审演出库」一键把本场排期加进锁屏倒计时蹲点 ✨"
+          },
+          "stage": {
+            "persona": "stage",
+            "personaLabel": "冲现场体验党",
+            "title": "冲现场必看！迪玛希深圳场馆体验",
+            "body": "这篇专门写给看重现场声场与舞台视野的朋友，提前了解【迪玛希深圳站】这次的核准场馆：\n\n🏟 场馆类型：大型户外体育场（深圳湾体育中心“春茧”体育场）\n📅 演出排期：2027.01.16\n\n🔊 现场体验与选区参考：\n・声场与氛围：户外万人大合唱氛围拉满，建议关注看台前排或内场中前区\n・看台 vs 内场：想沉浸看完整灯光舞美选正面看台中前排；想近距离看清表情互动冲内场前区\n・现场氛围预警：建议提前把主打代表作练熟，万人合唱体验翻倍\n\n去过这个场馆看演出的朋友，评论区聊聊哪块区域体验最顶？\n\n#迪玛希 #深圳演唱会 #演唱会选座视野 #演出现场体验 #开场前",
+            "pinnedComment": "喜欢记录每场演出真实体验的朋友，去 App Store 搜「开场前」，演完当晚可以打勾记录现场真唱曲目并留存专属票根 ✨"
+          },
+          "photo": {
+            "persona": "photo",
+            "personaLabel": "冲拍照出片党",
+            "title": "去迪玛希深圳拍照党！穿搭机位参考",
+            "body": "这篇专门给准备去【迪玛希深圳站】拍美照记录仪式感的朋友！\n\n📍 打卡场馆：深圳湾体育中心“春茧”体育场\n📅 观演日期：2027.01.16\n\n📸 观演出片与穿搭小贴士：\n・穿搭建议：轻便透气+防风外套，夜场温差大注意保暖\n・黄金时间：开场前 1 小时日落蓝调时刻，在场馆外巨幅海报墙与导视灯箱旁顺光拍最出片\n・道具加分：手幅、应援物或手机锁屏演出倒计时同框举拍，氛围感直接拉满\n\n准备去深圳站拍照打卡的姐妹评论区约互拍呀！\n\n#迪玛希 #演唱会穿搭 #看演出拍照姿势 #深圳看演出 #开场前",
+            "pinnedComment": "想要高颜值手机锁屏倒计时同框拍照、散场生成纪念票根手账的姐妹，去 App Store 搜「开场前」就能免费用啦 ✨"
+          },
+          "postshow": {
+            "persona": "postshow",
+            "personaLabel": "散场复盘/戒断党",
+            "title": "迪玛希深圳散场戒断！实唱打勾复盘",
+            "body": "刚从【迪玛希深圳站】（深圳湾体育中心“春茧”体育场）散场出来的朋友集合！后劲实在太大了！\n\n📅 本站场次：2027.01.16\n🎵 今晚现场哪一首大合唱和舞美最让你惊艳？\n\n欢迎今晚在现场的朋友在评论区交作业：\n・今晚最惊喜的曲目 / 安可瞬间\n・给下一站准备去现场的朋友留一句选座或进散场真香建议！\n\n#迪玛希 #演唱会戒断反应 #深圳演唱会 #演唱会现场歌单 #开场前",
+            "pinnedComment": "刚散场想把今晚听到的歌逐首打勾存成纪念票根、或者蹲下一站巡演过审排期的朋友，去 App Store 搜「开场前」就能直接记录啦 ✨"
+          }
+        }
+      },
+      "weibo": {
+        "text": "#迪玛希深圳演唱会# #演出批文快报# 【官方过审实锤】迪玛希2027年《声临万境》巡回演唱会-深圳站 已获 广东省文化和旅游厅 准予许可（440000522026001263）！\n⏰ 时间：2027.01.16 | 📍 场馆：深圳湾体育中心“春茧”体育场\n👉 戳链接一键加入《开场前》锁屏倒计时并开启试听室预习：https://beforeshow.doublewaterapps.com/s/eyJ2IjoxLCJuIjoi6L-q546b5biMMjAyN-W5tOOAiuWjsOS4tOS4h-Wig-OAi-W3oeWbnua8lOWUseS8mi3mt7HlnLPnq5kiLCJkIjoxODAwMDI4ODAwLCJ0IjoxODAwMDk5MDAwLCJ6IjoiQXNpYS9TaGFuZ2hhaSIsInMiOjI4ODAwLCJjIjoi5rex5ZyzIiwibCI6Iua3seWcs-a5vuS9k-iCsuS4reW_g-KAnOaYpeiMp-KAneS9k-iCsuWcuiIsImEiOlsi6L-q546b5biMIl0sImFpZCI6Im1jdC01YWI1Yjk2MjRjYzIifQ"
+      },
+      "wechatGroup": {
+        "text": "【过审快报】迪玛希2027年《声临万境》巡回演唱会-深圳站\n📅 2027.01.16 · 深圳湾体育中心“春茧”体育场\n长按识别海报右下角二维码（或点链接 https://beforeshow.doublewaterapps.com/s/eyJ2IjoxLCJuIjoi6L-q546b5biMMjAyN-W5tOOAiuWjsOS4tOS4h-Wig-OAi-W3oeWbnua8lOWUseS8mi3mt7HlnLPnq5kiLCJkIjoxODAwMDI4ODAwLCJ0IjoxODAwMDk5MDAwLCJ6IjoiQXNpYS9TaGFuZ2hhaSIsInMiOjI4ODAwLCJjIjoi5rex5ZyzIiwibCI6Iua3seWcs-a5vuS9k-iCsuS4reW_g-KAnOaYpeiMp-KAneS9k-iCsuWcuiIsImEiOlsi6L-q546b5biMIl0sImFpZCI6Im1jdC01YWI1Yjk2MjRjYzIifQ ），一键把本场官方排期导入「开场前」锁屏倒计时！"
+      }
+    },
+    "sharePageHref": "/s/eyJ2IjoxLCJuIjoi6L-q546b5biMMjAyN-W5tOOAiuWjsOS4tOS4h-Wig-OAi-W3oeWbnua8lOWUseS8mi3mt7HlnLPnq5kiLCJkIjoxODAwMDI4ODAwLCJ0IjoxODAwMDk5MDAwLCJ6IjoiQXNpYS9TaGFuZ2hhaSIsInMiOjI4ODAwLCJjIjoi5rex5ZyzIiwibCI6Iua3seWcs-a5vuS9k-iCsuS4reW_g-KAnOaYpeiMp-KAneS9k-iCsuWcuiIsImEiOlsi6L-q546b5biMIl0sImFpZCI6Im1jdC01YWI1Yjk2MjRjYzIifQ",
     "guideHref": "/playlist-guide/",
     "pageCount": 1,
     "posterAssets": null
@@ -34620,6 +34750,136 @@ window.__BS_APPROVALS_CATALOG__ = [
       }
     },
     "sharePageHref": "/s/eyJ2IjoxLCJuIjoiRmlzaGV5ZUxlbnPvvIjpsbznnLznnZvvvInkuZDpmJ8gMjAyN-W3oea8lCDmt7HlnLPnq5kiLCJkIjoxODAwNTQ3MjAwLCJ0IjoxODAwNjE3NDAwLCJ6IjoiQXNpYS9TaGFuZ2hhaSIsInMiOjI4ODAwLCJjIjoi5rex5ZyzIiwibCI6Iua3seWcs-WNjuS-qOWfjuWIm-aEj-WbreaWh-WMluWPkeWxleaciemZkOWFrOWPuCIsImEiOlsiRmlzaGV5ZUxlbnMiXSwiYWlkIjoibWN0LTc2MDAxOTJhMzEzOCJ9",
+    "guideHref": "/playlist-guide/",
+    "pageCount": 1,
+    "posterAssets": null
+  },
+  {
+    "_id": "mct-babf3a3019f4",
+    "region": "华南",
+    "city": "深圳",
+    "name": "檀健次「坐标之外」2027个人巡回演唱会深圳站",
+    "artists": [
+      {
+        "name": "檀健次",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "date": "2027-01-22",
+    "endDate": "2027-01-23",
+    "startTime": "19:30",
+    "hasExactStartTime": false,
+    "timeZoneIdentifier": "Asia/Shanghai",
+    "timeZoneSecondsFromGMT": 28800,
+    "venueName": "深圳大运中心体育馆",
+    "venueAddress": null,
+    "eventCategory": "concert",
+    "isWorthPublishing": true,
+    "changeStatus": "scheduled",
+    "approvalNo": "440000522026001272",
+    "parentApprovalNo": null,
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "approvalDate": "2026-12-07",
+    "approvalSourcePlatform": "广东省文化和旅游厅",
+    "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=babf3a3019f40a83aef190faa59ba77d",
+    "setlist": [],
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/15/05/46/1505467f-cf09-b4eb-0b4d-3ae699a05895/25738.jpg/800x800cc.jpg",
+    "artistAvatars": {
+      "檀健次": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/15/05/46/1505467f-cf09-b4eb-0b4d-3ae699a05895/25738.jpg/800x800cc.jpg"
+    },
+    "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-babf3a3019f4.jpg",
+    "startDayUnix": 1800547200,
+    "startTimeUnix": 1800617400,
+    "endDayUnix": 1800633600,
+    "endTimeUnix": null,
+    "shareUrl": "https://beforeshow.doublewaterapps.com/s/eyJ2IjoxLCJuIjoi5qqA5YGl5qyh44CM5Z2Q5qCH5LmL5aSW44CNMjAyN-S4quS6uuW3oeWbnua8lOWUseS8mua3seWcs-ermSIsImQiOjE4MDA1NDcyMDAsInQiOjE4MDA2MTc0MDAsImUiOjE4MDA2MzM2MDAsInoiOiJBc2lhL1NoYW5naGFpIiwicyI6Mjg4MDAsImMiOiLmt7HlnLMiLCJsIjoi5rex5Zyz5aSn6L-Q5Lit5b-D5L2T6IKy6aaGIiwiYSI6WyLmqoDlgaXmrKEiXSwiYWlkIjoibWN0LWJhYmYzYTMwMTlmNCJ9",
+    "shareToken": "eyJ2IjoxLCJuIjoi5qqA5YGl5qyh44CM5Z2Q5qCH5LmL5aSW44CNMjAyN-S4quS6uuW3oeWbnua8lOWUseS8mua3seWcs-ermSIsImQiOjE4MDA1NDcyMDAsInQiOjE4MDA2MTc0MDAsImUiOjE4MDA2MzM2MDAsInoiOiJBc2lhL1NoYW5naGFpIiwicyI6Mjg4MDAsImMiOiLmt7HlnLMiLCJsIjoi5rex5Zyz5aSn6L-Q5Lit5b-D5L2T6IKy6aaGIiwiYSI6WyLmqoDlgaXmrKEiXSwiYWlkIjoibWN0LWJhYmYzYTMwMTlmNCJ9",
+    "posterMeta": {
+      "hero": {
+        "kicker": "✦ 政务双公示 · 准予行政许可",
+        "heroLine1": "檀健次 · 深圳站",
+        "heroLine2": "连开 2 天！政务批文已公示"
+      },
+      "dateDisplay": "2027.01.22 – 01.23",
+      "venueDisplay": "深圳大运中心体育馆",
+      "featuredSongs": [],
+      "qrSize": 65,
+      "qrBits": "1111111001000111100110111011111111111110011111111110000100111111110000010100010111110100010100100001110011110001110101000101000001101110101001001101000111101111101001101000001011110011101010111011011101001010001010110010001000000000000000001100000001100101110110111010101001110100111111010011111010110011010010110100101011101100000101100111001111100110100100011010110100110110111100010000011111111010101010101010101010101010101010101010101010101010111111100000000111111000001010111001010001101110101111011110001000000000110100110100001110101110010100111110110110010100101110100011101101111110001101010010000010110001010000001100010000001100000000111000101110010111111011110001110110001000100001101110000100111000110011101011111101101100000101101011010011100010011100011101010001110111011000100001001010101110100111011101111110111101111011011011000100100100100010011000001101111001001010001111001000001001101000110101110011110100111001101100111000111011111100101101101000101111010000111001111000101100100000100100110101011000100101101000001001011011010111111110010010111000110110010100111110100010011111101000011010010011001101011010100011001001001001001001000001101001010011101000001001100111101000111110100011001100100000010001010010110111000010000010001000010001101101010110010111110010101011111010100000101110101111110111010010010101101110010110101110001111111100101100100110001010001000000010000001000100000010000100001001011101010110111010010100100101010111101111010100111101011001011100110101011000100010100000001111011010110111011000001001111011000101000101001101000100001010111011001110011101111011111111111100111001110110000001101101011000001101110101001001001001011000000011101111001011101011110111110110100110101001100110100110101110100100011111011100000010110010001000010000111101110100111011111100001010000111000111001011000111110110110010101110100100110110110010001111000011100011010110010001101011000001000101111000000001101011001000110001111111011000000000111100111111100010001010111011101111111011100101000101011000101100110000110001111010000110110000100100010001010110101001000101111111110101101010110111110110110111011010101000001100011011111001101000110001000101001000101001000100010001001101001111101001101100111111010011111111001000011111101110111111110101000001010101110110000101010110100100010000100100110101111101011011111000001110110011101110100011111101110010111011101001100100100011101101010001101001000101111011111001101101111010001011100101011011110111010100101110110111010111011001010101101101001111001111101110111001001000100011101101011000111100111000100000010101000011100111100011111110010101111100011110110100111110110101000001111110101001110101100111010000100001101001001001101111000000110010101111111110100111010011011000100111110101000111010101110111100001111100001100000001000101011000001010100111000100010110100111111011011011101110101110100110110010001100110111010000101110101111100110100100111101011010001000110011000101100000110000001100110000011101010111011110110110101000000100110010001100001011111100110110110101100001001110101000000110100010111110001111001101101010111001000000101100010101011001100110010011111111101110011101101011101110100100101010101001001010000001111001011001001001001001101001000001010001111110101111111110111011011011110011001111000000011111100111111100001001011100011001000100100111111101001001001101111100000000110010010101111010010000111011100111110100100010110101000010000100000000001000001011111001000101001001001001001101001010001011110011011101100001101110111111000011110010000001001100010011111111110010000011100011000001100011101000110010101110100110101100111001011010101101100110100111110000111110111010010010100110001111111000000000010010110000001000100011000100000100000010000100110001000111111110110110011110010100011010101001100100001101011000101010100100000100111000100011100010000100010001010010010111110001000111101011101000100010111001110111011111111001101011011000110011111101110111010111000100101011001011111110101001001101011000000100010011101110100011001001000000111001000100000111100110101111100111110011000001010111110111011111100100000000111100010011111000110001101011111110100010011111010010100111000111110100111110110001111010010"
+    },
+    "copyPack": {
+      "id": "mct-babf3a3019f4",
+      "shareUrl": "https://beforeshow.doublewaterapps.com/s/eyJ2IjoxLCJuIjoi5qqA5YGl5qyh44CM5Z2Q5qCH5LmL5aSW44CNMjAyN-S4quS6uuW3oeWbnua8lOWUseS8mua3seWcs-ermSIsImQiOjE4MDA1NDcyMDAsInQiOjE4MDA2MTc0MDAsImUiOjE4MDA2MzM2MDAsInoiOiJBc2lhL1NoYW5naGFpIiwicyI6Mjg4MDAsImMiOiLmt7HlnLMiLCJsIjoi5rex5Zyz5aSn6L-Q5Lit5b-D5L2T6IKy6aaGIiwiYSI6WyLmqoDlgaXmrKEiXSwiYWlkIjoibWN0LWJhYmYzYTMwMTlmNCJ9",
+      "xiaohongshu": {
+        "titles": [
+          "蹲檀健次深圳抢票党！批文已落槌",
+          "深圳演唱会获批！檀健次排期场馆公示",
+          "去檀健次深圳攻略党！官方排期出炉"
+        ],
+        "body": "这篇专门给还在蹲【檀健次深圳站】开票和回流票的朋友报个信：政府文旅批文已经正式公示过审！\n\n📄 审批机关：广东省文化和旅游厅\n🔢 许可文号：440000522026001272\n📅 核准档期：2027.01.22 – 01.23\n📍 核准场馆：深圳大运中心体育馆\n\n🎫 蹲票党关键时间节点提醒：\n・批文已下代表场馆与档期已获行政许可，可重点盯紧官宣开票时间\n・提前在购票平台填好实名观演人信息，核对证件有效期\n・若首轮没抢到，重点留意开票后 24-48 小时免手续费退票回流窗口与二开通知\n\n蹲深圳站抢票搭子的朋友评论区互踢提醒！\n\n#檀健次 #深圳演唱会抢票 #演唱会批文 #演出过审快报 #开场前",
+        "pinnedComment": "已经抢到票或准备蹲这场的朋友，可以先去 App Store 搜「开场前」，在「全国过审演出库」一键把本场排期加进锁屏倒计时蹲点 ✨",
+        "tags": [
+          "#演唱会批文",
+          "#深圳演唱会",
+          "#檀健次",
+          "#演出审批公示",
+          "#看演出前先预习",
+          "#开场前"
+        ],
+        "personas": {
+          "lineup": {
+            "persona": "lineup",
+            "personaLabel": "冲阵容/歌单党",
+            "title": "阵容党速看！檀健次深圳站正式过审",
+            "body": "这篇专门写给准备冲【檀健次深圳站】看阵容和歌单的朋友！\n\n📅 核准排期：2027.01.22 – 01.23\n📍 核准场馆：深圳大运中心体育馆\n📄 政务文号：广东省文化和旅游厅 · 440000522026001272\n\n🎸 官方过审演出阵容与备案信息：\n・获批参演：檀健次\n・核准批文：440000522026001272\n\n本批次政务双公示已锁死排期与参演主体，后续若有变更增补曲目会第一时间追更！\n\n你最想在深圳现场听到哪一首？评论区点歌蹲同场！\n\n#檀健次 #深圳演唱会 #演唱会报批歌单 #看演出前先预习 #开场前",
+            "pinnedComment": "想提前刷檀健次巡演常驻歌单、设手机锁屏倒计时的朋友，去 App Store 搜「开场前」，在「全国过审演出库」点一下就能导入本场啦 ✨"
+          },
+          "guide": {
+            "persona": "guide",
+            "personaLabel": "冲攻略实操党",
+            "title": "去檀健次深圳攻略党！进散场必查",
+            "body": "这篇专门给第一次去【深圳大运中心体育馆】看檀健次的攻略党，出发前照着核对不踩坑：\n\n📅 演出时间：2027.01.22 – 01.23（建议提前 90 分钟到场过安检）\n📍 场馆定位：深圳大运中心体育馆\n\n🧳 进场与散场实操清单：\n・强实名核验：务必带好【实体身份证原件】，人证脸三合一入场\n・安检与饮水：瓶装水通常需去盖或场馆内购买，自带空折叠杯最稳妥\n・续航必带：满电充电宝 + 数据线 + 纸巾 + 润喉糖\n・散场交通：提前查好场馆最近地铁口末班车时间，网约车建议走出管控区再叫车\n\n同去深圳站的朋友有熟悉的散场抄近道攻略欢迎评论区补充！\n\n#檀健次 #深圳演唱会攻略 #看演出必带清单 #深圳演出 #开场前",
+            "pinnedComment": "怕忘带证件或错过开演时间的朋友，去 App Store 搜「开场前」把这场加进桌面/灵动岛锁屏倒计时，开演前会自动提醒 ✨"
+          },
+          "ticket": {
+            "persona": "ticket",
+            "personaLabel": "冲票务蹲票党",
+            "title": "蹲檀健次深圳抢票党！批文已落槌",
+            "body": "这篇专门给还在蹲【檀健次深圳站】开票和回流票的朋友报个信：政府文旅批文已经正式公示过审！\n\n📄 审批机关：广东省文化和旅游厅\n🔢 许可文号：440000522026001272\n📅 核准档期：2027.01.22 – 01.23\n📍 核准场馆：深圳大运中心体育馆\n\n🎫 蹲票党关键时间节点提醒：\n・批文已下代表场馆与档期已获行政许可，可重点盯紧官宣开票时间\n・提前在购票平台填好实名观演人信息，核对证件有效期\n・若首轮没抢到，重点留意开票后 24-48 小时免手续费退票回流窗口与二开通知\n\n蹲深圳站抢票搭子的朋友评论区互踢提醒！\n\n#檀健次 #深圳演唱会抢票 #演唱会批文 #演出过审快报 #开场前",
+            "pinnedComment": "已经抢到票或准备蹲这场的朋友，可以先去 App Store 搜「开场前」，在「全国过审演出库」一键把本场排期加进锁屏倒计时蹲点 ✨"
+          },
+          "stage": {
+            "persona": "stage",
+            "personaLabel": "冲现场体验党",
+            "title": "冲现场必看！檀健次深圳场馆体验",
+            "body": "这篇专门写给看重现场声场与舞台视野的朋友，提前了解【檀健次深圳站】这次的核准场馆：\n\n🏟 场馆类型：室内万人综合体育馆（深圳大运中心体育馆）\n📅 演出排期：2027.01.22 – 01.23\n\n🔊 现场体验与选区参考：\n・声场与氛围：室内聚音效果稳、灯光舞美包裹感强，山顶看台也能看清全景灯光\n・看台 vs 内场：想沉浸看完整灯光舞美选正面看台中前排；想近距离看清表情互动冲内场前区\n・现场氛围预警：建议提前把主打代表作练熟，万人合唱体验翻倍\n\n去过这个场馆看演出的朋友，评论区聊聊哪块区域体验最顶？\n\n#檀健次 #深圳演唱会 #演唱会选座视野 #演出现场体验 #开场前",
+            "pinnedComment": "喜欢记录每场演出真实体验的朋友，去 App Store 搜「开场前」，演完当晚可以打勾记录现场真唱曲目并留存专属票根 ✨"
+          },
+          "photo": {
+            "persona": "photo",
+            "personaLabel": "冲拍照出片党",
+            "title": "去檀健次深圳拍照党！穿搭机位参考",
+            "body": "这篇专门给准备去【檀健次深圳站】拍美照记录仪式感的朋友！\n\n📍 打卡场馆：深圳大运中心体育馆\n📅 观演日期：2027.01.22 – 01.23\n\n📸 观演出片与穿搭小贴士：\n・穿搭建议：室内恒温舒适，穿深色或亮色反差系在场馆外灯牌很出片\n・黄金时间：开场前 1 小时日落蓝调时刻，在场馆外巨幅海报墙与导视灯箱旁顺光拍最出片\n・道具加分：手幅、应援物或手机锁屏演出倒计时同框举拍，氛围感直接拉满\n\n准备去深圳站拍照打卡的姐妹评论区约互拍呀！\n\n#檀健次 #演唱会穿搭 #看演出拍照姿势 #深圳看演出 #开场前",
+            "pinnedComment": "想要高颜值手机锁屏倒计时同框拍照、散场生成纪念票根手账的姐妹，去 App Store 搜「开场前」就能免费用啦 ✨"
+          },
+          "postshow": {
+            "persona": "postshow",
+            "personaLabel": "散场复盘/戒断党",
+            "title": "檀健次深圳散场戒断！实唱打勾复盘",
+            "body": "刚从【檀健次深圳站】（深圳大运中心体育馆）散场出来的朋友集合！后劲实在太大了！\n\n📅 本站场次：2027.01.22 – 01.23\n🎵 今晚现场哪一首大合唱和舞美最让你惊艳？\n\n欢迎今晚在现场的朋友在评论区交作业：\n・今晚最惊喜的曲目 / 安可瞬间\n・给下一站准备去现场的朋友留一句选座或进散场真香建议！\n\n#檀健次 #演唱会戒断反应 #深圳演唱会 #演唱会现场歌单 #开场前",
+            "pinnedComment": "刚散场想把今晚听到的歌逐首打勾存成纪念票根、或者蹲下一站巡演过审排期的朋友，去 App Store 搜「开场前」就能直接记录啦 ✨"
+          }
+        }
+      },
+      "weibo": {
+        "text": "#檀健次深圳演唱会# #演出批文快报# 【官方过审实锤】檀健次「坐标之外」2027个人巡回演唱会深圳站 已获 广东省文化和旅游厅 准予许可（440000522026001272）！\n⏰ 时间：2027.01.22 – 01.23 | 📍 场馆：深圳大运中心体育馆\n👉 戳链接一键加入《开场前》锁屏倒计时并开启试听室预习：https://beforeshow.doublewaterapps.com/s/eyJ2IjoxLCJuIjoi5qqA5YGl5qyh44CM5Z2Q5qCH5LmL5aSW44CNMjAyN-S4quS6uuW3oeWbnua8lOWUseS8mua3seWcs-ermSIsImQiOjE4MDA1NDcyMDAsInQiOjE4MDA2MTc0MDAsImUiOjE4MDA2MzM2MDAsInoiOiJBc2lhL1NoYW5naGFpIiwicyI6Mjg4MDAsImMiOiLmt7HlnLMiLCJsIjoi5rex5Zyz5aSn6L-Q5Lit5b-D5L2T6IKy6aaGIiwiYSI6WyLmqoDlgaXmrKEiXSwiYWlkIjoibWN0LWJhYmYzYTMwMTlmNCJ9"
+      },
+      "wechatGroup": {
+        "text": "【过审快报】檀健次「坐标之外」2027个人巡回演唱会深圳站\n📅 2027.01.22 – 01.23 · 深圳大运中心体育馆\n长按识别海报右下角二维码（或点链接 https://beforeshow.doublewaterapps.com/s/eyJ2IjoxLCJuIjoi5qqA5YGl5qyh44CM5Z2Q5qCH5LmL5aSW44CNMjAyN-S4quS6uuW3oeWbnua8lOWUseS8mua3seWcs-ermSIsImQiOjE4MDA1NDcyMDAsInQiOjE4MDA2MTc0MDAsImUiOjE4MDA2MzM2MDAsInoiOiJBc2lhL1NoYW5naGFpIiwicyI6Mjg4MDAsImMiOiLmt7HlnLMiLCJsIjoi5rex5Zyz5aSn6L-Q5Lit5b-D5L2T6IKy6aaGIiwiYSI6WyLmqoDlgaXmrKEiXSwiYWlkIjoibWN0LWJhYmYzYTMwMTlmNCJ9 ），一键把本场官方排期导入「开场前」锁屏倒计时！"
+      }
+    },
+    "sharePageHref": "/s/eyJ2IjoxLCJuIjoi5qqA5YGl5qyh44CM5Z2Q5qCH5LmL5aSW44CNMjAyN-S4quS6uuW3oeWbnua8lOWUseS8mua3seWcs-ermSIsImQiOjE4MDA1NDcyMDAsInQiOjE4MDA2MTc0MDAsImUiOjE4MDA2MzM2MDAsInoiOiJBc2lhL1NoYW5naGFpIiwicyI6Mjg4MDAsImMiOiLmt7HlnLMiLCJsIjoi5rex5Zyz5aSn6L-Q5Lit5b-D5L2T6IKy6aaGIiwiYSI6WyLmqoDlgaXmrKEiXSwiYWlkIjoibWN0LWJhYmYzYTMwMTlmNCJ9",
     "guideHref": "/playlist-guide/",
     "pageCount": 1,
     "posterAssets": null
@@ -39686,6 +39946,134 @@ window.__BS_APPROVALS_CATALOG__ = [
     "posterAssets": null
   },
   {
+    "_id": "mct-ae70369d590f",
+    "region": "华南",
+    "city": "中山",
+    "name": "Super Queens【超级女王】皇后驾到演唱会-中山站",
+    "artists": [
+      {
+        "name": "Super Queens",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "date": "2027-03-26",
+    "endDate": null,
+    "startTime": "19:30",
+    "hasExactStartTime": false,
+    "timeZoneIdentifier": "Asia/Shanghai",
+    "timeZoneSecondsFromGMT": 28800,
+    "venueName": "香山大剧院（中山）有限公司",
+    "venueAddress": null,
+    "eventCategory": "concert",
+    "isWorthPublishing": true,
+    "changeStatus": "scheduled",
+    "approvalNo": "440000522026001274",
+    "parentApprovalNo": null,
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "approvalDate": "2026-12-07",
+    "approvalSourcePlatform": "广东省文化和旅游厅",
+    "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=ae70369d590f4444a100dab2a1b490b7",
+    "setlist": [],
+    "artistAvatarURL": null,
+    "artistAvatars": null,
+    "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-ae70369d590f.jpg",
+    "startDayUnix": 1805990400,
+    "startTimeUnix": 1806060600,
+    "endDayUnix": null,
+    "endTimeUnix": null,
+    "shareUrl": "https://beforeshow.doublewaterapps.com/s/eyJ2IjoxLCJuIjoiU3VwZXIgUXVlZW5z44CQ6LaF57qn5aWz546L44CR55qH5ZCO6am-5Yiw5ryU5ZSx5LyaLeS4reWxseermSIsImQiOjE4MDU5OTA0MDAsInQiOjE4MDYwNjA2MDAsInoiOiJBc2lhL1NoYW5naGFpIiwicyI6Mjg4MDAsImMiOiLkuK3lsbEiLCJsIjoi6aaZ5bGx5aSn5Ymn6Zmi77yI5Lit5bGx77yJ5pyJ6ZmQ5YWs5Y-4IiwiYSI6WyJTdXBlciBRdWVlbnMiXSwiYWlkIjoibWN0LWFlNzAzNjlkNTkwZiJ9",
+    "shareToken": "eyJ2IjoxLCJuIjoiU3VwZXIgUXVlZW5z44CQ6LaF57qn5aWz546L44CR55qH5ZCO6am-5Yiw5ryU5ZSx5LyaLeS4reWxseermSIsImQiOjE4MDU5OTA0MDAsInQiOjE4MDYwNjA2MDAsInoiOiJBc2lhL1NoYW5naGFpIiwicyI6Mjg4MDAsImMiOiLkuK3lsbEiLCJsIjoi6aaZ5bGx5aSn5Ymn6Zmi77yI5Lit5bGx77yJ5pyJ6ZmQ5YWs5Y-4IiwiYSI6WyJTdXBlciBRdWVlbnMiXSwiYWlkIjoibWN0LWFlNzAzNjlkNTkwZiJ9",
+    "posterMeta": {
+      "hero": {
+        "kicker": "✦ 政务双公示 · 准予行政许可",
+        "heroLine1": "Super Queens",
+        "heroLine2": "中山站过审！政务批文已公示"
+      },
+      "dateDisplay": "2027.03.26",
+      "venueDisplay": "中山 · 香山大剧院（中山）有限公司",
+      "featuredSongs": [],
+      "qrSize": 65,
+      "qrBits": "1111111001100101010101111000011010011101111110010100000100111111110000010110001100001101111011101000000110000001110111100101000001101110100101100010010100001101101110101011000100110100101010111011011101011101001101000001101011100011100011101111100011100101110110111010000110001101011110100011111111001011100001010100101011101100000101110000010101100010100100010001110000111101101100010000011111111010101010101010101010101010101010101010101010101010111111100000000000000100110101000100110001011111011100101001111000000000111110111101011111111000110001111111110000010000110100010101010101101110011101010000100011010010110011101111000001100111100011010111101111010110110011100010010101111001010001010001100001010001010010010000101000001110001110111101010110100001011001010010010010101010111010100101001001000101000100111100011100011100011100111000110110101101011101101001111100000100111011111100111001111000001001110110101110110010010010010011101111100100011111101011111110111001000010110110100011010000110011100111111100011111011000111010001001001011100111001111100111011001010110100111000111000111100111111110001011000100110100111111001100001110101100000010101100001110011100111001001110100111111110010101000000101111011110011111011001001110000010101010111001110000111000000111101110100001011101001010111100100110001000101000010101110011101001010000101001001100111110000010011110111001101011000011110011101011100011101111100010101101001011101111100100110101100110011110101100001000100000111100000010000010101110100011001000011101110000011111011000010100111000011110101000000001101111010100001101111110011001011010011111111110111001001110011100100001011000000100111000111100101000110010011110000110111000110000110000100001101110100001100010111110010010111000010010011100110000101011110001011110010110011100011111001010101101010110000110110110100001000101011111110111011111000100111010100010011010110000010110101100000110000000111111000110100110001010110110111110011101100010100011011111100111101001111110010011111110001111000100110101110111100001010001001111010111101001111100011000010010101111111010111101000010101011110000010110111101011010111110001100010111101010000101111011000110101111010011100011110001100100111111110001010101001001111011111110100110000000101100111110000100000011101100000001111001111001100111100100100111100001110110010010111001110011010000001101011001011110010101011000001011110110000001001100001000011000111100011001001000010000111001111010011011001101100000110011111001101100010000111110010010001000001101100000111010010100011011101100011010111011011111101111011110110111101111100111010010001111100101000101101111000101000111000110111000001111100000001101100000100110000000101110001110000010000111100101010101111100010101110010100010100100010110010101100101100110000101000010001111000011111000001000001011010010100100101011110110001010001010110101011001110000110101001011111001110011111001101001000001011110011011001001101011010001100110100011011011101111011111011110100010101001100111100001010101000010111001101010101001000111000010100011101001101110110010100101111001000100000101110101001110000000001011100010111010000100010000011100000101011101010010000001001100100000100000011000110100001000101001110000101000010000110010101101101011100000110001001000011100110000001110110111000000000000110000100001111111111001011011000100011110001010101010011101101100001110101001101011100001001010011110000101010111000100000101110110010010011110001110111100100110111010011110001010001110000100110011011011000010001100111100000000001000100110101111010100000110010010000000111110110110011110011001000011000110111000101100011000011010110001001011100001000111111111111000110001110001101111110110000000011100010011101111110001000111100111000011000001010001010111111110100100101111000111100010101000010101110111100101101010110100000100111111000100101101110100010111010001000001111011000110001011101010010111011110010100111111111000011001011101000011111000010111010101001101011000111010011011011000111100101001110101100110101110101011010111011111100110110011011000100101101000010100101101000001011110010101011101100111100011010011100011010011011010001011111110110101111110100111011110110110000011010111000110101011100"
+    },
+    "copyPack": {
+      "id": "mct-ae70369d590f",
+      "shareUrl": "https://beforeshow.doublewaterapps.com/s/eyJ2IjoxLCJuIjoiU3VwZXIgUXVlZW5z44CQ6LaF57qn5aWz546L44CR55qH5ZCO6am-5Yiw5ryU5ZSx5LyaLeS4reWxseermSIsImQiOjE4MDU5OTA0MDAsInQiOjE4MDYwNjA2MDAsInoiOiJBc2lhL1NoYW5naGFpIiwicyI6Mjg4MDAsImMiOiLkuK3lsbEiLCJsIjoi6aaZ5bGx5aSn5Ymn6Zmi77yI5Lit5bGx77yJ5pyJ6ZmQ5YWs5Y-4IiwiYSI6WyJTdXBlciBRdWVlbnMiXSwiYWlkIjoibWN0LWFlNzAzNjlkNTkwZiJ9",
+      "xiaohongshu": {
+        "titles": [
+          "蹲Super Queens中山抢票党！批文已落槌",
+          "中山演唱会获批！Super Queens排期场馆公示",
+          "去Super Queens中山攻略党！官方排期出炉"
+        ],
+        "body": "这篇专门给还在蹲【Super Queens中山站】开票和回流票的朋友报个信：政府文旅批文已经正式公示过审！\n\n📄 审批机关：广东省文化和旅游厅\n🔢 许可文号：440000522026001274\n📅 核准档期：2027.03.26\n📍 核准场馆：中山 · 香山大剧院（中山）有限公司\n\n🎫 蹲票党关键时间节点提醒：\n・批文已下代表场馆与档期已获行政许可，可重点盯紧官宣开票时间\n・提前在购票平台填好实名观演人信息，核对证件有效期\n・若首轮没抢到，重点留意开票后 24-48 小时免手续费退票回流窗口与二开通知\n\n蹲中山站抢票搭子的朋友评论区互踢提醒！\n\n#SuperQueens #中山演唱会抢票 #演唱会批文 #演出过审快报 #开场前",
+        "pinnedComment": "已经抢到票或准备蹲这场的朋友，可以先去 App Store 搜「开场前」，在「全国过审演出库」一键把本场排期加进锁屏倒计时蹲点 ✨",
+        "tags": [
+          "#演唱会批文",
+          "#中山演唱会",
+          "#SuperQueens",
+          "#演出审批公示",
+          "#看演出前先预习",
+          "#开场前"
+        ],
+        "personas": {
+          "lineup": {
+            "persona": "lineup",
+            "personaLabel": "冲阵容/歌单党",
+            "title": "阵容党速看！Super Queens中山站正式过审",
+            "body": "这篇专门写给准备冲【Super Queens中山站】看阵容和歌单的朋友！\n\n📅 核准排期：2027.03.26\n📍 核准场馆：中山 · 香山大剧院（中山）有限公司\n📄 政务文号：广东省文化和旅游厅 · 440000522026001274\n\n🎸 官方过审演出阵容与备案信息：\n・获批参演：Super Queens\n・核准批文：440000522026001274\n\n本批次政务双公示已锁死排期与参演主体，后续若有变更增补曲目会第一时间追更！\n\n你最想在中山现场听到哪一首？评论区点歌蹲同场！\n\n#SuperQueens #中山演唱会 #演唱会报批歌单 #看演出前先预习 #开场前",
+            "pinnedComment": "想提前刷Super Queens巡演常驻歌单、设手机锁屏倒计时的朋友，去 App Store 搜「开场前」，在「全国过审演出库」点一下就能导入本场啦 ✨"
+          },
+          "guide": {
+            "persona": "guide",
+            "personaLabel": "冲攻略实操党",
+            "title": "去Super Queens中山攻略党！进散场必查",
+            "body": "这篇专门给第一次去【中山 · 香山大剧院（中山）有限公司】看Super Queens的攻略党，出发前照着核对不踩坑：\n\n📅 演出时间：2027.03.26（建议提前 90 分钟到场过安检）\n📍 场馆定位：中山 · 香山大剧院（中山）有限公司\n\n🧳 进场与散场实操清单：\n・强实名核验：务必带好【实体身份证原件】，人证脸三合一入场\n・安检与饮水：瓶装水通常需去盖或场馆内购买，自带空折叠杯最稳妥\n・续航必带：满电充电宝 + 数据线 + 纸巾 + 润喉糖\n・散场交通：提前查好场馆最近地铁口末班车时间，网约车建议走出管控区再叫车\n\n同去中山站的朋友有熟悉的散场抄近道攻略欢迎评论区补充！\n\n#SuperQueens #中山演唱会攻略 #看演出必带清单 #中山演出 #开场前",
+            "pinnedComment": "怕忘带证件或错过开演时间的朋友，去 App Store 搜「开场前」把这场加进桌面/灵动岛锁屏倒计时，开演前会自动提醒 ✨"
+          },
+          "ticket": {
+            "persona": "ticket",
+            "personaLabel": "冲票务蹲票党",
+            "title": "蹲Super Queens中山抢票党！批文已落槌",
+            "body": "这篇专门给还在蹲【Super Queens中山站】开票和回流票的朋友报个信：政府文旅批文已经正式公示过审！\n\n📄 审批机关：广东省文化和旅游厅\n🔢 许可文号：440000522026001274\n📅 核准档期：2027.03.26\n📍 核准场馆：中山 · 香山大剧院（中山）有限公司\n\n🎫 蹲票党关键时间节点提醒：\n・批文已下代表场馆与档期已获行政许可，可重点盯紧官宣开票时间\n・提前在购票平台填好实名观演人信息，核对证件有效期\n・若首轮没抢到，重点留意开票后 24-48 小时免手续费退票回流窗口与二开通知\n\n蹲中山站抢票搭子的朋友评论区互踢提醒！\n\n#SuperQueens #中山演唱会抢票 #演唱会批文 #演出过审快报 #开场前",
+            "pinnedComment": "已经抢到票或准备蹲这场的朋友，可以先去 App Store 搜「开场前」，在「全国过审演出库」一键把本场排期加进锁屏倒计时蹲点 ✨"
+          },
+          "stage": {
+            "persona": "stage",
+            "personaLabel": "冲现场体验党",
+            "title": "冲现场必看！Super Queens中山场馆体验",
+            "body": "这篇专门写给看重现场声场与舞台视野的朋友，提前了解【Super Queens中山站】这次的核准场馆：\n\n🏟 场馆类型：专业剧院/音乐厅（中山 · 香山大剧院（中山）有限公司）\n📅 演出排期：2027.03.26\n\n🔊 现场体验与选区参考：\n・声场与氛围：声学混响细腻、人声乐器层次极清，沉浸感拉满\n・看台 vs 内场：想沉浸看完整灯光舞美选正面看台中前排；想近距离看清表情互动冲内场前区\n・现场氛围预警：建议提前把主打代表作练熟，万人合唱体验翻倍\n\n去过这个场馆看演出的朋友，评论区聊聊哪块区域体验最顶？\n\n#SuperQueens #中山演唱会 #演唱会选座视野 #演出现场体验 #开场前",
+            "pinnedComment": "喜欢记录每场演出真实体验的朋友，去 App Store 搜「开场前」，演完当晚可以打勾记录现场真唱曲目并留存专属票根 ✨"
+          },
+          "photo": {
+            "persona": "photo",
+            "personaLabel": "冲拍照出片党",
+            "title": "去Super Queens中山拍照党！穿搭机位参考",
+            "body": "这篇专门给准备去【Super Queens中山站】拍美照记录仪式感的朋友！\n\n📍 打卡场馆：中山 · 香山大剧院（中山）有限公司\n📅 观演日期：2027.03.26\n\n📸 观演出片与穿搭小贴士：\n・穿搭建议：简约松弛感或复古通勤风，剧场长廊与台阶非常好拍\n・黄金时间：开场前 1 小时日落蓝调时刻，在场馆外巨幅海报墙与导视灯箱旁顺光拍最出片\n・道具加分：手幅、应援物或手机锁屏演出倒计时同框举拍，氛围感直接拉满\n\n准备去中山站拍照打卡的姐妹评论区约互拍呀！\n\n#SuperQueens #演唱会穿搭 #看演出拍照姿势 #中山看演出 #开场前",
+            "pinnedComment": "想要高颜值手机锁屏倒计时同框拍照、散场生成纪念票根手账的姐妹，去 App Store 搜「开场前」就能免费用啦 ✨"
+          },
+          "postshow": {
+            "persona": "postshow",
+            "personaLabel": "散场复盘/戒断党",
+            "title": "Super Queens中山散场戒断！实唱打勾复盘",
+            "body": "刚从【Super Queens中山站】（中山 · 香山大剧院（中山）有限公司）散场出来的朋友集合！后劲实在太大了！\n\n📅 本站场次：2027.03.26\n🎵 今晚现场哪一首大合唱和舞美最让你惊艳？\n\n欢迎今晚在现场的朋友在评论区交作业：\n・今晚最惊喜的曲目 / 安可瞬间\n・给下一站准备去现场的朋友留一句选座或进散场真香建议！\n\n#SuperQueens #演唱会戒断反应 #中山演唱会 #演唱会现场歌单 #开场前",
+            "pinnedComment": "刚散场想把今晚听到的歌逐首打勾存成纪念票根、或者蹲下一站巡演过审排期的朋友，去 App Store 搜「开场前」就能直接记录啦 ✨"
+          }
+        }
+      },
+      "weibo": {
+        "text": "#SuperQueens中山演唱会# #演出批文快报# 【官方过审实锤】Super Queens【超级女王】皇后驾到演唱会-中山站 已获 广东省文化和旅游厅 准予许可（440000522026001274）！\n⏰ 时间：2027.03.26 | 📍 场馆：中山 · 香山大剧院（中山）有限公司\n👉 戳链接一键加入《开场前》锁屏倒计时并开启试听室预习：https://beforeshow.doublewaterapps.com/s/eyJ2IjoxLCJuIjoiU3VwZXIgUXVlZW5z44CQ6LaF57qn5aWz546L44CR55qH5ZCO6am-5Yiw5ryU5ZSx5LyaLeS4reWxseermSIsImQiOjE4MDU5OTA0MDAsInQiOjE4MDYwNjA2MDAsInoiOiJBc2lhL1NoYW5naGFpIiwicyI6Mjg4MDAsImMiOiLkuK3lsbEiLCJsIjoi6aaZ5bGx5aSn5Ymn6Zmi77yI5Lit5bGx77yJ5pyJ6ZmQ5YWs5Y-4IiwiYSI6WyJTdXBlciBRdWVlbnMiXSwiYWlkIjoibWN0LWFlNzAzNjlkNTkwZiJ9"
+      },
+      "wechatGroup": {
+        "text": "【过审快报】Super Queens【超级女王】皇后驾到演唱会-中山站\n📅 2027.03.26 · 中山 · 香山大剧院（中山）有限公司\n长按识别海报右下角二维码（或点链接 https://beforeshow.doublewaterapps.com/s/eyJ2IjoxLCJuIjoiU3VwZXIgUXVlZW5z44CQ6LaF57qn5aWz546L44CR55qH5ZCO6am-5Yiw5ryU5ZSx5LyaLeS4reWxseermSIsImQiOjE4MDU5OTA0MDAsInQiOjE4MDYwNjA2MDAsInoiOiJBc2lhL1NoYW5naGFpIiwicyI6Mjg4MDAsImMiOiLkuK3lsbEiLCJsIjoi6aaZ5bGx5aSn5Ymn6Zmi77yI5Lit5bGx77yJ5pyJ6ZmQ5YWs5Y-4IiwiYSI6WyJTdXBlciBRdWVlbnMiXSwiYWlkIjoibWN0LWFlNzAzNjlkNTkwZiJ9 ），一键把本场官方排期导入「开场前」锁屏倒计时！"
+      }
+    },
+    "sharePageHref": "/s/eyJ2IjoxLCJuIjoiU3VwZXIgUXVlZW5z44CQ6LaF57qn5aWz546L44CR55qH5ZCO6am-5Yiw5ryU5ZSx5LyaLeS4reWxseermSIsImQiOjE4MDU5OTA0MDAsInQiOjE4MDYwNjA2MDAsInoiOiJBc2lhL1NoYW5naGFpIiwicyI6Mjg4MDAsImMiOiLkuK3lsbEiLCJsIjoi6aaZ5bGx5aSn5Ymn6Zmi77yI5Lit5bGx77yJ5pyJ6ZmQ5YWs5Y-4IiwiYSI6WyJTdXBlciBRdWVlbnMiXSwiYWlkIjoibWN0LWFlNzAzNjlkNTkwZiJ9",
+    "guideHref": "/playlist-guide/",
+    "pageCount": 1,
+    "posterAssets": null
+  },
+  {
     "_id": "mct-fced48c05fa8",
     "region": "华东",
     "city": "杭州",
@@ -41892,6 +42280,134 @@ window.__BS_APPROVALS_CATALOG__ = [
     "posterAssets": null
   },
   {
+    "_id": "mct-83b8f2a52162",
+    "region": "东北",
+    "city": "哈尔滨",
+    "name": "超级音雄·巨星LIVE演唱会-哈尔滨站",
+    "artists": [
+      {
+        "name": "超级音雄·巨星",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "date": "2027-05-04",
+    "endDate": null,
+    "startTime": "19:30",
+    "hasExactStartTime": false,
+    "timeZoneIdentifier": "Asia/Shanghai",
+    "timeZoneSecondsFromGMT": 28800,
+    "venueName": "哈尔滨国际会展中心体育场",
+    "venueAddress": null,
+    "eventCategory": "concert",
+    "isWorthPublishing": true,
+    "changeStatus": "scheduled",
+    "approvalNo": "230000522026000066",
+    "parentApprovalNo": null,
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "approvalDate": "2026-12-07",
+    "approvalSourcePlatform": "黑龙江省文化和旅游厅",
+    "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=83b8f2a52162ed2dacd708129325ffc5",
+    "setlist": [],
+    "artistAvatarURL": null,
+    "artistAvatars": null,
+    "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-83b8f2a52162.jpg",
+    "startDayUnix": 1809360000,
+    "startTimeUnix": 1809430200,
+    "endDayUnix": null,
+    "endTimeUnix": null,
+    "shareUrl": "https://beforeshow.doublewaterapps.com/s/eyJ2IjoxLCJuIjoi6LaF57qn6Z-z6ZuEwrflt6jmmJ9MSVZF5ryU5ZSx5LyaLeWTiOWwlOa7qOermSIsImQiOjE4MDkzNjAwMDAsInQiOjE4MDk0MzAyMDAsInoiOiJBc2lhL1NoYW5naGFpIiwicyI6Mjg4MDAsImMiOiLlk4jlsJTmu6giLCJsIjoi5ZOI5bCU5ruo5Zu96ZmF5Lya5bGV5Lit5b-D5L2T6IKy5Zy6IiwiYSI6WyLotoXnuqfpn7Ppm4TCt-W3qOaYnyJdLCJhaWQiOiJtY3QtODNiOGYyYTUyMTYyIn0",
+    "shareToken": "eyJ2IjoxLCJuIjoi6LaF57qn6Z-z6ZuEwrflt6jmmJ9MSVZF5ryU5ZSx5LyaLeWTiOWwlOa7qOermSIsImQiOjE4MDkzNjAwMDAsInQiOjE4MDk0MzAyMDAsInoiOiJBc2lhL1NoYW5naGFpIiwicyI6Mjg4MDAsImMiOiLlk4jlsJTmu6giLCJsIjoi5ZOI5bCU5ruo5Zu96ZmF5Lya5bGV5Lit5b-D5L2T6IKy5Zy6IiwiYSI6WyLotoXnuqfpn7Ppm4TCt-W3qOaYnyJdLCJhaWQiOiJtY3QtODNiOGYyYTUyMTYyIn0",
+    "posterMeta": {
+      "hero": {
+        "kicker": "✦ 政务双公示 · 准予行政许可",
+        "heroLine1": "超级音雄·巨星 · 哈尔滨站",
+        "heroLine2": "正式过审！政务批文已公示"
+      },
+      "dateDisplay": "2027.05.04",
+      "venueDisplay": "哈尔滨国际会展中心体育场",
+      "featuredSongs": [],
+      "qrSize": 65,
+      "qrBits": "1111111000110110010001111110011101011100011011001001100100111111110000010110101111010010011010010001001010101111111101100101000001101110100111101001111101010010001111001011000101010100101010111011011101011101001101001001101010100001101011101111100011100101110110111010001001101111010111100011111111000011000011000100101011101100000101110010100010001111100100011101110001111001111100010000011111111010101010101010101010101010101010101010101010101010111111100000000011010000110011001000110001011110100011010001001000000000111110111011000101111000010111111111110001110001110001101101010101001000011001000001001111111011010011100111000010100111101011000100100110000011000100111000011111111000000011011010000010001000010111111000011111010001110110110111010110101001101011011010010110001101111100111011011000010100010100111100001100111110011000111000001010000110111100001110011100000100111011111100111001111000110101100101101011000100101110001101101111110100111101101010100110010000010100101010111000110010100011010011101100010110101110101110101010111110111110101110000011010011000111100111000111100100100110111011111010010110001110011101001100000110101110001010101110000110100100011000000000010100111010000100111101101010001101011001110000010001100110111010001011111000010110110111100110000011011011001011010111100111101101011010010101010011101001010001101001001000111000010000111001010101001011000001000010100111110000100011101010100101011110010010011100001100100011100010101101001000101000101101000000011000001010011111101001011100110010011111011011011000000110110000001000011010011000010000001101111000001000011111010111111100000010100111011100111001111100000000111000111000111000111000100100001000100111111001010101000111110110100100010000001101111000110001110010011001110010111111110001101110010101011100011111111010100000011111001111100111000001000101011110110101011111000011111110111111010001001000101100111100001010000010111111000110101100001001110101111111110000011100011000011111100001101000011000001111111100000101000101011010010010001011110001100011001000010001001100011010001010101101100010111101000010101011110000010011100000111010111100100100011011011010000101111011000100101111101001101111010001100110011111101010000010010001111011111000111000001111100001111110010000101010001011111110001110000110100111110101100011100001110110001111101101001011101001001101000001011110010101011000001011001111101100001101010000111000111000001011001011010100011000111100110110011000110100010110100001110001110000111110010011101010001001101001100100100100100110011000011110110111001000001001101111111011100110010010110101101110110101001000010111000101000111000100100001000110000001001010101110011110100010000010111101001010011111110101011111101111111111100101011011110010010111110011101110110100000100010100000001111100111101111001001001011110000100101111011110001011000000101111111101100100110001000011111000010101100001100001111100101000011000010111110111010001100110100011010011101111010111101101000111101110111110100111000001100010011101111010101101000111100000011011001100010011000010110011110101101101101100111011010010000001011100111010111000011101010110011100001100111000000000000011010010100010100100011011110100000000111001111100011000111000110001000010110011101011010011010000011100000100111011101101011001100000111010000000001100111111000100110100011110111010101110011100101110010111000100111100101001001100000110000100010011000100101101111101010001110101000110101110000010001110001110001010001101100100100011011010110100011000010010010000011001100100100111110000001110010010001110000000001111100110101011000011000111110010111111001000011010111100001101101000110110111111111000010001101001001111111100000000011011110011101111110011000111101111110011101011010001100111111110101010011110110111100010101000001011110100101001101011100100000100001010111001111101100100010101010101010011110111000110001011101011110010001100010100111111111100010000011001010011111010010111010110001010100011110100011100010000111100101001110001100110101110101101110000010101100000000101011000100011101000110000110101000001011110101011001100011100100000111010001010110111100010101011111110110111010110110011011110110111100011000011000110111011000"
+    },
+    "copyPack": {
+      "id": "mct-83b8f2a52162",
+      "shareUrl": "https://beforeshow.doublewaterapps.com/s/eyJ2IjoxLCJuIjoi6LaF57qn6Z-z6ZuEwrflt6jmmJ9MSVZF5ryU5ZSx5LyaLeWTiOWwlOa7qOermSIsImQiOjE4MDkzNjAwMDAsInQiOjE4MDk0MzAyMDAsInoiOiJBc2lhL1NoYW5naGFpIiwicyI6Mjg4MDAsImMiOiLlk4jlsJTmu6giLCJsIjoi5ZOI5bCU5ruo5Zu96ZmF5Lya5bGV5Lit5b-D5L2T6IKy5Zy6IiwiYSI6WyLotoXnuqfpn7Ppm4TCt-W3qOaYnyJdLCJhaWQiOiJtY3QtODNiOGYyYTUyMTYyIn0",
+      "xiaohongshu": {
+        "titles": [
+          "蹲超级音雄·巨星哈尔滨抢票党！批文已落槌",
+          "哈尔滨演唱会获批！超级音雄·巨星排期场馆",
+          "去超级音雄·巨星哈尔滨攻略党！官方排期出"
+        ],
+        "body": "这篇专门给还在蹲【超级音雄·巨星哈尔滨站】开票和回流票的朋友报个信：政府文旅批文已经正式公示过审！\n\n📄 审批机关：黑龙江省文化和旅游厅\n🔢 许可文号：230000522026000066\n📅 核准档期：2027.05.04\n📍 核准场馆：哈尔滨国际会展中心体育场\n\n🎫 蹲票党关键时间节点提醒：\n・批文已下代表场馆与档期已获行政许可，可重点盯紧官宣开票时间\n・提前在购票平台填好实名观演人信息，核对证件有效期\n・若首轮没抢到，重点留意开票后 24-48 小时免手续费退票回流窗口与二开通知\n\n蹲哈尔滨站抢票搭子的朋友评论区互踢提醒！\n\n#超级音雄·巨星 #哈尔滨演唱会抢票 #演唱会批文 #演出过审快报 #开场前",
+        "pinnedComment": "已经抢到票或准备蹲这场的朋友，可以先去 App Store 搜「开场前」，在「全国过审演出库」一键把本场排期加进锁屏倒计时蹲点 ✨",
+        "tags": [
+          "#演唱会批文",
+          "#哈尔滨演唱会",
+          "#超级音雄·巨星",
+          "#演出审批公示",
+          "#看演出前先预习",
+          "#开场前"
+        ],
+        "personas": {
+          "lineup": {
+            "persona": "lineup",
+            "personaLabel": "冲阵容/歌单党",
+            "title": "阵容党速看！超级音雄·巨星哈尔滨站正式过",
+            "body": "这篇专门写给准备冲【超级音雄·巨星哈尔滨站】看阵容和歌单的朋友！\n\n📅 核准排期：2027.05.04\n📍 核准场馆：哈尔滨国际会展中心体育场\n📄 政务文号：黑龙江省文化和旅游厅 · 230000522026000066\n\n🎸 官方过审演出阵容与备案信息：\n・获批参演：超级音雄·巨星\n・核准批文：230000522026000066\n\n本批次政务双公示已锁死排期与参演主体，后续若有变更增补曲目会第一时间追更！\n\n你最想在哈尔滨现场听到哪一首？评论区点歌蹲同场！\n\n#超级音雄·巨星 #哈尔滨演唱会 #演唱会报批歌单 #看演出前先预习 #开场前",
+            "pinnedComment": "想提前刷超级音雄·巨星巡演常驻歌单、设手机锁屏倒计时的朋友，去 App Store 搜「开场前」，在「全国过审演出库」点一下就能导入本场啦 ✨"
+          },
+          "guide": {
+            "persona": "guide",
+            "personaLabel": "冲攻略实操党",
+            "title": "去超级音雄·巨星哈尔滨攻略党！进散场必查",
+            "body": "这篇专门给第一次去【哈尔滨国际会展中心体育场】看超级音雄·巨星的攻略党，出发前照着核对不踩坑：\n\n📅 演出时间：2027.05.04（建议提前 90 分钟到场过安检）\n📍 场馆定位：哈尔滨国际会展中心体育场\n\n🧳 进场与散场实操清单：\n・强实名核验：务必带好【实体身份证原件】，人证脸三合一入场\n・安检与饮水：瓶装水通常需去盖或场馆内购买，自带空折叠杯最稳妥\n・续航必带：满电充电宝 + 数据线 + 纸巾 + 润喉糖\n・散场交通：提前查好场馆最近地铁口末班车时间，网约车建议走出管控区再叫车\n\n同去哈尔滨站的朋友有熟悉的散场抄近道攻略欢迎评论区补充！\n\n#超级音雄·巨星 #哈尔滨演唱会攻略 #看演出必带清单 #哈尔滨演出 #开场前",
+            "pinnedComment": "怕忘带证件或错过开演时间的朋友，去 App Store 搜「开场前」把这场加进桌面/灵动岛锁屏倒计时，开演前会自动提醒 ✨"
+          },
+          "ticket": {
+            "persona": "ticket",
+            "personaLabel": "冲票务蹲票党",
+            "title": "蹲超级音雄·巨星哈尔滨抢票党！批文已落槌",
+            "body": "这篇专门给还在蹲【超级音雄·巨星哈尔滨站】开票和回流票的朋友报个信：政府文旅批文已经正式公示过审！\n\n📄 审批机关：黑龙江省文化和旅游厅\n🔢 许可文号：230000522026000066\n📅 核准档期：2027.05.04\n📍 核准场馆：哈尔滨国际会展中心体育场\n\n🎫 蹲票党关键时间节点提醒：\n・批文已下代表场馆与档期已获行政许可，可重点盯紧官宣开票时间\n・提前在购票平台填好实名观演人信息，核对证件有效期\n・若首轮没抢到，重点留意开票后 24-48 小时免手续费退票回流窗口与二开通知\n\n蹲哈尔滨站抢票搭子的朋友评论区互踢提醒！\n\n#超级音雄·巨星 #哈尔滨演唱会抢票 #演唱会批文 #演出过审快报 #开场前",
+            "pinnedComment": "已经抢到票或准备蹲这场的朋友，可以先去 App Store 搜「开场前」，在「全国过审演出库」一键把本场排期加进锁屏倒计时蹲点 ✨"
+          },
+          "stage": {
+            "persona": "stage",
+            "personaLabel": "冲现场体验党",
+            "title": "冲现场必看！超级音雄·巨星哈尔滨场馆体验",
+            "body": "这篇专门写给看重现场声场与舞台视野的朋友，提前了解【超级音雄·巨星哈尔滨站】这次的核准场馆：\n\n🏟 场馆类型：大型户外体育场（哈尔滨国际会展中心体育场）\n📅 演出排期：2027.05.04\n\n🔊 现场体验与选区参考：\n・声场与氛围：户外万人大合唱氛围拉满，建议关注看台前排或内场中前区\n・看台 vs 内场：想沉浸看完整灯光舞美选正面看台中前排；想近距离看清表情互动冲内场前区\n・现场氛围预警：建议提前把主打代表作练熟，万人合唱体验翻倍\n\n去过这个场馆看演出的朋友，评论区聊聊哪块区域体验最顶？\n\n#超级音雄·巨星 #哈尔滨演唱会 #演唱会选座视野 #演出现场体验 #开场前",
+            "pinnedComment": "喜欢记录每场演出真实体验的朋友，去 App Store 搜「开场前」，演完当晚可以打勾记录现场真唱曲目并留存专属票根 ✨"
+          },
+          "photo": {
+            "persona": "photo",
+            "personaLabel": "冲拍照出片党",
+            "title": "去超级音雄·巨星哈尔滨拍照党！穿搭机位参",
+            "body": "这篇专门给准备去【超级音雄·巨星哈尔滨站】拍美照记录仪式感的朋友！\n\n📍 打卡场馆：哈尔滨国际会展中心体育场\n📅 观演日期：2027.05.04\n\n📸 观演出片与穿搭小贴士：\n・穿搭建议：轻便透气+防风外套，夜场温差大注意保暖\n・黄金时间：开场前 1 小时日落蓝调时刻，在场馆外巨幅海报墙与导视灯箱旁顺光拍最出片\n・道具加分：手幅、应援物或手机锁屏演出倒计时同框举拍，氛围感直接拉满\n\n准备去哈尔滨站拍照打卡的姐妹评论区约互拍呀！\n\n#超级音雄·巨星 #演唱会穿搭 #看演出拍照姿势 #哈尔滨看演出 #开场前",
+            "pinnedComment": "想要高颜值手机锁屏倒计时同框拍照、散场生成纪念票根手账的姐妹，去 App Store 搜「开场前」就能免费用啦 ✨"
+          },
+          "postshow": {
+            "persona": "postshow",
+            "personaLabel": "散场复盘/戒断党",
+            "title": "超级音雄·巨星哈尔滨散场戒断！实唱打勾复",
+            "body": "刚从【超级音雄·巨星哈尔滨站】（哈尔滨国际会展中心体育场）散场出来的朋友集合！后劲实在太大了！\n\n📅 本站场次：2027.05.04\n🎵 今晚现场哪一首大合唱和舞美最让你惊艳？\n\n欢迎今晚在现场的朋友在评论区交作业：\n・今晚最惊喜的曲目 / 安可瞬间\n・给下一站准备去现场的朋友留一句选座或进散场真香建议！\n\n#超级音雄·巨星 #演唱会戒断反应 #哈尔滨演唱会 #演唱会现场歌单 #开场前",
+            "pinnedComment": "刚散场想把今晚听到的歌逐首打勾存成纪念票根、或者蹲下一站巡演过审排期的朋友，去 App Store 搜「开场前」就能直接记录啦 ✨"
+          }
+        }
+      },
+      "weibo": {
+        "text": "#超级音雄·巨星哈尔滨演唱会# #演出批文快报# 【官方过审实锤】超级音雄·巨星LIVE演唱会-哈尔滨站 已获 黑龙江省文化和旅游厅 准予许可（230000522026000066）！\n⏰ 时间：2027.05.04 | 📍 场馆：哈尔滨国际会展中心体育场\n👉 戳链接一键加入《开场前》锁屏倒计时并开启试听室预习：https://beforeshow.doublewaterapps.com/s/eyJ2IjoxLCJuIjoi6LaF57qn6Z-z6ZuEwrflt6jmmJ9MSVZF5ryU5ZSx5LyaLeWTiOWwlOa7qOermSIsImQiOjE4MDkzNjAwMDAsInQiOjE4MDk0MzAyMDAsInoiOiJBc2lhL1NoYW5naGFpIiwicyI6Mjg4MDAsImMiOiLlk4jlsJTmu6giLCJsIjoi5ZOI5bCU5ruo5Zu96ZmF5Lya5bGV5Lit5b-D5L2T6IKy5Zy6IiwiYSI6WyLotoXnuqfpn7Ppm4TCt-W3qOaYnyJdLCJhaWQiOiJtY3QtODNiOGYyYTUyMTYyIn0"
+      },
+      "wechatGroup": {
+        "text": "【过审快报】超级音雄·巨星LIVE演唱会-哈尔滨站\n📅 2027.05.04 · 哈尔滨国际会展中心体育场\n长按识别海报右下角二维码（或点链接 https://beforeshow.doublewaterapps.com/s/eyJ2IjoxLCJuIjoi6LaF57qn6Z-z6ZuEwrflt6jmmJ9MSVZF5ryU5ZSx5LyaLeWTiOWwlOa7qOermSIsImQiOjE4MDkzNjAwMDAsInQiOjE4MDk0MzAyMDAsInoiOiJBc2lhL1NoYW5naGFpIiwicyI6Mjg4MDAsImMiOiLlk4jlsJTmu6giLCJsIjoi5ZOI5bCU5ruo5Zu96ZmF5Lya5bGV5Lit5b-D5L2T6IKy5Zy6IiwiYSI6WyLotoXnuqfpn7Ppm4TCt-W3qOaYnyJdLCJhaWQiOiJtY3QtODNiOGYyYTUyMTYyIn0 ），一键把本场官方排期导入「开场前」锁屏倒计时！"
+      }
+    },
+    "sharePageHref": "/s/eyJ2IjoxLCJuIjoi6LaF57qn6Z-z6ZuEwrflt6jmmJ9MSVZF5ryU5ZSx5LyaLeWTiOWwlOa7qOermSIsImQiOjE4MDkzNjAwMDAsInQiOjE4MDk0MzAyMDAsInoiOiJBc2lhL1NoYW5naGFpIiwicyI6Mjg4MDAsImMiOiLlk4jlsJTmu6giLCJsIjoi5ZOI5bCU5ruo5Zu96ZmF5Lya5bGV5Lit5b-D5L2T6IKy5Zy6IiwiYSI6WyLotoXnuqfpn7Ppm4TCt-W3qOaYnyJdLCJhaWQiOiJtY3QtODNiOGYyYTUyMTYyIn0",
+    "guideHref": "/playlist-guide/",
+    "pageCount": 1,
+    "posterAssets": null
+  },
+  {
     "_id": "gz-2026-1709",
     "region": "华南",
     "city": "广州",
@@ -42407,6 +42923,136 @@ window.__BS_APPROVALS_CATALOG__ = [
       }
     },
     "sharePageHref": "/s/eyJ2IjoxLCJuIjoiVG9yaSBLZWxseSAyMDI3IFRvdXLvvIjlt6HmvJTvvInkuIrmtbfkuJPlnLoiLCJkIjoxODEyNzI5NjAwLCJ0IjoxODEyNzk5ODAwLCJ6IjoiQXNpYS9TaGFuZ2hhaSIsInMiOjI4ODAwLCJjIjoi5LiK5rW3IiwibCI6IuiZjueJmeS4iua1t-ernua8lOS4reW_gyIsImEiOlsiVG9yaSBLZWxseSJdLCJhaWQiOiJtY3QtYmNhMDRkOTg2ZjRiIn0",
+    "guideHref": "/playlist-guide/",
+    "pageCount": 1,
+    "posterAssets": null
+  },
+  {
+    "_id": "mct-5118dd90de03",
+    "region": "华中",
+    "city": "郑州",
+    "name": "双截棍 郑州 嘉年华2027周杰伦世界巡回演唱会",
+    "artists": [
+      {
+        "name": "周杰伦",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "date": "2027-06-18",
+    "endDate": "2027-06-20",
+    "startTime": "19:30",
+    "hasExactStartTime": false,
+    "timeZoneIdentifier": "Asia/Shanghai",
+    "timeZoneSecondsFromGMT": 28800,
+    "venueName": "郑州市奥林匹克体育中心体育场",
+    "venueAddress": null,
+    "eventCategory": "concert",
+    "isWorthPublishing": true,
+    "changeStatus": "scheduled",
+    "approvalNo": "410000522026000381",
+    "parentApprovalNo": null,
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "approvalDate": "2026-12-07",
+    "approvalSourcePlatform": "河南省文化和旅游厅",
+    "approvalSourceURL": "https://zwfw.mct.gov.cn/wycx/qgswyyxychd/qgswyyxychdjg/xq/?id=5118dd90de033430182043d77516a4b1",
+    "setlist": [],
+    "artistAvatarURL": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages211/v4/6d/53/0e/6d530e69-ce17-1c15-7605-b267ef760ea1/ami-identity-8cbee1395c1dbfa4daf6d4c572503010-2026-03-24T12-21-24.021Z_cropped.png/800x800cc.jpg",
+    "artistAvatars": {
+      "周杰伦": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages211/v4/6d/53/0e/6d530e69-ce17-1c15-7605-b267ef760ea1/ami-identity-8cbee1395c1dbfa4daf6d4c572503010-2026-03-24T12-21-24.021Z_cropped.png/800x800cc.jpg"
+    },
+    "coverImageURL": "https://beforeshow.doublewaterapps.com/approvals/covers/mct-5118dd90de03.jpg",
+    "startDayUnix": 1813248000,
+    "startTimeUnix": 1813318200,
+    "endDayUnix": 1813420800,
+    "endTimeUnix": null,
+    "shareUrl": "https://beforeshow.doublewaterapps.com/s/eyJ2IjoxLCJuIjoi5Y-M5oiq5qONIOmDkeW3niDlmInlubTljY4yMDI35ZGo5p2w5Lym5LiW55WM5beh5Zue5ryU5ZSx5LyaIiwiZCI6MTgxMzI0ODAwMCwidCI6MTgxMzMxODIwMCwiZSI6MTgxMzQyMDgwMCwieiI6IkFzaWEvU2hhbmdoYWkiLCJzIjoyODgwMCwiYyI6IumDkeW3niIsImwiOiLpg5Hlt57luILlpaXmnpfljLnlhYvkvZPogrLkuK3lv4PkvZPogrLlnLoiLCJhIjpbIuWRqOadsOS8piJdLCJhaWQiOiJtY3QtNTExOGRkOTBkZTAzIn0",
+    "shareToken": "eyJ2IjoxLCJuIjoi5Y-M5oiq5qONIOmDkeW3niDlmInlubTljY4yMDI35ZGo5p2w5Lym5LiW55WM5beh5Zue5ryU5ZSx5LyaIiwiZCI6MTgxMzI0ODAwMCwidCI6MTgxMzMxODIwMCwiZSI6MTgxMzQyMDgwMCwieiI6IkFzaWEvU2hhbmdoYWkiLCJzIjoyODgwMCwiYyI6IumDkeW3niIsImwiOiLpg5Hlt57luILlpaXmnpfljLnlhYvkvZPogrLkuK3lv4PkvZPogrLlnLoiLCJhIjpbIuWRqOadsOS8piJdLCJhaWQiOiJtY3QtNTExOGRkOTBkZTAzIn0",
+    "posterMeta": {
+      "hero": {
+        "kicker": "✦ 政务双公示 · 准予行政许可",
+        "heroLine1": "周杰伦 · 郑州站",
+        "heroLine2": "连开 3 天！政务批文已公示"
+      },
+      "dateDisplay": "2027.06.18 – 06.20",
+      "venueDisplay": "郑州市奥林匹克体育中心体育场",
+      "featuredSongs": [],
+      "qrSize": 69,
+      "qrBits": "111111101001101011111111111111001111011101111100001001100011101111111100000101100110111101011000010000100100100110011000000101100001000001101110101011110010000000000001100010001001000011101101110110001011101101110101110111100010111110010000001010110010110010011110000101011101101110100000110101101111110100101111101101100100101101101010101011101100000101111000111110000101011011000110011010001100000001110001000001111111101010101010101010101010101010101010101010101010101010101111111000000000101101001101010111011111000110001101001101110101100000000000110011100000000101100000101011011111101001101110101100101010000101111010001010111010100111101000100100000101101100101001011110101101101010011100110110010111010101101110010010110101011101011011100110110101010100110000100001011001100101011000011110110100010101101100111000010001110101111001101011100100101011101101010101001111101100001100010100111010100001110111010011101101100011000001011111101101101101101101101110111010100001111100111010000110001010000100010001000100001100100011010111000011101000101100000010010110111010000111101100000111100100100010110110110001100101011100011101111100100000101101111101101001010101010000010000111110110100001101000000100101001100101001101100101101111000100010101011011111101111011010100010001011011111011111010101101000010111100000001000101111000010111010011111110001000010010011101110101000111000100110011111101100001111101110010101001011100100111011000101010001010011101001010101011111100000011011111110101101111101100101000011011011110100100101101001001001001110011111000010101011010001000111010100111000111101010010100000100010010001100100010110000001101110010010010011100111110001111111101100100000001100101101101001101101000100010101110010111101110001000111101100011111111101101001101101101101110100101000111110110100110100000011100111001000101000101100110100001000100100110010111001000101011000000111010011000000100011111001010001000010111000101010110001100001001001110010101100101001100101001000101000101001111000001001100011111110100000111001101100101001101111101101101100010101110011101101010000111011101100010111011111001110100000011011010111101000101100000001011101100010001011001001100100101001001010100000110011111000001000101100100001111111111101001100100101001110111111000111110001001011101111001111111101000101001110101011011111100100011110000010101011011000010000001100111010111001001000001110110000101010010000010001100101010100110110001101000100110110011001010110011100010000101111111001000111100101101011111111111101101001101100101101111110100101010010111000100001111110100010001011001100100001101101101101000010001010101011000101111111111100101110100011010110010111001101010001010010011010011001110101011010011111010011101001101111110011100101000011110010101101111101110000101001011101101100101100101101001010000110000000111000110010000101101000100110001001011100101101101100100001100001110100111101011010010011111100001001100101110110100101111101000101110101011000011100110110110111010000000010111000000101101111110111100001000100110110000011111100001011100101011100001100101100101110110010001100101011001100101001111110101111001001001111101101100111101100100111101010110111100110100111000101101001001011100001100100101111110111010011110000100001001110000110001100010110101101110011000000010101010010100100100011111101011100111101111100001100001111110101001110101111001101011001101010100100111101001100011001001101101101101100001101001000000100111110111010101010011010100111100100101110001011111101010001010101110001001111110111101101111000010011101000010101101011011110010010101110111111011110110000001111110000110101001100110101001100101010011000100010100000001001111110100000101000101100101101001110000010000110110011100100111110000000001011001001000100111001100101000000010101110110111010001001111100100001100000000011100011101110001001000101100000111111100100000001110111101110101100101101001011111101101110101010000111011000111100111001000101001110000011100101001001101111101101100000101011111100010101010100010010000011111100111000101100110001110011010100000000110010001101011011100111110010011111100001000011000101100010100110101101110011111100101010101111100101011011110101111110111110101000000001100111100101001100101011000101011101100101001100101100010100111111100001000111010011111001001010111100001110011001000010101010100100000101101100000011001001110111000101110000101100101100000100011011101110101110010010101101000001101111101101101101100101101011111111001101110100100001101111011111110110101101101110101001001101101110010011101110100111001100010010011101111110000011000101101010001100010010000100000101110000100000111000001011000000100000101000101111010110010000111111101100110111101101001101101010101101001001100100001101111111101"
+    },
+    "copyPack": {
+      "id": "mct-5118dd90de03",
+      "shareUrl": "https://beforeshow.doublewaterapps.com/s/eyJ2IjoxLCJuIjoi5Y-M5oiq5qONIOmDkeW3niDlmInlubTljY4yMDI35ZGo5p2w5Lym5LiW55WM5beh5Zue5ryU5ZSx5LyaIiwiZCI6MTgxMzI0ODAwMCwidCI6MTgxMzMxODIwMCwiZSI6MTgxMzQyMDgwMCwieiI6IkFzaWEvU2hhbmdoYWkiLCJzIjoyODgwMCwiYyI6IumDkeW3niIsImwiOiLpg5Hlt57luILlpaXmnpfljLnlhYvkvZPogrLkuK3lv4PkvZPogrLlnLoiLCJhIjpbIuWRqOadsOS8piJdLCJhaWQiOiJtY3QtNTExOGRkOTBkZTAzIn0",
+      "xiaohongshu": {
+        "titles": [
+          "蹲周杰伦郑州抢票党！批文已落槌",
+          "郑州演唱会获批！周杰伦排期场馆公示",
+          "去周杰伦郑州攻略党！官方排期出炉"
+        ],
+        "body": "这篇专门给还在蹲【周杰伦郑州站】开票和回流票的朋友报个信：政府文旅批文已经正式公示过审！\n\n📄 审批机关：河南省文化和旅游厅\n🔢 许可文号：410000522026000381\n📅 核准档期：2027.06.18 – 06.20\n📍 核准场馆：郑州市奥林匹克体育中心体育场\n\n🎫 蹲票党关键时间节点提醒：\n・批文已下代表场馆与档期已获行政许可，可重点盯紧官宣开票时间\n・提前在购票平台填好实名观演人信息，核对证件有效期\n・若首轮没抢到，重点留意开票后 24-48 小时免手续费退票回流窗口与二开通知\n\n蹲郑州站抢票搭子的朋友评论区互踢提醒！\n\n#周杰伦 #郑州演唱会抢票 #演唱会批文 #演出过审快报 #开场前",
+        "pinnedComment": "已经抢到票或准备蹲这场的朋友，可以先去 App Store 搜「开场前」，在「全国过审演出库」一键把本场排期加进锁屏倒计时蹲点 ✨",
+        "tags": [
+          "#演唱会批文",
+          "#郑州演唱会",
+          "#周杰伦",
+          "#演出审批公示",
+          "#看演出前先预习",
+          "#开场前"
+        ],
+        "personas": {
+          "lineup": {
+            "persona": "lineup",
+            "personaLabel": "冲阵容/歌单党",
+            "title": "阵容党速看！周杰伦郑州站正式过审",
+            "body": "这篇专门写给准备冲【周杰伦郑州站】看阵容和歌单的朋友！\n\n📅 核准排期：2027.06.18 – 06.20\n📍 核准场馆：郑州市奥林匹克体育中心体育场\n📄 政务文号：河南省文化和旅游厅 · 410000522026000381\n\n🎸 官方过审演出阵容与备案信息：\n・获批参演：周杰伦\n・核准批文：410000522026000381\n\n本批次政务双公示已锁死排期与参演主体，后续若有变更增补曲目会第一时间追更！\n\n你最想在郑州现场听到哪一首？评论区点歌蹲同场！\n\n#周杰伦 #郑州演唱会 #演唱会报批歌单 #看演出前先预习 #开场前",
+            "pinnedComment": "想提前刷周杰伦巡演常驻歌单、设手机锁屏倒计时的朋友，去 App Store 搜「开场前」，在「全国过审演出库」点一下就能导入本场啦 ✨"
+          },
+          "guide": {
+            "persona": "guide",
+            "personaLabel": "冲攻略实操党",
+            "title": "去周杰伦郑州攻略党！进散场必查",
+            "body": "这篇专门给第一次去【郑州市奥林匹克体育中心体育场】看周杰伦的攻略党，出发前照着核对不踩坑：\n\n📅 演出时间：2027.06.18 – 06.20（建议提前 90 分钟到场过安检）\n📍 场馆定位：郑州市奥林匹克体育中心体育场\n\n🧳 进场与散场实操清单：\n・强实名核验：务必带好【实体身份证原件】，人证脸三合一入场\n・安检与饮水：瓶装水通常需去盖或场馆内购买，自带空折叠杯最稳妥\n・续航必带：满电充电宝 + 数据线 + 纸巾 + 润喉糖\n・散场交通：提前查好场馆最近地铁口末班车时间，网约车建议走出管控区再叫车\n\n同去郑州站的朋友有熟悉的散场抄近道攻略欢迎评论区补充！\n\n#周杰伦 #郑州演唱会攻略 #看演出必带清单 #郑州演出 #开场前",
+            "pinnedComment": "怕忘带证件或错过开演时间的朋友，去 App Store 搜「开场前」把这场加进桌面/灵动岛锁屏倒计时，开演前会自动提醒 ✨"
+          },
+          "ticket": {
+            "persona": "ticket",
+            "personaLabel": "冲票务蹲票党",
+            "title": "蹲周杰伦郑州抢票党！批文已落槌",
+            "body": "这篇专门给还在蹲【周杰伦郑州站】开票和回流票的朋友报个信：政府文旅批文已经正式公示过审！\n\n📄 审批机关：河南省文化和旅游厅\n🔢 许可文号：410000522026000381\n📅 核准档期：2027.06.18 – 06.20\n📍 核准场馆：郑州市奥林匹克体育中心体育场\n\n🎫 蹲票党关键时间节点提醒：\n・批文已下代表场馆与档期已获行政许可，可重点盯紧官宣开票时间\n・提前在购票平台填好实名观演人信息，核对证件有效期\n・若首轮没抢到，重点留意开票后 24-48 小时免手续费退票回流窗口与二开通知\n\n蹲郑州站抢票搭子的朋友评论区互踢提醒！\n\n#周杰伦 #郑州演唱会抢票 #演唱会批文 #演出过审快报 #开场前",
+            "pinnedComment": "已经抢到票或准备蹲这场的朋友，可以先去 App Store 搜「开场前」，在「全国过审演出库」一键把本场排期加进锁屏倒计时蹲点 ✨"
+          },
+          "stage": {
+            "persona": "stage",
+            "personaLabel": "冲现场体验党",
+            "title": "冲现场必看！周杰伦郑州场馆体验",
+            "body": "这篇专门写给看重现场声场与舞台视野的朋友，提前了解【周杰伦郑州站】这次的核准场馆：\n\n🏟 场馆类型：大型户外体育场（郑州市奥林匹克体育中心体育场）\n📅 演出排期：2027.06.18 – 06.20\n\n🔊 现场体验与选区参考：\n・声场与氛围：户外万人大合唱氛围拉满，建议关注看台前排或内场中前区\n・看台 vs 内场：想沉浸看完整灯光舞美选正面看台中前排；想近距离看清表情互动冲内场前区\n・现场氛围预警：建议提前把主打代表作练熟，万人合唱体验翻倍\n\n去过这个场馆看演出的朋友，评论区聊聊哪块区域体验最顶？\n\n#周杰伦 #郑州演唱会 #演唱会选座视野 #演出现场体验 #开场前",
+            "pinnedComment": "喜欢记录每场演出真实体验的朋友，去 App Store 搜「开场前」，演完当晚可以打勾记录现场真唱曲目并留存专属票根 ✨"
+          },
+          "photo": {
+            "persona": "photo",
+            "personaLabel": "冲拍照出片党",
+            "title": "去周杰伦郑州拍照党！穿搭机位参考",
+            "body": "这篇专门给准备去【周杰伦郑州站】拍美照记录仪式感的朋友！\n\n📍 打卡场馆：郑州市奥林匹克体育中心体育场\n📅 观演日期：2027.06.18 – 06.20\n\n📸 观演出片与穿搭小贴士：\n・穿搭建议：轻便透气+防风外套，夜场温差大注意保暖\n・黄金时间：开场前 1 小时日落蓝调时刻，在场馆外巨幅海报墙与导视灯箱旁顺光拍最出片\n・道具加分：手幅、应援物或手机锁屏演出倒计时同框举拍，氛围感直接拉满\n\n准备去郑州站拍照打卡的姐妹评论区约互拍呀！\n\n#周杰伦 #演唱会穿搭 #看演出拍照姿势 #郑州看演出 #开场前",
+            "pinnedComment": "想要高颜值手机锁屏倒计时同框拍照、散场生成纪念票根手账的姐妹，去 App Store 搜「开场前」就能免费用啦 ✨"
+          },
+          "postshow": {
+            "persona": "postshow",
+            "personaLabel": "散场复盘/戒断党",
+            "title": "周杰伦郑州散场戒断！实唱打勾复盘",
+            "body": "刚从【周杰伦郑州站】（郑州市奥林匹克体育中心体育场）散场出来的朋友集合！后劲实在太大了！\n\n📅 本站场次：2027.06.18 – 06.20\n🎵 今晚现场哪一首大合唱和舞美最让你惊艳？\n\n欢迎今晚在现场的朋友在评论区交作业：\n・今晚最惊喜的曲目 / 安可瞬间\n・给下一站准备去现场的朋友留一句选座或进散场真香建议！\n\n#周杰伦 #演唱会戒断反应 #郑州演唱会 #演唱会现场歌单 #开场前",
+            "pinnedComment": "刚散场想把今晚听到的歌逐首打勾存成纪念票根、或者蹲下一站巡演过审排期的朋友，去 App Store 搜「开场前」就能直接记录啦 ✨"
+          }
+        }
+      },
+      "weibo": {
+        "text": "#周杰伦郑州演唱会# #演出批文快报# 【官方过审实锤】双截棍 郑州 嘉年华2027周杰伦世界巡回演唱会 已获 河南省文化和旅游厅 准予许可（410000522026000381）！\n⏰ 时间：2027.06.18 – 06.20 | 📍 场馆：郑州市奥林匹克体育中心体育场\n👉 戳链接一键加入《开场前》锁屏倒计时并开启试听室预习：https://beforeshow.doublewaterapps.com/s/eyJ2IjoxLCJuIjoi5Y-M5oiq5qONIOmDkeW3niDlmInlubTljY4yMDI35ZGo5p2w5Lym5LiW55WM5beh5Zue5ryU5ZSx5LyaIiwiZCI6MTgxMzI0ODAwMCwidCI6MTgxMzMxODIwMCwiZSI6MTgxMzQyMDgwMCwieiI6IkFzaWEvU2hhbmdoYWkiLCJzIjoyODgwMCwiYyI6IumDkeW3niIsImwiOiLpg5Hlt57luILlpaXmnpfljLnlhYvkvZPogrLkuK3lv4PkvZPogrLlnLoiLCJhIjpbIuWRqOadsOS8piJdLCJhaWQiOiJtY3QtNTExOGRkOTBkZTAzIn0"
+      },
+      "wechatGroup": {
+        "text": "【过审快报】双截棍 郑州 嘉年华2027周杰伦世界巡回演唱会\n📅 2027.06.18 – 06.20 · 郑州市奥林匹克体育中心体育场\n长按识别海报右下角二维码（或点链接 https://beforeshow.doublewaterapps.com/s/eyJ2IjoxLCJuIjoi5Y-M5oiq5qONIOmDkeW3niDlmInlubTljY4yMDI35ZGo5p2w5Lym5LiW55WM5beh5Zue5ryU5ZSx5LyaIiwiZCI6MTgxMzI0ODAwMCwidCI6MTgxMzMxODIwMCwiZSI6MTgxMzQyMDgwMCwieiI6IkFzaWEvU2hhbmdoYWkiLCJzIjoyODgwMCwiYyI6IumDkeW3niIsImwiOiLpg5Hlt57luILlpaXmnpfljLnlhYvkvZPogrLkuK3lv4PkvZPogrLlnLoiLCJhIjpbIuWRqOadsOS8piJdLCJhaWQiOiJtY3QtNTExOGRkOTBkZTAzIn0 ），一键把本场官方排期导入「开场前」锁屏倒计时！"
+      }
+    },
+    "sharePageHref": "/s/eyJ2IjoxLCJuIjoi5Y-M5oiq5qONIOmDkeW3niDlmInlubTljY4yMDI35ZGo5p2w5Lym5LiW55WM5beh5Zue5ryU5ZSx5LyaIiwiZCI6MTgxMzI0ODAwMCwidCI6MTgxMzMxODIwMCwiZSI6MTgxMzQyMDgwMCwieiI6IkFzaWEvU2hhbmdoYWkiLCJzIjoyODgwMCwiYyI6IumDkeW3niIsImwiOiLpg5Hlt57luILlpaXmnpfljLnlhYvkvZPogrLkuK3lv4PkvZPogrLlnLoiLCJhIjpbIuWRqOadsOS8piJdLCJhaWQiOiJtY3QtNTExOGRkOTBkZTAzIn0",
     "guideHref": "/playlist-guide/",
     "pageCount": 1,
     "posterAssets": null

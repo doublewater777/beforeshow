@@ -188,19 +188,6 @@ export const APPROVED_SHOWS_FALLBACK = {
     ],
     "setlist": []
   },
-  "mct-59601d9f209e": {
-    "_id": "mct-59601d9f209e",
-    "approvalType": "new",
-    "amendmentSummary": null,
-    "artists": [
-      {
-        "name": "维也纳古典乐派",
-        "tier": "headliner",
-        "isNewlyAdded": false
-      }
-    ],
-    "setlist": []
-  },
   "bj-2026-0241": {
     "_id": "bj-2026-0241",
     "approvalType": "new",
@@ -2819,6 +2806,19 @@ export const APPROVED_SHOWS_FALLBACK = {
     ],
     "setlist": []
   },
+  "mct-898c7c642275": {
+    "_id": "mct-898c7c642275",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "华流时代超级",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
   "mct-bac6916806e6": {
     "_id": "mct-bac6916806e6",
     "approvalType": "new",
@@ -2995,6 +2995,19 @@ export const APPROVED_SHOWS_FALLBACK = {
     ],
     "setlist": []
   },
+  "mct-0a251f79ccd0": {
+    "_id": "mct-0a251f79ccd0",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "Beyond",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
   "mct-0fae9c557c98": {
     "_id": "mct-0fae9c557c98",
     "approvalType": "new",
@@ -3002,19 +3015,6 @@ export const APPROVED_SHOWS_FALLBACK = {
     "artists": [
       {
         "name": "MILLI 米粒太嗨",
-        "tier": "headliner",
-        "isNewlyAdded": false
-      }
-    ],
-    "setlist": []
-  },
-  "mct-1c8f5835cb35": {
-    "_id": "mct-1c8f5835cb35",
-    "approvalType": "new",
-    "amendmentSummary": null,
-    "artists": [
-      {
-        "name": "魔力sir家族",
         "tier": "headliner",
         "isNewlyAdded": false
       }
@@ -3250,6 +3250,19 @@ export const APPROVED_SHOWS_FALLBACK = {
     "artists": [
       {
         "name": "格奥尔基",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-5ab5b9624cc2": {
+    "_id": "mct-5ab5b9624cc2",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "迪玛希",
         "tier": "headliner",
         "isNewlyAdded": false
       }
@@ -3497,6 +3510,19 @@ export const APPROVED_SHOWS_FALLBACK = {
     "artists": [
       {
         "name": "FisheyeLens",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-babf3a3019f4": {
+    "_id": "mct-babf3a3019f4",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "檀健次",
         "tier": "headliner",
         "isNewlyAdded": false
       }
@@ -4018,6 +4044,19 @@ export const APPROVED_SHOWS_FALLBACK = {
     ],
     "setlist": []
   },
+  "mct-ae70369d590f": {
+    "_id": "mct-ae70369d590f",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "Super Queens",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
   "mct-fced48c05fa8": {
     "_id": "mct-fced48c05fa8",
     "approvalType": "new",
@@ -4238,6 +4277,19 @@ export const APPROVED_SHOWS_FALLBACK = {
     ],
     "setlist": []
   },
+  "mct-83b8f2a52162": {
+    "_id": "mct-83b8f2a52162",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "超级音雄·巨星",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
   "gz-2026-1709": {
     "_id": "gz-2026-1709",
     "approvalType": "new",
@@ -4284,6 +4336,19 @@ export const APPROVED_SHOWS_FALLBACK = {
     "artists": [
       {
         "name": "Tori Kelly",
+        "tier": "headliner",
+        "isNewlyAdded": false
+      }
+    ],
+    "setlist": []
+  },
+  "mct-5118dd90de03": {
+    "_id": "mct-5118dd90de03",
+    "approvalType": "new",
+    "amendmentSummary": null,
+    "artists": [
+      {
+        "name": "周杰伦",
         "tier": "headliner",
         "isNewlyAdded": false
       }

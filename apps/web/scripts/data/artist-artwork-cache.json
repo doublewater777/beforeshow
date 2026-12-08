@@ -377,6 +377,7 @@
     "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Music/v4/a4/c4/da/a4c4daa7-5901-a045-05f4-5b6f605b884b/5099907035258_1500x1500_300dpi.jpg/800x800cc.jpg",
     "source": "apple-music-cn"
   },
+  "Super Queens": null,
   "Tank 吕建忠": {
     "artistId": "549411173",
     "artistName": "Tank Lu",
@@ -990,6 +991,12 @@
     "source": "apple-music-cn"
   },
   "橙势限定派": null,
+  "檀健次": {
+    "artistId": "1494997923",
+    "artistName": "檀健次",
+    "photoURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/15/05/46/1505467f-cf09-b4eb-0b4d-3ae699a05895/25738.jpg/800x800cc.jpg",
+    "source": "apple-music-cn"
+  },
   "欢乐好声音": null,
   "欧阳娜娜Playlist嘉年华": null,
   "死水微澜": {
@@ -1254,7 +1261,9 @@
     "source": "apple-music-cn"
   },
   "超级": null,
+  "超级音雄·巨星": null,
   "跨越二次元ACG神级动漫音乐": null,
+  "迪玛希": null,
   "逆光声临潮极": null,
   "那英": {
     "artistId": "15930315",
