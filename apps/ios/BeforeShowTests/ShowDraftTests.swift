@@ -553,14 +553,14 @@ final class ShowDraftTests: XCTestCase {
         let unsupported = AddShowLinkFailurePresentation.resolve(
             ShowLinkParsingError.unsupportedSource
         )
-        let names = ["大麦", "秀动", "猫眼", "票星球", "纷玩岛", "网易云", "Ticketmaster", "DICE", "AXS", "Live Nation", "Eventbrite", "Bandsintown"]
+        let names = ["大麦", "秀动", "猫眼", "票星球", "纷玩岛", "网易云", "Ticketmaster", "DICE", "AXS", "Live Nation", "Eventbrite", "Bandsintown", "KKTIX", "拓元", "Cityline", "e+", "ぴあ", "ローチケ", "SISTIC"]
 
         for name in names {
             XCTAssertTrue(unsupported.message.contains(name), name)
         }
         XCTAssertEqual(
             ShowLinkPlatformCatalog.supportSummary,
-            "秀动、大麦、猫眼、票星球、纷玩岛、网易云、Ticketmaster、DICE、AXS、Live Nation、Eventbrite、Bandsintown"
+            "秀动、大麦、猫眼、票星球、纷玩岛、网易云、Ticketmaster、DICE、AXS、Live Nation、Eventbrite、Bandsintown、KKTIX、拓元、Cityline、e+、ぴあ、ローチケ、SISTIC"
         )
         XCTAssertTrue(ShowLinkPlatformCatalog.guidePlatforms.contains { platform in
             platform.id == "neteasemusic"

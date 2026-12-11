@@ -180,15 +180,27 @@ final class ProductAnalyticsTests: XCTestCase {
             AddShowFailureReason.sanitizedLinkHost(from: "   "),
             "invalid"
         )
-        let event = AnalyticsEvent.showLinkParseFailed(host: "axs.com", errorType: "parse_failed")
+        let event = AnalyticsEvent.showLinkParseFailed(host: "axs.com", platform: "axs", errorType: "parse_failed")
         XCTAssertEqual(event.name, "show_link_parse_failed")
         XCTAssertEqual(event.properties["host"] as? String, "axs.com")
+        XCTAssertEqual(event.properties["platform"] as? String, "axs")
         XCTAssertEqual(event.properties["error_type"] as? String, "parse_failed")
+
+        let parsed = AnalyticsEvent.showLinkParsed(platform: "kktix")
+        XCTAssertEqual(parsed.name, "show_link_parsed")
+        XCTAssertEqual(parsed.properties["platform"] as? String, "kktix")
     }
 
     func testOverseasLinkRoutesToCloudflareEdgeAndFallsBackToOnDeviceJSONLD() async throws {
         XCTAssertTrue(ShowLinkPlatformCatalog.isOverseasLink("https://www.eventbrite.com/e/test-12345678"))
         XCTAssertTrue(ShowLinkPlatformCatalog.isOverseasLink("https://www.bandsintown.com/e/123456"))
+        XCTAssertTrue(ShowLinkPlatformCatalog.isOverseasLink("https://justlive.kktix.cc/events/abc"))
+        XCTAssertTrue(ShowLinkPlatformCatalog.isOverseasLink("https://tixcraft.com/activity/detail/26_demo"))
+        XCTAssertTrue(ShowLinkPlatformCatalog.isOverseasLink("https://shows.cityline.com/tc/2026/demo.html"))
+        XCTAssertTrue(ShowLinkPlatformCatalog.isOverseasLink("https://eplus.jp/sf/detail/123456"))
+        XCTAssertTrue(ShowLinkPlatformCatalog.isOverseasLink("https://t.pia.jp/pia/event/event.do?eventCd=2612345"))
+        XCTAssertTrue(ShowLinkPlatformCatalog.isOverseasLink("https://l-tike.com/order/?gLcode=71234"))
+        XCTAssertTrue(ShowLinkPlatformCatalog.isOverseasLink("https://www.sistic.com.sg/events/demo0926"))
         XCTAssertFalse(ShowLinkPlatformCatalog.isOverseasLink("https://m.damai.cn/shows/item.html?itemId=123"))
 
         let requestedURLs = LockedBox<[String]>([])

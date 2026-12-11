@@ -432,7 +432,7 @@ struct AddShowFlowView: View {
             let parsed = try await linkParser.draft(from: requestedLink)
             guard isActiveImportRequest(requestRevision) else { return }
             applyLinkImport(parsed, sourceURL: requestedLink, note: nil)
-            ProductAnalytics.capture(.showLinkParsed)
+            ProductAnalytics.capture(.showLinkParsed(platform: ShowLinkPlatformCatalog.platformID(forLink: requestedLink)))
         } catch is CancellationError {
             return
         } catch {
@@ -475,7 +475,7 @@ struct AddShowFlowView: View {
             withAnimation(.snappy) {
                 draft.enrichArtists(from: parsed)
             }
-            ProductAnalytics.capture(.showLinkParsed)
+            ProductAnalytics.capture(.showLinkParsed(platform: ShowLinkPlatformCatalog.platformID(forLink: sourceURL)))
         } catch {}
     }
 

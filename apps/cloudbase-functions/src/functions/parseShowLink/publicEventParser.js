@@ -480,7 +480,7 @@ function uniqueStrings(values) {
 
 function cleanTitle(value) {
   return stringValue(value)
-    .replace(/\s*[|｜-]\s*(Ticketmaster|DICE|AXS|猫眼|票星球|纷玩岛).*$/i, "")
+    .replace(/\s*[|｜\-–—]\s*(Ticketmaster|DICE|AXS|Eventbrite|Bandsintown|KKTIX|拓元|tixCraft|Cityline|e\+|イープラス|チケットぴあ|ローチケ|SISTIC|猫眼|票星球|纷玩岛).*$/i, "")
     .trim();
 }
 

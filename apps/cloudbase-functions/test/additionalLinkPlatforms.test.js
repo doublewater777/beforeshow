@@ -53,6 +53,41 @@ const PLATFORM_CASES = [
     platform: "bandsintown",
     url: "https://www.bandsintown.com/e/105981234-sunset-rollercoaster-at-the-fonda?came_from=257",
     source: "bandsintown"
+  },
+  {
+    platform: "kktix",
+    url: "https://justlive.kktix.cc/events/sunset-taipei-2026?utm_source=ig",
+    source: "kktix"
+  },
+  {
+    platform: "tixcraft",
+    url: "https://tixcraft.com/activity/detail/26_mayday?ref=share",
+    source: "tixcraft"
+  },
+  {
+    platform: "cityline",
+    url: "https://shows.cityline.com/tc/2026/easonchan.html?lang=tc",
+    source: "cityline"
+  },
+  {
+    platform: "eplus",
+    url: "https://eplus.jp/sf/detail/3812340001-P0030001?P6=001",
+    source: "eplus"
+  },
+  {
+    platform: "pia",
+    url: "https://t.pia.jp/pia/event/event.do?eventCd=2612345&utm=share",
+    source: "pia"
+  },
+  {
+    platform: "ltike",
+    url: "https://l-tike.com/order/?gLcode=71234&utm=share",
+    source: "ltike"
+  },
+  {
+    platform: "sistic",
+    url: "https://www.sistic.com.sg/events/yoasobi0926?utm=share",
+    source: "sistic"
   }
 ];
 

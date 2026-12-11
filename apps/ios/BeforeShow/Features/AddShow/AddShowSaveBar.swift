@@ -198,6 +198,7 @@ enum AddShowFailureReason {
         ProductAnalytics.capture(.addShowFailed(method: method, stage: "link_parse", reason: reason))
         ProductAnalytics.capture(.showLinkParseFailed(
             host: sanitizedLinkHost(from: rawLink),
+            platform: ShowLinkPlatformCatalog.platformID(forLink: rawLink),
             errorType: reason
         ))
     }

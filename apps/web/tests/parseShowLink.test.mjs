@@ -99,6 +99,39 @@ test("parse-show-link uses Ticketmaster Discovery API for Live Nation when key i
   assert.equal(data.draft.city, "Los Angeles");
 });
 
+test("parse-show-link parses KKTIX / Pia APAC pages from overseas edge", async () => {
+  const kktixHtml = `<html><head><title>落日飛車 台北專場 - KKTIX</title></head><body>
+    <h1>落日飛車 台北專場</h1>
+    <p>2026/09/20 19:30</p>
+    <p>台北 | Zepp New Taipei</p>
+  </body></html>`;
+
+  const res = await handleParseShowLinkRequest(
+    postRequest({
+      appInstanceId: "inst-1",
+      appSignature: "sig-1",
+      url: "https://justlive.kktix.cc/events/sunset-taipei-2026"
+    }),
+    {},
+    {
+      fetch: async () => ({
+        ok: true,
+        status: 200,
+        text: async () => kktixHtml
+      })
+    }
+  );
+
+  assert.equal(res.status, 200);
+  const data = await res.json();
+  assert.equal(data.ok, true);
+  assert.equal(data.draft.source, "kktix");
+  assert.equal(data.draft.name, "落日飛車 台北專場");
+  assert.equal(data.draft.city, "台北");
+  assert.equal(data.draft.date, "2026-09-20");
+  assert.equal(data.draft.startTime, "19:30");
+});
+
 test("parse-show-link rejects domestic links with UNSUPPORTED_PLATFORM", async () => {
   const res = await handleParseShowLinkRequest(
     postRequest({

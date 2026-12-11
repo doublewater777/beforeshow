@@ -81,6 +81,13 @@ export function detectPlatform(urlString) {
   if (isLiveNationHost(host)) return "livenation";
   if (EVENTBRITE_DOMAINS.some((domain) => matchesDomain(host, domain))) return "eventbrite";
   if (matchesDomain(host, "bandsintown.com")) return "bandsintown";
+  if (matchesDomain(host, "kktix.cc") || matchesDomain(host, "kktix.com")) return "kktix";
+  if (matchesDomain(host, "tixcraft.com")) return "tixcraft";
+  if (matchesDomain(host, "cityline.com")) return "cityline";
+  if (matchesDomain(host, "eplus.jp")) return "eplus";
+  if (matchesDomain(host, "pia.jp")) return "pia";
+  if (matchesDomain(host, "l-tike.com")) return "ltike";
+  if (matchesDomain(host, "sistic.com.sg")) return "sistic";
 
   throw new UnsupportedPlatformError(urlString);
 }
@@ -242,6 +249,80 @@ export function normalizeUrl(urlString) {
 
   if (platform === "bandsintown") {
     const eventId = url.pathname.match(/\/e\/(\d+)/i)?.[1];
+    return {
+      platform,
+      ...(eventId ? { eventId } : {}),
+      canonicalUrl: httpsUrlWithoutQuery(url)
+    };
+  }
+
+  if (platform === "kktix") {
+    const eventId = url.pathname.match(/\/events\/([^/?#]+)/i)?.[1];
+    return {
+      platform,
+      ...(eventId ? { eventId } : {}),
+      canonicalUrl: httpsUrlWithoutQuery(url)
+    };
+  }
+
+  if (platform === "tixcraft") {
+    const eventId = url.pathname.match(/\/activity\/(?:detail|game)\/([^/?#]+)/i)?.[1];
+    return {
+      platform,
+      ...(eventId ? { eventId } : {}),
+      canonicalUrl: httpsUrlWithoutQuery(url)
+    };
+  }
+
+  if (platform === "cityline") {
+    return {
+      platform,
+      canonicalUrl: httpsUrlWithoutQuery(url)
+    };
+  }
+
+  if (platform === "eplus") {
+    const eventId = url.pathname.match(/\/sf\/detail\/([^/?#]+)/i)?.[1];
+    return {
+      platform,
+      ...(eventId ? { eventId } : {}),
+      canonicalUrl: httpsUrlWithoutQuery(url)
+    };
+  }
+
+  if (platform === "pia") {
+    const eventId = url.searchParams.get("eventCd")
+      ?? url.pathname.match(/\/event\/([^/?#]+)/i)?.[1];
+    return {
+      platform,
+      ...(eventId ? { eventId } : {}),
+      canonicalUrl: url.searchParams.has("eventCd")
+        ? `https://${url.host}${url.pathname}?eventCd=${encodeURIComponent(url.searchParams.get("eventCd"))}`
+        : httpsUrlWithoutQuery(url)
+    };
+  }
+
+  if (platform === "ltike") {
+    const eventId = url.searchParams.get("gLcode")
+      ?? url.searchParams.get("mid")
+      ?? url.pathname.match(/\/concert\/([^/?#]+)/i)?.[1];
+    const kept = new URLSearchParams();
+    for (const key of ["gLcode", "mid"]) {
+      const value = url.searchParams.get(key);
+      if (value) kept.set(key, value);
+    }
+    const query = kept.toString();
+    return {
+      platform,
+      ...(eventId ? { eventId } : {}),
+      canonicalUrl: query
+        ? `https://${url.host}${url.pathname}?${query}`
+        : httpsUrlWithoutQuery(url)
+    };
+  }
+
+  if (platform === "sistic") {
+    const eventId = url.pathname.match(/\/events\/([^/?#]+)/i)?.[1];
     return {
       platform,
       ...(eventId ? { eventId } : {}),

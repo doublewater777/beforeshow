@@ -29,8 +29,8 @@ enum AnalyticsEvent {
     case onboardingSkipped(fromPage: String)
     case onboardingCompleted(method: String)
     case screenshotRecognized
-    case showLinkParsed
-    case showLinkParseFailed(host: String, errorType: String)
+    case showLinkParsed(platform: String? = nil)
+    case showLinkParseFailed(host: String, platform: String?, errorType: String)
     case duplicateShowBlocked(method: String, existingShowID: UUID)
     case proLimitReached
     /// 添加现场任一环节失败（解析 / 识别 / 校验 / 写库）；只带阶段与原因码，不带用户内容。
@@ -125,8 +125,11 @@ enum AnalyticsEvent {
     private var payload: [String: Any] {
         switch self {
         case .onboardingStarted, .onboardingAddShowTapped,
-             .screenshotRecognized, .showLinkParsed, .proLimitReached,
+             .screenshotRecognized, .proLimitReached,
              .proPaywallViewed, .proRestored:
+            return [:]
+        case .showLinkParsed(let platform):
+            if let platform { return ["platform": platform] }
             return [:]
         case .purchaseTapped(let plan, let price):
             return ["plan": plan, "price": price]
@@ -156,8 +159,10 @@ enum AnalyticsEvent {
             return ["show_id": showID.uuidString]
         case .addShowFailed(let method, let stage, let reason):
             return ["method": method, "stage": stage, "reason": reason]
-        case .showLinkParseFailed(let host, let errorType):
-            return ["host": host, "error_type": errorType]
+        case .showLinkParseFailed(let host, let platform, let errorType):
+            var properties: [String: Any] = ["host": host, "error_type": errorType]
+            if let platform { properties["platform"] = platform }
+            return properties
         case .addShowAbandoned(let method, let blocker):
             return ["method": method, "blocker": blocker]
         case .listenPlaybackStarted(let source):

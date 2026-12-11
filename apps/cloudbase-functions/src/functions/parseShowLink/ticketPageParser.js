@@ -9,7 +9,8 @@ const CITY_NAMES = [
   "西安", "长沙", "苏州", "厦门", "青岛", "宁波", "无锡", "佛山", "东莞", "郑州",
   "济南", "合肥", "福州", "南昌", "昆明", "贵阳", "南宁", "海口", "三亚", "沈阳",
   "大连", "长春", "哈尔滨", "石家庄", "太原", "兰州", "西宁", "银川", "乌鲁木齐",
-  "香港", "澳门", "台北", "高雄"
+  "香港", "澳门", "澳門", "台北", "臺北", "高雄", "台中", "臺中", "台南", "臺南", "桃园", "桃園", "新竹",
+  "新加坡", "吉隆坡", "東京", "大阪", "名古屋", "福岡", "札幌", "横浜", "橫濱", "神戸", "神戶", "京都", "仙台", "埼玉", "千葉"
 ];
 
 const MONTHS = new Map([
@@ -367,7 +368,7 @@ function nearbyAddress(lines, venueIndex, venueName) {
 }
 
 function looksLikeVenue(line) {
-  return /(体育场|体育馆|剧场|剧院|音乐厅|Livehouse|LIVEHOUSE|Arena|Stadium|Theatre|Theater|Hall|Auditorium|Ballroom|Pavilion|Amphitheater|Amphitheatre|Center|Centre|Club)/i.test(line);
+  return /(体育场|体育馆|剧场|剧院|音乐厅|體育場|體育館|劇場|劇院|音樂廳|小巨蛋|大巨蛋|流音|Livehouse|LIVEHOUSE|Zepp|Arena|Stadium|Theatre|Theater|Hall|Auditorium|Ballroom|Pavilion|Amphitheater|Amphitheatre|Center|Centre|Club|ホール|ドーム|アリーナ|武道館|ライブハウス)/i.test(line);
 }
 
 function looksLikeAddress(line) {
@@ -425,7 +426,7 @@ function cleanCity(value) {
 
 function cleanTitle(value) {
   return decodeHtmlEntities(value)
-    .replace(/\s*[|｜-]\s*(猫眼|票星球|纷玩岛|Ticketmaster|DICE|AXS).*$/i, "")
+    .replace(/\s*[|｜\-–—]\s*(猫眼|票星球|纷玩岛|Ticketmaster|DICE|AXS|Eventbrite|Bandsintown|KKTIX|拓元|tixCraft|Cityline|e\+|イープラス|チケットぴあ|ローチケ|SISTIC).*$/i, "")
     .trim();
 }
 

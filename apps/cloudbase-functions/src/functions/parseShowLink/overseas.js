@@ -9,7 +9,14 @@ export const OVERSEAS_PLATFORMS = new Set([
   "axs",
   "livenation",
   "eventbrite",
-  "bandsintown"
+  "bandsintown",
+  "kktix",
+  "tixcraft",
+  "cityline",
+  "eplus",
+  "pia",
+  "ltike",
+  "sistic"
 ]);
 
 export { UnsupportedPlatformError };

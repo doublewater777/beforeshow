@@ -98,10 +98,18 @@ enum ShowLinkPlatformCatalog {
         ("eventbrite.nl", "Eventbrite"),
         ("eventbrite.sg", "Eventbrite"),
         ("eventbrite.hk", "Eventbrite"),
-        ("bandsintown.com", "Bandsintown")
+        ("bandsintown.com", "Bandsintown"),
+        ("kktix.cc", "KKTIX"),
+        ("kktix.com", "KKTIX"),
+        ("tixcraft.com", "拓元"),
+        ("cityline.com", "Cityline"),
+        ("eplus.jp", "e+"),
+        ("pia.jp", "ぴあ"),
+        ("l-tike.com", "ローチケ"),
+        ("sistic.com.sg", "SISTIC")
     ]
 
-    static let supportSummary = "秀动、大麦、猫眼、票星球、纷玩岛、网易云、Ticketmaster、DICE、AXS、Live Nation、Eventbrite、Bandsintown"
+    static let supportSummary = "秀动、大麦、猫眼、票星球、纷玩岛、网易云、Ticketmaster、DICE、AXS、Live Nation、Eventbrite、Bandsintown、KKTIX、拓元、Cityline、e+、ぴあ、ローチケ、SISTIC"
 
     /// 「如何获取链接」引导页的平台总览入口；与网页版 link-guide 保持同一份数据。
     static let guidePlatforms: [ShowLinkGuidePlatform] = [
@@ -116,7 +124,14 @@ enum ShowLinkPlatformCatalog {
         ShowLinkGuidePlatform(id: "axs", displayName: "AXS", overviewURL: "https://www.axs.com/", isDomestic: false),
         ShowLinkGuidePlatform(id: "livenation", displayName: "Live Nation", overviewURL: "https://www.livenation.com/", isDomestic: false),
         ShowLinkGuidePlatform(id: "eventbrite", displayName: "Eventbrite", overviewURL: "https://www.eventbrite.com/", isDomestic: false),
-        ShowLinkGuidePlatform(id: "bandsintown", displayName: "Bandsintown", overviewURL: "https://www.bandsintown.com/", isDomestic: false)
+        ShowLinkGuidePlatform(id: "bandsintown", displayName: "Bandsintown", overviewURL: "https://www.bandsintown.com/", isDomestic: false),
+        ShowLinkGuidePlatform(id: "kktix", displayName: "KKTIX", overviewURL: "https://kktix.com/", isDomestic: false),
+        ShowLinkGuidePlatform(id: "tixcraft", displayName: "拓元", overviewURL: "https://tixcraft.com/", isDomestic: false),
+        ShowLinkGuidePlatform(id: "cityline", displayName: "Cityline", overviewURL: "https://shows.cityline.com/", isDomestic: false),
+        ShowLinkGuidePlatform(id: "eplus", displayName: "e+", overviewURL: "https://eplus.jp/", isDomestic: false),
+        ShowLinkGuidePlatform(id: "pia", displayName: "ぴあ", overviewURL: "https://t.pia.jp/", isDomestic: false),
+        ShowLinkGuidePlatform(id: "ltike", displayName: "ローチケ", overviewURL: "https://l-tike.com/", isDomestic: false),
+        ShowLinkGuidePlatform(id: "sistic", displayName: "SISTIC", overviewURL: "https://www.sistic.com.sg/", isDomestic: false)
     ]
 
     /// 引导页排序：中文环境国内平台在前，其他语言海外平台在前；组内保持声明顺序。
@@ -138,10 +153,15 @@ enum ShowLinkPlatformCatalog {
         return guidePlatforms.first(where: { $0.displayName == name })?.id
     }
 
+    static func platformID(forLink link: String) -> String? {
+        let candidate = AddShowPasteboardLinkSuggestion.pasteableLink(from: link)
+            ?? ShowLinkDraftParser.normalizedLink(link)
+        guard let host = URL(string: candidate)?.host()?.lowercased() else { return nil }
+        return platformID(forHost: host)
+    }
+
     static func isOverseasLink(_ link: String) -> Bool {
-        let normalized = ShowLinkDraftParser.normalizedLink(link)
-        guard let host = URL(string: normalized)?.host()?.lowercased(),
-              let id = platformID(forHost: host),
+        guard let id = platformID(forLink: link),
               let platform = guidePlatforms.first(where: { $0.id == id }) else {
             return false
         }
