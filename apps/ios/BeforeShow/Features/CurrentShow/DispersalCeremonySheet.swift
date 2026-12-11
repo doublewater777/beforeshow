@@ -216,6 +216,7 @@ struct DispersalCombinedStep: View {
                     titleBlock
                     moodSelectorSection
                     noteSection
+                    DispersalShowPhotosStrip(show: show)
 
                     if let commitError {
                         Text(commitError)

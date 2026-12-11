@@ -8,6 +8,7 @@ struct ShowAssetViewerView: View {
     let showName: String
     let kind: ShowAssetKind
     let asset: ShowAsset
+    var onOpenRoute: (() -> Void)? = nil
 
     @Environment(\.dismiss) private var dismiss
     @Environment(\.modelContext) private var modelContext
@@ -20,6 +21,9 @@ struct ShowAssetViewerView: View {
 
     var body: some View {
         VStack(spacing: 0) {
+            if kind == .ticket && isChromeVisible {
+                ShowTicketSeatBanner(showID: showID, onOpenRoute: onOpenRoute)
+            }
             ZStack {
                 if let image {
                     BSZoomableImageView(image: image) {
@@ -56,6 +60,7 @@ struct ShowAssetViewerView: View {
         .toolbar(isChromeVisible ? .visible : .hidden, for: .navigationBar)
         .navigationTitle(kind.viewerTitle)
         .navigationBarTitleDisplayMode(.inline)
+        .showTicketBrightnessBoost(enabled: kind == .ticket)
         .toolbar { manageMenu }
         .bsToastOverlay(toast, bottomPadding: 36)
         .task(id: "\(asset.relativePath)|\(asset.updatedAt.timeIntervalSince1970)") {

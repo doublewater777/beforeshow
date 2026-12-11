@@ -103,6 +103,9 @@ struct ShowDetailView: View {
                             onSelect: { presentedSheet = .asset($0) },
                             onEditCompanion: { presentedSheet = .companion }
                         )
+                        if HomeShowPhase(timeState: timeState) == .pre {
+                            ShowOnSaleSettingCard(show: show)
+                        }
                         BSProgrammeInfo(rows: programmeRows)
                     }
                     .padding(.horizontal, BSSpacing.roomy)

@@ -72,6 +72,7 @@ enum ShowDeletionCoordinator {
 
             var cleanupPending = false
             if !hasRemainingSameBusinessID {
+                ShowExtrasStore.shared.removeExtras(for: showID)
                 try? await MemoryFragmentMediaStore.shared.deleteShow(showID)
                 ShowAssetCleanupRetry.markShowCleanupPending(showID)
                 do {

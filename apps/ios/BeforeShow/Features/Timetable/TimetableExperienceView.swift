@@ -17,6 +17,8 @@ struct TimetableExperienceView: View {
     @Environment(\.verticalSizeClass) private var verticalSizeClass
     @State private var wantOnly: Bool
     @State private var isSharing = false
+    @State private var isBuddySheetPresented = false
+    @State private var extras = ShowExtrasStore.shared
     @State private var canReturnToNow = false
     @State private var returnToNowRequest = 0
     @State private var inspectingPerformance: TimetablePerformance?
@@ -87,8 +89,19 @@ struct TimetableExperienceView: View {
             }
         }
         .safeAreaInset(edge: .top, spacing: 0) {
-            if let show {
-                TimetableDateConfirmationNotice(timetable: timetable, show: show, onManage: onManage)
+            VStack(spacing: 0) {
+                if let show {
+                    TimetableDateConfirmationNotice(timetable: timetable, show: show, onManage: onManage)
+                    if let buddy = extras.buddyTimetable(for: show.id) {
+                        let summary = TimetableBuddyAlignment.summarize(
+                            performances: timetable.orderedDays.flatMap(\.performances),
+                            buddy: buddy
+                        )
+                        TimetableBuddyTopBanner(buddy: buddy, summary: summary) {
+                            isBuddySheetPresented = true
+                        }
+                    }
+                }
             }
         }
         .overlay(alignment: .bottom) {
@@ -153,6 +166,11 @@ struct TimetableExperienceView: View {
         }
         .sheet(isPresented: $isSharing) {
             TimetableShareSheet(timetable: timetable, show: show, avatarURL: avatarURL)
+        }
+        .sheet(isPresented: $isBuddySheetPresented) {
+            if let show {
+                TimetableBuddySheet(showID: show.id, timetable: timetable, timeZone: timeZone)
+            }
         }
         .sheet(item: $addingSlot) { slot in
             if let day = currentDay, let stage = day.stages.first(where: { $0.id == slot.stageID }) {
@@ -223,17 +241,38 @@ struct TimetableExperienceView: View {
             }
 
             if allowsSharing {
-                Button {
-                    isSharing = true
-                } label: {
-                    Image(systemName: "square.and.arrow.up")
-                        .font(TimetableStyle.dockActionFont)
-                        .foregroundStyle(TimetableStyle.foreground)
-                        .frame(width: TimetableStyle.dockActionSize, height: TimetableStyle.dockActionSize)
+                HStack(spacing: 8) {
+                    if show != nil {
+                        Button {
+                            isBuddySheetPresented = true
+                        } label: {
+                            Image(systemName: "person.2")
+                                .font(TimetableStyle.dockActionFont)
+                                .foregroundStyle(
+                                    show.flatMap { extras.buddyTimetable(for: $0.id) } != nil
+                                        ? TimetableStyle.mine
+                                        : TimetableStyle.foreground
+                                )
+                                .frame(width: TimetableStyle.dockActionSize, height: TimetableStyle.dockActionSize)
+                        }
+                        .buttonStyle(TimetablePressStyle())
+                        .bsGlass(clear: true, in: Circle())
+                        .accessibilityLabel(BSLocalization.text("搭子排期对齐"))
+                        .accessibilityIdentifier("timetable.dock.buddy")
+                    }
+
+                    Button {
+                        isSharing = true
+                    } label: {
+                        Image(systemName: "square.and.arrow.up")
+                            .font(TimetableStyle.dockActionFont)
+                            .foregroundStyle(TimetableStyle.foreground)
+                            .frame(width: TimetableStyle.dockActionSize, height: TimetableStyle.dockActionSize)
+                    }
+                    .buttonStyle(TimetablePressStyle())
+                    .bsGlass(clear: true, in: Circle())
+                    .accessibilityLabel(BSLocalization.text("分享"))
                 }
-                .buttonStyle(TimetablePressStyle())
-                .bsGlass(clear: true, in: Circle())
-                .accessibilityLabel(BSLocalization.text("分享"))
                 .frame(maxWidth: .infinity, alignment: .trailing)
                 .padding(.trailing, 20)
             }

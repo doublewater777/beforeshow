@@ -1,222 +1,245 @@
 {
-  "sourceLanguage" : "zh-Hans",
-  "strings" : {
-    "CFBundleDisplayName" : {
-      "comment" : "Bundle display name",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "BeforeShow"
+  "sourceLanguage": "zh-Hans",
+  "strings": {
+    "CFBundleDisplayName": {
+      "comment": "Bundle display name",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "BeforeShow"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "开场前"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "开场前"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "開場前"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "開場前"
           }
         }
       }
     },
-    "CFBundleName" : {
-      "comment" : "Bundle name",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "BeforeShow"
+    "CFBundleName": {
+      "comment": "Bundle name",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "BeforeShow"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "BeforeShow"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "BeforeShow"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "BeforeShow"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "BeforeShow"
           }
         }
       }
     },
-    "NSAppleMusicUsageDescription" : {
-      "comment" : "Privacy - Media Library Usage Description",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Used to load Apple Music artist and song information and provide available preview or playback capabilities with your permission."
+    "NSAppleMusicUsageDescription": {
+      "comment": "Privacy - Media Library Usage Description",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Used to load Apple Music artist and song information and provide available preview or playback capabilities with your permission."
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "用于获取 Apple Music 艺人和歌曲信息，并根据你的授权提供可用的试听或播放能力。"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用于获取 Apple Music 艺人和歌曲信息，并根据你的授权提供可用的试听或播放能力。"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "用於取得 Apple Music 藝人和歌曲資訊，並依照你的授權提供可用的試聽或播放能力。"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用於取得 Apple Music 藝人和歌曲資訊，並依照你的授權提供可用的試聽或播放能力。"
           }
         }
       }
     },
-    "NSCalendarsFullAccessUsageDescription" : {
-      "comment" : "Privacy - Calendars Full Access Usage Description",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Used to find shows you already added to your calendar and import them in one tap."
+    "NSCalendarsFullAccessUsageDescription": {
+      "comment": "Privacy - Calendars Full Access Usage Description",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Used to find shows you already added to your calendar and import them in one tap."
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "用于从日历里找出你已经加好的演出，一键导入。"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用于从日历里找出你已经加好的演出，一键导入。"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "用於從行事曆裡找出你已經加好的演出，一鍵匯入。"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用於從行事曆裡找出你已經加好的演出，一鍵匯入。"
           }
         }
       }
     },
-    "NSCameraUsageDescription" : {
-      "comment" : "Privacy - Camera Usage Description",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Used to capture and save memory fragments from your show."
+    "NSCameraUsageDescription": {
+      "comment": "Privacy - Camera Usage Description",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Used to capture and save memory fragments from your show."
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "用于拍摄并保存当前现场的记忆碎片。"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用于拍摄并保存当前现场的记忆碎片。"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "用於拍攝並保存目前現場的記憶碎片。"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用於拍攝並保存目前現場的記憶碎片。"
           }
         }
       }
     },
-    "NSLocationWhenInUseUsageDescription" : {
-      "comment" : "Privacy - Location When In Use Usage Description",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Used to prioritize upcoming shows in your city."
+    "NSLocationWhenInUseUsageDescription": {
+      "comment": "Privacy - Location When In Use Usage Description",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Used to prioritize upcoming shows in your city."
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "用于优先推荐你所在城市的近期演出。"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用于优先推荐你所在城市的近期演出。"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "用於優先推薦你所在城市的近期演出。"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用於優先推薦你所在城市的近期演出。"
           }
         }
       }
     },
-    "NSMicrophoneUsageDescription" : {
-      "comment" : "Privacy - Microphone Usage Description",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Used to record audio for videos in your show memory fragments."
+    "NSMicrophoneUsageDescription": {
+      "comment": "Privacy - Microphone Usage Description",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Used to record audio for videos in your show memory fragments."
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "用于录制当前现场记忆碎片中的视频声音。"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用于录制当前现场记忆碎片中的视频声音。"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "用於錄製目前現場記憶碎片中的影片聲音。"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用於錄製目前現場記憶碎片中的影片聲音。"
           }
         }
       }
     },
-    "NSPhotoLibraryAddUsageDescription" : {
-      "comment" : "Privacy - Photo Library Additions Usage Description",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Used to save show covers and footprint cards to Photos."
+    "NSPhotoLibraryAddUsageDescription": {
+      "comment": "Privacy - Photo Library Additions Usage Description",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Used to save show covers and footprint cards to Photos."
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "用于把现场封面和足迹卡保存到照片。"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用于把现场封面和足迹卡保存到照片。"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "用於將現場封面和足跡卡保存到照片。"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用於將現場封面和足跡卡保存到照片。"
           }
         }
       }
     },
-    "Pro 限时优惠" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pro Limited-Time Offer"
+    "Pro 限时优惠": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pro Limited-Time Offer"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pro 限時優惠"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pro 限時優惠"
           }
         }
       }
     },
-    "最高 20% OFF" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Up to 20% OFF"
+    "最高 20% OFF": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Up to 20% OFF"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "最高 20% OFF"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最高 20% OFF"
+          }
+        }
+      }
+    },
+    "NSPhotoLibraryUsageDescription": {
+      "comment": "Privacy - Photo Library Usage Description",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Used to automatically surface photos taken during your show night for instant dispersal cards."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用于按演出时间段自动找出这晚拍摄的现场照片，一键生成散场卡。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用於依演出時段自動找出這晚拍攝的現場照片，一鍵生成散場卡。"
           }
         }
       }
     }
   },
-  "version" : "1.0"
+  "version": "1.0"
 }

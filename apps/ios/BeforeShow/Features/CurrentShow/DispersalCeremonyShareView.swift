@@ -50,6 +50,8 @@ struct DispersalShareStep: View {
     @State private var isSharing = false
     @State private var ambientColor: Color?
     @State private var isAmbientResolved = false
+    @State private var customHeroImage: UIImage?
+    @State private var extras = ShowExtrasStore.shared
     /// Rendered once the fonts and colour settle, so 保存 / 分享 don't wait on a 3× render.
     @State private var renderedImage: UIImage?
     @State private var editorialFontsReady = BSEditorialFontLoader.isSongtiAvailable
@@ -135,7 +137,14 @@ struct DispersalShareStep: View {
         .task {
             editorialFontsReady = await BSEditorialFontLoader.ensureSongtiAvailable()
         }
-        .task(id: "\(editorialFontsReady)|\(isAmbientResolved)|\(style.rawValue)|\(rating ?? -1)|\(note)") {
+        .task(id: extras.dispersalPhotoAssetIDs(for: show.id).first) {
+            if let assetID = extras.dispersalPhotoAssetIDs(for: show.id).first {
+                customHeroImage = await ShowWindowPhotoFinder.loadFullImage(assetID: assetID)
+            } else {
+                customHeroImage = nil
+            }
+        }
+        .task(id: "\(editorialFontsReady)|\(isAmbientResolved)|\(style.rawValue)|\(rating ?? -1)|\(note)|\(customHeroImage != nil)") {
             renderedImage = nil
             guard editorialFontsReady, isAmbientResolved else { return }
             // Let the preview settle before the off-screen render takes the main thread.
@@ -178,6 +187,7 @@ struct DispersalShareStep: View {
             note: note,
             style: style,
             ambientColor: ambientColor,
+            customHeroImage: customHeroImage,
             transitionNamespace: transitionNamespace
         )
         .aspectRatio(
@@ -315,7 +325,8 @@ struct DispersalShareStep: View {
             rating: rating,
             note: note,
             style: style,
-            ambientColor: ambient
+            ambientColor: ambient,
+            customHeroImage: customHeroImage
         )
     }
 

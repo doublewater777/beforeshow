@@ -13,8 +13,10 @@ struct HomeCountdownLockup: View {
     var unlocksAnimateArrival = true
     var onOpenRecords: () -> Void = {}
     var onOpenBadges: () -> Void = {}
+    var onOpenTicketPass: (() -> Void)? = nil
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var extras = ShowExtrasStore.shared
 
     private struct Ticker {
         /// The big number; nil when the stage has words instead (ended, cancelled).
@@ -61,8 +63,30 @@ struct HomeCountdownLockup: View {
                     .transition(.opacity)
             }
 
-            if let primaryAction {
-                primaryActionButton(primaryAction)
+            if phase == .pre,
+               let onSaleAt = extras.onSaleAt(for: show.id),
+               onSaleAt > snapshot.now {
+                HomeOnSaleActionsRow(show: show) {
+                    withAnimation(.easeOut(duration: 0.22)) {
+                        extras.markTicketSecured(for: show.id)
+                    }
+                    ShowOnSaleCountdownFormatter.syncReminderIfAuthorized(
+                        showID: show.id,
+                        showName: show.name,
+                        onSaleAt: nil
+                    )
+                }
+            } else {
+                if let primaryAction {
+                    primaryActionButton(primaryAction)
+                }
+                if let onOpenTicketPass, shouldShowTicketPassPill(phase: phase, timeState: timeState) {
+                    HomeTicketPassQuickPill(
+                        seatNote: extras.seatNote(for: show.id),
+                        action: onOpenTicketPass
+                    )
+                    .padding(.top, primaryAction == nil ? 16 : 10)
+                }
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -136,6 +160,15 @@ struct HomeCountdownLockup: View {
         let tint = statusColor(for: phase, timeState: timeState)
         switch phase {
         case .pre:
+            if let onSaleAt = extras.onSaleAt(for: show.id),
+               let onSale = ShowOnSaleCountdownFormatter.display(onSaleAt: onSaleAt, now: now, calendar: calendar) {
+                return Ticker(
+                    value: onSale.value,
+                    unit: onSale.unit,
+                    detail: onSale.detail,
+                    tint: onSale.isImminent ? BSColor.Stage.accent : BSColor.Stage.heroWarmGold
+                )
+            }
             guard let total = Self.remainingSeconds(to: start, from: now) else {
                 return Ticker(value: "--", unit: "", detail: startLine, tint: BSColor.Stage.dim)
             }
@@ -255,6 +288,13 @@ struct HomeCountdownLockup: View {
         }
     }
 
+
+    private func shouldShowTicketPassPill(phase: HomeShowPhase, timeState: CurrentShowTimeState) -> Bool {
+        guard phase == .pre else { return false }
+        let hasTicketAsset = show.assets.contains { $0.kind == .ticket }
+        let hasSeat = extras.seatNote(for: show.id) != nil
+        return timeState.kind == .today || hasTicketAsset || hasSeat
+    }
 
     private func statusColor(
         for phase: HomeShowPhase,

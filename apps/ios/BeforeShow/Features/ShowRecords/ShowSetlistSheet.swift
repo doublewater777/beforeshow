@@ -82,6 +82,11 @@ struct ShowSetlistSheet: View {
                     if isBefore, !items.isEmpty {
                         playInListenButton
                     }
+                    if isBefore, let leadArtist = show.artistNames.first {
+                        ShowSetlistTourImportButton(artistName: leadArtist) { songs in
+                            appendSongs(songs)
+                        }
+                    }
                     if !isLive, !displayRows.isEmpty {
                         exportButton
                     }
@@ -302,6 +307,8 @@ struct ShowSetlistSheet: View {
                     .padding(.vertical, 2)
                     .background(BSColor.Stage.accent.opacity(0.14), in: Capsule())
             }
+
+            ShowSetlistFavoriteStarButton(showID: show.id, trackTitle: row.title)
 
             if canReorder {
                 Image(systemName: "line.3.horizontal")

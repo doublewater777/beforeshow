@@ -139,7 +139,8 @@ struct CurrentShowManagementSection: View {
                 ShowAssetSheet(
                     showID: show.id,
                     showName: show.name,
-                    kind: kind
+                    kind: kind,
+                    onOpenRoute: kind == .ticket ? { openRouteChooser() } : nil
                 )
             case .memory:
                 MemoryFragmentsSheet(show: show)
@@ -389,7 +390,8 @@ struct CurrentShowManagementSection: View {
                         unlocks: revealedUnlocks?.showID == show.id ? revealedUnlocks : nil,
                         unlocksAnimateArrival: unlocksAnimateArrival,
                         onOpenRecords: { homeRoute = .recordWall },
-                        onOpenBadges: { homeRoute = .badgeWall }
+                        onOpenBadges: { homeRoute = .badgeWall },
+                        onOpenTicketPass: { presentedSheet = .asset(.ticket) }
                     )
                     .id("live-section")
                 }

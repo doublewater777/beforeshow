@@ -34,6 +34,7 @@ struct ShowAssetUploadView: View {
     let showName: String
     let kind: ShowAssetKind
     var replacingAsset: ShowAsset? = nil
+    var onOpenRoute: (() -> Void)? = nil
 
     @Environment(\.dismiss) private var dismiss
     @Environment(\.modelContext) private var modelContext
@@ -51,6 +52,9 @@ struct ShowAssetUploadView: View {
 
     var body: some View {
         VStack(spacing: BSSpacing.md) {
+            if kind == .ticket && replacingAsset == nil {
+                ShowTicketSeatBanner(showID: showID, onOpenRoute: onOpenRoute)
+            }
             if let previewImage {
                 previewSection(previewImage)
             } else {
@@ -64,6 +68,7 @@ struct ShowAssetUploadView: View {
         )
         .navigationTitle(replacingAsset == nil ? "" : editorTitle)
         .navigationBarTitleDisplayMode(.inline)
+        .showTicketBrightnessBoost(enabled: kind == .ticket && ShowExtrasStore.shared.seatNote(for: showID) != nil)
         .bsToastOverlay(toast, bottomPadding: 36)
         .photosPicker(
             isPresented: $isPhotoPickerPresented,

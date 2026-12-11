@@ -30,7 +30,8 @@ enum DispersalCeremonyShareExport {
         rating: Int?,
         note: String,
         style: DispersalShareCardStyle = .paper,
-        ambientColor: Color? = nil
+        ambientColor: Color? = nil,
+        customHeroImage: UIImage? = nil
     ) -> UIImage? {
         let card = DispersalCeremonyShareCard(
             show: show,
@@ -38,7 +39,8 @@ enum DispersalCeremonyShareExport {
             rating: rating,
             note: note,
             style: style,
-            ambientColor: ambientColor
+            ambientColor: ambientColor,
+            customHeroImage: customHeroImage
         )
         .frame(width: renderSize.width, height: renderSize.height)
 
@@ -71,6 +73,7 @@ struct DispersalCeremonyShareCard: View {
     let note: String
     let style: DispersalShareCardStyle
     let ambientColor: Color?
+    let customHeroImage: UIImage?
     let transitionNamespace: Namespace.ID?
 
     private static let base = DispersalCeremonyShareExport.renderSize
@@ -83,6 +86,7 @@ struct DispersalCeremonyShareCard: View {
         note: String,
         style: DispersalShareCardStyle = .paper,
         ambientColor: Color? = nil,
+        customHeroImage: UIImage? = nil,
         transitionNamespace: Namespace.ID? = nil
     ) {
         self.show = show
@@ -91,7 +95,21 @@ struct DispersalCeremonyShareCard: View {
         self.note = note
         self.style = style
         self.ambientColor = ambientColor
+        self.customHeroImage = customHeroImage
         self.transitionNamespace = transitionNamespace
+    }
+
+    private var favoriteTrack: String? {
+        ShowExtrasStore.shared.favoriteTrackTitles(for: show.id).first
+    }
+
+    private var admitLabel: String {
+        let count = show.companionNames.count + 1
+        switch count {
+        case 1: return "ADMIT ONE"
+        case 2: return "ADMIT TWO"
+        default: return "ADMIT \(count)"
+        }
     }
 
     private var currentRating: DispersalRating? {
@@ -149,21 +167,19 @@ struct DispersalCeremonyShareCard: View {
                 .tracking(1.6)
                 .foregroundStyle(BSColor.Stage.muted)
 
-                ShowCoverImageView(
-                    urlString: show.coverImageURL,
-                    aspectRatio: 3.0 / 4.0,
-                    contentMode: .fill,
-                    cornerRadius: BSRadius.md,
-                    restoresPersistedImageOnFirstFrame: true
+                DispersalCardHeroPhoto(
+                    customImage: customHeroImage,
+                    coverURL: show.coverImageURL,
+                    cornerRadius: BSRadius.md
                 )
-                .frame(width: 214, height: 285)
+                .frame(width: 214, height: 270)
                 .overlay(
                     RoundedRectangle(cornerRadius: BSRadius.md)
                         .stroke(Color.white.opacity(0.14), lineWidth: 1)
                 )
                 .shadow(color: .black.opacity(0.55), radius: 20, y: 12)
                 .frame(maxWidth: .infinity)
-                .padding(.top, 18)
+                .padding(.top, 14)
 
                 VStack(alignment: .leading, spacing: 8) {
                     Text(DispersalCeremonyCardCopy.serifTitle(show.name))
@@ -198,6 +214,13 @@ struct DispersalCeremonyShareCard: View {
                         .lineSpacing(5)
                         .lineLimit(3)
                         .padding(.top, 4)
+
+                    DispersalCardHighlightsStrip(
+                        favoriteTrack: favoriteTrack,
+                        companionName: show.companionName,
+                        ink: BSColor.Stage.heroIvory,
+                        accent: BSColor.Stage.heroWarmGold
+                    )
                 }
                 .padding(.top, 20)
 
@@ -226,7 +249,7 @@ struct DispersalCeremonyShareCard: View {
                 VStack(alignment: .leading, spacing: 14) {
                     HStack(alignment: .top) {
                         VStack(alignment: .leading, spacing: 4) {
-                            Text(verbatim: "ADMIT ONE")
+                            Text(verbatim: admitLabel)
                                 .font(.system(size: 9, weight: .bold))
                                 .tracking(2.2)
                                 .foregroundStyle(BSColor.Stage.accent)
@@ -245,12 +268,10 @@ struct DispersalCeremonyShareCard: View {
                     }
 
                     HStack(spacing: 14) {
-                        ShowCoverImageView(
-                            urlString: show.coverImageURL,
-                            aspectRatio: 3.0 / 4.0,
-                            contentMode: .fill,
-                            cornerRadius: 8,
-                            restoresPersistedImageOnFirstFrame: true
+                        DispersalCardHeroPhoto(
+                            customImage: customHeroImage,
+                            coverURL: show.coverImageURL,
+                            cornerRadius: 8
                         )
                         .frame(width: 108, height: 144)
 
@@ -278,6 +299,13 @@ struct DispersalCeremonyShareCard: View {
                         .lineSpacing(6)
                         .lineLimit(4)
                         .padding(.top, 6)
+
+                    DispersalCardHighlightsStrip(
+                        favoriteTrack: favoriteTrack,
+                        companionName: show.companionName,
+                        ink: BSColor.Stage.heroIvory,
+                        accent: BSColor.Stage.heroWarmGold
+                    )
                 }
                 .padding(22)
                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
@@ -446,6 +474,13 @@ struct DispersalCeremonyShareCard: View {
                     .font(BSFont.Editorial.song(size: 15))
                     .foregroundStyle(BSColor.Paper.inkMuted)
             }
+
+            DispersalCardHighlightsStrip(
+                favoriteTrack: favoriteTrack,
+                companionName: show.companionName,
+                ink: BSColor.Paper.ink,
+                accent: BSColor.Paper.gold
+            )
         }
     }
 

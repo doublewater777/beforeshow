@@ -12,6 +12,7 @@ struct ShowAssetSheet: View {
     let showID: UUID
     let showName: String
     let kind: ShowAssetKind
+    var onOpenRoute: (() -> Void)? = nil
 
     @Environment(\.dismiss) private var dismiss
     @Query private var assets: [ShowAsset]
@@ -19,11 +20,13 @@ struct ShowAssetSheet: View {
     init(
         showID: UUID,
         showName: String,
-        kind: ShowAssetKind
+        kind: ShowAssetKind,
+        onOpenRoute: (() -> Void)? = nil
     ) {
         self.showID = showID
         self.showName = showName
         self.kind = kind
+        self.onOpenRoute = onOpenRoute
         let kindRaw = kind.rawValue
         _assets = Query(
             filter: #Predicate<ShowAsset> { asset in
@@ -45,7 +48,13 @@ struct ShowAssetSheet: View {
                         showID: showID,
                         showName: showName,
                         kind: kind,
-                        asset: asset
+                        asset: asset,
+                        onOpenRoute: onOpenRoute.map { route in
+                            {
+                                dismiss()
+                                route()
+                            }
+                        }
                     )
                     .toolbar {
                         BSChromeToolbarCloseButton(accessibilityLabel: "取消") { dismiss() }
@@ -58,7 +67,13 @@ struct ShowAssetSheet: View {
                     ShowAssetUploadView(
                         showID: showID,
                         showName: showName,
-                        kind: kind
+                        kind: kind,
+                        onOpenRoute: onOpenRoute.map { route in
+                            {
+                                dismiss()
+                                route()
+                            }
+                        }
                     )
                 }
             }
