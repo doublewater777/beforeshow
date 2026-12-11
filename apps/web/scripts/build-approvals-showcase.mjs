@@ -1,6 +1,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { buildApprovalsSeoPages } from "./build-approvals-seo.mjs";
 import { GOV_APPROVED_SHOWS } from "./data/gov-approved-shows.mjs";
 import { generateSocialCopyPack } from "./poster-renderer/copywriter.mjs";
 import { buildPublishPacks } from "./poster-renderer/publishPack.mjs";
@@ -245,6 +246,13 @@ await fs.writeFile(
   "utf8"
 );
 
+// 2b. Generate static SEO landing pages for every city & approved show + refresh sitemap.xml
+const seoSummary = await buildApprovalsSeoPages(enrichedShows, {
+  publicDir: PUBLIC_DIR,
+  siteOrigin: SITE_ORIGIN,
+  lastmod: TODAY_CUTOFF,
+});
+
 // 3. Write bundled offline seed into iOS Resources so the iOS App channel opens instantaneously
 await fs.mkdir(IOS_RESOURCES_DIR, { recursive: true });
 await fs.writeFile(
@@ -357,5 +365,5 @@ if (process.platform === "darwin" && !process.argv.includes("--web-only")) {
 const regionSet = new Set(enrichedShows.map(s => s.region));
 const citySet = new Set(enrichedShows.map(s => s.city));
 console.log(
-  `Built ${enrichedShows.length} pure *.gov.cn approved shows across ${regionSet.size} regions & ${citySet.size} cities.`
+  `Built ${enrichedShows.length} pure *.gov.cn approved shows across ${regionSet.size} regions & ${citySet.size} cities (${seoSummary.showPageCount} show SEO pages, ${seoSummary.cityPageCount} city SEO pages, ${seoSummary.sitemapUrls} sitemap URLs).`
 );

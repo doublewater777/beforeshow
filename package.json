@@ -16,7 +16,10 @@
     "social:worker": "node scripts/agy-social-bridge.mjs watch",
     "social:enqueue": "node scripts/agy-social-bridge.mjs enqueue",
     "social:status": "node scripts/agy-social-bridge.mjs status",
-    "social:next-video": "node scripts/social-video/select-next-showstart-video.mjs",
-    "test:social-video": "node --test scripts/social-video/social-video.test.mjs"
+    "social:next-slides": "node scripts/social-video/select-next-showstart-video.mjs --mode slides",
+    "social:next-video": "node scripts/social-video/select-next-showstart-video.mjs --mode video",
+    "test:social-video": "node --test scripts/social-video/social-video.test.mjs",
+    "growth:posthog": "node scripts/growth/posthog-report.mjs",
+    "test:growth": "node --test scripts/growth/posthog-report.test.mjs"
   }
 }

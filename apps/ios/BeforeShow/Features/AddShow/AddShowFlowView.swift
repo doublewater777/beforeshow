@@ -571,7 +571,7 @@ struct AddShowFlowView: View {
                         entitlement: ProEntitlementStorage.decode(entitlementRawValue)
                     )
                     ProductAnalytics.capture(.showAdded(
-                        showID: committedShowID, method: sheet.rawValue, lifecycle: outcome.rawValue,
+                        showID: committedShowID, method: draft.analyticsMethod, lifecycle: outcome.rawValue,
                         isFirstShow: !shows.contains { $0.id != committedShowID }, isFestival: ShowFlavor.inferred(from: show) == .festival
                     ))
                     didSave = true

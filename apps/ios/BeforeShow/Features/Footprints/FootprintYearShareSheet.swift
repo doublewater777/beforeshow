@@ -99,6 +99,12 @@ struct FootprintYearShareSheet: View {
         }
         do {
             try await FootprintPhotoLibrary.save(image)
+            ProductAnalytics.capture(.yearPosterShared(
+                year: recap.year,
+                showCount: recap.shows.count,
+                style: style.rawValue,
+                action: .save
+            ))
             toast = BSToastPayload(tone: .success, message: BSLocalization.text("已保存到相册"))
         } catch {
             toast = BSToastPayload(tone: .failure, message: BSLocalization.text("保存失败，请检查相册权限"))
@@ -120,5 +126,11 @@ struct FootprintYearShareSheet: View {
             toast = BSToastPayload(tone: .failure, message: BSLocalization.text("系统分享面板暂时无法打开"))
             return
         }
+        ProductAnalytics.capture(.yearPosterShared(
+            year: recap.year,
+            showCount: recap.shows.count,
+            style: style.rawValue,
+            action: .share
+        ))
     }
 }

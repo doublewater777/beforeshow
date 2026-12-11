@@ -4,6 +4,8 @@ enum ShowDraftSource: String, Equatable {
     case manual
     case screenshotOCR
     case link
+    case approvedCatalog
+    case calendar
 }
 
 enum ShowDraftField: String, Equatable, Hashable, CaseIterable {
@@ -41,6 +43,19 @@ struct ShowDraft: Equatable {
     /// 新建时一并写入的同行；编辑流不经过这里。
     var companionNames: [String] = []
     var creationOrigin: ShowCreationOrigin = .user
+
+    var analyticsMethod: String {
+        if approvalID?.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty == false || source == .approvedCatalog {
+            return "approved_catalog"
+        }
+        switch source {
+        case .manual: return "manual"
+        case .screenshotOCR: return "screenshot"
+        case .link: return "link"
+        case .approvedCatalog: return "approved_catalog"
+        case .calendar: return "calendar"
+        }
+    }
 
     init(
         name: String = "",

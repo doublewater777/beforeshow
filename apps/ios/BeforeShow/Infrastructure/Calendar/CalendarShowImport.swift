@@ -45,7 +45,7 @@ struct CalendarShowCandidate: Identifiable, Equatable {
             venueName: lines.first ?? "",
             venueAddress: lines.dropFirst().joined(separator: ", "),
             // Calendar URLs can be private. They are only used to identify likely shows.
-            source: .link
+            source: .calendar
         )
         var fields: Set<ShowDraftField> = [.name, .date]
         if !isAllDay { fields.insert(.startTime) }

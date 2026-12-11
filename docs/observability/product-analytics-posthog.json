@@ -2,7 +2,7 @@
   "project_id": 461647,
   "dashboard": {
     "name": "BeforeShow · 产品北极星与留存",
-    "description": "真机 App Store / TestFlight，排除模拟器和侧载。月陪伴现场数、用户留存漏斗、周留存、功能推荐转化。",
+    "description": "真机 App Store 有机用户，排除模拟器、侧载、TestFlight 及 Apple 审核机（Cupertino/Maiden/Sunnyvale/Santa Clara）。月陪伴现场数、核心留存、用户漏斗、周留存、功能推荐转化。",
     "pinned": true,
     "tags": [
       "product-analytics"
@@ -134,7 +134,7 @@
         "kind": "DataVisualizationNode",
         "source": {
           "kind": "HogQLQuery",
-          "query": "SELECT toStartOfMonth(timestamp) AS month, count(DISTINCT coalesce(properties.show_id, properties.current_show_id)) AS accompanied_shows FROM events WHERE properties.core_action = true AND properties.$app_namespace = 'com.doublewaterapps.beforeshow' AND properties.$is_emulator = false AND properties.$is_sideloaded = false AND timestamp > now() - INTERVAL 12 MONTH GROUP BY month ORDER BY month"
+          "query": "SELECT toStartOfMonth(timestamp) AS month, count(DISTINCT coalesce(properties.show_id, properties.current_show_id)) AS accompanied_shows FROM events WHERE properties.core_action = true AND properties.$app_namespace = 'com.doublewaterapps.beforeshow' AND properties.$is_emulator = false AND properties.$is_sideloaded = false AND coalesce(properties.$is_testflight, false) = false AND coalesce(properties.$geoip_city_name, '') NOT IN ('Cupertino', 'Maiden', 'Sunnyvale', 'Santa Clara') AND timestamp > now() - INTERVAL 12 MONTH GROUP BY month ORDER BY month"
         },
         "display": "ActionsLineGraph",
         "chartSettings": {
@@ -172,7 +172,7 @@
               "properties": [
                 {
                   "type": "hogql",
-                  "key": "properties.$app_namespace = 'com.doublewaterapps.beforeshow' AND properties.$is_emulator = false AND properties.$is_sideloaded = false"
+                  "key": "properties.$app_namespace = 'com.doublewaterapps.beforeshow' AND properties.$is_emulator = false AND properties.$is_sideloaded = false AND coalesce(properties.$is_testflight, false) = false AND coalesce(properties.$geoip_city_name, '') NOT IN ('Cupertino', 'Maiden', 'Sunnyvale', 'Santa Clara')"
                 },
                 {
                   "type": "hogql",
@@ -187,7 +187,7 @@
               "properties": [
                 {
                   "type": "hogql",
-                  "key": "properties.$app_namespace = 'com.doublewaterapps.beforeshow' AND properties.$is_emulator = false AND properties.$is_sideloaded = false"
+                  "key": "properties.$app_namespace = 'com.doublewaterapps.beforeshow' AND properties.$is_emulator = false AND properties.$is_sideloaded = false AND coalesce(properties.$is_testflight, false) = false AND coalesce(properties.$geoip_city_name, '') NOT IN ('Cupertino', 'Maiden', 'Sunnyvale', 'Santa Clara')"
                 },
                 {
                   "type": "hogql",
@@ -227,7 +227,7 @@
               "properties": [
                 {
                   "type": "hogql",
-                  "key": "properties.$app_namespace = 'com.doublewaterapps.beforeshow' AND properties.$is_emulator = false AND properties.$is_sideloaded = false"
+                  "key": "properties.$app_namespace = 'com.doublewaterapps.beforeshow' AND properties.$is_emulator = false AND properties.$is_sideloaded = false AND coalesce(properties.$is_testflight, false) = false AND coalesce(properties.$geoip_city_name, '') NOT IN ('Cupertino', 'Maiden', 'Sunnyvale', 'Santa Clara')"
                 }
               ]
             },
@@ -238,7 +238,7 @@
               "properties": [
                 {
                   "type": "hogql",
-                  "key": "properties.$app_namespace = 'com.doublewaterapps.beforeshow' AND properties.$is_emulator = false AND properties.$is_sideloaded = false"
+                  "key": "properties.$app_namespace = 'com.doublewaterapps.beforeshow' AND properties.$is_emulator = false AND properties.$is_sideloaded = false AND coalesce(properties.$is_testflight, false) = false AND coalesce(properties.$geoip_city_name, '') NOT IN ('Cupertino', 'Maiden', 'Sunnyvale', 'Santa Clara')"
                 }
               ]
             },
@@ -249,7 +249,7 @@
               "properties": [
                 {
                   "type": "hogql",
-                  "key": "properties.$app_namespace = 'com.doublewaterapps.beforeshow' AND properties.$is_emulator = false AND properties.$is_sideloaded = false"
+                  "key": "properties.$app_namespace = 'com.doublewaterapps.beforeshow' AND properties.$is_emulator = false AND properties.$is_sideloaded = false AND coalesce(properties.$is_testflight, false) = false AND coalesce(properties.$geoip_city_name, '') NOT IN ('Cupertino', 'Maiden', 'Sunnyvale', 'Santa Clara')"
                 },
                 {
                   "type": "hogql",
@@ -264,7 +264,7 @@
               "properties": [
                 {
                   "type": "hogql",
-                  "key": "properties.$app_namespace = 'com.doublewaterapps.beforeshow' AND properties.$is_emulator = false AND properties.$is_sideloaded = false"
+                  "key": "properties.$app_namespace = 'com.doublewaterapps.beforeshow' AND properties.$is_emulator = false AND properties.$is_sideloaded = false AND coalesce(properties.$is_testflight, false) = false AND coalesce(properties.$geoip_city_name, '') NOT IN ('Cupertino', 'Maiden', 'Sunnyvale', 'Santa Clara')"
                 }
               ]
             },
@@ -275,7 +275,7 @@
               "properties": [
                 {
                   "type": "hogql",
-                  "key": "properties.$app_namespace = 'com.doublewaterapps.beforeshow' AND properties.$is_emulator = false AND properties.$is_sideloaded = false"
+                  "key": "properties.$app_namespace = 'com.doublewaterapps.beforeshow' AND properties.$is_emulator = false AND properties.$is_sideloaded = false AND coalesce(properties.$is_testflight, false) = false AND coalesce(properties.$geoip_city_name, '') NOT IN ('Cupertino', 'Maiden', 'Sunnyvale', 'Santa Clara')"
                 },
                 {
                   "type": "hogql",
@@ -290,7 +290,7 @@
               "properties": [
                 {
                   "type": "hogql",
-                  "key": "properties.$app_namespace = 'com.doublewaterapps.beforeshow' AND properties.$is_emulator = false AND properties.$is_sideloaded = false"
+                  "key": "properties.$app_namespace = 'com.doublewaterapps.beforeshow' AND properties.$is_emulator = false AND properties.$is_sideloaded = false AND coalesce(properties.$is_testflight, false) = false AND coalesce(properties.$geoip_city_name, '') NOT IN ('Cupertino', 'Maiden', 'Sunnyvale', 'Santa Clara')"
                 },
                 {
                   "type": "hogql",
@@ -305,7 +305,7 @@
               "properties": [
                 {
                   "type": "hogql",
-                  "key": "properties.$app_namespace = 'com.doublewaterapps.beforeshow' AND properties.$is_emulator = false AND properties.$is_sideloaded = false"
+                  "key": "properties.$app_namespace = 'com.doublewaterapps.beforeshow' AND properties.$is_emulator = false AND properties.$is_sideloaded = false AND coalesce(properties.$is_testflight, false) = false AND coalesce(properties.$geoip_city_name, '') NOT IN ('Cupertino', 'Maiden', 'Sunnyvale', 'Santa Clara')"
                 },
                 {
                   "type": "hogql",
@@ -340,7 +340,7 @@
           "properties": [
             {
               "type": "hogql",
-              "key": "properties.$app_namespace = 'com.doublewaterapps.beforeshow' AND properties.$is_emulator = false AND properties.$is_sideloaded = false"
+              "key": "properties.$app_namespace = 'com.doublewaterapps.beforeshow' AND properties.$is_emulator = false AND properties.$is_sideloaded = false AND coalesce(properties.$is_testflight, false) = false AND coalesce(properties.$geoip_city_name, '') NOT IN ('Cupertino', 'Maiden', 'Sunnyvale', 'Santa Clara')"
             }
           ],
           "retentionFilter": {
@@ -373,7 +373,7 @@
         "kind": "DataTableNode",
         "source": {
           "kind": "HogQLQuery",
-          "query": "SELECT properties.feature AS feature, properties.surface AS surface, countIf(event = 'feature_recommendation_shown') AS shown, countIf(event = 'feature_recommendation_tapped') AS tapped, round(100.0 * tapped / nullIf(shown, 0), 1) AS tap_percent FROM events WHERE event IN ('feature_recommendation_shown', 'feature_recommendation_tapped') AND properties.$app_namespace = 'com.doublewaterapps.beforeshow' AND properties.$is_emulator = false AND properties.$is_sideloaded = false AND timestamp > now() - INTERVAL 30 DAY GROUP BY feature, surface ORDER BY feature, surface"
+          "query": "SELECT properties.feature AS feature, properties.surface AS surface, countIf(event = 'feature_recommendation_shown') AS shown, countIf(event = 'feature_recommendation_tapped') AS tapped, round(100.0 * tapped / nullIf(shown, 0), 1) AS tap_percent FROM events WHERE event IN ('feature_recommendation_shown', 'feature_recommendation_tapped') AND properties.$app_namespace = 'com.doublewaterapps.beforeshow' AND properties.$is_emulator = false AND properties.$is_sideloaded = false AND coalesce(properties.$is_testflight, false) = false AND coalesce(properties.$geoip_city_name, '') NOT IN ('Cupertino', 'Maiden', 'Sunnyvale', 'Santa Clara') AND timestamp > now() - INTERVAL 30 DAY GROUP BY feature, surface ORDER BY feature, surface"
         }
       },
       "tags": [

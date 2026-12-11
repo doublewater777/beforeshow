@@ -120,6 +120,7 @@ struct ApprovedCatalogShow: Identifiable, Equatable, Codable, Sendable {
             }
             decoded.sourceURL = shareUrl
             decoded.approvalID = id
+            decoded.source = .approvedCatalog
             return decoded
         }
 
@@ -157,7 +158,7 @@ struct ApprovedCatalogShow: Identifiable, Equatable, Codable, Sendable {
             artists: fullSlots,
             coverImageURL: resolvedCoverImageURL,
             sourceURL: shareUrl,
-            source: .link,
+            source: .approvedCatalog,
             recognizedFields: recognized
         )
         fallback.approvalID = id

@@ -22,6 +22,18 @@ struct FootprintBookRecap {
     var first: Show? { shows.first }
     var last: Show? { shows.last }
 
+    static func forYear(
+        _ year: Int,
+        archived: [Show],
+        allShows: [Show],
+        now: Date = Date()
+    ) -> FootprintBookRecap? {
+        let upcoming = FootprintStagePolicy.upcoming(allShows, archived: archived, now: now)
+        let book = FootprintBook(archived: archived, upcoming: upcoming)
+        guard let chapter = book.chapter(year: year) else { return nil }
+        return FootprintBookRecap(book: book, chapter: chapter)
+    }
+
     init(book: FootprintBook, chapter: FootprintBook.Chapter) {
         year = chapter.year
         shows = chapter.shows

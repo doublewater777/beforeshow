@@ -44,23 +44,38 @@ export async function ensureDirs(dirs) {
   ]);
 }
 
-export function buildDefaultPrompt({ city = null, activityId = null } = {}) {
+export function buildDefaultPrompt({ city = null, activityId = null, mode = "slides" } = {}) {
   const selectorArgs = [
+    `--mode ${mode}`,
     city ? `--city ${city}` : null,
     activityId ? `--activity-id ${activityId}` : null,
   ]
     .filter(Boolean)
     .join(" ");
-  const selectorCmd = selectorArgs
-    ? `node scripts/social-video/select-next-showstart-video.mjs ${selectorArgs}`
-    : "npm run social:next-video";
+  const selectorCmd =
+    mode === "slides" && !city && !activityId
+      ? "npm run social:next-slides"
+      : mode === "video" && !city && !activityId
+        ? "npm run social:next-video"
+        : `node scripts/social-video/select-next-showstart-video.mjs ${selectorArgs}`;
+
+  if (mode === "slides") {
+    return [
+      "请先阅读仓库内的 `.agents/skills/beforeshow-social-publisher/SKILL.md`、`.agents/skills/ego-browser/SKILL.md` 与 `docs/specs/approved-shows/social-auto-publish.md`，按最新「秀动热门城市 + 6 页 3:4《LIVEHOUSE 行前手册》多图 Slides」规范完成一轮双端发布：",
+      `1. 运行 \`${selectorCmd}\`：自动从秀动热门城市列表顺序挑选下一场未发过的演出（按热度排序、跳过苹果曲库专辑不足的冷门场、绝不重复），免模拟器渲染 6 张 1080×1440 3:4 高清卡片（P1 封面登机牌 → P2 场馆定位与到场指南 → P3 核心专辑预习 → P4 单曲补全 & 冲天抛洒 → P5 入场防踩坑清单 → P6 倒计时 & 足迹海报墙），并输出 JSON（含 activityId、title、bodyFilePath、commentFilePath、weiboFilePath、slides 数组）。若返回 queue_exhausted 则直接说明并结束。`,
+      "2. 运行 `/Users/yangpan/.local/bin/ego-browser skill` 加载运行时接口，使用专用 agent 空间 `taskSpace(\"beforeshow-social-auto\")` 执行双端图文发布。",
+      "3. 在小红书创作者服务平台图文发布页（`https://creator.xiaohongshu.com/publish/publish?target=image`「上传图文」Tab）按顺序上传全部 6 张 `slides` 图片，填入 `title`（<= 20 权重字）与 `bodyFilePath` 正文（零外链、零二维码）并发布；若未登录需要扫码，立即停止并在输出中包含 `LOGIN_REQUIRED:xiaohongshu`；发布成功后记录新笔记 ID，并在笔记详情页将 `commentFilePath` 发为作者首条评论。",
+      "4. 在同一 `beforeshow-social-auto` TaskSpace 打开微博网页版（`https://weibo.com/`），填入 `weiboFilePath` 文案并上传全部 6 张 `slides` 图片后发布，记录微博正式链接；若未登录则停止并输出 `LOGIN_REQUIRED:weibo`。",
+      "5. 至少小红书发布成功后，立即执行 `node scripts/social-video/select-next-showstart-video.mjs --mark-posted --activity-id <activityId> --note-id <小红书笔记ID或空> --weibo-url <微博链接或空>` 更新共享去重台账，调用 `task.finish({ keep: [] })` 关闭临时空间，并在最后一行输出精简 JSON 结果摘要。",
+    ].join("\n");
+  }
 
   return [
-    "请先阅读仓库内的 `.agents/skills/beforeshow-social-publisher/SKILL.md`、`.agents/skills/ego-browser/SKILL.md` 与 `docs/specs/approved-shows/social-auto-publish.md`，按最新「秀动热门城市 + 开场前 App 实录视频」规范完成一轮双端发布：",
+    "请先阅读仓库内的 `.agents/skills/beforeshow-social-publisher/SKILL.md`、`.agents/skills/ego-browser/SKILL.md` 与 `docs/specs/approved-shows/social-auto-publish.md`，按「秀动热门城市 + 开场前 App 实录视频」规范完成一轮双端发布：",
     `1. 运行 \`${selectorCmd}\`：自动从秀动热门城市列表顺序挑选下一场未发过的演出（跳过苹果曲库专辑不足的冷门场，绝不重复），在 iPhone 18 Pro 模拟器录制约 15 秒三段视频（听歌「挑一张 · 冲天抛洒」开场 → 当前现场倒计时/场馆 → 足迹「全部现场」海报墙下滑），混入该艺人 30 秒原声试听 BGM，并截取「冲天抛洒」封面与文案 JSON（含 activityId、title、bodyFilePath、commentFilePath、weiboFilePath、videoPath、coverPath、coverFullPath）。若返回 queue_exhausted 则直接说明并结束。`,
-    "2. 运行 `/Users/yangpan/.local/bin/ego-browser skill` 加载运行时接口，确认 `ego lite.app` 已打开，在 `beforeshow-social` TaskSpace 内执行浏览器操作。",
+    "2. 运行 `/Users/yangpan/.local/bin/ego-browser skill` 加载运行时接口，使用专用 agent 空间 `taskSpace(\"beforeshow-social-auto\")` 执行浏览器操作。",
     "3. 在小红书创作者服务平台视频发布页（`https://creator.xiaohongshu.com/publish/publish` 默认「上传视频」Tab）上传 `videoPath`，等待转码完成后将 `coverPath`（3:4「冲天抛洒」封面）设为视频封面，填入 `title` 与 `bodyFilePath` 正文（零外链、零二维码）并发布；若发现未登录需要扫码，立即停止并在输出中包含 `LOGIN_REQUIRED:xiaohongshu`；发布成功后在新笔记下将 `commentFilePath` 发为作者首条评论。",
-    "4. 在同一 `beforeshow-social` TaskSpace 打开微博网页版视频发布器（`https://weibo.com` 发文框点击「视频」上传 `videoPath`，如有封面入口可上传 `coverFullPath`），若未登录则停止并输出 `LOGIN_REQUIRED:weibo`；已登录则填入 `weiboFilePath` 文案并发布。",
+    "4. 在同一 TaskSpace 打开微博网页版视频发布器（`https://weibo.com/upload/channel` 上传 `videoPath` 和 `coverFullPath`），若未登录则停止并输出 `LOGIN_REQUIRED:weibo`；已登录则填入 `weiboFilePath` 文案并发布。",
     "5. 双端发送成功后，立即执行 `node scripts/social-video/select-next-showstart-video.mjs --mark-posted --activity-id <activityId> --note-id <小红书笔记ID或空> --weibo-url <微博链接或空>` 更新共享去重台账，并在最后一行输出精简 JSON 结果摘要。",
   ].join("\n");
 }
@@ -84,7 +99,7 @@ export async function readHeartbeat(dirs, maxAgeMs = 20000) {
 }
 
 export async function enqueueJob(
-  { city = null, activityId = null, prompt = null, source = "cli" } = {},
+  { city = null, activityId = null, mode = "slides", prompt = null, source = "cli" } = {},
   { stateRoot } = {}
 ) {
   const dirs = resolveDirs(stateRoot);
@@ -98,10 +113,10 @@ export async function enqueueJob(
     jobId,
     createdAt: now.toISOString(),
     source,
-    mode: "showstart_app_video",
+    mode: mode === "video" ? "showstart_app_video" : "showstart_livehouse_slides",
     city,
     activityId,
-    prompt: prompt || buildDefaultPrompt({ city, activityId }),
+    prompt: prompt || buildDefaultPrompt({ city, activityId, mode }),
   };
 
   const tmpFile = path.join(dirs.inboxDir, `${jobId}.tmp`);
@@ -316,12 +331,13 @@ if (isMain) {
   } else if (subcmd === "enqueue" || subcmd === "submit") {
     const city = getOpt("--city");
     const activityId = getOpt("--activity-id");
+    const mode = (getOpt("--mode") || "slides").toLowerCase();
     const prompt = getOpt("--prompt");
     const source = getOpt("--source") || "gemini";
     const wait = rest.includes("--wait");
     const timeoutSec = Number(getOpt("--timeout-sec") || "600");
 
-    const queued = await enqueueJob({ city, activityId, prompt, source });
+    const queued = await enqueueJob({ city, activityId, mode, prompt, source });
     if (!wait) {
       console.log(JSON.stringify({ ok: true, queued: queued.job, inboxFile: queued.inboxFile, outboxFile: queued.outboxFile, workerOnline: queued.workerOnline }, null, 2));
       process.exit(0);

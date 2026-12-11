@@ -83,6 +83,10 @@ _worker.bundle
 tmp/
 tmp-*/
 
+# Generated Web SEO pages (built on deploy from approvals catalog)
+apps/web/public/approvals/show/
+apps/web/public/approvals/city/
+
 # iOS design and UI capture scratch space
 apps/ios/design-exploration/
 apps/ios/screenshots/

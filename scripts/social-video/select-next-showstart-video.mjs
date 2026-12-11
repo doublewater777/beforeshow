@@ -6,7 +6,7 @@
 // and emits ready-to-publish Xiaohongshu + Weibo payloads.
 //
 // Usage:
-//   node scripts/social-video/select-next-showstart-video.mjs [--city 上海] [--activity-id 314087] [--dry-run] [--rebuild]
+//   node scripts/social-video/select-next-showstart-video.mjs [--mode slides|video] [--city 上海] [--activity-id 314087] [--transit-json path] [--dry-run] [--rebuild]
 //   node scripts/social-video/select-next-showstart-video.mjs --mark-posted --activity-id <id> [--note-id <xhsId>] [--weibo-url <url>]
 
 import { existsSync } from "node:fs";
@@ -14,7 +14,7 @@ import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { generateShowStartVideoCopy } from "./copy-builder.mjs";
+import { generateShowStartSlidesCopy, generateShowStartVideoCopy } from "./copy-builder.mjs";
 import {
   HOT_CITIES,
   downloadAssetToFile,
@@ -24,6 +24,7 @@ import {
   normalizeText,
   resolveShowITunesAssets,
 } from "./showstart-client.mjs";
+import { renderShowStartSlides } from "./slides-renderer.mjs";
 import { evaluateSystemHealth, sampleSystemHealth } from "./system-health.mjs";
 import { recordShowcaseVideo } from "./video-recorder.mjs";
 
@@ -76,6 +77,81 @@ export function buildCityScanOrder(ledger, forcedCity = null) {
   return [...HOT_CITIES.slice(start), ...HOT_CITIES.slice(0, start)];
 }
 
+export function computeLeadDays(dateStr, now = new Date()) {
+  if (!dateStr || !/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) return null;
+  const todayStr = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Shanghai",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(now);
+  const diffMs = Date.parse(`${dateStr}T00:00:00+08:00`) - Date.parse(`${todayStr}T00:00:00+08:00`);
+  return Math.round(diffMs / 86_400_000);
+}
+
+export function rankCandidatesByHeat(candidates) {
+  return [...candidates].sort((a, b) => {
+    const hotDiff = (Number(b.hotScore) || 0) - (Number(a.hotScore) || 0);
+    if (hotDiff !== 0) return hotDiff;
+    const soldDiff = Number(Boolean(b.soldOut)) - Number(Boolean(a.soldOut));
+    if (soldDiff !== 0) return soldDiff;
+    return (Number(a.startMs) || 0) - (Number(b.startMs) || 0);
+  });
+}
+
+// Data-driven XHS growth ranking (Dec 2026 telemetry):
+// 1. Exclude imminent shows (< minLeadDays, default 3) whose XHS search/save window has already closed.
+// 2. Prioritize shows meeting the heat floor (minHotScore, default 1500) inside the 4-30d golden pre-show window.
+// 3. Preserve low-heat shows only as a tail fallback when a city has no hotter candidates.
+export function rankCandidatesForGrowth(
+  candidates,
+  { now = new Date(), minLeadDays = 3, goldenMinDays = 4, goldenMaxDays = 30, minHotScore = 1500 } = {}
+) {
+  const scored = [];
+  for (const item of candidates) {
+    const leadDays = computeLeadDays(item.date, now);
+    if (leadDays !== null && leadDays < minLeadDays) {
+      continue;
+    }
+    const hot = Number(item.hotScore) || 0;
+    const meetsHeatFloor = hot >= minHotScore || Boolean(item.soldOut);
+    const inGoldenWindow = leadDays !== null && leadDays >= goldenMinDays && leadDays <= goldenMaxDays;
+    const tier = meetsHeatFloor ? (inGoldenWindow ? 3 : 2) : 1;
+    const effectiveScore = hot + (item.soldOut ? 1200 : 0) + (inGoldenWindow ? 800 : 0);
+    scored.push({ item, tier, effectiveScore });
+  }
+
+  return scored
+    .sort((a, b) => {
+      if (b.tier !== a.tier) return b.tier - a.tier;
+      if (b.effectiveScore !== a.effectiveScore) return b.effectiveScore - a.effectiveScore;
+      const hotDiff = (Number(b.item.hotScore) || 0) - (Number(a.item.hotScore) || 0);
+      if (hotDiff !== 0) return hotDiff;
+      return (Number(a.item.startMs) || 0) - (Number(b.item.startMs) || 0);
+    })
+    .map(entry => entry.item);
+}
+
+async function enrichCandidatesInBatches(candidates, batchSize = 6) {
+  const results = [];
+  for (let i = 0; i < candidates.length; i += batchSize) {
+    const batch = candidates.slice(i, i + batchSize);
+    const settled = await Promise.all(
+      batch.map(async candidate => {
+        try {
+          return await fetchEnrichedShowStartEvent(candidate);
+        } catch {
+          return null;
+        }
+      })
+    );
+    for (const item of settled) {
+      if (item) results.push(item);
+    }
+  }
+  return results;
+}
+
 export async function selectNextShowStartCandidate({
   ledger,
   forcedCity = null,
@@ -111,28 +187,30 @@ export async function selectNextShowStartCandidate({
         pageNo,
       });
 
-      for (const candidate of candidates) {
-        const id = String(candidate.activityId);
-        if (postedIds.has(id)) continue;
-        if (ledger.skipped[id]) continue;
+      const eligibleRaw = candidates.filter(c => {
+        const id = String(c.activityId);
+        return !postedIds.has(id) && !ledger.skipped[id];
+      });
+      const enrichedBatch = await enrichCandidatesInBatches(eligibleRaw);
 
-        let enriched;
-        try {
-          enriched = await fetchEnrichedShowStartEvent(candidate);
-        } catch {
-          continue;
-        }
-
+      const validEnriched = [];
+      for (const enriched of enrichedBatch) {
+        const id = String(enriched.activityId);
         if (!enriched.coverImageURL || enriched.artists.length === 0) {
           newlySkipped[id] = { reason: "missing_cover_or_artist", title: enriched.title, at: new Date().toISOString() };
           continue;
         }
-
         const dedupeArtistCity = artistCityKey(enriched);
         if (postedArtistCityKeys.has(dedupeArtistCity)) {
           continue;
         }
+        validEnriched.push(enriched);
+      }
 
+      const ranked = rankCandidatesForGrowth(validEnriched);
+
+      for (const enriched of ranked) {
+        const id = String(enriched.activityId);
         const itunes = await resolveShowITunesAssets(enriched, { minAlbums });
         if (!itunes) {
           newlySkipped[id] = {
@@ -280,6 +358,13 @@ async function main() {
     process.exit(verdict.ok ? 0 : 1);
   }
 
+  const modeRaw = (getOpt("--mode") || "slides").toLowerCase();
+  if (modeRaw !== "slides" && modeRaw !== "video") {
+    throw new Error(`Unsupported --mode "${modeRaw}". Use "slides" or "video".`);
+  }
+  const mode = modeRaw;
+  const transitJsonPath = getOpt("--transit-json");
+  const transitInfo = transitJsonPath ? JSON.parse(await fs.readFile(transitJsonPath, "utf8")) : null;
   const forcedCity = getOpt("--city");
   const forcedActivityId = getOpt("--activity-id");
   const minAlbums = Number(getOpt("--min-albums") || "4");
@@ -310,17 +395,25 @@ async function main() {
   const stagingDir = path.join(stagingRoot, String(show.activityId));
   await fs.mkdir(stagingDir, { recursive: true });
 
-  const copy = generateShowStartVideoCopy({
-    show,
-    albums: itunes.albums,
-    previewSong: itunes.previewSong,
-  });
+  const copy =
+    mode === "slides"
+      ? generateShowStartSlidesCopy({
+          show,
+          albums: itunes.albums,
+          transitSummary: transitInfo?.summary || null,
+        })
+      : generateShowStartVideoCopy({
+          show,
+          albums: itunes.albums,
+          previewSong: itunes.previewSong,
+        });
 
   if (dryRun) {
     console.log(
       JSON.stringify(
         {
           ok: true,
+          mode,
           dryRun: true,
           activityId: show.activityId,
           city: show.city,
@@ -328,6 +421,7 @@ async function main() {
           date: show.date,
           startTime: show.startTime,
           venueName: show.venueName,
+          venueAddress: show.venueAddress,
           artists: itunes.artists.map(a => a.name),
           albumCount: itunes.albums.length,
           previewSong: itunes.previewSong,
@@ -356,6 +450,50 @@ async function main() {
 
   if (downloaded.localAlbums.length < minAlbums) {
     throw new Error(`Downloaded only ${downloaded.localAlbums.length} album covers for ${show.title}`);
+  }
+
+  const bodyFilePath = path.join(stagingDir, "body.txt");
+  const commentFilePath = path.join(stagingDir, "pinned-comment.txt");
+  const weiboFilePath = path.join(stagingDir, "weibo.txt");
+  const manifestPath = path.join(stagingDir, "manifest.json");
+
+  await Promise.all([
+    fs.writeFile(bodyFilePath, copy.xhsBody + "\n", "utf8"),
+    fs.writeFile(commentFilePath, copy.pinnedComment + "\n", "utf8"),
+    fs.writeFile(weiboFilePath, copy.weiboText + "\n", "utf8"),
+  ]);
+
+  if (mode === "slides") {
+    const slidesResult = await renderShowStartSlides({
+      stagingDir,
+      show,
+      albums: downloaded.localAlbums,
+      footprints,
+      posterPathOrUrl: downloaded.localShowCoverURL,
+      transitInfo,
+    });
+
+    const result = {
+      ok: true,
+      mode: "showstart_livehouse_slides",
+      activityId: show.activityId,
+      cityIndex,
+      show,
+      albumCount: downloaded.localAlbums.length,
+      title: copy.title,
+      titleUnits: copy.titleUnits,
+      bodyFilePath,
+      commentFilePath,
+      weiboFilePath,
+      slidesDir: slidesResult.slidesDir,
+      slides: slidesResult.slidePaths,
+      coverPath: slidesResult.coverPath,
+      usedSimulatorScreenshots: slidesResult.usedSimulatorScreenshots,
+      stagingDir,
+    };
+    await fs.writeFile(manifestPath, JSON.stringify(result, null, 2) + "\n", "utf8");
+    console.log(JSON.stringify(result, null, 2));
+    return;
   }
 
   const showcasePayload = {
@@ -392,17 +530,6 @@ async function main() {
     forceRecord,
     keepSimulatorBooted,
   });
-
-  const bodyFilePath = path.join(stagingDir, "body.txt");
-  const commentFilePath = path.join(stagingDir, "pinned-comment.txt");
-  const weiboFilePath = path.join(stagingDir, "weibo.txt");
-  const manifestPath = path.join(stagingDir, "manifest.json");
-
-  await Promise.all([
-    fs.writeFile(bodyFilePath, copy.xhsBody + "\n", "utf8"),
-    fs.writeFile(commentFilePath, copy.pinnedComment + "\n", "utf8"),
-    fs.writeFile(weiboFilePath, copy.weiboText + "\n", "utf8"),
-  ]);
 
   const result = {
     ok: true,

@@ -1,13 +1,29 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { generateShowStartVideoCopy, truncateXhsTitle, xhsTitleUnits } from "./copy-builder.mjs";
+import {
+  generateShowStartSlidesCopy,
+  generateShowStartVideoCopy,
+  truncateXhsTitle,
+  xhsTitleUnits,
+} from "./copy-builder.mjs";
+import {
+  bucketAlbumsForSlides,
+  buildSlidesData,
+  computeCountdownDays,
+  escapeHtml,
+} from "./slides-renderer.mjs";
 import {
   HOT_CITIES,
   isMatchingITunesArtist,
   isNonMusicNoise,
   parseShowStartDateTime,
 } from "./showstart-client.mjs";
-import { buildCityScanOrder } from "./select-next-showstart-video.mjs";
+import {
+  buildCityScanOrder,
+  computeLeadDays,
+  rankCandidatesByHeat,
+  rankCandidatesForGrowth,
+} from "./select-next-showstart-video.mjs";
 import {
   evaluateSystemHealth,
   parseMemoryFreePercent,
@@ -141,4 +157,110 @@ test("system-health parses macOS memory_pressure, top CPU delta, ps processes, a
   });
   assert.equal(overloaded.ok, false);
   assert.equal(overloaded.reasons.length, 4);
+});
+
+test("rankCandidatesByHeat prioritizes higher ShowStart hotScore, then soldOut, then earlier startMs", () => {
+  const ranked = rankCandidatesByHeat([
+    { activityId: "1", hotScore: 939, soldOut: false, startMs: 1000 },
+    { activityId: "2", hotScore: 8278, soldOut: false, startMs: 3000 },
+    { activityId: "3", hotScore: 3664, soldOut: true, startMs: 2000 },
+    { activityId: "4", hotScore: 3664, soldOut: false, startMs: 1500 },
+  ]);
+  assert.deepEqual(ranked.map(item => item.activityId), ["2", "3", "4", "1"]);
+});
+
+test("rankCandidatesForGrowth filters imminent <3d shows and boosts 4-30d golden XHS search window", () => {
+  const now = new Date("2026-12-11T04:00:00Z"); // 2026-12-11 12:00 CST
+  assert.equal(computeLeadDays("2026-12-12", now), 1);
+  assert.equal(computeLeadDays("2026-12-21", now), 10);
+
+  const ranked = rankCandidatesForGrowth(
+    [
+      { activityId: "too-soon", date: "2026-12-12", hotScore: 9500, soldOut: true, startMs: Date.parse("2026-12-12T12:00:00Z") },
+      { activityId: "cold-gig", date: "2026-12-20", hotScore: 400, soldOut: false, startMs: Date.parse("2026-12-20T12:00:00Z") },
+      { activityId: "far-future", date: "2027-02-20", hotScore: 5200, soldOut: false, startMs: Date.parse("2027-02-20T12:00:00Z") },
+      { activityId: "golden-hot", date: "2026-12-22", hotScore: 4800, soldOut: true, startMs: Date.parse("2026-12-22T12:00:00Z") },
+      { activityId: "golden-warm", date: "2026-12-25", hotScore: 3200, soldOut: false, startMs: Date.parse("2026-12-25T12:00:00Z") },
+    ],
+    { now, minLeadDays: 3, minHotScore: 1500 }
+  );
+
+  // Imminent <3d show is excluded; golden window + soldOut ranks #1; warm golden #2; far-future #3; cold gig last
+  assert.deepEqual(
+    ranked.map(item => item.activityId),
+    ["golden-hot", "golden-warm", "far-future", "cold-gig"]
+  );
+});
+
+test("generateShowStartSlidesCopy produces <= 20 unit audience title, link-free XHS body, and Weibo link", () => {
+  const show = {
+    activityId: "314165",
+    title: "贰佰2026「贰话不说」巡演-深圳站",
+    city: "深圳",
+    date: "2026-12-11",
+    startTime: "20:00",
+    venueName: "ON AIR音乐现场",
+    venueAddress: "深圳市南山区科苑南路2666号",
+    artists: [{ name: "贰佰" }],
+  };
+  const albums = [
+    { title: "不要在黄昏的时候做决定", trackCount: 10, trackTitles: ["汹涌", "向日葵"] },
+    { title: "天真的人请忘了你自己", trackCount: 10, trackTitles: ["我不能说"] },
+    { title: "嘿,抬头!", trackCount: 10, trackTitles: ["玫瑰", "阿拉善"] },
+    { title: "向东 - Single", trackCount: 1, trackTitles: ["向东"] },
+  ];
+  const copy = generateShowStartSlidesCopy({
+    show,
+    albums,
+    now: new Date("2026-12-08T02:00:00Z"),
+  });
+
+  assert.ok(copy.titleUnits <= 20, `Slides title exceeded 20 units: ${copy.title} (${copy.titleUnits})`);
+  assert.equal(xhsTitleUnits(copy.title), copy.titleUnits);
+  assert.doesNotMatch(copy.xhsBody, /https?:\/\//i);
+  assert.doesNotMatch(copy.xhsBody, /App Store/i);
+  assert.match(copy.xhsBody, /只剩 3 天/);
+  assert.match(copy.xhsBody, /冲天抛洒/);
+  assert.match(copy.pinnedComment, /App Store.*开场前/);
+  assert.match(copy.weiboText, /https:\/\/beforeshow\.doublewaterapps\.com/);
+});
+
+test("slides-renderer buckets studio albums vs singles, computes CN countdown, and escapes HTML", () => {
+  const bucketed = bucketAlbumsForSlides([
+    { title: "不要在黄昏的时候做决定", releaseDateISO: "2022-05-26T07:00:00Z", trackCount: 10, trackTitles: ["汹涌"] },
+    { title: "嘿,抬头!", releaseDateISO: "2017-03-01T08:00:00Z", trackCount: 10, trackTitles: ["玫瑰", "玫瑰"] },
+    { title: "天真的人请忘了你自己", releaseDateISO: "2020-08-21T07:00:00Z", trackCount: 10, trackTitles: ["我不能说"] },
+    { title: "向东 - Single", releaseDateISO: "2023-02-14T08:00:00Z", trackCount: 1, trackTitles: ["向东"] },
+    { title: "嘿,抬头! - Single", releaseDateISO: "2016-12-22T08:00:00Z", trackCount: 1, trackTitles: ["嘿,抬头!"] },
+  ]);
+
+  assert.deepEqual(
+    bucketed.coreAlbums.map(a => a.cleanTitle),
+    ["嘿,抬头!", "天真的人请忘了你自己", "不要在黄昏的时候做决定"]
+  );
+  assert.deepEqual(bucketed.coreAlbums[0].tracks, ["玫瑰"]);
+  assert.equal(bucketed.extraReleases[0].cleanTitle, "向东");
+
+  assert.equal(computeCountdownDays("2026-12-11", new Date("2026-12-08T02:00:00Z")), 3);
+  assert.equal(computeCountdownDays("2026-12-08", new Date("2026-12-08T14:00:00Z")), 0);
+  assert.equal(escapeHtml('<script>"x&y"</script>'), "&lt;script&gt;&quot;x&amp;y&quot;&lt;/script&gt;");
+
+  const data = buildSlidesData({
+    show: {
+      activityId: "314165",
+      title: "贰佰深圳站",
+      city: "深圳",
+      date: "2026-12-11",
+      startTime: "20:00",
+      venueName: "ON AIR音乐现场",
+      venueAddress: "科苑南路2666号",
+      soldOut: true,
+      artists: [{ name: "贰佰" }],
+    },
+    albums: [],
+    now: new Date("2026-12-08T02:00:00Z"),
+  });
+  assert.equal(data.countdownNum, "03");
+  assert.equal(data.weekday, "周五");
+  assert.equal(data.transit.steps.length, 3);
 });

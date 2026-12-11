@@ -17,6 +17,7 @@
 | `memory_fragment_created` | — |
 | `dispersal_ceremony_completed` | — |
 | `memory_card_shared` | — |
+| `year_poster_shared` | — |
 | `app_opened_from` | `source` 为 `widget` / `live_activity` |
 | `companion_invitation_finished` / `companion_join_finished` | `outcome = succeeded` |
 
@@ -30,6 +31,8 @@ where properties.core_action = true
   and properties.$app_namespace = 'com.doublewaterapps.beforeshow'
   and properties.$is_emulator = false
   and properties.$is_sideloaded = false
+  and coalesce(properties.$is_testflight, false) = false
+  and coalesce(properties.$geoip_city_name, '') not in ('Cupertino', 'Maiden', 'Sunnyvale', 'Santa Clara')
 group by month
 order by month
 ```
@@ -57,7 +60,7 @@ order by month
 [BeforeShow · 产品北极星与留存](https://us.posthog.com/project/461647/dashboard/2218938)
 
 5 个指标：月陪伴现场数、核心留存（第一场 → 第二场，90 天）、7 步用户漏斗、周留存、功能推荐露出 → 点击转化（按 feature / surface）。
-仅统计 bundle `com.doublewaterapps.beforeshow` 且 `$is_emulator=false`、`$is_sideloaded=false` 的真机数据。
+仅统计 bundle `com.doublewaterapps.beforeshow` 且 `$is_emulator=false`、`$is_sideloaded=false`、`$is_testflight=false` 且非 Apple 审核机城市（`Cupertino` / `Maiden` / `Sunnyvale` / `Santa Clara`）的真机 App Store 有机数据。
 陪伴行为在 PostHog 中定义为 Action「陪伴行为（core_action）」，供激活步骤和周留存回访使用。
 PostHog 漏斗只有一个总转化窗口（90 天），各步单独窗口不生效；复用以 `show_added` 且 `is_first_show = false` 判定。
 SQL、查询定义与 insight ID 存在 [product-analytics-posthog.json](product-analytics-posthog.json)，不包含访问凭证。
@@ -95,7 +98,7 @@ SQL、查询定义与 insight ID 存在 [product-analytics-posthog.json](product
 | `show_link_parsed` | — | 链接解析成功 |
 | `duplicate_show_blocked` | `method`, `existing_show_id` | 重复现场拦截 |
 | `pro_limit_reached` | — | 免费容量用完 |
-| `show_added` | `show_id`, `method`, `lifecycle`, `is_first_show`, `is_festival` | 保存成功 |
+| `show_added` | `show_id`, `method`（`link` / `screenshot` / `manual` / `approved_catalog` / `calendar`）, `lifecycle`, `is_first_show`, `is_festival` | 保存成功 |
 | `show_ended_confirmed` | `show_id` | 用户确认散场时间 |
 | `listen_tapped` | `source`（`current_home`）, `outcome`, `reason` | 首页点击「听几首」后的启动结果或阻断原因；失败时还会切到「听」页现有恢复 UI |
 | `apple_music_authorization_status` | `status`（`not_determined` / `denied` / `restricted` / `authorized`）, `source` | 首页收听入口读取的授权状态；首次请求前后分别记录 |
@@ -106,6 +109,7 @@ SQL、查询定义与 insight ID 存在 [product-analytics-posthog.json](product
 | `dispersal_ceremony_completed` | `show_id`, `has_rating`, `has_note`, `rating_value` | 散场仪式保存 |
 | `dispersal_ceremony_skipped` | `show_id`, `trigger` | 关闭散场仪式 |
 | `memory_card_shared` | `show_id`, `material_count` | 现场回忆卡片导出 |
+| `year_poster_shared` | `year`, `show_count`, `style`, `action`（`save` / `share`） | 年度足迹海报墙保存或分享 |
 | `app_opened_from` | `source`（`notification` / `widget` / `live_activity`）, `destination`, `feature` | 通知、「听」小组件或 `beforeshow://open` 链接打开 App；倒计时小组件无链接，不计 |
 | `feature_recommendation_tapped` | `show_id`, `feature`, `surface`（`notification`） | 点推荐通知 |
 | `pro_paywall_viewed` | — | 付费墙出现 |

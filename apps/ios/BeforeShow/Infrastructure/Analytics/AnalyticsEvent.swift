@@ -18,6 +18,11 @@ enum AnalyticsEvent {
         case listenTab = "listen_tab"
     }
 
+    enum ShareExportAction: String {
+        case save
+        case share
+    }
+
     case onboardingStarted
     case onboardingPageViewed(page: String)
     case onboardingAddShowTapped
@@ -42,6 +47,7 @@ enum AnalyticsEvent {
     case dispersalCeremonyCompleted(showID: UUID, rating: Int?, hasNote: Bool)
     case dispersalCeremonySkipped(showID: UUID, trigger: String)
     case memoryCardShared(showID: UUID, materialCount: Int)
+    case yearPosterShared(year: Int, showCount: Int, style: String, action: ShareExportAction)
     case appOpenedFrom(source: OpenSource, destination: String, feature: RecommendedFeature?)
     case featureRecommendationTapped(showID: UUID, feature: RecommendedFeature, surface: RecommendationSurface)
     case proPaywallViewed
@@ -79,6 +85,7 @@ enum AnalyticsEvent {
         case .dispersalCeremonyCompleted: "dispersal_ceremony_completed"
         case .dispersalCeremonySkipped: "dispersal_ceremony_skipped"
         case .memoryCardShared: "memory_card_shared"
+        case .yearPosterShared: "year_poster_shared"
         case .appOpenedFrom: "app_opened_from"
         case .featureRecommendationTapped: "feature_recommendation_tapped"
         case .proPaywallViewed: "pro_paywall_viewed"
@@ -98,7 +105,7 @@ enum AnalyticsEvent {
     var isCoreAction: Bool {
         switch self {
         case .listenPlaybackStarted, .timetableSaved, .memoryFragmentCreated,
-             .dispersalCeremonyCompleted, .memoryCardShared:
+             .dispersalCeremonyCompleted, .memoryCardShared, .yearPosterShared:
             true
         case .appOpenedFrom(let source, _, _):
             source != .notification
@@ -192,6 +199,13 @@ enum AnalyticsEvent {
             return ["show_id": showID.uuidString, "trigger": trigger]
         case .memoryCardShared(let showID, let materialCount):
             return ["show_id": showID.uuidString, "material_count": materialCount]
+        case .yearPosterShared(let year, let showCount, let style, let action):
+            return [
+                "year": year,
+                "show_count": showCount,
+                "style": style,
+                "action": action.rawValue
+            ]
         case .appOpenedFrom(let source, let destination, let feature):
             var properties: [String: Any] = ["source": source.rawValue, "destination": destination]
             if let feature { properties["feature"] = feature.rawValue }

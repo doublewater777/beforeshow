@@ -179,6 +179,8 @@ export async function fetchEnrichedShowStartEvent(candidate) {
     })),
     sourceURL: `https://wap.showstart.com/pages/activity/detail/detail?activityId=${candidate.activityId}`,
     soldOut: Boolean(candidate.soldOut),
+    hotScore: Number(raw?.hotScore ?? 0) || 0,
+    startMs: candidate.startMs ?? (Date.parse(startTimeISO) || 0),
   };
 }
 

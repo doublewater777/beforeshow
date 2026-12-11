@@ -19,6 +19,7 @@ final class ProductAnalyticsTests: XCTestCase {
             .memoryFragmentCreated(showID: showID, mediaCount: 0, phase: .live),
             .dispersalCeremonyCompleted(showID: showID, rating: nil, hasNote: false),
             .memoryCardShared(showID: showID, materialCount: 2),
+            .yearPosterShared(year: 2026, showCount: 6, style: "film", action: .share),
             .appOpenedFrom(source: .widget, destination: "listen", feature: nil),
             .appOpenedFrom(source: .liveActivity, destination: "route", feature: nil)
         ]
@@ -90,6 +91,42 @@ final class ProductAnalyticsTests: XCTestCase {
         let rated = AnalyticsEvent.dispersalCeremonyCompleted(showID: showID, rating: 4, hasNote: true).properties
         XCTAssertEqual(rated["rating_value"] as? Int, 4)
         XCTAssertEqual(rated["has_rating"] as? Bool, true)
+
+        let yearPoster = AnalyticsEvent.yearPosterShared(year: 2026, showCount: 9, style: "poster", action: .save)
+        XCTAssertEqual(yearPoster.name, "year_poster_shared")
+        XCTAssertEqual(yearPoster.properties["year"] as? Int, 2026)
+        XCTAssertEqual(yearPoster.properties["show_count"] as? Int, 9)
+        XCTAssertEqual(yearPoster.properties["style"] as? String, "poster")
+        XCTAssertEqual(yearPoster.properties["action"] as? String, "save")
+        XCTAssertEqual(yearPoster.properties["core_action"] as? Bool, true)
+    }
+
+    func testShowDraftAnalyticsMethodDistinguishesCatalogAndCalendar() {
+        XCTAssertEqual(ShowDraft(source: .manual).analyticsMethod, "manual")
+        XCTAssertEqual(ShowDraft(source: .screenshotOCR).analyticsMethod, "screenshot")
+        XCTAssertEqual(ShowDraft(source: .link).analyticsMethod, "link")
+        XCTAssertEqual(ShowDraft(source: .calendar).analyticsMethod, "calendar")
+        XCTAssertEqual(ShowDraft(source: .approvedCatalog).analyticsMethod, "approved_catalog")
+
+        var fromApprovalLink = ShowDraft(source: .link)
+        fromApprovalLink.approvalID = "gov-2026-001"
+        XCTAssertEqual(fromApprovalLink.analyticsMethod, "approved_catalog")
+    }
+
+    @MainActor
+    func testFootprintYearRecapResolvesTargetYearAndUpcomingCount() throws {
+        let past1 = try show(day: 1)
+        past1.markEnded(at: date(day: 1, hour: 23))
+        let past2 = try show(day: 5)
+        past2.markEnded(at: date(day: 5, hour: 23))
+        let upcoming = try show(day: 20)
+
+        let now = date(day: 10, hour: 12)
+        let recap = FootprintBookRecap.forYear(2026, archived: [past2, past1], allShows: [past2, past1, upcoming], now: now)
+        XCTAssertEqual(recap?.year, 2026)
+        XCTAssertEqual(recap?.shows.count, 2)
+        XCTAssertEqual(recap?.upcomingCount, 1)
+        XCTAssertNil(FootprintBookRecap.forYear(2025, archived: [past1], allShows: [past1], now: now))
     }
 
     @MainActor
