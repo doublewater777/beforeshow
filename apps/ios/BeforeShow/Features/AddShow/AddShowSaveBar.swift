@@ -181,6 +181,26 @@ enum AddShowFailureReason {
         let nsError = error as NSError
         return "\(nsError.domain)#\(nsError.code)"
     }
+
+    /// 仅提取域名（去除 `www.`，不含路径、参数或用户输入文本），便于分析哪类海外/国内平台解析失败。
+    static func sanitizedLinkHost(from raw: String) -> String {
+        let candidate = AddShowPasteboardLinkSuggestion.pasteableLink(from: raw)
+            ?? ShowLinkDraftParser.normalizedLink(raw)
+        guard let host = URL(string: candidate)?.host()?.lowercased(), !host.isEmpty else {
+            return "invalid"
+        }
+        let stripped = host.hasPrefix("www.") ? String(host.dropFirst(4)) : host
+        return String(stripped.prefix(80))
+    }
+
+    static func captureLinkParseFailure(method: String, rawLink: String, error: Error) {
+        let reason = code(for: error)
+        ProductAnalytics.capture(.addShowFailed(method: method, stage: "link_parse", reason: reason))
+        ProductAnalytics.capture(.showLinkParseFailed(
+            host: sanitizedLinkHost(from: rawLink),
+            errorType: reason
+        ))
+    }
 }
 
 extension AddShowSaveBarStatus {

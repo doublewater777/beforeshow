@@ -54,7 +54,12 @@ struct BeforeShowCloudClient: Sendable {
 
     /// POST JSON body; returns response body on HTTP 2xx.
     func postJSON(path: String, body: some Encodable) async throws -> Data {
-        var request = URLRequest(url: url(path: path))
+        try await postJSON(url: url(path: path), body: body)
+    }
+
+    /// POST JSON body to an explicit endpoint (e.g. Cloudflare Pages overseas edge).
+    func postJSON(url targetURL: URL, body: some Encodable) async throws -> Data {
+        var request = URLRequest(url: targetURL)
         request.httpMethod = "POST"
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
         request.timeoutInterval = 90

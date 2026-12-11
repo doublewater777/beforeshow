@@ -29,7 +29,7 @@ struct ProPaywallSheetView: View {
 
 enum ProPaywallCopy {
     static var summary: String {
-        BSLocalization.text("免费版包含 15 场现场容量与 2 次智能识别。")
+        BSLocalization.format("免费版包含 %lld 场现场容量与 2 次智能识别。", ProFeatureGate.effectiveFreeShowCapacity())
     }
 
     static let privacyURL = URL(string: "https://beforeshow.doublewaterapps.com/privacy")!

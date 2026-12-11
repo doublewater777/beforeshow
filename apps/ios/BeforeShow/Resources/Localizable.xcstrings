@@ -29173,6 +29173,214 @@
           }
         }
       }
+    },
+    "把倒计时放到桌面": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Put countdown on Home Screen"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "把倒數計時放到桌面"
+          }
+        }
+      }
+    },
+    "手账纸": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Journal"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "手帳紙"
+          }
+        }
+      }
+    },
+    "暗场胶片": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stage Film"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "暗場膠片"
+          }
+        }
+      }
+    },
+    "散场票根": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ticket Stub"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "散場票根"
+          }
+        }
+      }
+    },
+    "海报与散场卡全样式": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All poster & card styles"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "海報與散場卡全樣式"
+          }
+        }
+      }
+    },
+    "年度海报、暗场胶片与票根": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Year posters, stage film & stubs"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "年度海報、暗場膠片與票根"
+          }
+        }
+      }
+    },
+    "免费版包含 %lld 场现场容量与 2 次智能识别。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Free includes %lld shows and 2 AI timetable scans."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "免費版包含 %lld 場現場容量與 2 次智慧辨識。"
+          }
+        }
+      }
+    },
+    "不再受免费版 %lld 场限制，每一场都留进足迹": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beyond the %lld-show free limit — keep every live night."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "不再受免費版 %lld 場限制，每一場都留進足跡"
+          }
+        }
+      }
+    },
+    "已达到免费 %lld 场上限": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Free %lld-show limit reached"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已達到免費 %lld 場上限"
+          }
+        }
+      }
+    },
+    "免费版最多可添加 %lld 场现场；删除现场可释放容量。开通 Pro 后不限制新增场次。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Free tier holds up to %lld shows; deleting frees a slot. Upgrade to Pro for unlimited shows."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "免費版最多可加入 %lld 場現場；刪除現場可釋放容量。開通 Pro 後不限制新增場次。"
+          }
+        }
+      }
+    },
+    "以特惠价升级，错过恢复原价；免费版仍可免费保存 %lld 场现场。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Upgrade with this offer before it returns to standard pricing. Free tier still keeps %lld shows."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "以特惠價升級，錯過恢復原價；免費版仍可免費保存 %lld 場現場。"
+          }
+        }
+      }
+    },
+    "免费 %lld 场容量": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld free shows"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "免費 %lld 場容量"
+          }
+        }
+      }
+    },
+    "已有现场保留 · 免费 %lld 场容量": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Existing shows kept · %lld free shows"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已有現場保留 · 免費 %lld 場容量"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

@@ -36,6 +36,20 @@ const TICKETMASTER_DOMAINS = [
 
 const REDIRECT_DOMAINS = ["dpurl.cn"];
 
+const EVENTBRITE_DOMAINS = [
+  "eventbrite.com",
+  "eventbrite.co.uk",
+  "eventbrite.ca",
+  "eventbrite.com.au",
+  "eventbrite.de",
+  "eventbrite.fr",
+  "eventbrite.es",
+  "eventbrite.ie",
+  "eventbrite.nl",
+  "eventbrite.sg",
+  "eventbrite.hk"
+];
+
 export class UnsupportedPlatformError extends Error {
   constructor(url) {
     super(`Unsupported show link platform: ${url}`);
@@ -65,6 +79,8 @@ export function detectPlatform(urlString) {
   if (matchesDomain(host, "dice.fm")) return "dice";
   if (matchesDomain(host, "axs.com")) return "axs";
   if (isLiveNationHost(host)) return "livenation";
+  if (EVENTBRITE_DOMAINS.some((domain) => matchesDomain(host, domain))) return "eventbrite";
+  if (matchesDomain(host, "bandsintown.com")) return "bandsintown";
 
   throw new UnsupportedPlatformError(urlString);
 }
@@ -208,6 +224,24 @@ export function normalizeUrl(urlString) {
 
   if (platform === "livenation") {
     const eventId = liveNationEventId(url.pathname);
+    return {
+      platform,
+      ...(eventId ? { eventId } : {}),
+      canonicalUrl: httpsUrlWithoutQuery(url)
+    };
+  }
+
+  if (platform === "eventbrite") {
+    const eventId = url.pathname.match(/(\d{8,})(?:\/)?$/i)?.[1];
+    return {
+      platform,
+      ...(eventId ? { eventId } : {}),
+      canonicalUrl: httpsUrlWithoutQuery(url)
+    };
+  }
+
+  if (platform === "bandsintown") {
+    const eventId = url.pathname.match(/\/e\/(\d+)/i)?.[1];
     return {
       platform,
       ...(eventId ? { eventId } : {}),

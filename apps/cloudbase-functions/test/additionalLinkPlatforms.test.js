@@ -43,6 +43,16 @@ const PLATFORM_CASES = [
     platform: "axs",
     url: "https://www.axs.com/events/1018298/le-sserafim-tickets?skin=cryptoarena",
     source: "axs"
+  },
+  {
+    platform: "eventbrite",
+    url: "https://www.eventbrite.com/e/sunset-rollercoaster-live-in-la-tickets-123456789012?aff=ebdssbdestsearch",
+    source: "eventbrite"
+  },
+  {
+    platform: "bandsintown",
+    url: "https://www.bandsintown.com/e/105981234-sunset-rollercoaster-at-the-fonda?came_from=257",
+    source: "bandsintown"
   }
 ];
 

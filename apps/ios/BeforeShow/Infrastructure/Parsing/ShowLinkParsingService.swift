@@ -86,10 +86,22 @@ enum ShowLinkPlatformCatalog {
         ("livenation.co.th", "Live Nation"),
         ("livenation.ae", "Live Nation"),
         ("livenation.co.uk", "Live Nation"),
-        ("livenation.app.link", "Live Nation")
+        ("livenation.app.link", "Live Nation"),
+        ("eventbrite.com", "Eventbrite"),
+        ("eventbrite.co.uk", "Eventbrite"),
+        ("eventbrite.ca", "Eventbrite"),
+        ("eventbrite.com.au", "Eventbrite"),
+        ("eventbrite.de", "Eventbrite"),
+        ("eventbrite.fr", "Eventbrite"),
+        ("eventbrite.es", "Eventbrite"),
+        ("eventbrite.ie", "Eventbrite"),
+        ("eventbrite.nl", "Eventbrite"),
+        ("eventbrite.sg", "Eventbrite"),
+        ("eventbrite.hk", "Eventbrite"),
+        ("bandsintown.com", "Bandsintown")
     ]
 
-    static let supportSummary = "秀动、大麦、猫眼、票星球、纷玩岛、网易云、Ticketmaster、DICE、AXS、Live Nation"
+    static let supportSummary = "秀动、大麦、猫眼、票星球、纷玩岛、网易云、Ticketmaster、DICE、AXS、Live Nation、Eventbrite、Bandsintown"
 
     /// 「如何获取链接」引导页的平台总览入口；与网页版 link-guide 保持同一份数据。
     static let guidePlatforms: [ShowLinkGuidePlatform] = [
@@ -102,7 +114,9 @@ enum ShowLinkPlatformCatalog {
         ShowLinkGuidePlatform(id: "ticketmaster", displayName: "Ticketmaster", overviewURL: "https://www.ticketmaster.com/", isDomestic: false),
         ShowLinkGuidePlatform(id: "dice", displayName: "DICE", overviewURL: "https://dice.fm/", isDomestic: false),
         ShowLinkGuidePlatform(id: "axs", displayName: "AXS", overviewURL: "https://www.axs.com/", isDomestic: false),
-        ShowLinkGuidePlatform(id: "livenation", displayName: "Live Nation", overviewURL: "https://www.livenation.com/", isDomestic: false)
+        ShowLinkGuidePlatform(id: "livenation", displayName: "Live Nation", overviewURL: "https://www.livenation.com/", isDomestic: false),
+        ShowLinkGuidePlatform(id: "eventbrite", displayName: "Eventbrite", overviewURL: "https://www.eventbrite.com/", isDomestic: false),
+        ShowLinkGuidePlatform(id: "bandsintown", displayName: "Bandsintown", overviewURL: "https://www.bandsintown.com/", isDomestic: false)
     ]
 
     /// 引导页排序：中文环境国内平台在前，其他语言海外平台在前；组内保持声明顺序。
@@ -117,6 +131,21 @@ enum ShowLinkPlatformCatalog {
         return domainEntries.first { entry in
             normalizedHost == entry.domain || normalizedHost.hasSuffix(".\(entry.domain)")
         }?.displayName
+    }
+
+    static func platformID(forHost host: String) -> String? {
+        guard let name = displayName(forHost: host) else { return nil }
+        return guidePlatforms.first(where: { $0.displayName == name })?.id
+    }
+
+    static func isOverseasLink(_ link: String) -> Bool {
+        let normalized = ShowLinkDraftParser.normalizedLink(link)
+        guard let host = URL(string: normalized)?.host()?.lowercased(),
+              let id = platformID(forHost: host),
+              let platform = guidePlatforms.first(where: { $0.id == id }) else {
+            return false
+        }
+        return !platform.isDomestic
     }
 }
 
@@ -139,33 +168,74 @@ protocol URLSessionProtocol: Sendable {
 extension URLSession: URLSessionProtocol {}
 
 struct RemoteShowLinkParsingService: ShowLinkParsingService {
+    static let defaultOverseasEndpoint = URL(string: "https://beforeshow.doublewaterapps.com/api/parse-show-link")!
+
     var client: BeforeShowCloudClient
     var calendar: Calendar
+    var overseasEndpoint: URL
 
     init(
         client: BeforeShowCloudClient,
-        calendar: Calendar = .current
+        calendar: Calendar = .current,
+        overseasEndpoint: URL = RemoteShowLinkParsingService.defaultOverseasEndpoint
     ) {
         self.client = client
         self.calendar = calendar
+        self.overseasEndpoint = overseasEndpoint
     }
 
     func parse(link: String) async throws -> ShowDraft {
+        let isOverseas = ShowLinkPlatformCatalog.isOverseasLink(link)
+        do {
+            let draft = try await requestRemoteDraft(link: link, preferOverseasEdge: isOverseas)
+            return try mapDraft(draft, link: link)
+        } catch let error as ShowLinkParsingError {
+            guard isOverseas, shouldTryOnDeviceFallback(for: error) else {
+                throw error
+            }
+            if let fallback = await OnDeviceEventPageParser.fetchDraft(from: link, session: client.session),
+               let mapped = try? mapDraft(fallback, link: link) {
+                return mapped
+            }
+            throw error
+        }
+    }
+
+    private func requestRemoteDraft(link: String, preferOverseasEdge: Bool) async throws -> LinkParsedDraft {
+        let body = RequestBody(
+            appInstanceId: client.credentials.appInstanceId,
+            appSignature: client.credentials.appSignature,
+            url: link
+        )
+
+        if preferOverseasEdge {
+            do {
+                let data = try await client.postJSON(url: overseasEndpoint, body: body)
+                return try decodeRemoteDraft(from: data)
+            } catch let error as ShowLinkParsingError where error != .networkFailure {
+                throw error
+            } catch {
+                // CF edge unreachable: fall back to CloudBase before surfacing network failure.
+            }
+        }
+
         let data: Data
         do {
-            data = try await client.postJSON(
-                path: "parseShowLink",
-                body: RequestBody(
-                    appInstanceId: client.credentials.appInstanceId,
-                    appSignature: client.credentials.appSignature,
-                    url: link
-                )
-            )
+            data = try await client.postJSON(path: "parseShowLink", body: body)
         } catch {
             throw ShowLinkParsingError.networkFailure
         }
 
-        let decoded = try JSONDecoder().decode(ParseResponse.self, from: data)
+        return try decodeRemoteDraft(from: data)
+    }
+
+    private func decodeRemoteDraft(from data: Data) throws -> LinkParsedDraft {
+        let decoded: ParseResponse
+        do {
+            decoded = try JSONDecoder().decode(ParseResponse.self, from: data)
+        } catch {
+            throw ShowLinkParsingError.invalidResponse
+        }
 
         guard decoded.ok, let draft = decoded.draft else {
             if decoded.error?.code == "UNSUPPORTED_PLATFORM" {
@@ -178,7 +248,16 @@ struct RemoteShowLinkParsingService: ShowLinkParsingService {
             throw ShowLinkParsingError.parseFailed(message)
         }
 
-        return try mapDraft(draft, link: link)
+        return draft
+    }
+
+    private func shouldTryOnDeviceFallback(for error: ShowLinkParsingError) -> Bool {
+        switch error {
+        case .parseFailed, .networkFailure:
+            return true
+        case .unsupportedSource, .invalidResponse, .notAShow:
+            return false
+        }
     }
 
     private func mapDraft(_ draft: LinkParsedDraft, link: String) throws -> ShowDraft {

@@ -30,6 +30,7 @@ enum AnalyticsEvent {
     case onboardingCompleted(method: String)
     case screenshotRecognized
     case showLinkParsed
+    case showLinkParseFailed(host: String, errorType: String)
     case duplicateShowBlocked(method: String, existingShowID: UUID)
     case proLimitReached
     /// 添加现场任一环节失败（解析 / 识别 / 校验 / 写库）；只带阶段与原因码，不带用户内容。
@@ -70,6 +71,7 @@ enum AnalyticsEvent {
         case .onboardingCompleted: "onboarding_completed"
         case .screenshotRecognized: "screenshot_recognized"
         case .showLinkParsed: "show_link_parsed"
+        case .showLinkParseFailed: "show_link_parse_failed"
         case .duplicateShowBlocked: "duplicate_show_blocked"
         case .proLimitReached: "pro_limit_reached"
         case .addShowFailed: "add_show_failed"
@@ -154,6 +156,8 @@ enum AnalyticsEvent {
             return ["show_id": showID.uuidString]
         case .addShowFailed(let method, let stage, let reason):
             return ["method": method, "stage": stage, "reason": reason]
+        case .showLinkParseFailed(let host, let errorType):
+            return ["host": host, "error_type": errorType]
         case .addShowAbandoned(let method, let blocker):
             return ["method": method, "blocker": blocker]
         case .listenPlaybackStarted(let source):

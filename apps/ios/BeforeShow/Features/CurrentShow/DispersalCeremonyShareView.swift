@@ -42,6 +42,9 @@ struct DispersalShareStep: View {
     let onDone: () -> Void
     let onBusyChange: (Bool) -> Void
 
+    @AppStorage(ProEntitlementStorage.appStorageKey) private var entitlementRawValue = ""
+    @State private var style: DispersalShareCardStyle = .paper
+    @State private var isShowingPaywall = false
     @State private var toast: BSToastPayload?
     @State private var isSaving = false
     @State private var isSharing = false
@@ -55,6 +58,14 @@ struct DispersalShareStep: View {
         isSaving || isSharing
     }
 
+    private var isProActive: Bool {
+        ProEntitlementStorage.decode(entitlementRawValue).isProActive
+    }
+
+    private var shareMaterialCount: Int {
+        max(1, 1 + (rating != nil ? 1 : 0) + (FootprintTextNormalizer.nonEmptyTrimmed(note) != nil ? 1 : 0))
+    }
+
     var body: some View {
         VStack(spacing: 0) {
             cardPreview
@@ -62,6 +73,11 @@ struct DispersalShareStep: View {
                 .padding(.top, 12)
                 .padding(.bottom, 8)
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
+
+            BSSharePosterStylePicker(selection: $style, isProActive: isProActive) {
+                isShowingPaywall = true
+            }
+            .padding(.top, 4)
 
             HStack(spacing: 9) {
                 exportButton(
@@ -119,13 +135,16 @@ struct DispersalShareStep: View {
         .task {
             editorialFontsReady = await BSEditorialFontLoader.ensureSongtiAvailable()
         }
-        .task(id: "\(editorialFontsReady)|\(isAmbientResolved)|\(rating ?? -1)|\(note)") {
+        .task(id: "\(editorialFontsReady)|\(isAmbientResolved)|\(style.rawValue)|\(rating ?? -1)|\(note)") {
             renderedImage = nil
             guard editorialFontsReady, isAmbientResolved else { return }
             // Let the preview settle before the off-screen render takes the main thread.
             try? await Task.sleep(for: .milliseconds(300))
             guard !Task.isCancelled else { return }
             renderedImage = renderCard(ambient: ambientColor)
+        }
+        .sheet(isPresented: $isShowingPaywall) {
+            ProPaywallSheetView()
         }
     }
 
@@ -157,6 +176,7 @@ struct DispersalShareStep: View {
             identity: identity,
             rating: rating,
             note: note,
+            style: style,
             ambientColor: ambientColor,
             transitionNamespace: transitionNamespace
         )
@@ -218,6 +238,7 @@ struct DispersalShareStep: View {
 
         do {
             try await FootprintPhotoLibrary.save(image)
+            ProductAnalytics.capture(.memoryCardShared(showID: show.id, materialCount: shareMaterialCount))
             presentToast(
                 .success,
                 message: BSLocalization.text("已保存到相册")
@@ -262,6 +283,7 @@ struct DispersalShareStep: View {
                 )
                 return
             }
+            ProductAnalytics.capture(.memoryCardShared(showID: show.id, materialCount: shareMaterialCount))
         } catch {
             presentToast(
                 .failure,
@@ -292,6 +314,7 @@ struct DispersalShareStep: View {
             identity: identity,
             rating: rating,
             note: note,
+            style: style,
             ambientColor: ambient
         )
     }

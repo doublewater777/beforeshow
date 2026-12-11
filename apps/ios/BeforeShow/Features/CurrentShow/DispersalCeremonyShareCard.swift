@@ -1,6 +1,24 @@
 import SwiftUI
 import UIKit
 
+enum DispersalShareCardStyle: String, BSSharePosterStyle {
+    case paper
+    case stage
+    case ticket
+
+    var id: String { rawValue }
+
+    var title: String {
+        switch self {
+        case .paper: BSLocalization.text("手账纸")
+        case .stage: BSLocalization.text("暗场胶片")
+        case .ticket: BSLocalization.text("散场票根")
+        }
+    }
+
+    var isPro: Bool { self != .paper }
+}
+
 enum DispersalCeremonyShareExport {
     static let renderSize = CGSize(width: 360, height: 640)
     static let renderScale: CGFloat = 3
@@ -11,6 +29,7 @@ enum DispersalCeremonyShareExport {
         identity: FootprintDetailIdentity,
         rating: Int?,
         note: String,
+        style: DispersalShareCardStyle = .paper,
         ambientColor: Color? = nil
     ) -> UIImage? {
         let card = DispersalCeremonyShareCard(
@@ -18,6 +37,7 @@ enum DispersalCeremonyShareExport {
             identity: identity,
             rating: rating,
             note: note,
+            style: style,
             ambientColor: ambientColor
         )
         .frame(width: renderSize.width, height: renderSize.height)
@@ -49,6 +69,7 @@ struct DispersalCeremonyShareCard: View {
     let identity: FootprintDetailIdentity
     let rating: Int?
     let note: String
+    let style: DispersalShareCardStyle
     let ambientColor: Color?
     let transitionNamespace: Namespace.ID?
 
@@ -60,6 +81,7 @@ struct DispersalCeremonyShareCard: View {
         identity: FootprintDetailIdentity,
         rating: Int?,
         note: String,
+        style: DispersalShareCardStyle = .paper,
         ambientColor: Color? = nil,
         transitionNamespace: Namespace.ID? = nil
     ) {
@@ -67,6 +89,7 @@ struct DispersalCeremonyShareCard: View {
         self.identity = identity
         self.rating = rating
         self.note = note
+        self.style = style
         self.ambientColor = ambientColor
         self.transitionNamespace = transitionNamespace
     }
@@ -84,11 +107,218 @@ struct DispersalCeremonyShareCard: View {
     var body: some View {
         GeometryReader { proxy in
             let scale = proxy.size.width / Self.base.width
-            paper
+            canvas
                 .frame(width: Self.base.width, height: Self.base.height)
                 .scaleEffect(scale, anchor: .topLeading)
                 .frame(width: proxy.size.width, height: proxy.size.height, alignment: .topLeading)
         }
+    }
+
+    @ViewBuilder
+    private var canvas: some View {
+        switch style {
+        case .paper:
+            paper
+        case .stage:
+            stageFilm
+        case .ticket:
+            collectorTicket
+        }
+    }
+
+    private var stageFilm: some View {
+        let glow = ambientColor ?? BSColor.Stage.accent
+        let ratingInk = currentRating?.stageInk ?? BSColor.Stage.accent
+        return ZStack(alignment: .topLeading) {
+            BSColor.Stage.background
+            RadialGradient(
+                colors: [glow.opacity(0.32), .clear],
+                center: .top,
+                startRadius: 10,
+                endRadius: 340
+            )
+
+            VStack(alignment: .leading, spacing: 0) {
+                HStack {
+                    Text(BSLocalization.format("第 %lld 场", identity.showOrdinal))
+                    Spacer()
+                    Text(BSDateFormat.dottedDate(show.effectiveDate, calendar: calendar))
+                        .monospacedDigit()
+                }
+                .font(.system(size: 10, weight: .semibold))
+                .tracking(1.6)
+                .foregroundStyle(BSColor.Stage.muted)
+
+                ShowCoverImageView(
+                    urlString: show.coverImageURL,
+                    aspectRatio: 3.0 / 4.0,
+                    contentMode: .fill,
+                    cornerRadius: BSRadius.md,
+                    restoresPersistedImageOnFirstFrame: true
+                )
+                .frame(width: 214, height: 285)
+                .overlay(
+                    RoundedRectangle(cornerRadius: BSRadius.md)
+                        .stroke(Color.white.opacity(0.14), lineWidth: 1)
+                )
+                .shadow(color: .black.opacity(0.55), radius: 20, y: 12)
+                .frame(maxWidth: .infinity)
+                .padding(.top, 18)
+
+                VStack(alignment: .leading, spacing: 8) {
+                    Text(DispersalCeremonyCardCopy.serifTitle(show.name))
+                        .font(BSFont.Editorial.song(size: 25, weight: .black))
+                        .foregroundStyle(BSColor.Stage.heroIvory)
+                        .lineLimit(2)
+                        .minimumScaleFactor(0.75)
+
+                    HStack(spacing: 8) {
+                        Text(currentRating?.label ?? BSLocalization.text("已落幕"))
+                            .font(BSFont.Editorial.song(size: 13, weight: .bold))
+                            .foregroundStyle(ratingInk)
+                            .padding(.horizontal, 8)
+                            .padding(.vertical, 3)
+                            .background(ratingInk.opacity(0.14), in: Capsule())
+                        if let cityText {
+                            Text(cityText)
+                                .font(.system(size: 12))
+                                .foregroundStyle(BSColor.Stage.muted)
+                        }
+                        if let venue = FootprintTextNormalizer.nonEmptyTrimmed(show.venueName) {
+                            Text(venue)
+                                .font(.system(size: 12))
+                                .foregroundStyle(BSColor.Stage.muted)
+                                .lineLimit(1)
+                        }
+                    }
+
+                    Text(noteCopy)
+                        .font(BSFont.Editorial.song(size: 14))
+                        .foregroundStyle(BSColor.Stage.foreground.opacity(0.88))
+                        .lineSpacing(5)
+                        .lineLimit(3)
+                        .padding(.top, 4)
+                }
+                .padding(.top, 20)
+
+                Spacer(minLength: 10)
+
+                HStack {
+                    Text(DispersalCeremonyCardCopy.footerLeading(identity: identity))
+                        .font(.system(size: 11))
+                        .foregroundStyle(BSColor.Stage.muted)
+                        .lineLimit(1)
+                    Spacer()
+                    BSShareByline(tone: BSColor.Stage.muted)
+                }
+            }
+            .padding(.horizontal, Self.margin)
+            .padding(.vertical, 22)
+        }
+        .clipped()
+    }
+
+    private var collectorTicket: some View {
+        let ratingInk = currentRating?.stageInk ?? BSColor.Stage.accent
+        return ZStack {
+            BSColor.Stage.background
+            VStack(spacing: 0) {
+                VStack(alignment: .leading, spacing: 14) {
+                    HStack(alignment: .top) {
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text(verbatim: "ADMIT ONE")
+                                .font(.system(size: 9, weight: .bold))
+                                .tracking(2.2)
+                                .foregroundStyle(BSColor.Stage.accent)
+                            Text(verbatim: DispersalCeremonyCardCopy.ticketNumber(ordinal: identity.showOrdinal))
+                                .font(BSFont.Editorial.numerals(size: 18))
+                                .foregroundStyle(BSColor.Stage.heroIvory)
+                        }
+                        Spacer()
+                        Text(currentRating?.label ?? BSLocalization.text("已落幕"))
+                            .font(BSFont.Editorial.song(size: 14, weight: .black))
+                            .foregroundStyle(ratingInk)
+                            .padding(.horizontal, 9)
+                            .padding(.vertical, 4)
+                            .overlay(Rectangle().stroke(ratingInk, lineWidth: 1.5))
+                            .rotationEffect(.degrees(-4))
+                    }
+
+                    HStack(spacing: 14) {
+                        ShowCoverImageView(
+                            urlString: show.coverImageURL,
+                            aspectRatio: 3.0 / 4.0,
+                            contentMode: .fill,
+                            cornerRadius: 8,
+                            restoresPersistedImageOnFirstFrame: true
+                        )
+                        .frame(width: 108, height: 144)
+
+                        VStack(alignment: .leading, spacing: 8) {
+                            Text(DispersalCeremonyCardCopy.serifTitle(show.name))
+                                .font(BSFont.Editorial.song(size: 21, weight: .black))
+                                .foregroundStyle(BSColor.Stage.heroIvory)
+                                .lineLimit(3)
+                                .minimumScaleFactor(0.75)
+                            Text(BSDateFormat.dottedDate(show.effectiveDate, calendar: calendar))
+                                .font(BSFont.Editorial.numerals(size: 14))
+                                .foregroundStyle(BSColor.Stage.muted)
+                            if let place = [cityText, FootprintTextNormalizer.nonEmptyTrimmed(show.venueName)].compactMap({ $0 }).joined(separator: " · ") as String?, !place.isEmpty {
+                                Text(place)
+                                    .font(.system(size: 12))
+                                    .foregroundStyle(BSColor.Stage.muted)
+                                    .lineLimit(2)
+                            }
+                        }
+                    }
+
+                    Text(noteCopy)
+                        .font(BSFont.Editorial.song(size: 14.5))
+                        .foregroundStyle(BSColor.Stage.foreground.opacity(0.9))
+                        .lineSpacing(6)
+                        .lineLimit(4)
+                        .padding(.top, 6)
+                }
+                .padding(22)
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+
+                Rectangle()
+                    .stroke(style: StrokeStyle(lineWidth: 1, dash: [5, 5]))
+                    .foregroundStyle(BSColor.Stage.border)
+                    .frame(height: 1)
+                    .padding(.horizontal, 14)
+
+                VStack(alignment: .leading, spacing: 10) {
+                    Barcode()
+                        .fill(BSColor.Stage.foreground.opacity(0.85))
+                        .frame(height: 22)
+                    HStack {
+                        Text(DispersalCeremonyCardCopy.footerLeading(identity: identity))
+                            .font(.system(size: 11))
+                            .foregroundStyle(BSColor.Stage.muted)
+                            .lineLimit(1)
+                        Spacer()
+                        BSShareByline(tone: BSColor.Stage.muted)
+                    }
+                }
+                .padding(.horizontal, 22)
+                .padding(.vertical, 18)
+            }
+            .background(BSColor.Stage.surface, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+            .overlay(
+                RoundedRectangle(cornerRadius: 20, style: .continuous)
+                    .stroke(BSColor.Stage.border, lineWidth: 1)
+            )
+            .padding(20)
+        }
+        .clipped()
+    }
+
+    private var noteCopy: String {
+        if let trimmed = FootprintTextNormalizer.nonEmptyTrimmed(note) {
+            return "\u{201C}\(trimmed)\u{201D}"
+        }
+        return BSLocalization.text("散场了，现场的心跳收进这里。")
     }
 
     private var paper: some View {

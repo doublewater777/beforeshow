@@ -684,6 +684,7 @@
 		DE70A6592370CCFC76829FAF /* ListeningAudioIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CCBE5B1E5667B970571AAEE /* ListeningAudioIntents.swift */; };
 		DF1E9552C62F50DF23EEBF66 /* AppReviewPrompt.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7AA2EBCBFAD8A19C50D7360 /* AppReviewPrompt.swift */; };
 		DF2192751BDD382ED9DC4364 /* CurrentShowHomeArrivalLifecycleTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2AED59D80D0A5BC356BF8C77 /* CurrentShowHomeArrivalLifecycleTests.swift */; };
+		DF310805F63E655509B79012 /* OnDeviceEventPageParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8FD01E4630F1AE6AC9F31040 /* OnDeviceEventPageParser.swift */; };
 		DF371798FE738EEA1FE42E27 /* FootprintStarKeys.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3294E18C9F4F6F982A7F913D /* FootprintStarKeys.swift */; };
 		DF7ECF6B4884A19792A19061 /* WidgetTileModifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E7BE49BE8B4446E372FA9D4 /* WidgetTileModifier.swift */; };
 		DF82C131F90F4F00B91A4BDA /* FootprintDemoTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C10FA83DBC759E09531CD4BF /* FootprintDemoTests.swift */; };
@@ -1251,6 +1252,7 @@
 		8EB088C3C20314302DA73FBA /* ListeningOverviewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ListeningOverviewView.swift; sourceTree = "<group>"; };
 		8F56BBB67EE50A54869C62F3 /* ListeningTodayDiscTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ListeningTodayDiscTests.swift; sourceTree = "<group>"; };
 		8F8A1A1556F9DA8BBC407024 /* ScrollCompatibilityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScrollCompatibilityTests.swift; sourceTree = "<group>"; };
+		8FD01E4630F1AE6AC9F31040 /* OnDeviceEventPageParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnDeviceEventPageParser.swift; sourceTree = "<group>"; };
 		8FD3CB707C012D15BB348F16 /* ShowAsset.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShowAsset.swift; sourceTree = "<group>"; };
 		8FE80D6C4FA230D4E9E7CD9B /* FootprintArtistViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FootprintArtistViews.swift; sourceTree = "<group>"; };
 		90219278AD81DF57FA6FBBDE /* ListeningPickStyleTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ListeningPickStyleTests.swift; sourceTree = "<group>"; };
@@ -1701,6 +1703,7 @@
 			children = (
 				113B8749CE744AFDD01CD8E7 /* ApprovedShowCatalogService.swift */,
 				45934EC16C3BC36299A30394 /* ApprovedShowSetlistSyncService.swift */,
+				8FD01E4630F1AE6AC9F31040 /* OnDeviceEventPageParser.swift */,
 				14AB48B1CD64EC4C2425077E /* RemoteTimetableRecognitionService.swift */,
 				0AF24D2F1114D95B77745D7A /* ShowLinkDraftParser.swift */,
 				5D105DBF871126A59F70A572 /* ShowLinkParsingService.swift */,
@@ -3508,6 +3511,7 @@
 				0A42CFCBE7188D24E0CE5A36 /* NotificationDeepLinkRouting.swift in Sources */,
 				5E5929E9F0B3149274A2C0CC /* NotificationPortfolioPlanner.swift in Sources */,
 				19645DC456965F57A491F211 /* NotificationSchedulingModels.swift in Sources */,
+				DF310805F63E655509B79012 /* OnDeviceEventPageParser.swift in Sources */,
 				FC78E4E2F48A2B6BE9C4929B /* OnDeviceShowScreenshotRecognizer.swift in Sources */,
 				F2BC1E7A7FBF5BD29809762E /* OnboardingFlow.swift in Sources */,
 				2AC8D8C3CFC67227869E894A /* OpeningFamiliarityCoordinator.swift in Sources */,

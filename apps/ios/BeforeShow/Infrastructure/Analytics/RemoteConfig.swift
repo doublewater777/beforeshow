@@ -13,6 +13,21 @@ enum RemoteConfig {
     /// flag 关闭时沿用现有文案，App Store 已审文案不变。
     enum FlagKey {
         static let winbackSaveCopyVariant = "winback-save-copy-variant"
+        static let freeShowCapacityVariant = "free-show-capacity-variant"
+    }
+
+    enum FreeShowCapacityVariant: String {
+        case control = "control"
+        case cap8 = "cap_8"
+        case cap5 = "cap_5"
+
+        var capacity: Int {
+            switch self {
+            case .control: return 15
+            case .cap8: return 8
+            case .cap5: return 5
+            }
+        }
     }
 
     enum WinbackSaveCopyVariant: String {
@@ -68,5 +83,18 @@ struct WinbackCopyExperiment: Equatable {
 
     var superPropertyValue: String {
         variant.rawValue
+    }
+}
+
+struct FreeShowCapacityExperiment: Equatable {
+    let variant: RemoteConfig.FreeShowCapacityVariant
+    let isFlagResolved: Bool
+
+    static func resolve(variantKey: String?) -> FreeShowCapacityExperiment {
+        guard let variantKey,
+              let variant = RemoteConfig.FreeShowCapacityVariant(rawValue: variantKey) else {
+            return FreeShowCapacityExperiment(variant: .control, isFlagResolved: false)
+        }
+        return FreeShowCapacityExperiment(variant: variant, isFlagResolved: true)
     }
 }

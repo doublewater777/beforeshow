@@ -5,7 +5,7 @@ export const TICKETMASTER_DISCOVERY_API =
 export async function fetchTicketmasterEvent({
   eventId,
   canonicalUrl = "",
-  apiKey = process.env.TICKETMASTER_API_KEY,
+  apiKey = typeof process !== "undefined" ? process.env?.TICKETMASTER_API_KEY : undefined,
   fetch = globalThis.fetch
 } = {}) {
   const id = stringValue(eventId);

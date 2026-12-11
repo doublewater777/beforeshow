@@ -129,6 +129,102 @@ final class ProductAnalyticsTests: XCTestCase {
         XCTAssertNil(FootprintBookRecap.forYear(2025, archived: [past1], allShows: [past1], now: now))
     }
 
+    func testOverseasLinkPlatformsIncludeEventbriteAndBandsintown() {
+        XCTAssertEqual(ShowLinkPlatformCatalog.displayName(forHost: "www.eventbrite.com"), "Eventbrite")
+        XCTAssertEqual(ShowLinkPlatformCatalog.displayName(forHost: "www.eventbrite.co.uk"), "Eventbrite")
+        XCTAssertEqual(ShowLinkPlatformCatalog.displayName(forHost: "www.bandsintown.com"), "Bandsintown")
+    }
+
+    func testHighEmotionReviewPromptRules() {
+        XCTAssertFalse(AppReviewPromptPolicy.shouldPromptAfterDispersal(rating: nil))
+        XCTAssertFalse(AppReviewPromptPolicy.shouldPromptAfterDispersal(rating: 3))
+        XCTAssertTrue(AppReviewPromptPolicy.shouldPromptAfterDispersal(rating: 4))
+        XCTAssertTrue(AppReviewPromptPolicy.shouldPromptAfterDispersal(rating: 5))
+
+        let suiteName = "AppReviewPromptPolicyTests.\(UUID().uuidString)"
+        let defaults = UserDefaults(suiteName: suiteName)!
+        defer { defaults.removePersistentDomain(forName: suiteName) }
+
+        XCTAssertFalse(AppReviewPromptPolicy.recordLiveActivityReturn(defaults: defaults))
+        XCTAssertFalse(AppReviewPromptPolicy.recordLiveActivityReturn(defaults: defaults))
+        XCTAssertTrue(AppReviewPromptPolicy.recordLiveActivityReturn(defaults: defaults))
+    }
+
+    func testDispersalShareCardStylesGateProLooks() {
+        XCTAssertEqual(DispersalShareCardStyle.allCases, [.paper, .stage, .ticket])
+        XCTAssertFalse(DispersalShareCardStyle.paper.isPro)
+        XCTAssertTrue(DispersalShareCardStyle.stage.isPro)
+        XCTAssertTrue(DispersalShareCardStyle.ticket.isPro)
+    }
+
+    func testFreeShowCapacityExperimentAndGrandfathering() {
+        XCTAssertEqual(ProFeatureGate.effectiveFreeShowCapacity(variantKey: nil, existingSelfAddedCount: 0), 15)
+        XCTAssertEqual(ProFeatureGate.effectiveFreeShowCapacity(variantKey: "control", existingSelfAddedCount: 2), 15)
+        XCTAssertEqual(ProFeatureGate.effectiveFreeShowCapacity(variantKey: "cap_8", existingSelfAddedCount: 3), 8)
+        XCTAssertEqual(ProFeatureGate.effectiveFreeShowCapacity(variantKey: "cap_5", existingSelfAddedCount: 2), 5)
+        // Existing live users who already have >8 shows keep 15-show grandfather capacity
+        XCTAssertEqual(ProFeatureGate.effectiveFreeShowCapacity(variantKey: "cap_8", existingSelfAddedCount: 10), 15)
+        XCTAssertEqual(ProFeatureGate.effectiveFreeShowCapacity(variantKey: "cap_5", existingSelfAddedCount: 9), 15)
+    }
+
+    func testShowLinkParseFailedSanitizesHostAndCapturesErrorType() {
+        XCTAssertEqual(
+            AddShowFailureReason.sanitizedLinkHost(from: "https://www.eventbrite.co.uk/e/secret-show-12345678?utm=foo"),
+            "eventbrite.co.uk"
+        )
+        XCTAssertEqual(
+            AddShowFailureReason.sanitizedLinkHost(from: "kktix.cc/events/abc"),
+            "kktix.cc"
+        )
+        XCTAssertEqual(
+            AddShowFailureReason.sanitizedLinkHost(from: "   "),
+            "invalid"
+        )
+        let event = AnalyticsEvent.showLinkParseFailed(host: "axs.com", errorType: "parse_failed")
+        XCTAssertEqual(event.name, "show_link_parse_failed")
+        XCTAssertEqual(event.properties["host"] as? String, "axs.com")
+        XCTAssertEqual(event.properties["error_type"] as? String, "parse_failed")
+    }
+
+    func testOverseasLinkRoutesToCloudflareEdgeAndFallsBackToOnDeviceJSONLD() async throws {
+        XCTAssertTrue(ShowLinkPlatformCatalog.isOverseasLink("https://www.eventbrite.com/e/test-12345678"))
+        XCTAssertTrue(ShowLinkPlatformCatalog.isOverseasLink("https://www.bandsintown.com/e/123456"))
+        XCTAssertFalse(ShowLinkPlatformCatalog.isOverseasLink("https://m.damai.cn/shows/item.html?itemId=123"))
+
+        let requestedURLs = LockedBox<[String]>([])
+        let failJSON = #"{"ok":false,"error":{"code":"PARSE_FAILED","message":"403 blocked"}}"#
+        let eventHTML = """
+        <html><head><script type="application/ld+json">
+        {"@type":"MusicEvent","name":"Fred again.. Live","startDate":"2026-10-20T20:00:00+01:00","location":{"name":"Alexandra Palace","address":{"addressLocality":"London","streetAddress":"Alexandra Palace Way"}},"performer":[{"name":"Fred again.."}]}
+        </script></head><body></body></html>
+        """
+
+        let session = RoutingMockSession { request in
+            let url = request.url?.absoluteString ?? ""
+            requestedURLs.append(url)
+            if url.contains("/api/parse-show-link") {
+                return (Data(failJSON.utf8), 200)
+            }
+            return (Data(eventHTML.utf8), 200)
+        }
+
+        let service = RemoteShowLinkParsingService(
+            client: BeforeShowCloudClient(
+                rootURL: URL(string: "https://cloudbase.example")!,
+                credentials: BeforeShowAppCredentials(appInstanceId: "inst", appSignature: "sig"),
+                session: session
+            )
+        )
+
+        let draft = try await service.parse(link: "https://www.eventbrite.co.uk/e/fred-again-123456789")
+        XCTAssertEqual(draft.name, "Fred again.. Live")
+        XCTAssertEqual(draft.city, "London")
+        XCTAssertEqual(draft.venueName, "Alexandra Palace")
+        XCTAssertEqual(draft.artists.map(\.name), ["Fred again.."])
+        XCTAssertEqual(requestedURLs.snapshot.first, RemoteShowLinkParsingService.defaultOverseasEndpoint.absoluteString)
+        XCTAssertEqual(requestedURLs.snapshot.last, "https://www.eventbrite.co.uk/e/fred-again-123456789")
+    }
+
     @MainActor
     func testContextResolvesCurrentShowPhase() throws {
         let now = date(day: 15, hour: 12)
@@ -169,5 +265,29 @@ final class ProductAnalyticsTests: XCTestCase {
 
     private func date(day: Int, hour: Int) -> Date {
         DateComponents(calendar: calendar, timeZone: calendar.timeZone, year: 2026, month: 6, day: day, hour: hour).date!
+    }
+}
+
+private final class LockedBox<Value>: @unchecked Sendable {
+    private let lock = NSLock()
+    private var value: Value
+    init(_ value: Value) { self.value = value }
+    var snapshot: Value { lock.withLock { value } }
+    func append<Element>(_ element: Element) where Value == [Element] {
+        lock.withLock { value.append(element) }
+    }
+}
+
+private struct RoutingMockSession: URLSessionProtocol {
+    let handler: @Sendable (URLRequest) -> (Data, Int)
+    func data(for request: URLRequest) async throws -> (Data, URLResponse) {
+        let (data, status) = handler(request)
+        let response = HTTPURLResponse(
+            url: request.url ?? URL(string: "https://example.com")!,
+            statusCode: status,
+            httpVersion: nil,
+            headerFields: nil
+        )!
+        return (data, response)
     }
 }

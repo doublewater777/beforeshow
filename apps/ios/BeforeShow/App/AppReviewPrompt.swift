@@ -4,17 +4,38 @@ import UIKit
 
 enum AppReviewPromptMoment: String {
     case listenedToSong
+    case dispersalRatedHigh
+    case liveActivityReturned
     case settings
 }
 
 enum AppReviewPromptPolicy {
     static let lastPromptAtKey = "appReview.lastPromptAt"
     static let lastPromptVersionKey = "appReview.lastPromptVersion"
+    static let liveActivityReturnCountKey = "appReview.liveActivityReturnCount"
+    static let liveActivityReturnThreshold = 3
     static let minimumInterval: TimeInterval = 90 * 24 * 60 * 60
 
     static func presentationDelayNanoseconds(for moment: AppReviewPromptMoment) -> UInt64 {
-        // Let playback settle before presenting the review card.
-        moment == .listenedToSong ? 2_000_000_000 : 800_000_000
+        switch moment {
+        case .listenedToSong:
+            return 2_000_000_000
+        case .dispersalRatedHigh, .liveActivityReturned:
+            return 1_200_000_000
+        case .settings:
+            return 800_000_000
+        }
+    }
+
+    static func shouldPromptAfterDispersal(rating: Int?) -> Bool {
+        (rating ?? 0) >= 4
+    }
+
+    @discardableResult
+    static func recordLiveActivityReturn(defaults: UserDefaults) -> Bool {
+        let nextCount = defaults.integer(forKey: liveActivityReturnCountKey) + 1
+        defaults.set(nextCount, forKey: liveActivityReturnCountKey)
+        return nextCount >= liveActivityReturnThreshold
     }
 
     static func shouldPrompt(
@@ -91,6 +112,17 @@ enum AppReviewPrompt {
             )
             requestNativeReview()
         }
+    }
+
+    @MainActor
+    static func recordLiveActivityReturn(
+        now: Date = Date(),
+        defaults: UserDefaults = .standard,
+        version: String = AppVersionInformation.current.marketingVersion,
+        arguments: [String] = ProcessInfo.processInfo.arguments
+    ) {
+        guard AppReviewPromptPolicy.recordLiveActivityReturn(defaults: defaults) else { return }
+        consider(.liveActivityReturned, now: now, defaults: defaults, version: version, arguments: arguments)
     }
 
     @MainActor

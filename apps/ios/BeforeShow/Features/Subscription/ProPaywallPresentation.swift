@@ -150,17 +150,19 @@ struct ProPaywallBenefitCard: View {
         let detail: String
     }
 
-    static let headline = Benefit(
-        icon: "infinity",
-        title: BSLocalization.text("无限添加现场"),
-        detail: BSLocalization.text("不再受免费版 15 场限制，每一场都留进足迹")
-    )
+    static var headline: Benefit {
+        Benefit(
+            icon: "infinity",
+            title: BSLocalization.text("无限添加现场"),
+            detail: BSLocalization.format("不再受免费版 %lld 场限制，每一场都留进足迹", ProFeatureGate.effectiveFreeShowCapacity())
+        )
+    }
 
     static let others = [
         Benefit(icon: "sparkles", title: BSLocalization.text("时刻表智能识别"), detail: BSLocalization.text("截图识别排期，不限次数")),
         Benefit(icon: "opticaldisc", title: BSLocalization.text("「挑一张」全部样式"), detail: BSLocalization.text("3D 唱片柜、旋转木马等")),
         Benefit(icon: "music.note", title: BSLocalization.text("星空音阶与星图"), detail: BSLocalization.text("4 种音阶，4 个星座")),
-        Benefit(icon: "photo.on.rectangle", title: BSLocalization.text("年度海报全部样式"), detail: BSLocalization.text("票根、海报墙")),
+        Benefit(icon: "photo.on.rectangle", title: BSLocalization.text("海报与散场卡全样式"), detail: BSLocalization.text("年度海报、暗场胶片与票根")),
         Benefit(
             icon: "music.note.list",
             title: BSLocalization.text("歌单导入音乐 App"),

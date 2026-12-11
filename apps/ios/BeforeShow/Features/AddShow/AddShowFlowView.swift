@@ -443,7 +443,7 @@ struct AddShowFlowView: View {
             draft.source = .manual
             hasImportedDraft = false
             linkFailure = AddShowLinkFailurePresentation.resolve(error)
-            reportFailure(stage: "link_parse", error: error)
+            AddShowFailureReason.captureLinkParseFailure(method: sheet.rawValue, rawLink: requestedLink, error: error)
         }
     }
 

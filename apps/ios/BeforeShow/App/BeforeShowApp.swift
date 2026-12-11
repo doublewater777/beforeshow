@@ -181,6 +181,7 @@ struct BeforeShowApp: App {
                     ProductAnalytics.capture(.appOpenedFrom(
                         source: .liveActivity, destination: deepLink.destination.rawValue, feature: nil
                     ))
+                    AppReviewPrompt.recordLiveActivityReturn()
                     NotificationDeepLinkRouter.shared.route(to: deepLink)
                 }
             }
