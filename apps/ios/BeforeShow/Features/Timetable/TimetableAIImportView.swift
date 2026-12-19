@@ -115,9 +115,6 @@ struct TimetableAIImportView: View {
         .onChange(of: text) { _, _ in error = nil }
         .onAppear {
             checkClipboard()
-            #if DEBUG
-            if let sample = ProcessInfo.processInfo.environment["BS_TIMETABLE_IMPORT_SAMPLE"] { text = sample }
-            #endif
         }
     }
 

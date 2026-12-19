@@ -62,7 +62,7 @@ struct AppIconSettingsView: View {
         .navigationTitle(BSLocalization.text("App 图标"))
         .navigationBarTitleDisplayMode(.inline)
         .sheet(isPresented: $isShowingPaywall) { ProPaywallSheetView() }
-        .bsToastOverlay(toast, bottomPadding: 28)
+        .bsToastOverlay($toast, bottomPadding: 28)
     }
 
     private func tile(_ option: AppIconOption) -> some View {

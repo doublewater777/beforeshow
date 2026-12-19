@@ -125,7 +125,7 @@ final class FootprintMoreArchivesTests: XCTestCase {
         var facts = CurrentShowRecordFacts()
         facts.ticketPriceText = "¥380"
         facts.setlistCount = 3
-        let ended = CurrentShowRecordKit.rows(phase: .ended, facts: facts)
+        let ended = CurrentShowRecordKit.kinds(for: .ended).map { CurrentShowRecordKit.row($0, phase: .ended, facts: facts) }
         let byKind = Dictionary(uniqueKeysWithValues: ended.map { ($0.kind, $0) })
         XCTAssertEqual(byKind[.setlist]?.action, "›")
         // 花销的数值在卡片里分栏，没填的不展示。
@@ -136,12 +136,12 @@ final class FootprintMoreArchivesTests: XCTestCase {
         XCTAssertEqual(byKind[.merch]?.action, "拍一张")
         XCTAssertEqual(byKind[.merch]?.emphasizesAction, true)
 
-        let live = CurrentShowRecordKit.rows(phase: .live, facts: facts)
+        let live = CurrentShowRecordKit.kinds(for: .live).map { CurrentShowRecordKit.row($0, phase: .live, facts: facts) }
         XCTAssertEqual(live.map(\.kind), [.setlist, .merch, .spending])
         XCTAssertEqual(live.first?.action, "打勾")
 
         // 还没散场时花销是「填上」，散场后才是「补上」。
-        let pre = CurrentShowRecordKit.rows(phase: .pre, facts: facts)
+        let pre = CurrentShowRecordKit.kinds(for: .pre).map { CurrentShowRecordKit.row($0, phase: .pre, facts: facts) }
         XCTAssertEqual(pre.first { $0.kind == .spending }?.action, "填上")
     }
 

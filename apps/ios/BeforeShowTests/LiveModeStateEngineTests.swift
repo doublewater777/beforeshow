@@ -38,7 +38,6 @@ final class LiveModeStateEngineTests: XCTestCase {
         let state = LiveModeStateEngine.calculate(days: [day], now: date(12, 0))
 
         XCTAssertEqual(state.phase, .upcoming(firstStartsAt: date(14, 0)))
-        XCTAssertFalse(state.isLiveOnStage)
         XCTAssertTrue(state.currentPerformances.isEmpty)
         XCTAssertEqual(state.upcomingPerformances.count, 1)
         XCTAssertEqual(state.upcomingPerformances.first?.artistName, "The Smile")
@@ -71,7 +70,6 @@ final class LiveModeStateEngineTests: XCTestCase {
         // Now is 14:30 (p1 is playing, p2 starts in 50 minutes > 30m)
         var state = LiveModeStateEngine.calculate(days: [day], now: date(14, 30))
         XCTAssertEqual(state.phase, .active)
-        XCTAssertTrue(state.isLiveOnStage)
         XCTAssertEqual(state.currentPerformances.count, 1)
         XCTAssertEqual(state.currentPerformances.first?.artistName, "Fontaines D.C.")
         XCTAssertEqual(state.upcomingPerformances.first?.artistName, "Idles")
@@ -267,7 +265,6 @@ final class LiveModeStateEngineTests: XCTestCase {
         // At 23:00 (after Day 1 ends at 22:00, before Day 2 starts at 39:00)
         let state = LiveModeStateEngine.calculate(days: days, now: date(23, 0))
         XCTAssertEqual(state.phase, .dayEnded(nextDayStartsAt: date(39, 0)))
-        XCTAssertFalse(state.isLiveOnStage)
         XCTAssertTrue(state.currentPerformances.isEmpty)
         XCTAssertEqual(state.upcomingPerformances.first?.artistName, "New Order")
     }
@@ -289,7 +286,6 @@ final class LiveModeStateEngineTests: XCTestCase {
         // At 23:30 (after final set ends at 23:00)
         let state = LiveModeStateEngine.calculate(days: [day], now: date(23, 30))
         XCTAssertEqual(state.phase, .fullyEnded)
-        XCTAssertFalse(state.isLiveOnStage)
         XCTAssertTrue(state.currentPerformances.isEmpty)
         XCTAssertTrue(state.upcomingPerformances.isEmpty)
     }

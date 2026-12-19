@@ -9,8 +9,6 @@ import UIKit
 struct AddShowFlowView: View {
     @Environment(\.modelContext) private var modelContext
     @Query private var shows: [Show]
-    @Query private var selections: [CurrentShowSelection]
-    @Query private var notificationStates: [NotificationSchedulingState]
     @AppStorage(ProEntitlementStorage.appStorageKey) private var entitlementRawValue = ""
 
     @State private var sheet: AddShowSheet
@@ -304,7 +302,7 @@ struct AddShowFlowView: View {
             isAtFreeCapacity = false
             return
         }
-        isAtFreeCapacity = !FreeShowCapacityCoordinator().canAddShow(
+        isAtFreeCapacity = !ProFeatureGate().canAddShow(
             from: shows,
             entitlement: ProEntitlementStorage.decode(entitlementRawValue)
         )
@@ -560,19 +558,13 @@ struct AddShowFlowView: View {
             _ = try await AddShowPersistenceCoordinator.persist(
                 show,
                 lifecycle: lifecycle,
-                selections: selections,
-                notificationStates: notificationStates,
                 in: modelContext,
                 preferIncomingCover: prefersIncomingCover,
                 onCommittedShow: { committedShowID = $0 },
                 beforePostCommit: { outcome in
-                    synchronizeFreeShowCapacity(
-                        in: modelContext,
-                        entitlement: ProEntitlementStorage.decode(entitlementRawValue)
-                    )
                     ProductAnalytics.capture(.showAdded(
                         showID: committedShowID, method: draft.analyticsMethod, lifecycle: outcome.rawValue,
-                        isFirstShow: !shows.contains { $0.id != committedShowID }, isFestival: ShowFlavor.inferred(from: show) == .festival
+                        isFirstShow: !shows.contains { $0.id != committedShowID }, isFestival: ShowFlavor.isFestival(show)
                     ))
                     didSave = true
                     let keptCover = (outcome == .merged && !prefersIncomingCover && !(previousExistingCover?.isEmpty ?? true))

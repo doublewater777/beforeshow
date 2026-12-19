@@ -37,10 +37,6 @@ enum RemoteConfig {
         case access = "access"
     }
 
-    static func isEnabled(_ key: String) -> Bool {
-        PostHogSDK.shared.isFeatureEnabled(key)
-    }
-
     /// 取 multivariant flag 的 variant key。未命中或 flag 关闭时返回 nil。
     static func variantKey(_ key: String) -> String? {
         guard let result = PostHogSDK.shared.getFeatureFlagResult(key) else { return nil }

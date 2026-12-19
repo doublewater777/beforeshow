@@ -16,7 +16,6 @@ final class ProSubscriptionTests: XCTestCase {
         ])
         XCTAssertEqual(products.map(\.priceText), ["$4.99/年", "$8.99", "$3.99/年", "$6.99"])
         XCTAssertEqual(ProSubscriptionCatalog.standardPlans, [.yearly, .lifetime])
-        XCTAssertEqual(ProSubscriptionCatalog.winbackPlans, [.yearlyDiscount, .lifetimeDiscount])
         XCTAssertTrue(ProSubscriptionPlan.lifetime.isLifetime)
         XCTAssertTrue(ProSubscriptionPlan.lifetimeDiscount.isLifetime)
         XCTAssertFalse(ProSubscriptionPlan.yearly.isLifetime)
@@ -26,7 +25,7 @@ final class ProSubscriptionTests: XCTestCase {
         let blockedWords = ["广告", "去广告", "ad", "ads", "remove ads", "ad removal"]
 
         for product in ProSubscriptionCatalog.defaultProducts {
-            let copy = ([product.displayName, product.priceText] + product.benefitCopy)
+            let copy = [product.displayName, product.priceText]
                 .joined(separator: " ")
                 .lowercased()
 
@@ -63,190 +62,24 @@ final class ProSubscriptionTests: XCTestCase {
     }
 
     func testFreeCapacityAllowsAddingUpToFifteenShows() throws {
-        let defaults = temporaryQuotaDefaults()
-        let capacity = FreeShowCapacityCoordinator(stateStore: FreeShowCapacityStateStore(userDefaults: defaults))
-        let calendar = quotaCalendar()
-        let now = quotaDate(2026, 9, 10, calendar: calendar)
+        let gate = ProFeatureGate()
+        let now = Date(timeIntervalSince1970: 1_787_000_000)
 
-        capacity.synchronizeFreeCapacity(
-            from: [],
-            entitlement: .free,
-            now: now,
-            calendar: calendar
-        )
-
-        XCTAssertTrue(capacity.canAddShow(
-            from: try quotaShows(count: 0, date: now),
-            entitlement: .free,
-            now: now,
-            calendar: calendar
-        ))
-        XCTAssertTrue(capacity.canAddShow(
-            from: try quotaShows(count: 5, date: now),
-            entitlement: .free,
-            now: now,
-            calendar: calendar
-        ))
-        XCTAssertTrue(capacity.canAddShow(
-            from: try quotaShows(count: 14, date: now),
-            entitlement: .free,
-            now: now,
-            calendar: calendar
-        ))
-        XCTAssertFalse(capacity.canAddShow(
-            from: try quotaShows(count: 15, date: now),
-            entitlement: .free,
-            now: now,
-            calendar: calendar
-        ))
-        XCTAssertFalse(capacity.canAddShow(
-            from: try quotaShows(count: 16, date: now),
-            entitlement: .free,
-            now: now,
-            calendar: calendar
-        ))
+        XCTAssertTrue(gate.canAddShow(from: try quotaShows(count: 0, date: now), entitlement: .free))
+        XCTAssertTrue(gate.canAddShow(from: try quotaShows(count: 14, date: now), entitlement: .free))
+        XCTAssertFalse(gate.canAddShow(from: try quotaShows(count: 15, date: now), entitlement: .free))
+        XCTAssertFalse(gate.canAddShow(from: try quotaShows(count: 16, date: now), entitlement: .free))
     }
 
-    func testFreeCapacityDeletionReleasesSpace() throws {
-        let defaults = temporaryQuotaDefaults()
-        let capacity = FreeShowCapacityCoordinator(stateStore: FreeShowCapacityStateStore(userDefaults: defaults))
-        let calendar = quotaCalendar()
-        let now = quotaDate(2026, 9, 10, calendar: calendar)
-
-        capacity.synchronizeFreeCapacity(
-            from: try quotaShows(count: 15, date: now),
-            entitlement: .free,
-            now: now,
-            calendar: calendar
-        )
-
-        XCTAssertFalse(capacity.canAddShow(
-            from: try quotaShows(count: 15, date: now),
-            entitlement: .free,
-            now: now,
-            calendar: calendar
-        ))
-        // Deleting a show frees space, allowing an add up to 15.
-        XCTAssertTrue(capacity.canAddShow(
-            from: try quotaShows(count: 14, date: now),
-            entitlement: .free,
-            now: now,
-            calendar: calendar
-        ))
-    }
-
-    func testFreeCapacityDoesNotGrowPastFifteenAcrossMonths() throws {
-        let defaults = temporaryQuotaDefaults()
-        let capacity = FreeShowCapacityCoordinator(stateStore: FreeShowCapacityStateStore(userDefaults: defaults))
-        let calendar = quotaCalendar()
-        let september = quotaDate(2026, 9, 10, calendar: calendar)
-        let october = quotaDate(2026, 10, 2, calendar: calendar)
-
-        capacity.synchronizeFreeCapacity(
-            from: try quotaShows(count: 15, date: september),
-            entitlement: .free,
-            now: september,
-            calendar: calendar
-        )
-        XCTAssertFalse(capacity.canAddShow(
-            from: try quotaShows(count: 15, date: september),
-            entitlement: .free,
-            now: september,
-            calendar: calendar
-        ))
-
-        // Crossing into October must NOT grant additional capacity for free users.
-        capacity.synchronizeFreeCapacity(
-            from: try quotaShows(count: 15, date: october),
-            entitlement: .free,
-            now: october,
-            calendar: calendar
-        )
-        XCTAssertFalse(capacity.canAddShow(
-            from: try quotaShows(count: 15, date: october),
-            entitlement: .free,
-            now: october,
-            calendar: calendar
-        ))
-    }
-
-    func testActiveProAllowsUnlimitedShows() throws {
-        let defaults = temporaryQuotaDefaults()
-        let capacity = FreeShowCapacityCoordinator(stateStore: FreeShowCapacityStateStore(userDefaults: defaults))
-        let calendar = quotaCalendar()
-        let now = quotaDate(2026, 9, 10, calendar: calendar)
+    func testActiveProAllowsUnlimitedShowsAndExpiredProRespectsFreeCap() throws {
+        let gate = ProFeatureGate()
+        let now = Date(timeIntervalSince1970: 1_787_000_000)
         let active = ProEntitlementState.active(productID: "pro", expirationDate: nil)
-
-        XCTAssertTrue(capacity.canAddShow(
-            from: try quotaShows(count: 15, date: now),
-            entitlement: active,
-            now: now,
-            calendar: calendar
-        ))
-        XCTAssertTrue(capacity.canAddShow(
-            from: try quotaShows(count: 25, date: now),
-            entitlement: active,
-            now: now,
-            calendar: calendar
-        ))
-    }
-
-    func testExpiredProBlocksAddingWhenAtOrAboveFifteen() throws {
-        let defaults = temporaryQuotaDefaults()
-        let capacity = FreeShowCapacityCoordinator(stateStore: FreeShowCapacityStateStore(userDefaults: defaults))
-        let calendar = quotaCalendar()
-        let now = quotaDate(2026, 9, 10, calendar: calendar)
         let expired = ProEntitlementState.expired(productID: "pro", expirationDate: now)
 
-        XCTAssertFalse(capacity.canAddShow(
-            from: try quotaShows(count: 15, date: now),
-            entitlement: expired,
-            now: now,
-            calendar: calendar
-        ))
-        XCTAssertFalse(capacity.canAddShow(
-            from: try quotaShows(count: 25, date: now),
-            entitlement: expired,
-            now: now,
-            calendar: calendar
-        ))
-        XCTAssertTrue(capacity.canAddShow(
-            from: try quotaShows(count: 14, date: now),
-            entitlement: expired,
-            now: now,
-            calendar: calendar
-        ))
-    }
-
-    func testClearingLocalDataResetsFreeCapacityState() throws {
-        let defaults = temporaryQuotaDefaults()
-        let capacity = FreeShowCapacityCoordinator(stateStore: FreeShowCapacityStateStore(userDefaults: defaults))
-        let calendar = quotaCalendar()
-        let now = quotaDate(2026, 9, 10, calendar: calendar)
-
-        capacity.synchronizeFreeCapacity(
-            from: try quotaShows(count: 15, date: now),
-            entitlement: .free,
-            now: now,
-            calendar: calendar
-        )
-        capacity.reset()
-
-        let freshCapacity = FreeShowCapacityCoordinator(
-            stateStore: FreeShowCapacityStateStore(userDefaults: defaults)
-        )
-        XCTAssertTrue(freshCapacity.canAddShow(
-            from: try quotaShows(count: 14, date: now),
-            entitlement: .free,
-            now: now,
-            calendar: calendar
-        ))
-        XCTAssertFalse(freshCapacity.canAddShow(
-            from: try quotaShows(count: 15, date: now),
-            entitlement: .free,
-            now: now,
-            calendar: calendar
-        ))
+        XCTAssertTrue(gate.canAddShow(from: try quotaShows(count: 25, date: now), entitlement: active))
+        XCTAssertFalse(gate.canAddShow(from: try quotaShows(count: 15, date: now), entitlement: expired))
+        XCTAssertTrue(gate.canAddShow(from: try quotaShows(count: 14, date: now), entitlement: expired))
     }
 
     /// 仅因接受同行邀请而新建的现场不占免费容量；用户自己创建的同行现场仍然占。
@@ -468,19 +301,6 @@ final class ProSubscriptionTests: XCTestCase {
         XCTAssertEqual(ProEntitlementStorage.decode("not-json"), .free)
     }
 
-    func testExpiredProKeepsExistingLocalDataAndManualEditsAvailable() {
-        let gate = ProFeatureGate()
-        let expired = ProEntitlementState.expired(
-            productID: ProSubscriptionCatalog.yearlyProductID,
-            expirationDate: Date(timeIntervalSince1970: 1_779_552_000)
-        )
-
-        XCTAssertFalse(expired.isProActive)
-        XCTAssertTrue(gate.canAccessExistingLocalData(entitlement: expired))
-        XCTAssertTrue(gate.canEditManualContent(entitlement: expired))
-
-    }
-
     func testSettingsMembershipSummaryUsesTruthfulEntitlementCopy() {
         XCTAssertEqual(
             SettingsMembershipSummary(entitlement: .free),
@@ -677,23 +497,6 @@ final class ProSubscriptionTests: XCTestCase {
                 XCTAssertNotNil(table[key], "\(key) missing from \(code) Localizable.strings")
             }
         }
-    }
-
-    private func temporaryQuotaDefaults() -> UserDefaults {
-        let suite = "ProSubscriptionTests.FreeShowCapacity.\(UUID().uuidString)"
-        let defaults = UserDefaults(suiteName: suite)!
-        defaults.removePersistentDomain(forName: suite)
-        return defaults
-    }
-
-    private func quotaCalendar() -> Calendar {
-        var calendar = Calendar(identifier: .gregorian)
-        calendar.timeZone = TimeZone(secondsFromGMT: 0)!
-        return calendar
-    }
-
-    private func quotaDate(_ year: Int, _ month: Int, _ day: Int, calendar: Calendar) -> Date {
-        calendar.date(from: DateComponents(year: year, month: month, day: day, hour: 12))!
     }
 
     private func quotaShows(count: Int, date: Date) throws -> [Show] {

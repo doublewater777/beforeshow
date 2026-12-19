@@ -484,7 +484,7 @@ final class ListeningDeckTests: XCTestCase {
         let evidence = try ListeningPlaybackEvidenceCoordinator(
             modelContext: context,
             persistActualFamiliarity: { songID, date in
-                _ = try ListeningRepository(modelContext: context).confirmActualFamiliarity(songID: songID, at: date)
+                try ListeningPlaybackEvidenceCoordinator.confirmActualFamiliarity(songID: songID, at: date, in: context)
                 guard self.persistenceAvailable else { throw DeckTestError.persistence }
                 try context.save()
             }

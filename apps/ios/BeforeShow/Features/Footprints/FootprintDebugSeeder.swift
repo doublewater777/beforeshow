@@ -7,55 +7,13 @@ import UIKit
 enum FootprintDebugSeeder {
     static func seedIfRequested(in modelContext: ModelContext) {
         let arguments = ProcessInfo.processInfo.arguments
-        guard arguments.contains("--seed-footprints-samples")
-                || arguments.contains("--seed-footprint-detail-v41")
-                || arguments.contains("--seed-dispersal-live")
-                || arguments.contains("--seed-companion-group") else { return }
+        guard arguments.contains("--seed-footprint-detail-v41") else { return }
 
         do {
             let existing = try modelContext.fetch(FetchDescriptor<Show>())
             let existingNames = Set(existing.map(\.name))
-           if arguments.contains("--seed-footprints-samples") {
-               var firstSeeded: Show?
-               for sample in samples where !existingNames.contains(sample.name) {
-                   let s = try sample.makeShow()
-                   modelContext.insert(s)
-                   if firstSeeded == nil { firstSeeded = s }
-               }
-               if firstSeeded == nil, let target = existing.first {
-                   firstSeeded = target
-               }
-               if let firstSeeded {
-                   try addMemorySamples(to: firstSeeded, in: modelContext)
-               }
-               try refreshDebugArtistArtwork(in: modelContext)
-           }
-            if arguments.contains("--seed-footprint-detail-v41"),
-               !existingNames.contains(detailSampleName) {
+            if !existingNames.contains(detailSampleName) {
                 try seedDetailSamples(in: modelContext)
-            }
-            if arguments.contains("--seed-companion-group") {
-                try seedCompanionGroup(in: modelContext, existingNames: existingNames)
-            }
-            if arguments.contains("--seed-dispersal-live") {
-                let liveName = "草东没有派对 · 散场仪式 DEMO"
-                if !existingNames.contains(liveName) {
-                    let draft = sample(
-                        liveName, 2026, 8, 15,
-                        "上海", "梅赛德斯-奔驰文化中心",
-                        [ArtistSlot(name: "草东没有派对", avatarURL: nil)]
-                    )
-                    let live = try draft.makeShow()
-                    // 截图验证用：直接把评价写进 show，仪式 sheet 打开时
-                    // 评分步默认选中、文字步字段预填，可以只验证后续流程。
-                    if arguments.contains("--seed-dispersal-ritual") {
-                        try live.setClosingRitual(
-                            rating: 5,
-                            note: "最后一首歌结束的时候，灯亮得特别慢，舍不得走。"
-                        )
-                    }
-                    modelContext.insert(live)
-                }
             }
             try modelContext.save()
         } catch {
@@ -64,25 +22,6 @@ enum FootprintDebugSeeder {
     }
 
     private static let detailSampleName = "落日飞车 · 夏夜回忆现场"
-
-    // 与 AppleMusicArtistSearchService 现有 iTunes Search 结果同源的演示头像。
-    // 仅用于 DEBUG 足迹样例，避免影响真实用户数据。
-    private static let debugArtistAvatarURL = "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/3c/a2/21/3ca22123-14d6-57f4-9e52-aa4573a05b07/mzm.clkcarof.jpg/240x240bb.jpg"
-    private static let debugArtistAppleMusicURL = "https://music.apple.com/cn/artist/%E9%99%88%E7%BB%AE%E8%B4%9E/462564117?uo=4"
-
-    private static func refreshDebugArtistArtwork(in modelContext: ModelContext) throws {
-        let sampleNames = Set(samples.map(\.name))
-        let shows = try modelContext.fetch(FetchDescriptor<Show>())
-        for show in shows where sampleNames.contains(show.name) {
-            show.artists = show.artists.map { slot in
-                guard slot.name == "陈绮贞" else { return slot }
-                var updated = slot
-                updated.avatarURL = debugArtistAvatarURL
-                updated.appleMusicURL = debugArtistAppleMusicURL
-                return updated
-            }
-        }
-    }
 
     private static func seedDetailSamples(in modelContext: ModelContext) throws {
         let earlier = try sample(
@@ -118,23 +57,6 @@ enum FootprintDebugSeeder {
         try addMemorySamples(to: full, in: modelContext)
         try addAssetSample(to: full, kind: .ticket, title: "SUMMER TOUR\nTICKET", in: modelContext)
         try addAssetSample(to: full, kind: .timetable, title: "19:30 DOORS\n20:00 LIVE", in: modelContext)
-    }
-
-    private static let companionGroupSampleName = "陈绮贞 · 同行群组 DEMO"
-
-    private static func seedCompanionGroup(
-        in modelContext: ModelContext,
-        existingNames: Set<String>
-    ) throws {
-        guard !existingNames.contains(companionGroupSampleName) else { return }
-        let show = try sample(
-            companionGroupSampleName,
-            2026, 9, 20,
-            "杭州", "杭州奥体中心体育馆",
-            [ArtistSlot(name: "陈绮贞")]
-        ).makeShow()
-        show.setCompanionNames(["林嘉", "王宁"])
-        modelContext.insert(show)
     }
 
     private static func addMemorySamples(to show: Show, in modelContext: ModelContext) throws {
@@ -296,19 +218,6 @@ enum FootprintDebugSeeder {
             )
         }
         return image.jpegData(compressionQuality: 0.88) ?? Data()
-    }
-
-    private static var samples: [ShowDraft] {
-        [
-            sample("陈绮贞「漫漫长夜 Cheer20」", 2026, 7, 12, "杭州", "杭州奥体中心体育馆", [ArtistSlot(name: "陈绮贞", avatarURL: debugArtistAvatarURL, appleMusicURL: debugArtistAppleMusicURL)]),
-            sample("万能青年旅店 · 冀西南林路行", 2026, 5, 18, "北京", "国家奥林匹克体育中心", [ArtistSlot(name: "万能青年旅店", avatarURL: nil)], coverImageURL: debugArtistAvatarURL),
-            sample("草东没有派对 · 如常", 2026, 4, 9, "上海", "梅赛德斯-奔驰文化中心", [ArtistSlot(name: "草东没有派对", avatarURL: nil)]),
-            sample("落日飞车 · Q Tour", 2026, 2, 21, "上海", "MAO Livehouse", [ArtistSlot(name: "落日飞车", avatarURL: nil)]),
-            sample("新裤子 · 北海怪兽", 2025, 11, 15, "南京", "南京奥体中心体育场", [ArtistSlot(name: "新裤子", avatarURL: nil)]),
-            sample("落日飞车「夕阳无限好听」", 2025, 9, 6, "杭州", "MAO Livehouse", [ArtistSlot(name: "落日飞车", avatarURL: nil)]),
-            sample("陈绮贞 · 房间里的音乐会", 2025, 5, 24, "上海", "梅赛德斯-奔驰文化中心", [ArtistSlot(name: "陈绮贞", avatarURL: debugArtistAvatarURL, appleMusicURL: debugArtistAppleMusicURL)]),
-            sample("落日飞车 · Soft Storm", 2024, 8, 17, "南京", "南京奥体中心体育场", [ArtistSlot(name: "落日飞车", avatarURL: nil)])
-        ]
     }
 
     private static func sample(

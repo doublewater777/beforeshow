@@ -8,21 +8,6 @@ struct AddShowLinkFailurePresentation: Equatable {
     let message: String
 
     static func resolve(_ error: Error) -> Self {
-        if let parserError = error as? ShowLinkDraftParser.ParseError {
-            switch parserError {
-            case .unsupportedSource:
-                return Self(
-                    title: BSLocalization.text("这个链接暂不支持"),
-                    message: BSLocalization.format("目前支持：%@。可以改用手动填写。", ShowLinkPlatformCatalog.supportSummary)
-                )
-            case .missingDate:
-                return Self(
-                    title: BSLocalization.text("还缺少现场信息"),
-                    message: BSLocalization.text("没有解析到有效日期。可以改用手动填写，把日期补上再保存。")
-                )
-            }
-        }
-
         guard let parsingError = error as? ShowLinkParsingError else {
             return Self(
                 title: BSLocalization.text("链接解析失败"),

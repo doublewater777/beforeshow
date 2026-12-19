@@ -159,12 +159,6 @@ final class Show {
         }
     }
 
-    /// 已识别艺人头像(任意 slot 非空)对应的 URL,列表行 / 详情页用。
-    /// 多艺人时取第一个;form 头像按 slot 自己的字段渲染。
-    var firstRecognizedArtistAvatarURL: String? {
-        artists.compactMap { $0.avatarURL?.isEmpty == false ? $0.avatarURL : nil }.first
-    }
-
     /// 仅艺人姓名的便捷视图,首页阵容条 / 搜索索引用。
     var artistNames: [String] { artists.map(\.name) }
 

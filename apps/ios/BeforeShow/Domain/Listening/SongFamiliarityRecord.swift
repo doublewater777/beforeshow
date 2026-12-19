@@ -21,16 +21,6 @@ final class SongFamiliarityRecord {
         self.updatedAt = updatedAt
     }
 
-    func confirmManual(at date: Date) {
-        manualConfirmedAt = manualConfirmedAt ?? date
-        updatedAt = date
-    }
-
-    func clearManual(at date: Date) {
-        manualConfirmedAt = nil
-        updatedAt = date
-    }
-
     func confirmActualListening(at date: Date) {
         actualListeningAt = actualListeningAt ?? date
         updatedAt = date

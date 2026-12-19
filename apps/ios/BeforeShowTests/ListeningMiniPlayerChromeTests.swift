@@ -41,7 +41,7 @@ final class ListeningMiniPlayerChromeTests: XCTestCase {
         try context.save()
         let playback = ListeningTestPlayer()
         let prepared = await ListeningChromeBootstrapper.prepare(
-            show: show, context: context, catalogService: ListeningChromeCatalogStub(),
+            show: show, context: context, catalogService: TestStaticCatalog(),
             playbackFactory: { _ in playback }
         )
         let room = try XCTUnwrap(prepared)
@@ -60,7 +60,7 @@ final class ListeningMiniPlayerChromeTests: XCTestCase {
         try await waitUntil { didObserveInterruption }
         room.deck.onTransportChange = onTransportChange
         XCTAssertFalse(room.display.player.showsPauseControl)
-        XCTAssertFalse(room.display.player.shouldRotateDisc)
+        XCTAssertFalse(room.display.player.isPlaybackActive)
         let playCount = playback.playCount
         let pauseCount = playback.pauseCount
         playback.acknowledgesCommands = false
@@ -74,7 +74,7 @@ final class ListeningMiniPlayerChromeTests: XCTestCase {
         XCTAssertEqual(playback.currentTime, 21)
         XCTAssertEqual(room.display.player.phase, .interrupted)
         XCTAssertFalse(room.display.player.showsPauseControl)
-        XCTAssertFalse(room.display.player.shouldRotateDisc)
+        XCTAssertFalse(room.display.player.isPlaybackActive)
 
         if endingPhase == .paused {
             try await Task.sleep(for: .milliseconds(2_200))
@@ -89,7 +89,7 @@ final class ListeningMiniPlayerChromeTests: XCTestCase {
         let expectedPhase: ListeningPlayerPhase = endingPhase == .playing ? .playing : .paused
         try await waitUntil { room.display.player.phase == expectedPhase }
         XCTAssertEqual(room.display.player.showsPauseControl, endingPhase == .playing)
-        XCTAssertEqual(room.display.player.shouldRotateDisc, endingPhase == .playing)
+        XCTAssertEqual(room.display.player.isPlaybackActive, endingPhase == .playing)
     }
 
     func testColdStartHydratesCachedCoordinatorBeforeCompactPlaybackAndListenAdoptsIt() async throws {
@@ -129,7 +129,7 @@ final class ListeningMiniPlayerChromeTests: XCTestCase {
         let prepared = await ListeningChromeBootstrapper.prepare(
             show: show,
             context: context,
-            catalogService: ListeningChromeCatalogStub(),
+            catalogService: TestStaticCatalog(),
             playbackFactory: { requestedSources.append($0); return playback }
         )
         let room = try XCTUnwrap(prepared)
@@ -209,7 +209,7 @@ final class ListeningMiniPlayerChromeTests: XCTestCase {
         let prepared = await ListeningChromeBootstrapper.prepare(
             show: show,
             context: context,
-            catalogService: ListeningChromeCatalogStub(),
+            catalogService: TestStaticCatalog(),
             playbackFactory: { _ in playback }
         )
         let room = try XCTUnwrap(prepared)
@@ -262,7 +262,7 @@ final class ListeningMiniPlayerChromeTests: XCTestCase {
         let prepared = await ListeningChromeBootstrapper.prepare(
             show: show,
             context: context,
-            catalogService: ListeningChromeCatalogStub(),
+            catalogService: TestStaticCatalog(),
             playbackFactory: { _ in playback }
         )
         let room = try XCTUnwrap(prepared)
@@ -274,7 +274,7 @@ final class ListeningMiniPlayerChromeTests: XCTestCase {
         let cleared = await ListeningChromeBootstrapper.prepare(
             show: nil,
             context: context,
-            catalogService: ListeningChromeCatalogStub(),
+            catalogService: TestStaticCatalog(),
             playbackFactory: { _ in playback }
         )
 
@@ -304,7 +304,7 @@ final class ListeningMiniPlayerChromeTests: XCTestCase {
 
         let room = ListeningRoomCoordinator(
             context: context,
-            catalogService: ListeningChromeCatalogStub(),
+            catalogService: TestStaticCatalog(),
             playbackFactory: { ListeningTestPlayer(source: $0) }
         )
         room.prepareForDisplay(show: first)
@@ -417,7 +417,7 @@ final class ListeningMiniPlayerChromeTests: XCTestCase {
         let prepared = await ListeningChromeBootstrapper.prepare(
             show: show,
             context: context,
-            catalogService: ListeningChromeCatalogStub(),
+            catalogService: TestStaticCatalog(),
             playbackFactory: { _ in playback }
         )
         let room = try XCTUnwrap(prepared)
@@ -489,14 +489,13 @@ final class ListeningMiniPlayerChromeTests: XCTestCase {
         var shouldFail = true
         let room = ListeningRoomCoordinator(
             context: context,
-            catalogService: ListeningChromeCatalogStub(),
+            catalogService: TestStaticCatalog(),
             playbackFactory: { _ in playback },
             evidenceCoordinatorFactory: { modelContext in
                 try ListeningPlaybackEvidenceCoordinator(
                     modelContext: modelContext,
                     persistActualFamiliarity: { songID, date in
-                        _ = try ListeningRepository(modelContext: modelContext)
-                            .confirmActualFamiliarity(songID: songID, at: date)
+                        try ListeningPlaybackEvidenceCoordinator.confirmActualFamiliarity(songID: songID, at: date, in: modelContext)
                         if shouldFail {
                             shouldFail = false
                             throw CompatibilityEvidencePersistenceTestError.expectedFailure
@@ -523,7 +522,6 @@ final class ListeningMiniPlayerChromeTests: XCTestCase {
         XCTAssertTrue(room.isPlaying)
         XCTAssertEqual(room.display.player.phase, .playing)
         XCTAssertFalse(room.actualSongIDs.contains(song.appleMusicSongID))
-        XCTAssertFalse(room.familiarSongIDs.contains(song.appleMusicSongID))
         XCTAssertTrue(try context.fetch(FetchDescriptor<SongFamiliarityRecord>()).isEmpty)
 
         room.errorText = nil
@@ -537,7 +535,6 @@ final class ListeningMiniPlayerChromeTests: XCTestCase {
         )
         XCTAssertNotNil(record.actualListeningAt)
         XCTAssertTrue(room.actualSongIDs.contains(song.appleMusicSongID))
-        XCTAssertTrue(room.familiarSongIDs.contains(song.appleMusicSongID))
     }
 
     func testRemotePauseThresholdImmediatelyProjectsPersistedEvidenceWithoutRoomTick() async throws {
@@ -575,7 +572,7 @@ final class ListeningMiniPlayerChromeTests: XCTestCase {
         let prepared = await ListeningChromeBootstrapper.prepare(
             show: show,
             context: context,
-            catalogService: ListeningChromeCatalogStub(),
+            catalogService: TestStaticCatalog(),
             playbackFactory: { _ in playback }
         )
         let room = try XCTUnwrap(prepared)
@@ -587,7 +584,6 @@ final class ListeningMiniPlayerChromeTests: XCTestCase {
         room.playPause()
         try await waitUntil { room.isPlaying }
         XCTAssertFalse(room.actualSongIDs.contains(song.appleMusicSongID))
-        XCTAssertFalse(room.familiarSongIDs.contains(song.appleMusicSongID))
 
         // Build continuous full-catalog evidence to just below 50% from the
         // deck's own progress samples, without any view timer.
@@ -607,7 +603,6 @@ final class ListeningMiniPlayerChromeTests: XCTestCase {
         XCTAssertEqual(room.display.player.phase, .paused)
         try await waitUntil {
             room.actualSongIDs.contains(song.appleMusicSongID)
-                && room.familiarSongIDs.contains(song.appleMusicSongID)
         }
         let record = try XCTUnwrap(
             context.fetch(FetchDescriptor<SongFamiliarityRecord>())
@@ -653,7 +648,7 @@ final class ListeningMiniPlayerChromeTests: XCTestCase {
         let playback = ListeningTestPlayer()
         let room = ListeningRoomCoordinator(
             context: context,
-            catalogService: ListeningChromeCatalogStub(),
+            catalogService: TestStaticCatalog(),
             playbackFactory: { _ in playback }
         )
         room.prepareForDisplay(show: show)
@@ -691,7 +686,7 @@ final class ListeningMiniPlayerChromeTests: XCTestCase {
         let playback = ListeningTestPlayer()
         let room = ListeningRoomCoordinator(
             context: context,
-            catalogService: ListeningChromeCatalogStub(),
+            catalogService: TestStaticCatalog(),
             playbackFactory: { _ in playback }
         )
         room.prepareForDisplay(show: show)
@@ -716,23 +711,6 @@ final class ListeningMiniPlayerChromeTests: XCTestCase {
             try await Task.sleep(for: .milliseconds(5))
         }
         XCTFail("Timed out waiting for listening chrome playback")
-    }
-}
-
-private struct ListeningChromeCatalogStub: ListeningMusicCatalogServicing {
-    func currentAuthorizationStatus() -> ListeningMusicAuthorizationStatus { .authorized }
-
-    func requestAuthorization() async -> ListeningMusicAuthorizationStatus { .authorized }
-
-    func currentAccess() async -> ListeningMusicAccess {
-        ListeningMusicAccess(authorizationStatus: .authorized, canPlayCatalogContent: true)
-    }
-
-    func fetchArtistCatalog(
-        artistID: String,
-        fetchedAt: Date
-    ) async throws -> ListeningArtistCatalogPayload {
-        throw ListeningCatalogError.artistNotFound(artistID)
     }
 }
 
@@ -779,35 +757,11 @@ private final class ListeningChromeCatalogPipelineSpy: @unchecked Sendable, List
         fetchedAt: Date
     ) async throws -> ListeningArtistCatalogPayload {
         locked { fullFetchCalls += 1 }
-        let song = songPayload(artistID: artistID)
-        return ListeningArtistCatalogPayload(
-            artistID: artistID,
-            artistName: "Artist",
-            artworkURL: nil,
-            editorialText: nil,
-            genreNames: [],
-            orderedSongIDs: [song.songID],
-            topSongIDs: [song.songID],
-            albumIDs: [],
-            songs: [song],
-            albums: [],
-            fetchedAt: fetchedAt
-        )
+        return .stub(artistID: artistID, artistName: "Artist", songs: [songPayload(artistID: artistID)], fetchedAt: fetchedAt)
     }
 
     private func songPayload(artistID: String) -> ListeningCatalogSongPayload {
-        ListeningCatalogSongPayload(
-            songID: "lazy-song",
-            title: "Lazy Song",
-            artistName: "Artist",
-            albumID: nil,
-            albumTitle: nil,
-            artworkURL: nil,
-            duration: 180,
-            performerArtistIDs: [artistID],
-            performerArtistNames: ["Artist"],
-            previewURL: nil
-        )
+        .stub(id: "lazy-song", title: "Lazy Song", artistID: artistID, artistName: "Artist")
     }
 
     private func locked<T>(_ body: () -> T) -> T {

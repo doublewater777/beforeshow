@@ -18,7 +18,7 @@ final class ListeningDisplayProjectionTests: XCTestCase {
         )
 
         XCTAssertEqual(projection.roomMode, .metadataOnly)
-        let state = projection.discPresentation(for: disc)
+        let state = ListeningDisplayProjector.discPresentation(for: disc, access: projection.access)
         XCTAssertEqual(state.capability, .metadataOnly)
         XCTAssertNil(state.defaultPlayableTrackID)
         XCTAssertEqual(state.primaryAction, .openAppleMusic(url))
@@ -40,7 +40,7 @@ final class ListeningDisplayProjectionTests: XCTestCase {
             discs: [disc]
         )
 
-        let state = projection.discPresentation(for: disc)
+        let state = ListeningDisplayProjector.discPresentation(for: disc, access: projection.access)
         XCTAssertEqual(state.capability, .metadataOnly)
         XCTAssertNil(state.defaultPlayableTrackID)
         XCTAssertEqual(state.primaryAction, .openAppleMusic(url))
@@ -60,7 +60,7 @@ final class ListeningDisplayProjectionTests: XCTestCase {
             discs: [disc]
         )
 
-        let state = projection.discPresentation(for: disc)
+        let state = ListeningDisplayProjector.discPresentation(for: disc, access: projection.access)
         XCTAssertEqual(state.capability, .metadataOnly)
         XCTAssertNil(state.defaultPlayableTrackID)
         XCTAssertEqual(state.primaryAction, .informationOnly)
@@ -77,13 +77,13 @@ final class ListeningDisplayProjectionTests: XCTestCase {
         )
 
         XCTAssertEqual(projection.roomMode, .preview)
-        let state = projection.discPresentation(for: disc)
+        let state = ListeningDisplayProjector.discPresentation(for: disc, access: projection.access)
         XCTAssertEqual(state.capability, .previewOnly)
         XCTAssertTrue(state.hasPartialPreview)
         XCTAssertEqual(state.defaultPlayableTrackID, "preview")
         XCTAssertEqual(state.primaryAction, .load(songID: "preview"))
-        XCTAssertFalse(projection.trackPresentation(for: first).isPlayable)
-        XCTAssertTrue(projection.trackPresentation(for: second).isPlayable)
+        XCTAssertFalse(ListeningDisplayProjector.trackPresentation(for: first, access: projection.access).isPlayable)
+        XCTAssertTrue(ListeningDisplayProjector.trackPresentation(for: second, access: projection.access).isPlayable)
     }
 
     func testFullCatalogPlaybackWinsAndStartsAtStableFirstTrack() {
@@ -96,7 +96,7 @@ final class ListeningDisplayProjectionTests: XCTestCase {
         )
 
         XCTAssertEqual(projection.roomMode, .fullPlayback)
-        let state = projection.discPresentation(for: disc)
+        let state = ListeningDisplayProjector.discPresentation(for: disc, access: projection.access)
         XCTAssertEqual(state.capability, .fullPlayback)
         XCTAssertEqual(state.defaultPlayableTrackID, "first")
         XCTAssertEqual(state.primaryAction, .load(songID: "first"))
@@ -110,34 +110,8 @@ final class ListeningDisplayProjectionTests: XCTestCase {
         )
 
         XCTAssertEqual(projection.roomMode, .unavailable)
-        XCTAssertEqual(projection.discPresentation(for: disc).primaryAction, .unavailable)
-        XCTAssertFalse(projection.discPresentation(for: disc).canLoad)
-    }
-
-    func testShelfShowsThreeAndOnlyOffersAllDiscsWhenThereIsOverflow() {
-        let discs = (0..<5).map { index in
-            ListeningDisc(
-                id: "disc-\(index)",
-                title: "Disc \(index)",
-                artworkURL: nil,
-                tracks: [track("song-\(index)", preview: true)]
-            )
-        }
-        let five = makeProjection(
-            access: .init(authorizationStatus: .authorized, canPlayCatalogContent: false),
-            discs: discs,
-            libraryDiscs: discs
-        )
-        let four = makeProjection(
-            access: .init(authorizationStatus: .authorized, canPlayCatalogContent: false),
-            discs: Array(discs.prefix(3)),
-            libraryDiscs: Array(discs.prefix(3))
-        )
-
-        XCTAssertEqual(five.shelfDiscs.map(\.id), ["disc-0", "disc-1", "disc-2"])
-        XCTAssertTrue(five.showsAllDiscs)
-        XCTAssertEqual(four.shelfDiscs.count, 3)
-        XCTAssertFalse(four.showsAllDiscs)
+        XCTAssertEqual(ListeningDisplayProjector.discPresentation(for: disc, access: projection.access).primaryAction, .unavailable)
+        XCTAssertFalse(ListeningDisplayProjector.discPresentation(for: disc, access: projection.access).canLoad)
     }
 
     func testAuthorizationAndCacheRecoveryStaySeparateFromRoomCapability() {
@@ -224,7 +198,6 @@ final class ListeningDisplayProjectionTests: XCTestCase {
 
         XCTAssertEqual(projection.player.phase, .waiting)
         XCTAssertTrue(projection.player.isPlaybackActive)
-        XCTAssertTrue(projection.player.shouldRotateDisc)
     }
 
     func testPreparingKeepsPlaybackActiveAndOffersPause() {
@@ -248,7 +221,6 @@ final class ListeningDisplayProjectionTests: XCTestCase {
 
         XCTAssertEqual(projection.player.phase, .preparing)
         XCTAssertTrue(projection.player.isPlaybackActive)
-        XCTAssertTrue(projection.player.shouldRotateDisc)
         XCTAssertEqual(projection.player.playPauseAction, .pause, "Pause must be available while the source loads")
     }
 
@@ -273,7 +245,6 @@ final class ListeningDisplayProjectionTests: XCTestCase {
 
         XCTAssertEqual(projection.player.phase, .interrupted)
         XCTAssertFalse(projection.player.isPlaybackActive)
-        XCTAssertFalse(projection.player.shouldRotateDisc)
         XCTAssertEqual(projection.player.playPauseAction, .play)
         XCTAssertFalse(projection.player.showsPauseControl)
     }
@@ -299,7 +270,6 @@ final class ListeningDisplayProjectionTests: XCTestCase {
 
         XCTAssertEqual(projection.player.phase, .paused)
         XCTAssertFalse(projection.player.isPlaybackActive)
-        XCTAssertFalse(projection.player.shouldRotateDisc)
     }
 
     func testDiscDetailCurrentTrackUsesTransportToggleWhenPlayingOrPaused() {

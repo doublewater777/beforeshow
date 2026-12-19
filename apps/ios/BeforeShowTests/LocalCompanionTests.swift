@@ -226,7 +226,6 @@ final class LocalCompanionTests: XCTestCase {
 
     func testEntryTitleNamesWhoCame() {
         XCTAssertEqual(CompanionQuickActionPresentation(companionNames: []).displayTitle, BSLocalization.text("和谁去"))
-        XCTAssertFalse(CompanionQuickActionPresentation(companionNames: []).showsAvatars)
         XCTAssertEqual(
             CompanionQuickActionPresentation(companionNames: ["林嘉"]).displayTitle,
             BSLocalization.format("与%@同行", "林嘉")
@@ -234,7 +233,6 @@ final class LocalCompanionTests: XCTestCase {
         let group = CompanionQuickActionPresentation(companionNames: ["林嘉", " 王宁 "])
         XCTAssertEqual(group.displayTitle, BSLocalization.format("%lld 人同行", Int64(3)))
         XCTAssertEqual(group.companionName, "林嘉、王宁")
-        XCTAssertTrue(group.showsAvatars)
     }
 
     func testCompanionCopyExistsInThreeLanguages() throws {

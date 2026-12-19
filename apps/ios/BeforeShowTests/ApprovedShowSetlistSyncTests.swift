@@ -134,25 +134,24 @@ final class ApprovedShowSetlistSyncTests: XCTestCase {
         )
         ApprovedShowCatalogService.stage(staged)
 
-        let draft = staged.draft()
-        XCTAssertEqual(draft.approvalID, "cd-2026-0861")
-        XCTAssertEqual(draft.coverImageURL, "https://beforeshow.doublewaterapps.com/approvals/covers/cd-2026-0861.jpg")
-        XCTAssertEqual(draft.city, "成都")
-        XCTAssertEqual(draft.venueName, "五粮液文化体育中心综合体育馆")
-        XCTAssertEqual(draft.artists.map(\.name), ["王嘉尔"])
-        XCTAssertTrue(draft.recognizedFields.contains(.date))
-        XCTAssertTrue(draft.recognizedFields.contains(.startTime))
-
         let container = try ModelContainerFactory.make(isStoredInMemoryOnly: true)
         let context = container.mainContext
-        let show = try draft.makeShow()
+        let show = try Show(
+            name: staged.name,
+            date: Date(timeIntervalSince1970: 1_796_988_600),
+            startTime: Date(timeIntervalSince1970: 1_796_988_600),
+            city: staged.city,
+            venueName: staged.venueName,
+            artists: staged.artists.map { ArtistSlot(name: $0, avatarURL: nil) },
+            coverImageURL: staged.resolvedCoverImageURL
+        )
         context.insert(show)
         try context.save()
 
         let offlineService = ApprovedShowSetlistSyncService(
             session: StubSession(statusCode: 404, body: "{\"ok\":false}")
         )
-        await offlineService.syncIfNeeded(approvalID: draft.approvalID, showID: show.id, in: context)
+        await offlineService.syncIfNeeded(approvalID: staged.id, showID: show.id, in: context)
 
         let memories = try ShowSetlistRecording.memories(showID: show.id, in: context)
             .sorted { ($0.order ?? 0) < ($1.order ?? 0) }
@@ -188,36 +187,11 @@ final class ApprovedShowSetlistSyncTests: XCTestCase {
         XCTAssertEqual(listeningDisc.tracks[1].title, "Made Me a Man")
     }
 
-    func testCatalogFilteringAndBeforeShowLinkRecognition() async throws {
+    func testBeforeShowLinkRecognitionAndApprovalArtworkPolicy() throws {
         XCTAssertEqual(
             ShowLinkPlatformCatalog.displayName(forHost: ShowShareLink.host),
             "开场前"
         )
-
-        let bundled = ApprovedShowCatalogService.bundledShows()
-        if !bundled.isEmpty {
-            XCTAssertGreaterThanOrEqual(bundled.count, 100)
-            let regions = Set(bundled.map(\.region))
-            for expected in ["华东", "华南", "华北", "西南", "华中", "东北", "西北"] {
-                XCTAssertTrue(regions.contains(expected), "Missing region: \(expected)")
-            }
-            for item in bundled {
-                let rawURL = try XCTUnwrap(item.approvalSourceURL, "Missing approvalSourceURL on \(item.id)")
-                let host = try XCTUnwrap(URL(string: rawURL)?.host?.lowercased(), "Invalid URL on \(item.id)")
-                XCTAssertTrue(host.hasSuffix(".gov.cn"), "Non-gov source URL on \(item.id): \(rawURL)")
-            }
-
-            let southwest = ApprovedShowCatalogService.filter(bundled, region: "西南", city: nil, query: "")
-            XCTAssertFalse(southwest.isEmpty)
-            XCTAssertTrue(southwest.allSatisfy { $0.region == "西南" })
-
-            if let first = bundled.first, let firstShare = first.shareUrl {
-                let parser = ShowLinkDraftParser()
-                let parsed = try await parser.draft(from: firstShare)
-                XCTAssertEqual(parsed.approvalID, first.id)
-                XCTAssertEqual(parsed.coverImageURL, first.resolvedCoverImageURL)
-            }
-        }
         let customShow = try Show(
             name: "自定义海报",
             date: Date(),
@@ -283,47 +257,5 @@ final class ApprovedShowSetlistSyncTests: XCTestCase {
         XCTAssertNil(ShowArtworkPolicy.coverURL(for: festival))
         XCTAssertNil(ShowArtworkPolicy.coverURL(for: doubleBill))
         XCTAssertNil(WidgetShowSnapshot(show: festival, generatedAt: .now).coverImageURL)
-    }
-
-    func testCatalogOrdersByDateAndDoesNotPresentAnEstimatedStartAsConfirmed() throws {
-        var later = try XCTUnwrap(ApprovedShowCatalogService.bundledShows().first { !$0.setlist.isEmpty })
-        later.date = "2030-08-12"
-        later.endDate = nil
-        var earlier = later
-        earlier.id = "earlier"
-        earlier.date = "2030-08-11"
-        earlier.setlist = []
-        earlier.startTime = "19:30"
-        earlier.hasExactStartTime = false
-        XCTAssertEqual(ApprovedShowCatalogService.sortShows([later, earlier]).map(\.id), [earlier.id, later.id])
-        XCTAssertEqual(earlier.dateSummary, earlier.date)
-        XCTAssertNil(earlier.draft().startTime)
-    }
-
-    func testCloudSummaryKeepsDetailedCatalogMetadata() async throws {
-        let local = try XCTUnwrap(ApprovedShowCatalogService.bundledShows().first {
-            !$0.setlist.isEmpty && !$0.artists.isEmpty && $0.confirmedStartTime != nil
-        })
-        let revisedName = local.name + "（更新）"
-        let data = try JSONSerialization.data(withJSONObject: [
-            "ok": true,
-            "shows": [["_id": local.id, "city": local.city, "name": revisedName,
-                       "date": local.date, "venueName": local.venueName]]
-        ])
-        let service = ApprovedShowCatalogService(session: StubSession(
-            statusCode: 200, body: String(decoding: data, as: UTF8.self)
-        ))
-        let results = await service.loadShows()
-        let merged = try XCTUnwrap(results.first { $0.id == local.id })
-        XCTAssertEqual(merged.artists, local.artists)
-        XCTAssertEqual(merged.setlist, local.setlist)
-        XCTAssertEqual(merged.confirmedStartTime, local.confirmedStartTime)
-        XCTAssertEqual(merged.artistAvatarURL, local.artistAvatarURL)
-
-        XCTAssertEqual(ApprovedShowCatalogService.cachedOrBundledShows().first { $0.id == local.id }?.name, revisedName)
-        let offlineService = ApprovedShowCatalogService(session: StubSession(statusCode: 503, body: ""))
-        let offlineResults = await offlineService.loadShows()
-        XCTAssertEqual(offlineResults.first { $0.id == local.id }?.name, revisedName)
-        XCTAssertEqual(ApprovedShowCatalogService.cachedOrBundledShow(id: local.id)?.name, revisedName)
     }
 }

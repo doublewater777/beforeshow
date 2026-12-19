@@ -40,8 +40,6 @@ enum LocalDataInventoryService {
             + inventory.setlistMemoryCount
             + inventory.listeningCatalogItemCount
             + count(ShowArtistListeningPreference.self, in: modelContext)
-            + count(ShowOpeningFamiliarityBaseline.self, in: modelContext)
-            + count(ShowOpeningArtistTier.self, in: modelContext)
 
         inventory.appBytes = directoryBytes(at: URL(fileURLWithPath: NSHomeDirectory()))
 

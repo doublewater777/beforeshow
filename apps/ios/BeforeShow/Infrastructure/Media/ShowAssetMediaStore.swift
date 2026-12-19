@@ -13,14 +13,7 @@ enum ShowAssetMediaStoreError: Error, Equatable {
     case fullCleanupPending
 
     static func map(_ error: Error) -> Error {
-        let nsError = error as NSError
-        if nsError.domain == NSPOSIXErrorDomain && nsError.code == Int(ENOSPC) {
-            return Self.insufficientDiskSpace
-        }
-        if nsError.domain == NSCocoaErrorDomain && nsError.code == NSFileWriteOutOfSpaceError {
-            return Self.insufficientDiskSpace
-        }
-        return error
+        MemoryCapacity.isOutOfSpaceError(error) ? Self.insufficientDiskSpace : error
     }
 }
 
@@ -361,27 +354,13 @@ actor ShowAssetMediaStore {
     }
 
     private func ensureCapacity(for required: Int64) throws {
-        guard let available = availableBytes() else {
+        guard let available = MemoryCapacity.availableBytes(at: location.rootDirectory, fileManager: fileManager) else {
             // Fail closed when capacity cannot be measured.
             throw ShowAssetMediaStoreError.insufficientDiskSpace
         }
         if available < required + 2_000_000 {
             throw ShowAssetMediaStoreError.insufficientDiskSpace
         }
-    }
-
-    private func availableBytes() -> Int64? {
-        // Probe an existing ancestor so capacity works before the root is created.
-        var probe = location.rootDirectory
-        while !fileManager.fileExists(atPath: probe.path),
-              probe.path != "/" {
-            probe = probe.deletingLastPathComponent()
-        }
-        let values = try? probe.resourceValues(forKeys: [.volumeAvailableCapacityForImportantUsageKey])
-        if let capacity = values?.volumeAvailableCapacityForImportantUsage {
-            return Int64(capacity)
-        }
-        return nil
     }
 
     private func removeEmptyParents(of fileURL: URL) throws {

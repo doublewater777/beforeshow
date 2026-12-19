@@ -1,19 +1,5 @@
 import SwiftUI
 
-/// Chrome renders the unified playback projection instead of guessing from
-/// transport truth or a command timeout.
-enum ListeningMiniPlayerPlaybackAppearance {
-    static func showsPlayingState(for phase: ListeningPlayerPhase) -> Bool {
-        phase.isPlaybackActive
-    }
-}
-
-enum ListeningMiniPlayerArtworkSource {
-    static func resolve(trackArtworkURL: URL?, discArtworkURL: URL?) -> URL? {
-        trackArtworkURL ?? discArtworkURL
-    }
-}
-
 enum ListeningMiniPlayerArtworkImage {
     static func displayed(
         loaded: UIImage?,
@@ -250,10 +236,7 @@ private struct ListeningCompactPlaybackControl: View {
         self.track = track
         self.isSelected = isSelected
         self.onSelectListen = onSelectListen
-        let initialURL = ListeningMiniPlayerArtworkSource.resolve(
-            trackArtworkURL: track.artworkURL,
-            discArtworkURL: room.loadedDisc?.artworkURL
-        )
+        let initialURL = track.artworkURL ?? room.loadedDisc?.artworkURL
         _artworkImage = State(
             initialValue: initialURL.flatMap {
                 ShowCoverImageCache.shared.persistedImage(for: $0)
@@ -262,10 +245,7 @@ private struct ListeningCompactPlaybackControl: View {
     }
 
     private var artworkURL: URL? {
-        ListeningMiniPlayerArtworkSource.resolve(
-            trackArtworkURL: track.artworkURL,
-            discArtworkURL: room.loadedDisc?.artworkURL
-        )
+        track.artworkURL ?? room.loadedDisc?.artworkURL
     }
     private var displayedArtwork: UIImage? {
         ListeningMiniPlayerArtworkImage.displayed(loaded: artworkImage, url: artworkURL)
@@ -430,10 +410,7 @@ private struct ListeningCompactPlaybackControl: View {
     }
 
     private func displayedArtwork(for pageTrack: ListeningDiscTrack) -> UIImage? {
-        let pageArtworkURL = ListeningMiniPlayerArtworkSource.resolve(
-            trackArtworkURL: pageTrack.artworkURL,
-            discArtworkURL: room.loadedDisc?.artworkURL
-        )
+        let pageArtworkURL = pageTrack.artworkURL ?? room.loadedDisc?.artworkURL
         if pageArtworkURL == artworkURL {
             return displayedArtwork
         }

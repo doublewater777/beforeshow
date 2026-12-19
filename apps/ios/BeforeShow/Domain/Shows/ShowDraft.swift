@@ -4,7 +4,6 @@ enum ShowDraftSource: String, Equatable {
     case manual
     case screenshotOCR
     case link
-    case approvedCatalog
     case calendar
 }
 
@@ -45,14 +44,13 @@ struct ShowDraft: Equatable {
     var creationOrigin: ShowCreationOrigin = .user
 
     var analyticsMethod: String {
-        if approvalID?.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty == false || source == .approvedCatalog {
+        if approvalID?.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty == false {
             return "approved_catalog"
         }
         switch source {
         case .manual: return "manual"
         case .screenshotOCR: return "screenshot"
         case .link: return "link"
-        case .approvedCatalog: return "approved_catalog"
         case .calendar: return "calendar"
         }
     }
@@ -183,19 +181,11 @@ struct ShowDraft: Equatable {
     }
 
     func timingCalendar(fallback: Calendar = .current) -> Calendar {
-        if let timeZoneIdentifier,
-           let timeZone = TimeZone(identifier: timeZoneIdentifier) {
-            var calendar = fallback
-            calendar.timeZone = timeZone
-            return calendar
-        }
-        guard let timeZoneSecondsFromGMT,
-              let timeZone = TimeZone(secondsFromGMT: timeZoneSecondsFromGMT) else {
-            return fallback
-        }
-        var calendar = fallback
-        calendar.timeZone = timeZone
-        return calendar
+        Show.timingCalendar(
+            timeZoneIdentifier: timeZoneIdentifier,
+            timeZoneSecondsFromGMT: timeZoneSecondsFromGMT,
+            fallback: fallback
+        )
     }
 
     func endTimingCalendar(fallback: Calendar = .current) -> Calendar {

@@ -158,7 +158,7 @@ private struct FootprintPosterWallYear: View {
                 ForEach(group.shows) { show in
                     Button { onShowSelected(show) } label: {
                         VStack(alignment: .leading, spacing: 7) {
-                            FootprintCoverView(show: show, cover: covers[show.id], showsMetadata: false)
+                            FootprintCoverView(show: show, cover: covers[show.id])
                                 .aspectRatio(3 / 4, contentMode: .fit)
                                 .shadow(color: .black.opacity(0.5), radius: 10, y: 8)
                             HStack {

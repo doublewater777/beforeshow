@@ -1,248 +1,6 @@
 {
   "sourceLanguage": "zh-Hans",
   "strings": {
-    "搜演出、艺人、城市，或粘贴链接": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Search shows, artists, cities, or paste link"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "搜演出、艺人、城市，或粘贴链接"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "搜演出、藝人、城市，或貼上連結"
-          }
-        }
-      }
-    },
-    "剪贴板里还没有链接": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No link in clipboard yet"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "剪贴板里还没有链接"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "剪貼簿裡還沒有連結"
-          }
-        }
-      }
-    },
-    "去购票平台找": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Find on ticket apps"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "去购票平台找"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "去購票平台找"
-          }
-        }
-      }
-    },
-    "日历": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Calendar"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "日历"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "行事曆"
-          }
-        }
-      }
-    },
-    "更多城市": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "More Cities"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "更多城市"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "更多城市"
-          }
-        }
-      }
-    },
-    "%@附近": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Near %@"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@附近"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@附近"
-          }
-        }
-      }
-    },
-    "定位中": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Locating"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "定位中"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "定位中"
-          }
-        }
-      }
-    },
-    "开启定位": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Enable Location"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "开启定位"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "開啟定位"
-          }
-        }
-      }
-    },
-    "定位": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nearby"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "定位"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "定位"
-          }
-        }
-      }
-    },
-    "重新定位": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Retry Location"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "重新定位"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "重新定位"
-          }
-        }
-      }
-    },
-    "全部城市": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "All Cities"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "全部城市"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "全部城市"
-          }
-        }
-      }
-    },
     "报批歌单": {
       "localizations": {
         "en": {
@@ -309,182 +67,6 @@
         }
       }
     },
-    "开场时间待确认": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Start time to be confirmed"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "开场时间待确认"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "開場時間待確認"
-          }
-        }
-      }
-    },
-    "曲目与来源": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tracks and Source"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "曲目与来源"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "曲目與來源"
-          }
-        }
-      }
-    },
-    "编辑演出信息": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Edit Show Details"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "编辑演出信息"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "編輯演出資訊"
-          }
-        }
-      }
-    },
-    "含歌单": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Has setlist"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "含歌单"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "含歌單"
-          }
-        }
-      }
-    },
-    "演出库": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Show Catalog"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "演出库"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "演出庫"
-          }
-        }
-      }
-    },
-    "没有找到匹配的演出": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No matching shows"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "没有找到匹配的演出"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "沒有找到符合的演出"
-          }
-        }
-      }
-    },
-    "按艺人、城市或场馆找演出": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Find shows by artist, city, or venue"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "按艺人、城市或场馆找演出"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "按藝人、城市或場館找演出"
-          }
-        }
-      }
-    },
-    "从演出库选择": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Choose from the Show Catalog"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "从演出库选择"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "從演出庫選擇"
-          }
-        }
-      }
-    },
     "": {
       "shouldTranslate": false
     },
@@ -506,34 +88,6 @@
     },
     " · ": {
       "shouldTranslate": false
-    },
-    " · %@ %@": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": " · %1$@ %2$@"
-          }
-        }
-      },
-      "shouldTranslate": false
-    },
-    " SHOWS": {
-      "extractionState": "stale",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": " SHOWS"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": " SHOWS"
-          }
-        }
-      }
     },
     "--": {
       "localizations": {
@@ -1256,12 +810,6 @@
         }
       }
     },
-    "#1": {
-      "shouldTranslate": false
-    },
-    "%@ · #1": {
-      "shouldTranslate": false
-    },
     "%@ · %@": {
       "localizations": {
         "en": {
@@ -1310,34 +858,6 @@
           }
         }
       }
-    },
-    "%@ · %lld CITIES": {
-      "extractionState": "stale",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ · %lld CITIES"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ · %lld CITIES"
-          }
-        }
-      }
-    },
-    "%@ · %lld SHOWS": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "new",
-            "value": "%1$@ · %2$lld SHOWS"
-          }
-        }
-      },
-      "shouldTranslate": false
     },
     "%@ · %lld 周年": {
       "localizations": {
@@ -1409,22 +929,6 @@
         }
       }
     },
-    "%@ · 实际演出 %@": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ · actual %@"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ · 實際演出 %@"
-          }
-        }
-      }
-    },
     "%@ · 每日 %@": {
       "localizations": {
         "en": {
@@ -1457,22 +961,6 @@
         }
       }
     },
-    "%@ · 预计演出 %@": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ · estimated %@"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ · 預計演出 %@"
-          }
-        }
-      }
-    },
     "%@ %@": {
       "localizations": {
         "en": {
@@ -1485,28 +973,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ %@"
-          }
-        }
-      }
-    },
-    "%@ %@ 再开": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Starts again %1$@ at %2$@"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$@ %2$@ 再开"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$@ %2$@ 再開"
           }
         }
       }
@@ -1538,22 +1004,6 @@
         }
       },
       "shouldTranslate": false
-    },
-    "%@ 倒计时已开始": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ countdown has started"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ 倒數計時已開始"
-          }
-        }
-      }
     },
     "%@ 开场": {
       "localizations": {
@@ -1635,38 +1085,6 @@
         }
       }
     },
-    "%@ 结束": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ends at %@"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ 結束"
-          }
-        }
-      }
-    },
-    "%@-%@ · 每日 %@": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@-%@ · daily %@"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@-%@ · 每日 %@"
-          }
-        }
-      }
-    },
     "%@–%@": {
       "localizations": {
         "zh-Hans": {
@@ -1699,22 +1117,6 @@
         }
       },
       "shouldTranslate": false
-    },
-    "%@，%lld 场": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@, %lld shows"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@，%lld 場"
-          }
-        }
-      }
     },
     "%@，%lld 场现场": {
       "localizations": {
@@ -1770,23 +1172,6 @@
         }
       }
     },
-    "%@，看过 %lld 场": {
-      "extractionState": "stale",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@, seen %lld times"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@，看過 %lld 場"
-          }
-        }
-      }
-    },
     "%@/年": {
       "localizations": {
         "en": {
@@ -1810,18 +1195,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "%1$@%2$@"
-          }
-        }
-      },
-      "shouldTranslate": false
-    },
-    "%@%@%@": {
-      "extractionState": "stale",
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$@%2$@%3$@"
           }
         }
       },
@@ -1887,23 +1260,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@座"
-          }
-        }
-      }
-    },
-    "%@现场": {
-      "extractionState": "stale",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ Shows"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@現場"
           }
         }
       }
@@ -1985,23 +1341,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "%1$@ 等 %2$lld 位"
-          }
-        }
-      }
-    },
-    "%1$@ 预报 · 体感 %2$lld°": {
-      "extractionState": "stale",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$@ forecast · Feels like %2$lld°"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$@ 預報 · 體感 %2$lld°"
           }
         }
       }
@@ -2477,23 +1816,6 @@
         }
       }
     },
-    "%lld 个场馆": {
-      "extractionState": "stale",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld venues"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld 個場館"
-          }
-        }
-      }
-    },
     "%lld 个场馆 · %lld 场": {
       "localizations": {
         "en": {
@@ -2662,44 +1984,6 @@
         }
       }
     },
-    "%lld 分钟前": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%#@n@"
-          },
-          "substitutions": {
-            "n": {
-              "argNum": 1,
-              "formatSpecifier": "lld",
-              "variations": {
-                "plural": {
-                  "one": {
-                    "stringUnit": {
-                      "state": "translated",
-                      "value": "%arg minute ago"
-                    }
-                  },
-                  "other": {
-                    "stringUnit": {
-                      "state": "translated",
-                      "value": "%arg minutes ago"
-                    }
-                  }
-                }
-              }
-            }
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld 分鐘前"
-          }
-        }
-      }
-    },
     "%lld 分钟后": {
       "localizations": {
         "en": {
@@ -2754,23 +2038,6 @@
         }
       }
     },
-    "%lld 句": {
-      "extractionState": "stale",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld lines"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld 句"
-          }
-        }
-      }
-    },
     "%lld 场": {
       "localizations": {
         "en": {
@@ -2805,40 +2072,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld 場"
-          }
-        }
-      }
-    },
-    "%lld 场 · %@": {
-      "extractionState": "stale",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld shows · %@"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld 場 · %@"
-          }
-        }
-      }
-    },
-    "%lld 场 · 按时间倒序": {
-      "extractionState": "stale",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld shows · newest first"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld 場 · 按時間倒序"
           }
         }
       }
@@ -3097,44 +2330,6 @@
         }
       }
     },
-    "%lld 小时前": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%#@n@"
-          },
-          "substitutions": {
-            "n": {
-              "argNum": 1,
-              "formatSpecifier": "lld",
-              "variations": {
-                "plural": {
-                  "one": {
-                    "stringUnit": {
-                      "state": "translated",
-                      "value": "%arg hour ago"
-                    }
-                  },
-                  "other": {
-                    "stringUnit": {
-                      "state": "translated",
-                      "value": "%arg hours ago"
-                    }
-                  }
-                }
-              }
-            }
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld 小時前"
-          }
-        }
-      }
-    },
     "%lld 小时后": {
       "localizations": {
         "en": {
@@ -3217,22 +2412,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld 年 %lld 月 %lld 日，%@。那是你的第 %lld 場現場。"
-          }
-        }
-      }
-    },
-    "%lld 年 1 月到 12 月现场轨迹": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld Show Activity (Jan - Dec)"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld 年 1 月至 12 月現場軌跡"
           }
         }
       }
@@ -3348,40 +2527,6 @@
         }
       }
     },
-    "%lld 张照片": {
-      "extractionState": "stale",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld photos"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld 張照片"
-          }
-        }
-      }
-    },
-    "%lld 月是这一年最密集的一个月": {
-      "extractionState": "stale",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Month %lld was this year's busiest"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld 月是這一年最密集的一個月"
-          }
-        }
-      }
-    },
     "%lld 条": {
       "localizations": {
         "en": {
@@ -3416,40 +2561,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld 條"
-          }
-        }
-      }
-    },
-    "%lld 枚徽章": {
-      "extractionState": "stale",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld pins"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld 枚徽章"
-          }
-        }
-      }
-    },
-    "%lld 枚徽章 · 第 %lld 场还差 %lld": {
-      "extractionState": "stale",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$lld pins · %3$lld to show #%2$lld"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld 枚徽章 · 第 %lld 場還差 %lld"
           }
         }
       }
@@ -3532,23 +2643,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld 段"
-          }
-        }
-      }
-    },
-    "%lld 段视频": {
-      "extractionState": "stale",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld videos"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld 段影片"
           }
         }
       }
@@ -3732,17 +2826,6 @@
       },
       "shouldTranslate": false
     },
-    "%lld° / %lld°": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "new",
-            "value": "%1$lld° / %2$lld°"
-          }
-        }
-      },
-      "shouldTranslate": false
-    },
     "%lld年%lld月%lld日": {
       "localizations": {
         "en": {
@@ -3755,22 +2838,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld年%lld月%lld日"
-          }
-        }
-      }
-    },
-    "%lld年%lld月%lld日 %@": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld/%lld/%lld at %@"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld年%lld月%lld日 %@"
           }
         }
       }
@@ -3823,75 +2890,11 @@
         }
       }
     },
-    "%lld月%lld日 %@": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld/%lld at %@"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld月%lld日 %@"
-          }
-        }
-      }
-    },
-    "%lld月%lld日 %@ 结束": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ends %lld/%lld at %@"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld月%lld日 %@ 結束"
-          }
-        }
-      }
-    },
-    "+ 新增艺人": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "+ Add Artist"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "+ 新增藝人"
-          }
-        }
-      }
-    },
     "+%lld": {
       "shouldTranslate": false
     },
     "+1 · ADMIT TWO": {
       "shouldTranslate": false
-    },
-    "$2.99/年": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "$2.99/yr"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "$2.99/年"
-          }
-        }
-      }
     },
     "$4.99/年": {
       "localizations": {
@@ -3905,22 +2908,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "$4.99/年"
-          }
-        }
-      }
-    },
-    "$5.99": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "$5.99"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "$5.99"
           }
         }
       }
@@ -3976,228 +2963,8 @@
         }
       }
     },
-    "1月": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Jan"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "1月"
-          }
-        }
-      }
-    },
-    "2月": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Feb"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "2月"
-          }
-        }
-      }
-    },
-    "3月": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mar"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "3月"
-          }
-        }
-      }
-    },
-    "4月": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Apr"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "4月"
-          }
-        }
-      }
-    },
-    "5月": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "May"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "5月"
-          }
-        }
-      }
-    },
-    "6月": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Jun"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "6月"
-          }
-        }
-      }
-    },
-    "7月": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Jul"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "7月"
-          }
-        }
-      }
-    },
-    "8月": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aug"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "8月"
-          }
-        }
-      }
-    },
     "9:41": {
       "shouldTranslate": false
-    },
-    "9月": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sep"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "9月"
-          }
-        }
-      }
-    },
-    "10月": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Oct"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "10月"
-          }
-        }
-      }
-    },
-    "10月14日 19:30 · 回声剧场": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Oct 14, 7:30 PM · Echo Theater"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "10月14日 19:30 · 回聲劇場"
-          }
-        }
-      }
-    },
-    "11月": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nov"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "11月"
-          }
-        }
-      }
-    },
-    "12月": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dec"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "12月"
-          }
-        }
-      }
     },
     "30 秒试听": {
       "localizations": {
@@ -4360,29 +3127,6 @@
         }
       }
     },
-    "ARTIST ARCHIVE": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ARTIST ARCHIVE"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "艺人档案"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "藝人檔案"
-          }
-        }
-      }
-    },
     "ARTISTS 艺人": {
       "localizations": {
         "en": {
@@ -4427,62 +3171,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "BEFORESHOW"
-          }
-        }
-      }
-    },
-    "BEFORESHOW · LIVE ARCHIVE": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "BEFORESHOW · LIVE ARCHIVE"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "BEFORESHOW · 现场档案"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "BEFORESHOW · 現場檔案"
-          }
-        }
-      }
-    },
-    "BEFORESHOW · 散场记录": {
-      "extractionState": "stale",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "BEFORESHOW · After-show"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "BEFORESHOW · 散場記錄"
-          }
-        }
-      }
-    },
-    "BEFORESHOW PRESENTS": {
-      "extractionState": "stale",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "BEFORESHOW PRESENTS"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "BEFORESHOW PRESENTS"
           }
         }
       }
@@ -4567,23 +3255,6 @@
         }
       }
     },
-    "BeforeShow 开场前": {
-      "extractionState": "stale",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "BeforeShow · Before the Show"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "BeforeShow 開場前"
-          }
-        }
-      }
-    },
     "CANCELLED": {
       "shouldTranslate": false
     },
@@ -4599,46 +3270,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "CITIES 城市"
-          }
-        }
-      }
-    },
-    "CITY ARCHIVE": {
-      "extractionState": "stale",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "CITY ARCHIVE"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "城市档案"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "城市檔案"
-          }
-        }
-      }
-    },
-    "CREW OF ONE · %lld ARTISTS · %lld VENUES": {
-      "extractionState": "stale",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "CREW OF ONE · %lld ARTISTS · %lld VENUES"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "CREW OF ONE · %lld ARTISTS · %lld VENUES"
           }
         }
       }
@@ -4771,22 +3402,6 @@
         }
       }
     },
-    "LIVE · 开场中": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "LIVE · Show in progress"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "LIVE · 現場進行中"
-          }
-        }
-      }
-    },
     "LIVE VIP PASS": {
       "shouldTranslate": false
     },
@@ -4818,28 +3433,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "MILESTONE"
-          }
-        }
-      }
-    },
-    "MOST FAMILIAR": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "MOST FAMILIAR"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "最常去"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "最常去"
           }
         }
       }
@@ -5133,82 +3726,8 @@
         }
       }
     },
-    "THE ": {
-      "extractionState": "stale",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "THE "
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "THE "
-          }
-        }
-      }
-    },
-    "THE %lld SHOWS": {
-      "extractionState": "stale",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "THE %lld SHOWS"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "THE %lld SHOWS"
-          }
-        }
-      }
-    },
-    "THE NIGHT OF THE YEAR": {
-      "extractionState": "stale",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "THE NIGHT OF THE YEAR"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "这一年的那一晚"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "這一年的那一晚"
-          }
-        }
-      }
-    },
     "TOGETHER": {
       "shouldTranslate": false
-    },
-    "TOUR": {
-      "extractionState": "stale",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "TOUR"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "TOUR"
-          }
-        }
-      }
     },
     "TRACKLIST": {
       "localizations": {
@@ -5244,29 +3763,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "VALID 有效期"
-          }
-        }
-      }
-    },
-    "VENUE ARCHIVE": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "VENUE ARCHIVE"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "场馆档案"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "場館檔案"
           }
         }
       }
@@ -5523,23 +4019,6 @@
         }
       }
     },
-    "上一曲": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Previous track"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "上一曲"
-          }
-        }
-      }
-    },
     "上一次是 %lld 年 %lld 月的%@": {
       "localizations": {
         "en": {
@@ -5668,23 +4147,6 @@
         }
       }
     },
-    "下一曲": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Next track"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "下一曲"
-          }
-        }
-      }
-    },
     "下一步": {
       "extractionState": "manual",
       "localizations": {
@@ -5714,40 +4176,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "下一站"
-          }
-        }
-      }
-    },
-    "下一站 · %@": {
-      "extractionState": "stale",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Next stop · %@"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "下一站 · %@"
-          }
-        }
-      }
-    },
-    "下一站 %@": {
-      "extractionState": "stale",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Next stop %@"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "下一站 %@"
           }
         }
       }
@@ -5812,56 +4240,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "下一頁，等你寫。"
-          }
-        }
-      }
-    },
-    "不到 1 小时": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Under 1 hour"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "不到 1 小時"
-          }
-        }
-      }
-    },
-    "不在列表里的歌": {
-      "extractionState": "stale",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "A song not on the list"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "不在列表裡的歌"
-          }
-        }
-      }
-    },
-    "不生成，直接完成": {
-      "extractionState": "stale",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Finish Without a Card"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "不產生，直接完成"
           }
         }
       }
@@ -5994,23 +4372,6 @@
         }
       }
     },
-    "主屏幕和锁屏替你数着那一天，重要的节点轻轻提醒。": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Your Home and Lock Screens count down to the day, with gentle reminders when it matters."
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "主畫面和鎖定畫面替你數著那一天，重要的節點輕輕提醒。"
-          }
-        }
-      }
-    },
     "主舞台": {
       "localizations": {
         "en": {
@@ -6139,23 +4500,6 @@
         }
       }
     },
-    "仅统计你有观演记录的场馆": {
-      "extractionState": "stale",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Only venues with your show records"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "僅統計你有觀演記錄的場館"
-          }
-        }
-      }
-    },
     "今天": {
       "localizations": {
         "en": {
@@ -6232,23 +4576,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "今天開場 · %@。"
-          }
-        }
-      }
-    },
-    "今天开场 · %@站": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Starts today · %@"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "今天開場 · %@站"
           }
         }
       }
@@ -6339,38 +4666,6 @@
         }
       }
     },
-    "今年目前最密集": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Busiest so far this year"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "今年目前最密集"
-          }
-        }
-      }
-    },
-    "今日": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Today"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "今日"
-          }
-        }
-      }
-    },
     "今日已落幕": {
       "localizations": {
         "en": {
@@ -6451,23 +4746,6 @@
         }
       }
     },
-    "今晚的歌": {
-      "extractionState": "stale",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tonight's songs"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "今晚的歌"
-          }
-        }
-      }
-    },
     "今晚直接封神": {
       "localizations": {
         "en": {
@@ -6532,22 +4810,6 @@
         }
       }
     },
-    "从下一场开始，慢慢靠近": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Start With the Next Show"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "從下一場開始，慢慢靠近"
-          }
-        }
-      }
-    },
     "从你的现场中选择一个，设为当前": {
       "localizations": {
         "en": {
@@ -6560,23 +4822,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "從你的現場中選擇一個，設為目前"
-          }
-        }
-      }
-    },
-    "从唱片柜选一张 CD，把演出的歌提前听熟。": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pick a CD and get to know the setlist before the show."
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "從唱片櫃選一張 CD，把演出的歌提前聽熟。"
           }
         }
       }
@@ -6829,61 +5074,6 @@
         }
       }
     },
-    "你最常回去的场馆 · %lld 次": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%#@n@"
-          },
-          "substitutions": {
-            "n": {
-              "argNum": 1,
-              "formatSpecifier": "lld",
-              "variations": {
-                "plural": {
-                  "one": {
-                    "stringUnit": {
-                      "state": "translated",
-                      "value": "Most visited venue · %arg visit"
-                    }
-                  },
-                  "other": {
-                    "stringUnit": {
-                      "state": "translated",
-                      "value": "Most visited venue · %arg visits"
-                    }
-                  }
-                }
-              }
-            }
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "你最常回去的場館 · %lld 次"
-          }
-        }
-      }
-    },
-    "你的下一场": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Your next show"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "你的下一場"
-          }
-        }
-      }
-    },
     "你的星空": {
       "localizations": {
         "en": {
@@ -7040,22 +5230,6 @@
         }
       }
     },
-    "保存上限": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Save Limit"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "儲存上限"
-          }
-        }
-      }
-    },
     "保存中…": {
       "localizations": {
         "en": {
@@ -7100,22 +5274,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "儲存圖片"
-          }
-        }
-      }
-    },
-    "保存失败": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Save Failed"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "儲存失敗"
           }
         }
       }
@@ -7212,23 +5370,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "資訊已儲存，同步暫未更新"
-          }
-        }
-      }
-    },
-    "信息待更新": {
-      "extractionState": "stale",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Update pending"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "資訊待更新"
           }
         }
       }
@@ -7331,23 +5472,6 @@
         }
       }
     },
-    "倒计时暂停": {
-      "extractionState": "stale",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Countdown Paused"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "倒數計時暫停"
-          }
-        }
-      }
-    },
     "停止": {
       "extractionState": "manual",
       "localizations": {
@@ -7361,22 +5485,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "停止"
-          }
-        }
-      }
-    },
-    "停留期还剩 %@": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ left in this period"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "停留期還剩 %@"
           }
         }
       }
@@ -7421,22 +5529,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "允許訪問 Apple Music 後可以在這裡聽這位藝人"
-          }
-        }
-      }
-    },
-    "先听听 %@ 的歌。": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Listen to some %@ songs."
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "先聽聽 %@ 的歌。"
           }
         }
       }
@@ -7625,22 +5717,6 @@
         }
       }
     },
-    "免费识别次数已用完，升级 Pro 可无限次识别": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Free quota reached. Upgrade to Pro for unlimited recognition."
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "免費辨識次數已用完，升級 Pro 可無限次辨識"
-          }
-        }
-      }
-    },
     "免费额度已用完 · 升级 Pro": {
       "localizations": {
         "en": {
@@ -7669,23 +5745,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "兌換碼"
-          }
-        }
-      }
-    },
-    "全天降水概率": {
-      "extractionState": "stale",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Daily precipitation"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "全天降水機率"
           }
         }
       }
@@ -7770,23 +5829,6 @@
         }
       }
     },
-    "全部场馆 · %lld": {
-      "extractionState": "stale",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "All venues · %lld"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "全部場館 · %lld"
-          }
-        }
-      }
-    },
     "全部现场": {
       "localizations": {
         "en": {
@@ -7835,44 +5877,6 @@
         }
       }
     },
-    "共同留下 %lld 场足迹": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%#@n@"
-          },
-          "substitutions": {
-            "n": {
-              "argNum": 1,
-              "formatSpecifier": "lld",
-              "variations": {
-                "plural": {
-                  "one": {
-                    "stringUnit": {
-                      "state": "translated",
-                      "value": "%arg show together"
-                    }
-                  },
-                  "other": {
-                    "stringUnit": {
-                      "state": "translated",
-                      "value": "%arg shows together"
-                    }
-                  }
-                }
-              }
-            }
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "共同留下 %lld 場足跡"
-          }
-        }
-      }
-    },
     "关于开场前": {
       "localizations": {
         "en": {
@@ -7885,22 +5889,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "關於開場前"
-          }
-        }
-      }
-    },
-    "关联现场": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Related Shows"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "關聯現場"
           }
         }
       }
@@ -8082,39 +6070,6 @@
         }
       }
     },
-    "最常看": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Most seen"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "最常看"
-          }
-        }
-      }
-    },
-    "最常看 · %@": {
-      "extractionState": "stale",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Most seen · %@"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "最常看 · %@"
-          }
-        }
-      }
-    },
     "最惊喜": {
       "localizations": {
         "en": {
@@ -8175,72 +6130,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "最貴"
-          }
-        }
-      }
-    },
-    "最近到访": {
-      "extractionState": "stale",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Latest visit"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "最近到訪"
-          }
-        }
-      }
-    },
-    "最近到访 %@": {
-      "extractionState": "stale",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Last visit %@"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "最近到訪 %@"
-          }
-        }
-      }
-    },
-    "最近观看 · %@": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Last seen · %@"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "最近觀看 · %@"
-          }
-        }
-      }
-    },
-    "最高点 %lld 月，%lld 场": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Peak: month %lld, %lld shows"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "最高點 %lld 月，%lld 場"
           }
         }
       }
@@ -8325,22 +6214,6 @@
         }
       }
     },
-    "准备这场": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Get ready"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "準備這場"
-          }
-        }
-      }
-    },
     "出行及演出时段可能有降水，建议准备雨具": {
       "localizations": {
         "en": {
@@ -8385,22 +6258,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "出行及演出時段降水機率較高，出門記得準備雨具。"
-          }
-        }
-      }
-    },
-    "出门之前，再确认一下": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "One more check before you leave"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "出門前，再確認一次"
           }
         }
       }
@@ -8469,38 +6326,6 @@
         }
       }
     },
-    "扫码添加这场": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Scan to add this show"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "掃碼加入這場"
-          }
-        }
-      }
-    },
-    "分享%@": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Share %@"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "分享%@"
-          }
-        }
-      }
-    },
     "分享卡片": {
       "localizations": {
         "en": {
@@ -8513,22 +6338,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "分享卡片"
-          }
-        }
-      }
-    },
-    "分享链接": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Share link"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "分享連結"
           }
         }
       }
@@ -8549,23 +6358,6 @@
         }
       }
     },
-    "分享完整足迹": {
-      "extractionState": "stale",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Share Full Footprints"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "分享完整足跡"
-          }
-        }
-      }
-    },
     "分享票根": {
       "localizations": {
         "en": {
@@ -8578,22 +6370,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "分享票根"
-          }
-        }
-      }
-    },
-    "分享足迹": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Share Footprints"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "分享足跡"
           }
         }
       }
@@ -8668,57 +6444,6 @@
         }
       }
     },
-    "切到下一场": {
-      "extractionState": "stale",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Switch to Next Show"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "切到下一場"
-          }
-        }
-      }
-    },
-    "切换为列表展示": {
-      "extractionState": "stale",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Switch to list view"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "切換為列表顯示"
-          }
-        }
-      }
-    },
-    "切换为封面展示": {
-      "extractionState": "stale",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Switch to cover view"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "切換為封面顯示"
-          }
-        }
-      }
-    },
     "切换后立即生效，仅调试构建可见。": {
       "extractionState": "stale",
       "localizations": {
@@ -8748,38 +6473,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "切換失敗，請重試"
-          }
-        }
-      }
-    },
-    "刚": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Just now"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "剛"
-          }
-        }
-      }
-    },
-    "刚刚": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Just now"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "剛剛"
           }
         }
       }
@@ -8860,22 +6553,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "刪除%@？"
-          }
-        }
-      }
-    },
-    "删除后，这场现场将无法恢复，也会从足迹统计中移除。": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "After deleting, this show can't be restored and will be removed from footprint stats."
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "刪除後，這場現場將無法恢復，也會從足跡統計中移除。"
           }
         }
       }
@@ -9136,45 +6813,6 @@
         }
       }
     },
-    "到过的场馆": {
-      "extractionState": "stale",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "venues visited"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "到過的場館"
-          }
-        }
-      }
-    },
-    "到这去": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Get there"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "到这去"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "到這去"
-          }
-        }
-      }
-    },
     "前往设置": {
       "localizations": {
         "en": {
@@ -9203,40 +6841,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "前往購票平台"
-          }
-        }
-      }
-    },
-    "剩余": {
-      "extractionState": "stale",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "left"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "剩餘"
-          }
-        }
-      }
-    },
-    "加一句": {
-      "extractionState": "stale",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Add a line"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "加一句"
           }
         }
       }
@@ -9321,23 +6925,6 @@
         }
       }
     },
-    "占全部现场的 %lld%%": {
-      "extractionState": "stale",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld%% of all shows"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "佔全部現場的 %lld%%"
-          }
-        }
-      }
-    },
     "即将开场": {
       "localizations": {
         "en": {
@@ -9350,22 +6937,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "即將開場"
-          }
-        }
-      }
-    },
-    "即将开场 · %@站": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Opening soon · %@"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "即將開場 · %@站"
           }
         }
       }
@@ -9414,74 +6985,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "原定 %@"
-          }
-        }
-      }
-    },
-    "原定 %@ 开演": {
-      "extractionState": "stale",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Scheduled for %@"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "原定 %@ 開演"
-          }
-        }
-      }
-    },
-    "去听几首": {
-      "extractionState": "stale",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Listen to a Few Songs"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "去聽幾首"
-          }
-        }
-      }
-    },
-    "去足迹看这一场": {
-      "extractionState": "stale",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "See It in Footprints"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "去足跡看這一場"
-          }
-        }
-      }
-    },
-    "去过的城市": {
-      "extractionState": "stale",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "cities visited"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "去過的城市"
           }
         }
       }
@@ -9546,23 +7049,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "回饋最多 2000 字"
-          }
-        }
-      }
-    },
-    "取出": {
-      "extractionState": "stale",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Remove"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "取出"
           }
         }
       }
@@ -9923,23 +7409,6 @@
         }
       }
     },
-    "同场次按最近观看排序": {
-      "extractionState": "stale",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tied counts are ordered by most recent show"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "同場次按最近觀看排序"
-          }
-        }
-      }
-    },
     "同时在演": {
       "extractionState": "stale",
       "localizations": {
@@ -9953,23 +7422,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "同時在演"
-          }
-        }
-      }
-    },
-    "同舞台演出时间重叠": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sets on this stage overlap"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "同舞台演出時間重疊"
           }
         }
       }
@@ -10089,23 +7541,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "聽"
-          }
-        }
-      }
-    },
-    "听今晚的歌": {
-      "extractionState": "stale",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Play tonight's songs"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "聽今晚的歌"
           }
         }
       }
@@ -10274,23 +7709,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "周邊"
-          }
-        }
-      }
-    },
-    "周边已收进柜子": {
-      "extractionState": "stale",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Merch added to the cabinet"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "周邊已收進櫃子"
           }
         }
       }
@@ -10650,23 +8068,6 @@
         }
       }
     },
-    "回看这场": {
-      "extractionState": "stale",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Look back"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "回看這場"
-          }
-        }
-      }
-    },
     "固定搭子": {
       "localizations": {
         "en": {
@@ -10952,22 +8353,6 @@
         }
       }
     },
-    "在地图中打开": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Open in Maps"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "在地圖中開啟"
-          }
-        }
-      }
-    },
     "在外部工具中上传时刻表图片并发送指令": {
       "localizations": {
         "en": {
@@ -10980,23 +8365,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "在外部工具中上傳時刻表圖片並送出指令"
-          }
-        }
-      }
-    },
-    "在小组件上直接控制听模块播放或暂停": {
-      "extractionState": "stale",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Play or pause Listen right from the widget"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "在小工具上直接控制聽模組播放或暫停"
           }
         }
       }
@@ -11029,23 +8397,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "在此舞台新增演出"
-          }
-        }
-      }
-    },
-    "在现场度过 %@": {
-      "extractionState": "stale",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Spent at shows: %@"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "在現場度過 %@"
           }
         }
       }
@@ -11114,23 +8465,6 @@
         }
       }
     },
-    "场次": {
-      "extractionState": "stale",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Shows"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "場次"
-          }
-        }
-      }
-    },
     "场演出": {
       "localizations": {
         "en": {
@@ -11179,39 +8513,6 @@
         }
       }
     },
-    "场馆待补充": {
-      "extractionState": "stale",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Venue TBD"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "場館待補充"
-          }
-        }
-      }
-    },
-    "场馆足迹": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Venue Footprints"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "場館足跡"
-          }
-        }
-      }
-    },
     "城": {
       "localizations": {
         "en": {
@@ -11240,39 +8541,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "城市"
-          }
-        }
-      }
-    },
-    "城市档案": {
-      "extractionState": "stale",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "City Archive"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "城市檔案"
-          }
-        }
-      }
-    },
-    "城市足迹": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "City Footprints"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "城市足跡"
           }
         }
       }
@@ -11374,23 +8642,6 @@
         }
       }
     },
-    "填写真实散场时间": {
-      "extractionState": "stale",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Fill in the actual end time"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "填寫真實散場時間"
-          }
-        }
-      }
-    },
     "复制识别指令": {
       "localizations": {
         "en": {
@@ -11484,22 +8735,6 @@
         }
       }
     },
-    "天前": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "days ago"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "天前"
-          }
-        }
-      }
-    },
     "天后": {
       "localizations": {
         "en": {
@@ -11566,22 +8801,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "天氣：%1$@，%2$lld度"
-          }
-        }
-      }
-    },
-    "天气获取已取消": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Weather request cancelled"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "天氣取得已取消"
           }
         }
       }
@@ -11672,23 +8891,6 @@
         }
       }
     },
-    "存一张时刻表": {
-      "extractionState": "stale",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Save the Timetable"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "存一張時刻表"
-          }
-        }
-      }
-    },
     "存储空间不足，先腾出一点空间再试": {
       "localizations": {
         "en": {
@@ -11769,22 +8971,6 @@
         }
       }
     },
-    "实际几点结束？": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "What time did it end?"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "實際幾點結束？"
-          }
-        }
-      }
-    },
     "对照原图": {
       "localizations": {
         "en": {
@@ -11813,23 +8999,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "匯入時刻表"
-          }
-        }
-      }
-    },
-    "导入时刻表，按舞台看清谁在演、下一位是谁。": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Import the timetable and see who's on and who's next, stage by stage."
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "匯入時刻表，按舞台看清誰在演、下一位是誰。"
           }
         }
       }
@@ -11952,22 +9121,6 @@
         }
       }
     },
-    "小时前": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "hours ago"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "小時前"
-          }
-        }
-      }
-    },
     "小组件": {
       "localizations": {
         "en": {
@@ -11980,23 +9133,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "小組件"
-          }
-        }
-      }
-    },
-    "小组件显示现场倒计时，锁屏实时活动倒数开场，开场前会在重要节点提醒": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The widget counts down to the show, a Live Activity counts down on the Lock Screen, and reminders arrive at key moments"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "小工具顯示現場倒數，鎖定畫面即時動態倒數開場，開場前會在重要節點提醒"
           }
         }
       }
@@ -12093,40 +9229,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "嘗試更換關鍵詞或年份、城市篩選"
-          }
-        }
-      }
-    },
-    "尝试更换搜索词或切换筛选分类": {
-      "extractionState": "stale",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Try different search terms or change filters"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "嘗試更換搜尋詞或切換篩選分類"
-          }
-        }
-      }
-    },
-    "尝试更换筛选分类": {
-      "extractionState": "stale",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Try switching the filter category."
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "嘗試更換篩選分類"
           }
         }
       }
@@ -12243,40 +9345,6 @@
         }
       }
     },
-    "已保存 1 张": {
-      "extractionState": "stale",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "1 saved"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "已儲存 1 張"
-          }
-        }
-      }
-    },
-    "已保存 1 张 · %@": {
-      "extractionState": "stale",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "1 saved · %@"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "已儲存 1 張 · %@"
-          }
-        }
-      }
-    },
     "已保存到相册": {
       "localizations": {
         "en": {
@@ -12369,23 +9437,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "已取消"
-          }
-        }
-      }
-    },
-    "已合上": {
-      "extractionState": "stale",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Closed"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "已合上"
           }
         }
       }
@@ -12626,23 +9677,6 @@
         }
       }
     },
-    "已打开": {
-      "extractionState": "stale",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Open"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "已開啟"
-          }
-        }
-      }
-    },
     "已换成本地封面": {
       "localizations": {
         "en": {
@@ -12757,23 +9791,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "已收進足跡，可以產生一張卡片留念。"
-          }
-        }
-      }
-    },
-    "已收进这场": {
-      "extractionState": "stale",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kept in this show"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "已收進這場"
           }
         }
       }
@@ -12961,39 +9978,6 @@
         }
       }
     },
-    "已落幕 · %@站": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Show ended · %@"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "已落幕 · %@站"
-          }
-        }
-      }
-    },
-    "已记 %lld 首": {
-      "extractionState": "stale",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld songs logged"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "已記 %lld 首"
-          }
-        }
-      }
-    },
     "已记下": {
       "localizations": {
         "en": {
@@ -13108,38 +10092,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "已識別"
-          }
-        }
-      }
-    },
-    "已识别来源": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Source recognized"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "已識別來源"
-          }
-        }
-      }
-    },
-    "已识别部分信息，请确认日期并补充开场时间。": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Some details recognized. Confirm the date and add the start time."
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "已辨識部分資訊，請確認日期並補充開場時間。"
           }
         }
       }
@@ -13288,40 +10240,6 @@
         }
       }
     },
-    "年度档案": {
-      "extractionState": "stale",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Year Archive"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "年度檔案"
-          }
-        }
-      }
-    },
-    "年度节拍": {
-      "extractionState": "stale",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Yearly rhythm"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "年度節拍"
-          }
-        }
-      }
-    },
     "序": {
       "localizations": {
         "en": {
@@ -13366,22 +10284,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "延期"
-          }
-        }
-      }
-    },
-    "延期 · 时间待定": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Postponed · Date TBD"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "延期 · 時間待定"
           }
         }
       }
@@ -13569,39 +10471,6 @@
         }
       }
     },
-    "开始解析": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Start Parsing"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "開始解析"
-          }
-        }
-      }
-    },
-    "开通 Pro": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Get Pro"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "開通 Pro"
-          }
-        }
-      }
-    },
     "归档": {
       "localizations": {
         "en": {
@@ -13646,23 +10515,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "当前封面"
-          }
-        }
-      }
-    },
-    "当前展示": {
-      "extractionState": "stale",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Current display"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "目前顯示"
           }
         }
       }
@@ -13860,23 +10712,6 @@
         }
       }
     },
-    "总览": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Overview"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "總覽"
-          }
-        }
-      }
-    },
     "恢复正常": {
       "extractionState": "manual",
       "localizations": {
@@ -13991,22 +10826,6 @@
         }
       }
     },
-    "慢慢进入状态": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ease into the moment"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "慢慢進入狀態"
-          }
-        }
-      }
-    },
     "我": {
       "localizations": {
         "en": {
@@ -14019,62 +10838,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "我"
-          }
-        }
-      }
-    },
-    "我们一起看过\n%lld 场现场": {
-      "extractionState": "stale",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "We've seen\n%lld shows together"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "我們一起看過\n%lld 場現場"
-          }
-        }
-      }
-    },
-    "我们看到这场已经开场，确认一下现在的状态。": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "This show has already started. Confirm its current status."
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "我們看到這場已經開場，確認一下現在的狀態。"
-          }
-        }
-      }
-    },
-    "我和%@一起看过\n%lld 场现场": {
-      "extractionState": "stale",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$@ and I have seen\n%2$lld shows together"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "我和%1$@一起看过\n%2$lld 场现场"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "我和%1$@一起看過\n%2$lld 場現場"
           }
         }
       }
@@ -14165,23 +10928,6 @@
         }
       }
     },
-    "我的现场足迹": {
-      "extractionState": "stale",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "My Live Footprints"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "我的現場足跡"
-          }
-        }
-      }
-    },
     "我的票根": {
       "localizations": {
         "en": {
@@ -14242,22 +10988,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "截圖識別"
-          }
-        }
-      }
-    },
-    "截图里没有识别到日期，已先填今天，请改成实际开场日期。": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No date detected. Today was filled in; please change it to the actual start date."
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "截圖裡沒有辨識到日期，已先填今天，請改成實際開場日期。"
           }
         }
       }
@@ -14375,23 +11105,6 @@
         }
       }
     },
-    "打开": {
-      "extractionState": "stale",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Open"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "開啟"
-          }
-        }
-      }
-    },
     "打开 Pro 会员方案": {
       "localizations": {
         "en": {
@@ -14438,74 +11151,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "開啟平台總覽"
-          }
-        }
-      }
-    },
-    "打开或关闭上盖": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Open or close lid"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "開啟或關閉上蓋"
-          }
-        }
-      }
-    },
-    "打开新增记忆": {
-      "extractionState": "stale",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Open new memory"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "開啟新增記憶"
-          }
-        }
-      }
-    },
-    "打开结束现场确认": {
-      "extractionState": "stale",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Open End Show Confirmation"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "開啟結束現場確認"
-          }
-        }
-      }
-    },
-    "打开记忆碎片": {
-      "extractionState": "stale",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Open Memory Fragments"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "開啟記憶碎片"
           }
         }
       }
@@ -14559,54 +11204,6 @@
         }
       }
     },
-    "打开购票平台": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Open a ticket platform"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "開啟購票平台"
-          }
-        }
-      }
-    },
-    "打开购票平台并查看如何获取链接": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Open ticket platform and view how to get link"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "開啟購票平台並查看如何獲取連結"
-          }
-        }
-      }
-    },
-    "打开路线": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Opens directions"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "打開路線"
-          }
-        }
-      }
-    },
     "把下一场，\n也留下来": {
       "localizations": {
         "en": {
@@ -14619,23 +11216,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "把下一場，\n也留下來"
-          }
-        }
-      }
-    },
-    "把小组件放到主屏幕": {
-      "extractionState": "stale",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Put the Widget on Your Home Screen"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "把小組件放到主畫面"
           }
         }
       }
@@ -14658,22 +11238,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "把時刻表存進這裡，在現場能隨時查看。"
-          }
-        }
-      }
-    },
-    "把歌听熟，把期待留给现场": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Know the songs. Save the anticipation for the show."
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "把歌聽熟，把期待留給現場"
           }
         }
       }
@@ -14710,22 +11274,6 @@
         }
       }
     },
-    "把这一晚，轻轻留住": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Keep a Little of This Night"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "把這一晚，輕輕留住"
-          }
-        }
-      }
-    },
     "拉完了": {
       "localizations": {
         "en": {
@@ -14754,57 +11302,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "拍一張"
-          }
-        }
-      }
-    },
-    "拍一张、选一段、写一句。": {
-      "extractionState": "stale",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Snap a photo, pick a clip, or write a note."
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "拍一張、選一段、寫一句。"
-          }
-        }
-      }
-    },
-    "拍一张、选几张，或者写一句。每一样都会按时间收进这场。": {
-      "extractionState": "stale",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Take a photo, pick a few, or write a line. Each one is kept in this show by time."
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "拍一張、選幾張，或者寫一句。每一樣都會按時間收進這場。"
-          }
-        }
-      }
-    },
-    "拍一张照片、选择一段短视频，\n或者写下此刻的一句话。": {
-      "extractionState": "stale",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Take a photo, choose a video clip, or write a note about this moment."
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "拍一張照片、選擇一段短影片，\n或者寫下此刻的一句話。"
           }
         }
       }
@@ -14854,22 +11351,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "按實際填寫，時長更準"
-          }
-        }
-      }
-    },
-    "按年份收纳": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Organized by year"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "按年份收納"
           }
         }
       }
@@ -15328,57 +11809,6 @@
         }
       }
     },
-    "播放器上盖": {
-      "extractionState": "stale",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Player lid"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "播放器上蓋"
-          }
-        }
-      }
-    },
-    "播放或暂停": {
-      "extractionState": "stale",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Play or pause"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "播放或暫停"
-          }
-        }
-      }
-    },
-    "播放结束": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Playback ended"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "播放結束"
-          }
-        }
-      }
-    },
     "操作失败，请重试": {
       "localizations": {
         "en": {
@@ -15551,23 +11981,6 @@
         }
       }
     },
-    "改一句": {
-      "extractionState": "stale",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Edit line"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "改一句"
-          }
-        }
-      }
-    },
     "改用外部 AI 导入": {
       "localizations": {
         "en": {
@@ -15596,56 +12009,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "改用手動填寫"
-          }
-        }
-      }
-    },
-    "放入": {
-      "extractionState": "stale",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Insert"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "放入"
-          }
-        }
-      }
-    },
-    "放回唱片柜": {
-      "extractionState": "stale",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Return to cabinet"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "放回唱片櫃"
-          }
-        }
-      }
-    },
-    "放大地图": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Zoom map"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "放大地圖"
           }
         }
       }
@@ -15710,23 +12073,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "散場，這是你的第 %lld 場現場"
-          }
-        }
-      }
-    },
-    "散场了": {
-      "extractionState": "stale",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The Show Is Over"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "散場了"
           }
         }
       }
@@ -16207,23 +12553,6 @@
         }
       }
     },
-    "整张长图包含你的完整足迹档案，可直接保存或分享。": {
-      "extractionState": "stale",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The full-page image covers your entire footprint archive — save or share it directly."
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "整張長圖包含你的完整足跡檔案，可直接保存或分享。"
-          }
-        }
-      }
-    },
     "整理现场信息": {
       "localizations": {
         "en": {
@@ -16236,23 +12565,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "整理現場資訊"
-          }
-        }
-      }
-    },
-    "整理记忆碎片": {
-      "extractionState": "stale",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Open Memory Fragments"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "整理記憶碎片"
           }
         }
       }
@@ -16301,23 +12613,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "新"
-          }
-        }
-      }
-    },
-    "新增记忆": {
-      "extractionState": "stale",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "New Memory"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "新增記憶"
           }
         }
       }
@@ -16611,22 +12906,6 @@
         }
       }
     },
-    "时刻表图片仅用于排期整理，不存储个人信息": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Timetable photos are processed securely and no personal info is stored"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "時刻表圖片僅用於排程整理，不儲存個人資訊"
-          }
-        }
-      }
-    },
     "时刻表已保存": {
       "localizations": {
         "en": {
@@ -16655,23 +12934,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "時刻表已刪除"
-          }
-        }
-      }
-    },
-    "时刻表按舞台显示，正在演夜航": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Timetable by stage, Night Voyage is on now"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "時刻表按舞台顯示，正在演夜航"
           }
         }
       }
@@ -16757,22 +13019,6 @@
         }
       }
     },
-    "时间范围无效": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Invalid Time Range"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "時間範圍無效"
-          }
-        }
-      }
-    },
     "时间范围无效，结束时间需要晚于开始时间": {
       "localizations": {
         "en": {
@@ -16821,39 +13067,6 @@
         }
       }
     },
-    "明天 %@ 再开": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Starts again tomorrow at %@"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "明天 %@ 再開"
-          }
-        }
-      }
-    },
-    "明天开场": {
-      "extractionState": "stale",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tomorrow"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "明天開場"
-          }
-        }
-      }
-    },
     "明天开场。": {
       "localizations": {
         "en": {
@@ -16866,23 +13079,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "明天開場。"
-          }
-        }
-      }
-    },
-    "明天开始": {
-      "extractionState": "stale",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Starts tomorrow"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "明天開始"
           }
         }
       }
@@ -16915,39 +13111,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "明顯高於預期"
-          }
-        }
-      }
-    },
-    "星空舞台": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Starlight Stage"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "星空舞台"
-          }
-        }
-      }
-    },
-    "昨天 %@": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Yesterday at %@"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "昨天 %@"
           }
         }
       }
@@ -17192,40 +13355,6 @@
         }
       }
     },
-    "暂无即将开始的现场": {
-      "extractionState": "stale",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No upcoming shows"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "暫無即將開始的現場"
-          }
-        }
-      }
-    },
-    "暂无已结束的现场": {
-      "extractionState": "stale",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No past shows"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "暫無已結束的現場"
-          }
-        }
-      }
-    },
     "暂无本地数据": {
       "localizations": {
         "en": {
@@ -17270,22 +13399,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "暫無現場演出"
-          }
-        }
-      }
-    },
-    "暂无现场记录": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No live shows recorded"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "暫無現場記錄"
           }
         }
       }
@@ -17611,23 +13724,6 @@
         }
       }
     },
-    "更新延期信息": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Update Postponement Info"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "更新延期資訊"
-          }
-        }
-      }
-    },
     "替换%@": {
       "localizations": {
         "en": {
@@ -17688,23 +13784,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "有問題或建議，都可以告訴我們。"
-          }
-        }
-      }
-    },
-    "期待、时刻表和散场后的记忆，都收在同一场现场里。": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The build-up, the timetable and the memories after, all in one show."
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "期待、時刻表和散場後的記憶，都收在同一場現場裡。"
           }
         }
       }
@@ -17983,22 +14062,6 @@
         }
       }
     },
-    "未读取到有效图片": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No valid image found"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "未讀取到有效圖片"
-          }
-        }
-      }
-    },
     "本地存储暂时不可用，请稍后重试": {
       "localizations": {
         "en": {
@@ -18130,23 +14193,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "來聽聽%@的歌。"
-          }
-        }
-      }
-    },
-    "查看全部 →": {
-      "extractionState": "stale",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "View All →"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "查看全部 →"
           }
         }
       }
@@ -18295,23 +14341,6 @@
         }
       }
     },
-    "查看详情": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "View Details"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "查看詳情"
-          }
-        }
-      }
-    },
     "核对时刻表": {
       "localizations": {
         "en": {
@@ -18328,22 +14357,6 @@
         }
       }
     },
-    "核对舞台与时间无误后，轻点右上角确认保存": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Verify stages and times, then tap save in top right"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "核對舞台與時間無誤後，輕點右上角確認儲存"
-          }
-        }
-      }
-    },
     "核心功能": {
       "localizations": {
         "en": {
@@ -18356,23 +14369,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "核心功能"
-          }
-        }
-      }
-    },
-    "桌面与锁屏小组件": {
-      "extractionState": "stale",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Home & Lock Screen Widgets"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "桌面與鎖屏小組件"
           }
         }
       }
@@ -18441,22 +14437,6 @@
         }
       }
     },
-    "正在": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Now"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "正在"
-          }
-        }
-      }
-    },
     "正在保存": {
       "localizations": {
         "en": {
@@ -18517,22 +14497,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "正在分析時刻表版面…"
-          }
-        }
-      }
-    },
-    "正在导入，暂不可保存": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Importing; can't save yet"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "正在匯入，暫不可儲存"
           }
         }
       }
@@ -18687,38 +14651,6 @@
         }
       }
     },
-    "正在解析": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Parsing"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "正在解析"
-          }
-        }
-      }
-    },
-    "正在解析…": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Parsing…"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "正在解析…"
-          }
-        }
-      }
-    },
     "正在解析链接…": {
       "extractionState": "manual",
       "localizations": {
@@ -18813,22 +14745,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "正常進行中"
-          }
-        }
-      }
-    },
-    "此刻": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Right Now"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "此刻"
           }
         }
       }
@@ -19282,23 +15198,6 @@
         }
       }
     },
-    "添加新的演出，或在全部记录中查看历史": {
-      "extractionState": "stale",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Add a new show or view your history in All."
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "新增演出，或在全部記錄中查看歷史"
-          }
-        }
-      }
-    },
     "添加时刻表": {
       "localizations": {
         "en": {
@@ -19507,23 +15406,6 @@
         }
       }
     },
-    "演出信息": {
-      "extractionState": "stale",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Show Information"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "現場資訊"
-          }
-        }
-      }
-    },
     "演出已取消": {
       "localizations": {
         "en": {
@@ -19685,23 +15567,6 @@
         }
       }
     },
-    "演出结束后会自动归档到这里": {
-      "extractionState": "stale",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Shows will be archived here once ended."
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "演出結束後會自動歸檔到此處"
-          }
-        }
-      }
-    },
     "演出详情": {
       "localizations": {
         "en": {
@@ -19730,23 +15595,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "燈亮之前，先進入狀態"
-          }
-        }
-      }
-    },
-    "灯亮以后随手留下的一段画面。": {
-      "extractionState": "stale",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "A clip you captured after the lights came up."
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "燈亮以後隨手留下的一段畫面。"
           }
         }
       }
@@ -19815,23 +15663,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "點擊瀏覽器底部標出的分享按鈕。"
-          }
-        }
-      }
-    },
-    "点击添加": {
-      "extractionState": "stale",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tap to Add"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "點一下新增"
           }
         }
       }
@@ -19908,23 +15739,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "照片"
-          }
-        }
-      }
-    },
-    "照片、视频和小记收在一起，散场时用一个表情收尾。": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Photos, videos and notes kept together, closed out with one emoji when the night ends."
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "照片、影片和小記收在一起，散場時用一個表情收尾。"
           }
         }
       }
@@ -20121,23 +15935,6 @@
         }
       }
     },
-    "现场体验": {
-      "extractionState": "stale",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Show Experience"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "現場體驗"
-          }
-        }
-      }
-    },
     "现场信息已更新": {
       "localizations": {
         "en": {
@@ -20240,22 +16037,6 @@
         }
       }
     },
-    "现场当天": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Show Day"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "現場當天"
-          }
-        }
-      }
-    },
     "现场护照": {
       "localizations": {
         "en": {
@@ -20288,57 +16069,6 @@
         }
       }
     },
-    "现场档案": {
-      "extractionState": "stale",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Show archive"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "現場檔案"
-          }
-        }
-      }
-    },
-    "现场模式": {
-      "extractionState": "stale",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Live Mode"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "現場模式"
-          }
-        }
-      }
-    },
-    "现场模式 · 第%d天": {
-      "extractionState": "stale",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Live · Day %d"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "現場模式 · 第%d天"
-          }
-        }
-      }
-    },
     "现场状态": {
       "localizations": {
         "en": {
@@ -20351,22 +16081,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "現場狀態"
-          }
-        }
-      }
-    },
-    "现场记录": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Show Records"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "現場紀錄"
           }
         }
       }
@@ -20463,38 +16177,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "現場資料還幫你留著"
-          }
-        }
-      }
-    },
-    "现场轨迹": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Live Trail"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "現場軌跡"
-          }
-        }
-      }
-    },
-    "生成中…": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Generating…"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "產生中…"
           }
         }
       }
@@ -20724,22 +16406,6 @@
         }
       }
     },
-    "省 33%": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Save 33%"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "省 33%"
-          }
-        }
-      }
-    },
     "省 20%": {
       "localizations": {
         "en": {
@@ -20832,23 +16498,6 @@
         }
       }
     },
-    "看散场评价": {
-      "extractionState": "stale",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "See your review"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "看散場評價"
-          }
-        }
-      }
-    },
     "看看时刻表，确认想看的艺人场次。": {
       "localizations": {
         "en": {
@@ -20921,23 +16570,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "看過 %lld 場"
-          }
-        }
-      }
-    },
-    "看过的艺人": {
-      "extractionState": "stale",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "artists seen"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "看過的藝人"
           }
         }
       }
@@ -21134,23 +16766,6 @@
         }
       }
     },
-    "确认已结束": {
-      "extractionState": "stale",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Confirm Ended"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "確認已結束"
-          }
-        }
-      }
-    },
     "确认是你要添加的演出。": {
       "extractionState": "manual",
       "localizations": {
@@ -21164,22 +16779,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "確認是你要新增的演出。"
-          }
-        }
-      }
-    },
-    "确认结束时间": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Confirm End Time"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "確認結束時間"
           }
         }
       }
@@ -21244,54 +16843,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "票價"
-          }
-        }
-      }
-    },
-    "票价 %@": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ticket %@"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "票價 %@"
-          }
-        }
-      }
-    },
-    "票价还没填": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ticket not added"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "票價還沒填"
-          }
-        }
-      }
-    },
-    "票务链接": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ticketing Link"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "票務連結"
           }
         }
       }
@@ -21490,23 +17041,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "稍作休息，明天見"
-          }
-        }
-      }
-    },
-    "稍后再说": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Not Now"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "稍後再說"
           }
         }
       }
@@ -21800,23 +17334,6 @@
         }
       }
     },
-    "管理 %@": {
-      "extractionState": "stale",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Manage %@"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "管理 %@"
-          }
-        }
-      }
-    },
     "管理%@": {
       "localizations": {
         "en": {
@@ -21829,22 +17346,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "管理%@"
-          }
-        }
-      }
-    },
-    "管理%@，%@": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Manage %@, %@"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "管理%@，%@"
           }
         }
       }
@@ -21865,23 +17366,6 @@
         }
       }
     },
-    "管理散场评价": {
-      "extractionState": "stale",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Manage End Rating"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "管理散場評價"
-          }
-        }
-      }
-    },
     "管理时刻表": {
       "localizations": {
         "en": {
@@ -21894,70 +17378,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "管理時刻表"
-          }
-        }
-      }
-    },
-    "粘贴%@链接？": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Paste %@ link?"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "貼上%@連結？"
-          }
-        }
-      }
-    },
-    "粘贴%@链接并开始解析": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Paste %@ link and start parsing"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "貼上%@連結並開始解析"
-          }
-        }
-      }
-    },
-    "粘贴剪贴板里的链接？": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Paste the link from the clipboard?"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "貼上剪貼簿裡的連結？"
-          }
-        }
-      }
-    },
-    "粘贴剪贴板里的链接并开始解析": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Paste the clipboard link and start parsing"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "貼上剪貼簿裡的連結並開始解析"
           }
         }
       }
@@ -22054,23 +17474,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "紫外線"
-          }
-        }
-      }
-    },
-    "紫外线较弱": {
-      "extractionState": "stale",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Low UV"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "紫外線較弱"
           }
         }
       }
@@ -22323,23 +17726,6 @@
         }
       }
     },
-    "缓存读取失败": {
-      "extractionState": "stale",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Could not load the catalog"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "快取讀取失敗"
-          }
-        }
-      }
-    },
     "编辑": {
       "localizations": {
         "en": {
@@ -22449,22 +17835,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "編輯評語"
-          }
-        }
-      }
-    },
-    "缩小地图": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Zoom out map"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "縮小地圖"
           }
         }
       }
@@ -22693,22 +18063,6 @@
         }
       }
     },
-    "艺人足迹": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Artist Footprints"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "藝人足跡"
-          }
-        }
-      }
-    },
     "花销": {
       "localizations": {
         "en": {
@@ -22901,38 +18255,6 @@
         }
       }
     },
-    "解析失败": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Parse Failed"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "解析失敗"
-          }
-        }
-      }
-    },
-    "解析完成": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Parse Complete"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "解析完成"
-          }
-        }
-      }
-    },
     "订阅将通过 App Store 自动续订，直到取消。已有现场即使 Pro 到期，也仍可查看和编辑。": {
       "localizations": {
         "en": {
@@ -22965,29 +18287,6 @@
         }
       }
     },
-    "记一段": {
-      "extractionState": "stale",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Add a memory"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "记一段"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "記一段"
-          }
-        }
-      }
-    },
     "记一段记忆": {
       "extractionState": "stale",
       "localizations": {
@@ -23001,40 +18300,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "記一段記憶"
-          }
-        }
-      }
-    },
-    "记一笔": {
-      "extractionState": "stale",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Add"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "記一筆"
-          }
-        }
-      }
-    },
-    "记一首": {
-      "extractionState": "stale",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Add a song"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "記一首"
           }
         }
       }
@@ -23240,40 +18505,6 @@
         }
       }
     },
-    "记录延期": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Record Postponement"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "記錄延期"
-          }
-        }
-      }
-    },
-    "记录这一刻": {
-      "extractionState": "stale",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Capture This Moment"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "記下這一刻"
-          }
-        }
-      }
-    },
     "记录这一场的评分与散场感受": {
       "localizations": {
         "en": {
@@ -23306,39 +18537,6 @@
         }
       }
     },
-    "记忆碎片，%@": {
-      "extractionState": "stale",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Memory fragments, %@"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "記憶碎片，%@"
-          }
-        }
-      }
-    },
-    "记忆碎片包含照片和文字，散场评价当前选择人上人，明显高于预期": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Memory fragments include a photo and text; the closing rating is Top of the world, better than expected"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "記憶碎片包含照片和文字，散場評價目前選擇人上人，明顯高於預期"
-          }
-        }
-      }
-    },
     "设为主现场": {
       "localizations": {
         "en": {
@@ -23351,23 +18549,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "設為主現場"
-          }
-        }
-      }
-    },
-    "设为展示": {
-      "extractionState": "stale",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Set as Display"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "設為展示"
           }
         }
       }
@@ -23482,70 +18663,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "評價此應用"
-          }
-        }
-      }
-    },
-    "识别中": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Recognizing"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "辨識中"
-          }
-        }
-      }
-    },
-    "识别失败": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Recognition Failed"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "識別失敗"
-          }
-        }
-      }
-    },
-    "识别完成": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Recognition Complete"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "識別完成"
-          }
-        }
-      }
-    },
-    "识别时刻表失败，原图已保留": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Recognition failed; original images preserved"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "辨識時刻表失敗，原圖已保留"
           }
         }
       }
@@ -23799,23 +18916,6 @@
         }
       }
     },
-    "请先取出当前 CD，并放回唱片柜": {
-      "extractionState": "stale",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Remove the current CD and return it to the cabinet first"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "請先取出目前 CD，並放回唱片櫃"
-          }
-        }
-      }
-    },
     "请先粘贴识别结果": {
       "extractionState": "manual",
       "localizations": {
@@ -24047,22 +19147,6 @@
         }
       }
     },
-    "读取失败": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Read Failed"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "讀取失敗"
-          }
-        }
-      }
-    },
     "读取截图": {
       "localizations": {
         "en": {
@@ -24209,38 +19293,6 @@
         }
       }
     },
-    "足迹图片已保存": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Footprint image saved"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "足跡圖片已儲存"
-          }
-        }
-      }
-    },
-    "足迹图片生成失败，请重试。": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Failed to generate footprint image; please retry."
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "足跡圖片生成失敗，請重試。"
-          }
-        }
-      }
-    },
     "足迹详情": {
       "localizations": {
         "en": {
@@ -24317,38 +19369,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "路費"
-          }
-        }
-      }
-    },
-    "路费 %@": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Travel %@"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "路費 %@"
-          }
-        }
-      }
-    },
-    "路费还没填": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Travel not added"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "路費還沒填"
           }
         }
       }
@@ -24724,23 +19744,6 @@
         }
       }
     },
-    "还想记点什么？": {
-      "extractionState": "stale",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Anything else to note?"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "還想記點什麼？"
-          }
-        }
-      }
-    },
     "还有": {
       "localizations": {
         "en": {
@@ -24839,44 +19842,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "還有 %lld 場沒記"
-          }
-        }
-      }
-    },
-    "还有 %lld 场现场": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%#@n@"
-          },
-          "substitutions": {
-            "n": {
-              "argNum": 1,
-              "formatSpecifier": "lld",
-              "variations": {
-                "plural": {
-                  "one": {
-                    "stringUnit": {
-                      "state": "translated",
-                      "value": "%arg more show"
-                    }
-                  },
-                  "other": {
-                    "stringUnit": {
-                      "state": "translated",
-                      "value": "%arg more shows"
-                    }
-                  }
-                }
-              }
-            }
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "還有 %lld 場現場"
           }
         }
       }
@@ -24989,23 +19954,6 @@
         }
       }
     },
-    "还有 15 分钟开演，舞台：%@ (%@)": {
-      "extractionState": "stale",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Starting in 15 minutes at stage %@ (%@)"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "還有 15 分鐘開演，舞台：%@ (%@)"
-          }
-        }
-      }
-    },
     "还没关联 Apple Music，暂时没有可听的唱片": {
       "localizations": {
         "en": {
@@ -25060,22 +20008,6 @@
         }
       }
     },
-    "还没有": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "None yet"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "還沒有"
-          }
-        }
-      }
-    },
     "还没有曲目": {
       "localizations": {
         "en": {
@@ -25108,23 +20040,6 @@
         }
       }
     },
-    "还没有记忆": {
-      "extractionState": "stale",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No memories yet"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "還沒有記憶"
-          }
-        }
-      }
-    },
     "还缺少现场信息": {
       "localizations": {
         "en": {
@@ -25137,22 +20052,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "還缺少現場資訊"
-          }
-        }
-      }
-    },
-    "还缺开场时间": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Start time still needed"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "還缺開場時間"
           }
         }
       }
@@ -25207,23 +20106,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "這一場怎麼樣"
-          }
-        }
-      }
-    },
-    "这一场怎么样？": {
-      "extractionState": "stale",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "How was this show?"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "這一場怎麼樣？"
           }
         }
       }
@@ -25292,39 +20174,6 @@
         }
       }
     },
-    "这一年最密集": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Busiest month of the year"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "這一年最密集"
-          }
-        }
-      }
-    },
-    "这一年还没有现场记录": {
-      "extractionState": "stale",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No live shows recorded this year"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "這一年還沒有現場記錄"
-          }
-        }
-      }
-    },
     "这一晚很值": {
       "localizations": {
         "en": {
@@ -25337,23 +20186,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "這一晚很值"
-          }
-        }
-      }
-    },
-    "这一晚还没有留下记忆碎片": {
-      "extractionState": "stale",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "There are no memory fragments left from this night"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "這一晚還沒有留下記憶碎片"
           }
         }
       }
@@ -25470,22 +20302,6 @@
         }
       }
     },
-    "这场不能设为当前现场": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "This show can't be set as current"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "這場不能設為目前現場"
-          }
-        }
-      }
-    },
     "这场几点散场？记下时间，也可以留一句感受。": {
       "localizations": {
         "en": {
@@ -25514,22 +20330,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "這場取消了"
-          }
-        }
-      }
-    },
-    "这场已延期。这里编辑的是原定信息；延期日期在下方「现场状态」中更新。": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "This one has been postponed. What is edited here is the original information; the postponement date is updated in the \"Site Status\" below."
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "這場已延期。這裡編輯的是原定資訊；延期日期在下方「現場狀態」中更新。"
           }
         }
       }
@@ -25578,23 +20378,6 @@
         }
       }
     },
-    "这场已经取消": {
-      "extractionState": "stale",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "This show is canceled"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "這場已經取消"
-          }
-        }
-      }
-    },
     "这场已经取消，记录仍会保留": {
       "localizations": {
         "en": {
@@ -25639,39 +20422,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "這場已經結束了嗎？"
-          }
-        }
-      }
-    },
-    "这场已结束": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "This show has ended"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "這場已結束"
-          }
-        }
-      }
-    },
-    "这场正在进行中。加入后可选择是否设为当前现场。": {
-      "extractionState": "stale",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "This show is live now. After joining, you can choose whether to make it your current show."
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "這場正在進行中。加入後可選擇是否設為目前現場。"
           }
         }
       }
@@ -25752,55 +20502,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "這場結束了，留下一點記憶。"
-          }
-        }
-      }
-    },
-    "这场还会在这里停留": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "This show will stay here for a while"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "這場還會在這裡停留"
-          }
-        }
-      }
-    },
-    "这场还没有真正结束": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "This show is not quite over"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "這場還沒有真正結束"
-          }
-        }
-      }
-    },
-    "这座城市里的现场": {
-      "extractionState": "stale",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Shows in This City"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "這座城市裡的現場"
           }
         }
       }
@@ -26336,23 +21037,6 @@
         }
       }
     },
-    "重新匹配艺人": {
-      "extractionState": "stale",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Rematch artist"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "重新配對藝人"
-          }
-        }
-      }
-    },
     "重新智能识别此图": {
       "localizations": {
         "en": {
@@ -26397,38 +21081,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "重新選擇"
-          }
-        }
-      }
-    },
-    "重置地图": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Reset map"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "重設地圖"
-          }
-        }
-      }
-    },
-    "重要的内容，抬手就能找到": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "What Matters, Right at Hand"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "重要的內容，抬手就能找到"
           }
         }
       }
@@ -26493,22 +21145,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "連結解析失敗"
-          }
-        }
-      }
-    },
-    "链接里没有明确开场时间，请确认后再添加。": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No clear start time in the link. Confirm before adding."
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "連結裡沒有明確開場時間，請確認後再新增。"
           }
         }
       }
@@ -26837,23 +21473,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "館"
-          }
-        }
-      }
-    },
-    "首场开演": {
-      "extractionState": "stale",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "First set"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "首場開演"
           }
         }
       }
@@ -28099,54 +22718,6 @@
         }
       }
     },
-    "不限次时刻表智能识别": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Unlimited timetable recognition"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "不限次時刻表智能識別"
-          }
-        }
-      }
-    },
-    "解锁全部听歌样式": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Unlock all listening styles"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "解鎖全部聽歌樣式"
-          }
-        }
-      }
-    },
-    "解锁足迹星空全部音阶与形状": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Unlock all Footprints sky scales and shapes"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "解鎖足跡星空全部音階與形狀"
-          }
-        }
-      }
-    },
     "分享这一年": {
       "localizations": {
         "en": {
@@ -28483,22 +23054,6 @@
         }
       }
     },
-    "不再受免费版 15 场限制，每一场都留进足迹": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No 15-show cap. Every show stays in Footprints."
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "不再受免費版 15 場限制，每一場都留進足跡"
-          }
-        }
-      }
-    },
     "截图识别排期，不限次数": {
       "localizations": {
         "en": {
@@ -28623,38 +23178,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "已複製 %lld 首"
-          }
-        }
-      }
-    },
-    "年度海报全部样式": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "All Year Poster Styles"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "年度海報全部樣式"
-          }
-        }
-      }
-    },
-    "票根、海报墙": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ticket, Poster Wall"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "票根、海報牆"
           }
         }
       }
@@ -29104,72 +23627,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "沒能從分享內容裡讀出這場現場，請手動加入"
-          }
-        }
-      }
-    },
-    "开场前演出库": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "开场前演出库"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "開場前演出庫"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "BeforeShow Catalog"
-          }
-        }
-      }
-    },
-    "官方报批 · 含歌单": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "官方报批 · 含歌单"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "官方報批 · 含歌單"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Official · Setlists"
-          }
-        }
-      }
-    },
-    "搜索演出、艺人或场馆": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "搜索演出、艺人或场馆"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "搜尋演出、藝人或場館"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Search shows, artists, or venues"
           }
         }
       }
@@ -29854,236 +24311,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "標為現場最愛"
-          }
-        }
-      }
-    },
-    "开票 · %@": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "On sale · %@"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "开票 · %@"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "開票 · %@"
-          }
-        }
-      }
-    },
-    "天后开票": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "days to on-sale"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "天后开票"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "天後開票"
-          }
-        }
-      }
-    },
-    "小时 %lld 分后开票": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "h %lldm to on-sale"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "小时 %lld 分后开票"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "小時 %lld 分後開票"
-          }
-        }
-      }
-    },
-    "分钟后开票": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "min to on-sale"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "分钟后开票"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "分鐘後開票"
-          }
-        }
-      }
-    },
-    "还有 15 分钟开票": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tickets go on sale in 15 min"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "还有 15 分钟开票"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "還有 15 分鐘開票"
-          }
-        }
-      }
-    },
-    "前往购票": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Get tickets"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "前往购票"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "前往購票"
-          }
-        }
-      }
-    },
-    "已抢到 · 转待开场": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Got tickets · Start countdown"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "已抢到 · 转待开场"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "已搶到 · 轉待開場"
-          }
-        }
-      }
-    },
-    "待开票倒计时": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "On-sale countdown"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "待开票倒计时"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "待開票倒計時"
-          }
-        }
-      }
-    },
-    "还没抢票？先倒数开票时间，抢到后一键转入开场倒数": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Count down to ticket drop, then flip to show countdown in one tap"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "还没抢票？先倒数开票时间，抢到后一键转入开场倒数"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "還沒搶票？先倒數開票時間，搶到後一鍵轉入開場倒數"
-          }
-        }
-      }
-    },
-    "开票时间": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "On-sale time"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "开票时间"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "開票時間"
           }
         }
       }

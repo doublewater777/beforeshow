@@ -493,7 +493,6 @@ struct DispersalCeremonyShareCard: View {
             .padding(.vertical, 2)
             .overlay(Rectangle().stroke(ink, lineWidth: 1.5))
             .rotationEffect(.degrees(-3))
-            .dispersalMatchedGeometry(id: "dispersal.rating", namespace: transitionNamespace)
     }
 
     private var footer: some View {

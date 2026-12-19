@@ -6,7 +6,6 @@ import UIKit
 
 enum MemoryCameraResult {
     case photo(Data)
-    case video(URL)
 }
 
 struct SystemMemoryCameraPicker: UIViewControllerRepresentable {
@@ -41,11 +40,6 @@ struct SystemMemoryCameraPicker: UIViewControllerRepresentable {
             _ picker: UIImagePickerController,
             didFinishPickingMediaWithInfo info: [UIImagePickerController.InfoKey: Any]
         ) {
-            let mediaType = info[.mediaType] as? String
-            if mediaType == UTType.movie.identifier, let url = info[.mediaURL] as? URL {
-                onComplete(.video(url))
-                return
-            }
             guard let image = info[.originalImage] as? UIImage else {
                 onComplete(nil)
                 return

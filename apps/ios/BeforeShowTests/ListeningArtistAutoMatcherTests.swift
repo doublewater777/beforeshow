@@ -418,8 +418,8 @@ import os
         await room.load(show: show)
         XCTAssertEqual(show.artists.compactMap(\.appleMusicArtistID), ["fixture-artist-0", "fixture-artist-1"])
         XCTAssertEqual(show.artists.map(\.name), ["夜航", "海岸"])
-        XCTAssertEqual(room.cabinetArtists.map(\.name), ["夜航", "海岸"])
-        XCTAssertEqual(room.cabinetArtists.map { $0.albums.flatMap(\.tracks).count }, [4, 4])
+        XCTAssertEqual(room.browseArtists.map(\.name), ["夜航", "海岸"])
+        XCTAssertEqual(room.browseArtists.map { $0.albums.flatMap(\.tracks).count }, [4, 4])
         XCTAssertFalse(room.discs.isEmpty)
     }
 

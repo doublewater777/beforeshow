@@ -319,7 +319,7 @@ final class LiveActivityRemoteSyncServiceTests: XCTestCase {
             let pending = await center.pendingNotificationRequests()
             center.removePendingNotificationRequests(withIdentifiers: pending
                 .filter { $0.identifier.hasPrefix(showID) }.map(\.identifier))
-            for key in keys { await ledger.revoke(eventKey: key) }
+            for key in keys { _ = await ledger.revokeToLocal(eventKey: key, now: now.addingTimeInterval(-3600)) }
         }
         _ = await LocalNotificationCenter.shared.reconcilePortfolio()
         let before = await center.pendingNotificationRequests()

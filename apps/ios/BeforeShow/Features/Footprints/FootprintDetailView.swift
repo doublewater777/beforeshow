@@ -28,8 +28,6 @@ struct FootprintDetailView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.modelContext) private var modelContext
     @Query(sort: \Show.date) private var shows: [Show]
-    @Query private var selections: [CurrentShowSelection]
-    @Query private var notificationStates: [NotificationSchedulingState]
     @Query private var fragments: [MemoryFragment]
     @Query private var assets: [ShowAsset]
     @State private var memoryTarget: FootprintMemoryTarget?
@@ -287,7 +285,7 @@ struct FootprintDetailView: View {
         } message: {
             Text(DangerConfirmation.deleteShow.message)
         }
-        .bsToastOverlay(toast, bottomPadding: BSSpacing.md)
+        .bsToastOverlay($toast, bottomPadding: BSSpacing.md)
         .preferredColorScheme(.dark)
     }
 
@@ -363,8 +361,6 @@ struct FootprintDetailView: View {
             draft,
             to: show,
             shows: shows,
-            selections: selections,
-            notificationStates: notificationStates,
             in: modelContext,
             session: session
         )
@@ -381,8 +377,6 @@ struct FootprintDetailView: View {
             note: note,
             show: show,
             shows: shows,
-            selections: selections,
-            notificationStates: notificationStates,
             in: modelContext,
             session: session
         )
@@ -400,8 +394,6 @@ struct FootprintDetailView: View {
                 note: nil,
                 show: show,
                 shows: shows,
-                selections: selections,
-                notificationStates: notificationStates,
                 in: modelContext,
                 session: session
             )
@@ -441,8 +433,6 @@ struct FootprintDetailView: View {
             _ = try await ShowDeletionCoordinator.delete(
                 show,
                 from: shows,
-                selections: selections,
-                notificationStates: notificationStates,
                 in: modelContext,
                 onRecordDeleted: {
                     isDeleting = true
@@ -457,12 +447,7 @@ struct FootprintDetailView: View {
     }
 
     private func presentToast(_ tone: BSToastTone, message: String) {
-        let payload = BSToastPayload(tone: tone, message: message)
-        toast = payload
-        Task { @MainActor in
-            try? await Task.sleep(for: .seconds(2))
-            if toast == payload { toast = nil }
-        }
+        toast = BSToastPayload(tone: tone, message: message)
     }
 
     private func asset(for kind: ShowAssetKind) -> ShowAsset? {

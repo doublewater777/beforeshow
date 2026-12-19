@@ -258,21 +258,6 @@ private struct ShelfStill3D: View {
 
     /// Maps the face's square onto its four corners on screen.
     private static func mapping(to q: [CGPoint]) -> ProjectionTransform {
-        let sx = q[0].x - q[1].x + q[2].x - q[3].x, sy = q[0].y - q[1].y + q[2].y - q[3].y
-        let dx1 = q[1].x - q[2].x, dx2 = q[3].x - q[2].x, dy1 = q[1].y - q[2].y, dy2 = q[3].y - q[2].y
-        let den = dx1 * dy2 - dx2 * dy1
-        let g = den == 0 ? 0 : (sx * dy2 - dx2 * sy) / den
-        let h = den == 0 ? 0 : (dx1 * sy - sx * dy1) / den
-        var square = ProjectionTransform()
-        square.m11 = q[1].x - q[0].x + g * q[1].x
-        square.m12 = q[1].y - q[0].y + g * q[1].y
-        square.m13 = g
-        square.m21 = q[3].x - q[0].x + h * q[3].x
-        square.m22 = q[3].y - q[0].y + h * q[3].y
-        square.m23 = h
-        square.m31 = q[0].x
-        square.m32 = q[0].y
-        square.m33 = 1
-        return ProjectionTransform(CGAffineTransform(scaleX: 1 / side, y: 1 / side)).concatenating(square)
+        ProjectionTransform(ShelfGeometry.mapping(CGSize(width: side, height: side), onto: q))
     }
 }

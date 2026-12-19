@@ -1,25 +1,6 @@
 import Foundation
 import SwiftData
 
-@MainActor
-func synchronizeFreeShowCapacity(
-    in modelContext: ModelContext,
-    entitlement: ProEntitlementState? = nil,
-    now: Date = Date(),
-    calendar: Calendar = .current
-) {
-    guard let shows = try? modelContext.fetch(FetchDescriptor<Show>()) else { return }
-    let resolvedEntitlement = entitlement ?? ProEntitlementStorage.decode(
-        UserDefaults.standard.string(forKey: ProEntitlementStorage.appStorageKey) ?? ""
-    )
-    FreeShowCapacityCoordinator().synchronizeFreeCapacity(
-        from: shows,
-        entitlement: resolvedEntitlement,
-        now: now,
-        calendar: calendar
-    )
-}
-
 /// 预约的实时活动到点会把 App 后台拉起:此时没有界面,要在这里同步一次,
 /// 才能结束上一段、把新一段的推送 token 交给云端。
 @MainActor

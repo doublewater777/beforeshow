@@ -106,3 +106,39 @@ import SwiftData
         }
     }
 }
+
+
+/// Owns the playback-evidence failure lifecycle for Listening.
+@MainActor
+struct ListeningEvidenceFailureOwner {
+    private(set) var retryPending = false
+    private var alertShown = false
+    private var ownsGeneralError = false
+
+    mutating func present(
+        into generalError: inout String?,
+        message: String,
+        representDismissedAlert: Bool
+    ) {
+        retryPending = true
+        if generalError == nil, representDismissedAlert || !alertShown {
+            alertShown = true
+            generalError = message
+            ownsGeneralError = true
+        }
+    }
+
+    mutating func recover(generalError: inout String?, expectedMessage: String) {
+        guard retryPending || alertShown || ownsGeneralError else { return }
+        retryPending = false
+        alertShown = false
+        if ownsGeneralError, generalError == expectedMessage {
+            generalError = nil
+        }
+        ownsGeneralError = false
+    }
+
+    mutating func noteGeneralDismissed() {
+        ownsGeneralError = false
+    }
+}

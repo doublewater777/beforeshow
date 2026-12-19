@@ -12,102 +12,38 @@ struct ShowLinkGuidePlatform: Identifiable, Equatable {
 }
 
 enum ShowLinkPlatformCatalog {
-    private static let domainEntries: [(domain: String, displayName: String)] = [
-        (ShowShareLink.host, "开场前"),
-        ("damai.cn", "大麦"),
-        ("showstart.com", "秀动"),
-        ("maoyan.com", "猫眼"),
-        ("dpurl.cn", "猫眼"),
-        ("piaoxingqiu.com", "票星球"),
-        ("livelab.com.cn", "纷玩岛"),
-        ("st.music.163.com", "网易云"),
-        ("ticketmaster.com", "Ticketmaster"),
-        ("ticketmaster.ca", "Ticketmaster"),
-        ("ticketmaster.co.uk", "Ticketmaster"),
-        ("ticketmaster.ie", "Ticketmaster"),
-        ("ticketmaster.com.au", "Ticketmaster"),
-        ("ticketmaster.co.nz", "Ticketmaster"),
-        ("ticketmaster.com.mx", "Ticketmaster"),
-        ("ticketmaster.at", "Ticketmaster"),
-        ("ticketmaster.be", "Ticketmaster"),
-        ("ticketmaster.com.br", "Ticketmaster"),
-        ("ticketmaster.ch", "Ticketmaster"),
-        ("ticketmaster.cl", "Ticketmaster"),
-        ("ticketmaster.co", "Ticketmaster"),
-        ("ticketmaster.cy", "Ticketmaster"),
-        ("ticketmaster.cz", "Ticketmaster"),
-        ("ticketmaster.de", "Ticketmaster"),
-        ("ticketmaster.dk", "Ticketmaster"),
-        ("ticketmaster.es", "Ticketmaster"),
-        ("ticketmaster.fi", "Ticketmaster"),
-        ("ticketmaster.fr", "Ticketmaster"),
-        ("ticketmaster.gr", "Ticketmaster"),
-        ("ticketmaster.it", "Ticketmaster"),
-        ("ticketmaster.nl", "Ticketmaster"),
-        ("ticketmaster.no", "Ticketmaster"),
-        ("ticketmaster.pe", "Ticketmaster"),
-        ("ticketmaster.ph", "Ticketmaster"),
-        ("ticketmaster.pl", "Ticketmaster"),
-        ("ticketmaster.se", "Ticketmaster"),
-        ("ticketmaster.sg", "Ticketmaster"),
-        ("ticketmaster.co.za", "Ticketmaster"),
-        ("ticketmaster.ae", "Ticketmaster"),
-        ("dice.fm", "DICE"),
-        ("axs.com", "AXS"),
-        ("livenation.com", "Live Nation"),
-        ("livenation.asia", "Live Nation"),
-        ("livenation.com.au", "Live Nation"),
-        ("livenation.be", "Live Nation"),
-        ("livenation.ca", "Live Nation"),
-        ("livenation.cn", "Live Nation"),
-        ("livenation.cz", "Live Nation"),
-        ("livenation.dk", "Live Nation"),
-        ("livenation.ee", "Live Nation"),
-        ("livenation.fi", "Live Nation"),
-        ("livenation.fr", "Live Nation"),
-        ("livenation.de", "Live Nation"),
-        ("livenation.hk", "Live Nation"),
-        ("livenation.hu", "Live Nation"),
-        ("livenation.co.il", "Live Nation"),
-        ("livenation.it", "Live Nation"),
-        ("livenation.co.jp", "Live Nation"),
-        ("livenation.lt", "Live Nation"),
-        ("livenation.nl", "Live Nation"),
-        ("livenation.co.nz", "Live Nation"),
-        ("livenation.no", "Live Nation"),
-        ("livenation.pl", "Live Nation"),
-        ("livenation.qa", "Live Nation"),
-        ("livenation.sg", "Live Nation"),
-        ("livenation.co.za", "Live Nation"),
-        ("livenation.kr", "Live Nation"),
-        ("livenation.es", "Live Nation"),
-        ("livenation.se", "Live Nation"),
-        ("livenation.com.tw", "Live Nation"),
-        ("livenation.co.th", "Live Nation"),
-        ("livenation.ae", "Live Nation"),
-        ("livenation.co.uk", "Live Nation"),
-        ("livenation.app.link", "Live Nation"),
-        ("eventbrite.com", "Eventbrite"),
-        ("eventbrite.co.uk", "Eventbrite"),
-        ("eventbrite.ca", "Eventbrite"),
-        ("eventbrite.com.au", "Eventbrite"),
-        ("eventbrite.de", "Eventbrite"),
-        ("eventbrite.fr", "Eventbrite"),
-        ("eventbrite.es", "Eventbrite"),
-        ("eventbrite.ie", "Eventbrite"),
-        ("eventbrite.nl", "Eventbrite"),
-        ("eventbrite.sg", "Eventbrite"),
-        ("eventbrite.hk", "Eventbrite"),
-        ("bandsintown.com", "Bandsintown"),
-        ("kktix.cc", "KKTIX"),
-        ("kktix.com", "KKTIX"),
-        ("tixcraft.com", "拓元"),
-        ("cityline.com", "Cityline"),
-        ("eplus.jp", "e+"),
-        ("pia.jp", "ぴあ"),
-        ("l-tike.com", "ローチケ"),
-        ("sistic.com.sg", "SISTIC")
-    ]
+    private static let domainEntries: [(domain: String, displayName: String)] = {
+        let prefixed: [(String, [String], String)] = [
+            ("ticketmaster.", ["com", "ca", "co.uk", "ie", "com.au", "co.nz", "com.mx", "at", "be", "com.br", "ch", "cl", "co", "cy", "cz", "de", "dk", "es", "fi", "fr", "gr", "it", "nl", "no", "pe", "ph", "pl", "se", "sg", "co.za", "ae"], "Ticketmaster"),
+            ("livenation.", ["com", "asia", "com.au", "be", "ca", "cn", "cz", "dk", "ee", "fi", "fr", "de", "hk", "hu", "co.il", "it", "co.jp", "lt", "nl", "co.nz", "no", "pl", "qa", "sg", "co.za", "kr", "es", "se", "com.tw", "co.th", "ae", "co.uk", "app.link"], "Live Nation"),
+            ("eventbrite.", ["com", "co.uk", "ca", "com.au", "de", "fr", "es", "ie", "nl", "sg", "hk"], "Eventbrite")
+        ]
+        var entries: [(domain: String, displayName: String)] = [
+            (ShowShareLink.host, "开场前"),
+            ("damai.cn", "大麦"),
+            ("showstart.com", "秀动"),
+            ("maoyan.com", "猫眼"),
+            ("dpurl.cn", "猫眼"),
+            ("piaoxingqiu.com", "票星球"),
+            ("livelab.com.cn", "纷玩岛"),
+            ("st.music.163.com", "网易云"),
+            ("dice.fm", "DICE"),
+            ("axs.com", "AXS"),
+            ("bandsintown.com", "Bandsintown"),
+            ("kktix.cc", "KKTIX"),
+            ("kktix.com", "KKTIX"),
+            ("tixcraft.com", "拓元"),
+            ("cityline.com", "Cityline"),
+            ("eplus.jp", "e+"),
+            ("pia.jp", "ぴあ"),
+            ("l-tike.com", "ローチケ"),
+            ("sistic.com.sg", "SISTIC")
+        ]
+        for (prefix, suffixes, name) in prefixed {
+            entries.append(contentsOf: suffixes.map { (prefix + $0, name) })
+        }
+        return entries
+    }()
 
     static let supportSummary = "秀动、大麦、猫眼、票星球、纷玩岛、网易云、Ticketmaster、DICE、AXS、Live Nation、Eventbrite、Bandsintown、KKTIX、拓元、Cityline、e+、ぴあ、ローチケ、SISTIC"
 
@@ -133,13 +69,6 @@ enum ShowLinkPlatformCatalog {
         ShowLinkGuidePlatform(id: "ltike", displayName: "ローチケ", overviewURL: "https://l-tike.com/", isDomestic: false),
         ShowLinkGuidePlatform(id: "sistic", displayName: "SISTIC", overviewURL: "https://www.sistic.com.sg/", isDomestic: false)
     ]
-
-    /// 引导页排序：中文环境国内平台在前，其他语言海外平台在前；组内保持声明顺序。
-    static func guidePlatformsSorted(chineseFirst: Bool) -> [ShowLinkGuidePlatform] {
-        let domestic = guidePlatforms.filter(\.isDomestic)
-        let overseas = guidePlatforms.filter { !$0.isDomestic }
-        return chineseFirst ? domestic + overseas : overseas + domestic
-    }
 
     static func displayName(forHost host: String) -> String? {
         let normalizedHost = host.lowercased()

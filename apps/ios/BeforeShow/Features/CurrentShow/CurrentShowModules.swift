@@ -88,8 +88,12 @@ struct CurrentShowHomeHintStrip: View {
     var body: some View {
         Group {
             if showsNotificationHint {
-                CurrentShowNotificationHintStrip(
-                    onEnable: {
+                CurrentShowHintStrip(
+                    icon: "bell",
+                    title: BSLocalization.text("开启开场提醒"),
+                    actionAccessibilityID: "home.notificationHint.enable",
+                    dismissAccessibilityID: "home.notificationHint.dismiss",
+                    onAction: {
                         Task {
                             _ = await notificationCenter.requestAuthorization(source: .homeHint, in: modelContext)
                         }
@@ -102,8 +106,12 @@ struct CurrentShowHomeHintStrip: View {
                 )
                 .padding(.top, 14)
             } else if showsWidgetHint {
-                CurrentShowWidgetHintStrip(
-                    onOpenGuide: onOpenWidgetGuide,
+                CurrentShowHintStrip(
+                    icon: "rectangle.3.group",
+                    title: BSLocalization.text("把倒计时放到桌面"),
+                    actionAccessibilityID: "home.widgetHint.open",
+                    dismissAccessibilityID: "home.widgetHint.dismiss",
+                    onAction: onOpenWidgetGuide,
                     onDismiss: {
                         withAnimation(.easeOut(duration: 0.2)) {
                             widgetHintDismissed = true
@@ -123,19 +131,23 @@ struct CurrentShowHomeHintStrip: View {
     }
 }
 
-/// 首页通知权限未决定时的轻提示条：单行、可永久关闭，点击直接拉起系统通知授权。
-struct CurrentShowNotificationHintStrip: View {
-    let onEnable: () -> Void
+/// 首页开场前轻提示条：单行、可永久关闭。
+private struct CurrentShowHintStrip: View {
+    let icon: String
+    let title: String
+    let actionAccessibilityID: String
+    let dismissAccessibilityID: String
+    let onAction: () -> Void
     let onDismiss: () -> Void
 
     var body: some View {
         HStack(spacing: 10) {
-            Button(action: onEnable) {
+            Button(action: onAction) {
                 HStack(spacing: 10) {
-                    Image(systemName: "bell")
+                    Image(systemName: icon)
                         .font(.system(size: 13, weight: .semibold))
                         .foregroundStyle(BSColor.Stage.foreground.opacity(0.85))
-                    Text(BSLocalization.text("开启开场提醒"))
+                    Text(title)
                         .font(.system(size: 13, weight: .medium))
                         .foregroundStyle(BSColor.Stage.foreground)
                         .lineLimit(1)
@@ -147,7 +159,7 @@ struct CurrentShowNotificationHintStrip: View {
                 .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
-            .accessibilityIdentifier("home.notificationHint.enable")
+            .accessibilityIdentifier(actionAccessibilityID)
 
             Button(action: onDismiss) {
                 Image(systemName: "xmark")
@@ -158,55 +170,7 @@ struct CurrentShowNotificationHintStrip: View {
             }
             .buttonStyle(.plain)
             .accessibilityLabel(BSLocalization.text("关闭"))
-            .accessibilityIdentifier("home.notificationHint.dismiss")
-        }
-        .padding(.leading, 14)
-        .padding(.trailing, 8)
-        .frame(minHeight: 44)
-        .background(BSColor.Stage.surface.opacity(0.75), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
-        .overlay(
-            RoundedRectangle(cornerRadius: 14, style: .continuous)
-                .stroke(BSColor.Stage.border, lineWidth: 1)
-        )
-    }
-}
-
-/// 首页未安装桌面小组件时的轻提示条：单行、可永久关闭，点击直达小组件引导页。
-struct CurrentShowWidgetHintStrip: View {
-    let onOpenGuide: () -> Void
-    let onDismiss: () -> Void
-
-    var body: some View {
-        HStack(spacing: 10) {
-            Button(action: onOpenGuide) {
-                HStack(spacing: 10) {
-                    Image(systemName: "rectangle.3.group")
-                        .font(.system(size: 13, weight: .semibold))
-                        .foregroundStyle(BSColor.Stage.foreground.opacity(0.85))
-                    Text(BSLocalization.text("把倒计时放到桌面"))
-                        .font(.system(size: 13, weight: .medium))
-                        .foregroundStyle(BSColor.Stage.foreground)
-                        .lineLimit(1)
-                    Spacer(minLength: 0)
-                    Image(systemName: "chevron.right")
-                        .font(.system(size: 11, weight: .semibold))
-                        .foregroundStyle(BSColor.Stage.muted)
-                }
-                .contentShape(Rectangle())
-            }
-            .buttonStyle(.plain)
-            .accessibilityIdentifier("home.widgetHint.open")
-
-            Button(action: onDismiss) {
-                Image(systemName: "xmark")
-                    .font(.system(size: 11, weight: .semibold))
-                    .foregroundStyle(BSColor.Stage.muted)
-                    .frame(width: 28, height: 28)
-                    .contentShape(Rectangle())
-            }
-            .buttonStyle(.plain)
-            .accessibilityLabel(BSLocalization.text("关闭"))
-            .accessibilityIdentifier("home.widgetHint.dismiss")
+            .accessibilityIdentifier(dismissAccessibilityID)
         }
         .padding(.leading, 14)
         .padding(.trailing, 8)

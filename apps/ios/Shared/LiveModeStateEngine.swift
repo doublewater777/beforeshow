@@ -35,10 +35,6 @@ struct LiveModeState: Equatable, Sendable {
     let currentPerformances: [LivePerformanceSnapshot]
     let upcomingPerformances: [LivePerformanceSnapshot]
     let hasAnyInterested: Bool
-
-    var isLiveOnStage: Bool {
-        phase == .active
-    }
 }
 
 struct LivePerformanceInput: Equatable, Sendable {

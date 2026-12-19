@@ -39,60 +39,38 @@ final class TimetableImportTests: XCTestCase {
     }
 
     func testParser_emptyOrWhitespaceThrowsEmpty() {
-        XCTAssertThrowsError(try TimetableImportParser.document(from: "")) { error in
-            XCTAssertEqual(error as? TimetableImportError, .empty)
-        }
-        XCTAssertThrowsError(try TimetableImportParser.document(from: "   \n\t  ")) { error in
-            XCTAssertEqual(error as? TimetableImportError, .empty)
-        }
+        assertParserError("", .empty)
+        assertParserError("   \n\t  ", .empty)
     }
 
     func testParser_noBracesThrowsNoData() {
-        XCTAssertThrowsError(try TimetableImportParser.document(from: "Plain text without any braces")) { error in
-            XCTAssertEqual(error as? TimetableImportError, .noData)
-        }
-        XCTAssertThrowsError(try TimetableImportParser.document(from: "} opening after closing {")) { error in
-            XCTAssertEqual(error as? TimetableImportError, .noData)
-        }
+        assertParserError("Plain text without any braces", .noData)
+        assertParserError("} opening after closing {", .noData)
     }
 
     func testParser_malformedJSONThrowsInvalidFormat() {
-        XCTAssertThrowsError(try TimetableImportParser.document(from: "{ not valid json : }")) { error in
-            XCTAssertEqual(error as? TimetableImportError, .invalidFormat)
-        }
-        XCTAssertThrowsError(try TimetableImportParser.document(from: "prefix {\"version\": 1, \"days\": broken} suffix")) { error in
-            XCTAssertEqual(error as? TimetableImportError, .invalidFormat)
-        }
+        assertParserError("{ not valid json : }", .invalidFormat)
+        assertParserError("prefix {\"version\": 1, \"days\": broken} suffix", .invalidFormat)
     }
 
     func testParser_missingVersionThrowsInvalidFormat() {
-        let json = "{\"timeZone\":\"Asia/Shanghai\",\"days\":[]}"
-        XCTAssertThrowsError(try TimetableImportParser.document(from: json)) { error in
-            XCTAssertEqual(error as? TimetableImportError, .invalidFormat)
-        }
+        assertParserError("{\"timeZone\":\"Asia/Shanghai\",\"days\":[]}", .invalidFormat)
     }
 
     func testParser_versionTwoThrowsUnsupportedVersion() {
-        let json = "{\"version\":2,\"days\":[]}"
-        XCTAssertThrowsError(try TimetableImportParser.document(from: json)) { error in
-            XCTAssertEqual(error as? TimetableImportError, .unsupportedVersion)
-        }
+        assertParserError("{\"version\":2,\"days\":[]}", .unsupportedVersion)
     }
 
     func testParser_wrongFieldTypeThrowsInvalidFormat() {
         let json = """
         {"version":1,"days":[{"date":"2026-10-17","stages":[{"name":"Main","performances":[{"artist":"Artist A","start":1800,"end":"19:00"}]}]}]}
         """
-        XCTAssertThrowsError(try TimetableImportParser.document(from: json)) { error in
-            XCTAssertEqual(error as? TimetableImportError, .invalidFormat)
-        }
+        assertParserError(json, .invalidFormat)
     }
 
     func testParser_textOverMaxCharactersThrowsTooLarge() {
         let huge = "{" + String(repeating: " ", count: TimetableImportParser.maxCharacters + 10) + "}"
-        XCTAssertThrowsError(try TimetableImportParser.document(from: huge)) { error in
-            XCTAssertEqual(error as? TimetableImportError, .tooLarge)
-        }
+        assertParserError(huge, .tooLarge)
     }
 
     // MARK: - Mapper Tests
@@ -774,32 +752,10 @@ final class TimetableImportTests: XCTestCase {
     }
 
     func testCarryover_sameArtistOnAnotherStageNotCarried() {
-        let date = makeDate(year: 2026, month: 10, day: 17)
-        var oldPerf = TimetableDraftPerformance(
-            artistName: "Match Artist",
-            startsAt: makeDate(year: 2026, month: 10, day: 17, hour: 18, minute: 0),
-            endsAt: makeDate(year: 2026, month: 10, day: 17, hour: 19, minute: 0),
-            isInterested: true
-        )
+        var oldPerf = makePerf("Match Artist", startHour: 18, endHour: 19, interested: true)
         oldPerf.connectArtist(RecognizedArtist(id: "am-123", canonicalName: "Match Artist", avatarURL: nil, appleMusicURL: nil))
-        let previous = TimetableDraft(timeZoneIdentifier: "Asia/Shanghai", days: [
-            TimetableDraftDay(date: date, stages: [
-                TimetableDraftStage(name: "Stage Alpha", performances: [oldPerf])
-            ])
-        ])
-
-        var current = TimetableDraft(timeZoneIdentifier: "Asia/Shanghai", days: [
-            TimetableDraftDay(date: date, stages: [
-                TimetableDraftStage(name: "Stage Beta", performances: [
-                    TimetableDraftPerformance(
-                        artistName: "Match Artist",
-                        startsAt: makeDate(year: 2026, month: 10, day: 17, hour: 18, minute: 0),
-                        endsAt: makeDate(year: 2026, month: 10, day: 17, hour: 19, minute: 0),
-                        isInterested: false
-                    )
-                ])
-            ])
-        ])
+        let previous = singleStageDraft(stage: "Stage Alpha", performances: [oldPerf])
+        var current = singleStageDraft(stage: "Stage Beta", performances: [makePerf("Match Artist", startHour: 18, endHour: 19)])
 
         TimetableReimportCarryover.apply(from: previous, to: &current)
         let carried = current.days[0].stages[0].performances[0]
@@ -808,32 +764,10 @@ final class TimetableImportTests: XCTestCase {
     }
 
     func testCarryover_ambiguousDuplicateKeysInOldNotCarried() {
-        let date = makeDate(year: 2026, month: 10, day: 17)
-        var oldPerf = TimetableDraftPerformance(
-            artistName: "Match Artist",
-            startsAt: makeDate(year: 2026, month: 10, day: 17, hour: 18, minute: 0),
-            endsAt: makeDate(year: 2026, month: 10, day: 17, hour: 19, minute: 0),
-            isInterested: true
-        )
+        var oldPerf = makePerf("Match Artist", startHour: 18, endHour: 19, interested: true)
         oldPerf.connectArtist(RecognizedArtist(id: "am-123", canonicalName: "Match Artist", avatarURL: nil, appleMusicURL: nil))
-        let ambiguousOld = TimetableDraft(timeZoneIdentifier: "Asia/Shanghai", days: [
-            TimetableDraftDay(date: date, stages: [
-                TimetableDraftStage(name: "Main", performances: [oldPerf, oldPerf])
-            ])
-        ])
-
-        var current = TimetableDraft(timeZoneIdentifier: "Asia/Shanghai", days: [
-            TimetableDraftDay(date: date, stages: [
-                TimetableDraftStage(name: "Main", performances: [
-                    TimetableDraftPerformance(
-                        artistName: "Match Artist",
-                        startsAt: makeDate(year: 2026, month: 10, day: 17, hour: 18, minute: 0),
-                        endsAt: makeDate(year: 2026, month: 10, day: 17, hour: 19, minute: 0),
-                        isInterested: false
-                    )
-                ])
-            ])
-        ])
+        let ambiguousOld = singleStageDraft(performances: [oldPerf, oldPerf])
+        var current = singleStageDraft(performances: [makePerf("Match Artist", startHour: 18, endHour: 19)])
 
         TimetableReimportCarryover.apply(from: ambiguousOld, to: &current)
         let carried = current.days[0].stages[0].performances[0]
@@ -842,32 +776,10 @@ final class TimetableImportTests: XCTestCase {
     }
 
     func testCarryover_existingLinkInNewDraftNeverCleared() {
-        let date = makeDate(year: 2026, month: 10, day: 17)
-        let oldNoLink = TimetableDraftPerformance(
-            artistName: "Match Artist",
-            startsAt: makeDate(year: 2026, month: 10, day: 17, hour: 18, minute: 0),
-            endsAt: makeDate(year: 2026, month: 10, day: 17, hour: 19, minute: 0),
-            isInterested: true
-        )
-        let previous = TimetableDraft(timeZoneIdentifier: "Asia/Shanghai", days: [
-            TimetableDraftDay(date: date, stages: [
-                TimetableDraftStage(name: "Main", performances: [oldNoLink])
-            ])
-        ])
-
-        var currentWithLink = TimetableDraftPerformance(
-            artistName: "Match Artist",
-            startsAt: makeDate(year: 2026, month: 10, day: 17, hour: 18, minute: 0),
-            endsAt: makeDate(year: 2026, month: 10, day: 17, hour: 19, minute: 0),
-            isInterested: false
-        )
+        let previous = singleStageDraft(performances: [makePerf("Match Artist", startHour: 18, endHour: 19, interested: true)])
+        var currentWithLink = makePerf("Match Artist", startHour: 18, endHour: 19)
         currentWithLink.connectArtist(RecognizedArtist(id: "current-am-id", canonicalName: "Match Artist", avatarURL: nil, appleMusicURL: nil))
-
-        var current = TimetableDraft(timeZoneIdentifier: "Asia/Shanghai", days: [
-            TimetableDraftDay(date: date, stages: [
-                TimetableDraftStage(name: "Main", performances: [currentWithLink])
-            ])
-        ])
+        var current = singleStageDraft(performances: [currentWithLink])
 
         TimetableReimportCarryover.apply(from: previous, to: &current)
         let carried = current.days[0].stages[0].performances[0]
@@ -984,6 +896,23 @@ final class TimetableImportTests: XCTestCase {
 
     // MARK: - Helpers
 
+    private func makePerf(_ artist: String, startHour: Int, endHour: Int, interested: Bool = false) -> TimetableDraftPerformance {
+        TimetableDraftPerformance(
+            artistName: artist,
+            startsAt: makeDate(year: 2026, month: 10, day: 17, hour: startHour, minute: 0),
+            endsAt: makeDate(year: 2026, month: 10, day: 17, hour: endHour, minute: 0),
+            isInterested: interested
+        )
+    }
+
+    private func singleStageDraft(stage: String = "Main", performances: [TimetableDraftPerformance]) -> TimetableDraft {
+        TimetableDraft(timeZoneIdentifier: "Asia/Shanghai", days: [
+            TimetableDraftDay(date: makeDate(year: 2026, month: 10, day: 17), stages: [
+                TimetableDraftStage(name: stage, performances: performances)
+            ])
+        ])
+    }
+
     private func makeDate(
         year: Int = 2026,
         month: Int = 10,
@@ -1011,18 +940,20 @@ final class TimetableImportTests: XCTestCase {
         )
     }
 
-    private func loadPrompt(for locale: String) -> String {
-        if let path = Bundle(for: Timetable.self).path(forResource: locale, ofType: "lproj"),
-           let tablePath = Bundle(path: path)?.path(forResource: "TimetableImport", ofType: "strings"),
-           let table = NSDictionary(contentsOfFile: tablePath) as? [String: String],
-           let text = table["recognitionPrompt"] {
-            return text
+    private func assertParserError(_ input: String, _ expected: TimetableImportError, file: StaticString = #filePath, line: UInt = #line) {
+        XCTAssertThrowsError(try TimetableImportParser.document(from: input), file: file, line: line) { error in
+            XCTAssertEqual(error as? TimetableImportError, expected, file: file, line: line)
         }
-        if let path = Bundle.main.path(forResource: locale, ofType: "lproj"),
-           let tablePath = Bundle(path: path)?.path(forResource: "TimetableImport", ofType: "strings"),
-           let table = NSDictionary(contentsOfFile: tablePath) as? [String: String],
-           let text = table["recognitionPrompt"] {
-            return text
+    }
+
+    private func loadPrompt(for locale: String) -> String {
+        for bundle in [Bundle(for: Timetable.self), Bundle.main] {
+            if let path = bundle.path(forResource: locale, ofType: "lproj"),
+               let tablePath = Bundle(path: path)?.path(forResource: "TimetableImport", ofType: "strings"),
+               let table = NSDictionary(contentsOfFile: tablePath) as? [String: String],
+               let text = table["recognitionPrompt"] {
+                return text
+            }
         }
         if let text = (try? StringCatalog("TimetableImport"))?.table(locale)["recognitionPrompt"] {
             return text

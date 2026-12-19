@@ -5,18 +5,6 @@ import XCTest
 /// 现场分享卡：详情里分享出去的海报。开场前和开场中可以发，散场后不行；码扫出来就是这场现场。
 @MainActor
 final class CountdownShareCardTests: XCTestCase {
-    func testAvailableUntilTheShowIsOver() throws {
-        let start = Date(timeIntervalSince1970: 1_900_000_000)
-        let show = try Show(name: "A", date: start, startTime: start)
-        XCTAssertTrue(CountdownShareExport.isAvailable(HomeHeroSnapshot(show: show, now: start.addingTimeInterval(-5 * 86_400))))
-        XCTAssertTrue(CountdownShareExport.isAvailable(HomeHeroSnapshot(show: show, now: start.addingTimeInterval(-3_600))))
-        XCTAssertTrue(CountdownShareExport.isAvailable(HomeHeroSnapshot(show: show, now: start.addingTimeInterval(600))), "Still on during the show")
-        XCTAssertTrue(CountdownShareExport.isAvailable(HomeHeroSnapshot(show: show, now: start.addingTimeInterval(2 * 86_400))), "Ended shows still share")
-
-        show.markCanceled()
-        XCTAssertTrue(CountdownShareExport.isAvailable(HomeHeroSnapshot(show: show, now: start.addingTimeInterval(-5 * 86_400))))
-    }
-
     func testCodeOnTheCardAddsTheShow() async throws {
         let start = Date().addingTimeInterval(12 * 86_400)
         let show = try Show(

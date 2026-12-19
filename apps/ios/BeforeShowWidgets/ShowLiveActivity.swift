@@ -4,7 +4,7 @@ import WidgetKit
 
 // MARK: - Show Live Activity
 // 原型契约:docs/design/live-activity-time-prototype/index.html(HIG 四表面)
-// 生命周期由 app 侧 ShowLiveActivityController 管理(决策在 Shared/LiveActivityPlanner)。
+// 生命周期由 app 侧 ShowLiveActivityController 管理(决策在 Infrastructure/LiveActivity/LiveActivityPlanner)。
 //
 // Live Activity 不依赖 TimelineView 唤醒。系统计时文本自行累计并在边界停止，
 // context.isStale 表示当前内容需要更新，不等同于散场。
@@ -26,9 +26,9 @@ struct ShowLiveActivity: Widget {
             } compactLeading: {
                 let content = LiveActivityContent(state: context.state, isStale: context.isStale)
                 if let lineup = content.lineup {
-                    LiveActivityCompactAvatar(filename: lineup.avatar, name: content.title, size: 22)
+                    LiveActivityAvatar(filename: lineup.avatar, name: content.title, size: 22)
                 } else if let cover = context.state.coverImageFilename, !cover.isEmpty {
-                    LiveActivityCompactAvatar(filename: cover, name: content.title, size: 22)
+                    LiveActivityAvatar(filename: cover, name: content.title, size: 22)
                 } else {
                     LiveActivityAppIconMark(size: 20)
                 }
@@ -91,33 +91,6 @@ private struct LiveActivityAppIconMark: View {
             .scaledToFill()
             .frame(width: size, height: size)
             .clipShape(Circle())
-    }
-}
-
-/// 灵动岛 compact 的头像:图片超过展示区域会渲染成灰色占位，按展示尺寸出图。
-private struct LiveActivityCompactAvatar: View {
-    let filename: String?
-    let name: String
-    let size: CGFloat
-
-    var body: some View {
-        Group {
-            if let filename,
-               let image = WidgetCoverCache.liveActivityImage(filename: filename, filling: CGSize(width: size, height: size)) {
-                Image(uiImage: image)
-                    .resizable()
-                    .scaledToFill()
-            } else {
-                ZStack {
-                    Circle().fill(WidgetTheme.surfaceRaised)
-                    Text(String(name.prefix(1)))
-                        .font(.system(size: size * 0.45, weight: .bold))
-                        .foregroundStyle(WidgetTheme.foreground)
-                }
-            }
-        }
-        .frame(width: size, height: size)
-        .clipShape(Circle())
     }
 }
 
@@ -289,80 +262,11 @@ struct LiveActivityExpandedDetails: View {
             if let lineup = content.lineup {
                 LiveActivityLineup(content: content, lineup: lineup, heroSize: 54)
             } else {
-                standard(content)
+                LiveActivityStandardLayout(state: state, content: content, compact: true)
             }
         }
         .padding(.horizontal, 10)
         .padding(.vertical, 4)
-    }
-
-    @ViewBuilder
-    private func standard(_ content: LiveActivityContent) -> some View {
-        let openingText = BSLocalization.format("%@ 开场", LiveActivityCopy.clockText(state.startDate, calendar: state.startCalendar))
-        let endText: String? = state.endDate.map {
-            LiveActivityCopy.expectedEnd($0, state: state)
-        }
-
-        HStack(alignment: .top, spacing: 11) {
-            LiveActivityExpandedArtwork(
-                filename: state.coverImageFilename,
-                size: CGSize(width: 54, height: 72),
-                cornerRadius: 8
-            )
-
-            VStack(alignment: .leading, spacing: 0) {
-                // 1. 巡演标题（最多 2 行，有下一场预告时限 1 行）
-                Text(content.title)
-                    .font(.system(size: 15, weight: .bold))
-                    .foregroundStyle(WidgetTheme.foreground)
-                    .lineLimit(content.next == nil ? 2 : 1)
-                    .minimumScaleFactor(0.85)
-
-                Spacer(minLength: 2)
-
-                // 2. 第二行：地点与时间锚点（自适应阶梯降级，防超长）
-                if content.mode != .ended {
-                    LiveActivityMetadataLine(venue: state.venueName, openingText: openingText,
-                                             endText: endText, fontSize: 12)
-                }
-
-                if let next = content.next {
-                    Spacer(minLength: 2)
-                    LiveActivityNextLine(next: next)
-                        .font(.system(size: 11))
-                }
-
-                Spacer(minLength: 2)
-
-                // 3. 第三行：声波 + 正在现场 · 走表 (散场时为：已散场)
-                HStack(spacing: 5) {
-                    if content.showsWave {
-                        Image(systemName: "waveform")
-                            .font(.system(size: 11, weight: .bold))
-                            .foregroundStyle(WidgetTheme.live)
-                    }
-                    Text(content.kicker)
-                        .font(.system(size: 13, weight: .semibold))
-                        .foregroundStyle(content.kickerColor)
-                        .lineLimit(1)
-
-                    if content.mode != .ended {
-                        Text(verbatim: "·")
-                            .font(.system(size: 13, weight: .bold))
-                            .foregroundStyle(WidgetTheme.dim)
-
-                        LiveActivityTimerText(
-                            content: content,
-                            fontSize: 14,
-                            alignment: .leading
-                        )
-                        .fontWeight(.bold)
-                    }
-                }
-            }
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .frame(height: 72)
-        }
     }
 }
 
@@ -380,7 +284,7 @@ struct LiveActivityBannerView: View {
             if let lineup = content.lineup {
                 LiveActivityLineup(content: content, lineup: lineup)
             } else {
-                standard(content)
+                LiveActivityStandardLayout(state: state, content: content, compact: false)
             }
         }
         .padding(16)
@@ -398,70 +302,78 @@ struct LiveActivityBannerView: View {
         .activityBackgroundTint(Color.black.opacity(0.72))
         .activitySystemActionForegroundColor(WidgetTheme.foreground)
     }
+}
 
-    @ViewBuilder
-    private func standard(_ content: LiveActivityContent) -> some View {
+private struct LiveActivityStandardLayout: View {
+    let state: ShowLiveActivityAttributes.ContentState
+    let content: LiveActivityContent
+    let compact: Bool
+
+    var body: some View {
         let openingText = BSLocalization.format("%@ 开场", LiveActivityCopy.clockText(state.startDate, calendar: state.startCalendar))
-        let endText: String? = state.endDate.map {
-            LiveActivityCopy.expectedEnd($0, state: state)
-        }
+        let endText: String? = state.endDate.map { LiveActivityCopy.expectedEnd($0, state: state) }
+        let artworkHeight: CGFloat = compact ? 72 : 96
 
-        HStack(alignment: .top, spacing: 14) {
+        HStack(alignment: .top, spacing: compact ? 11 : 14) {
             LiveActivityExpandedArtwork(
                 filename: state.coverImageFilename,
-                size: CGSize(width: 72, height: 96),
-                cornerRadius: 10
+                size: CGSize(width: compact ? 54 : 72, height: artworkHeight),
+                cornerRadius: compact ? 8 : 10
             )
 
             VStack(alignment: .leading, spacing: 0) {
-                // 1. 标题：最多两行，字号 17pt bold（有预告时限 1 行）
                 Text(content.title)
-                    .font(.system(size: 17, weight: .bold))
+                    .font(.system(size: compact ? 15 : 17, weight: .bold))
                     .foregroundStyle(WidgetTheme.foreground)
                     .lineLimit(content.next == nil ? 2 : 1)
+                    .minimumScaleFactor(compact ? 0.85 : 1)
 
                 Spacer(minLength: 2)
 
-                // 2. 第二行信息：地点与时间锚点（自适应阶梯降级，防超长）
                 if content.mode != .ended {
-                    LiveActivityMetadataLine(venue: state.venueName, openingText: openingText,
-                                             endText: endText, fontSize: 13)
+                    LiveActivityMetadataLine(
+                        venue: state.venueName,
+                        openingText: openingText,
+                        endText: endText,
+                        fontSize: compact ? 12 : 13
+                    )
                 }
 
                 if let next = content.next {
                     Spacer(minLength: 2)
                     LiveActivityNextLine(next: next)
+                        .font(.system(size: compact ? 11 : 12))
                 }
 
                 Spacer(minLength: 2)
 
-                // 3. 状态行：声波 + 正在现场 · 实时走表 (散场时为：已散场)
                 HStack(spacing: 5) {
                     if content.showsWave {
                         Image(systemName: "waveform")
-                            .font(.system(size: 13, weight: .bold))
+                            .font(.system(size: compact ? 11 : 13, weight: .bold))
                             .foregroundStyle(WidgetTheme.live)
                     }
                     Text(content.kicker)
-                        .font(.system(size: 14, weight: .semibold))
+                        .font(.system(size: compact ? 13 : 14, weight: .semibold))
                         .foregroundStyle(content.kickerColor)
                         .lineLimit(1)
 
                     if content.mode != .ended {
                         Text(verbatim: "·")
-                            .font(.system(size: 14, weight: .bold))
+                            .font(.system(size: compact ? 13 : 14, weight: .bold))
                             .foregroundStyle(WidgetTheme.dim)
 
                         LiveActivityTimerText(
                             content: content,
-                            fontSize: 16,
+                            fontSize: compact ? 14 : 16,
                             alignment: .leading
                         )
                         .fontWeight(.bold)
                     }
                 }
             }
-            .frame(height: 96)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .frame(height: artworkHeight)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
     }

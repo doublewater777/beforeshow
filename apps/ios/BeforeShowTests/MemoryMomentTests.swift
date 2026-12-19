@@ -36,17 +36,6 @@ final class MemoryMomentTests: XCTestCase {
         XCTAssertNil(moments[2].caption)
     }
 
-    func testDensitySpreadsMomentsAcrossTheEvening() throws {
-        let showID = UUID()
-        let start = Date(timeIntervalSince1970: 2_000_000_000)
-        let fragments = try [0, 60, 120, 3_600].map { try MemoryFragment(showID: showID, text: "x", createdAt: start.addingTimeInterval(TimeInterval($0))) }
-
-        let counts = MemoryMomentTimeline.density(MemoryMomentTimeline.moments(from: fragments), buckets: 4)
-
-        XCTAssertEqual(counts, [3, 0, 0, 1])
-        XCTAssertEqual(MemoryMomentTimeline.density([], buckets: 4), [])
-    }
-
     func testCaptureDateIsTrustedOnlyNearTheShow() {
         let start = Date(timeIntervalSince1970: 2_000_000_000)
         let now = start.addingTimeInterval(86_400)

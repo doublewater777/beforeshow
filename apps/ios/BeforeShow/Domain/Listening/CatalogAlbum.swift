@@ -67,41 +67,35 @@ final class CatalogAlbum {
         self.updatedAt = updatedAt
     }
 
-    func update(
-        title: String,
-        artworkURL: String?,
-        releaseDate: Date?,
-        artistIDs: [String],
-        artistNames: [String],
-        editorialText: String?,
-        genreNames: [String],
-        copyright: String?,
-        recordLabelName: String?,
-        contentRatingRawValue: String?,
-        audioVariantRawValues: [String],
-        isAppleDigitalMaster: Bool?,
-        isCompilation: Bool?,
-        isSingle: Bool?,
-        appleMusicURL: String?,
-        orderedTrackIDs: [String],
-        updatedAt: Date
-    ) {
-        self.title = title
-        self.artworkURL = artworkURL
-        self.releaseDate = releaseDate
-        self.artistIDs = artistIDs
-        self.storedArtistNames = artistNames
-        self.editorialText = editorialText
-        self.storedGenreNames = genreNames
-        self.copyright = copyright
-        self.recordLabelName = recordLabelName
-        self.contentRatingRawValue = contentRatingRawValue
-        self.storedAudioVariantRawValues = audioVariantRawValues
-        self.isAppleDigitalMaster = isAppleDigitalMaster
-        self.isCompilation = isCompilation
-        self.isSingle = isSingle
-        self.appleMusicURL = appleMusicURL
-        self.orderedTrackIDs = orderedTrackIDs
+    convenience init(payload: ListeningCatalogAlbumPayload, updatedAt: Date) {
+        self.init(
+            appleMusicAlbumID: payload.albumID, title: payload.title, artworkURL: payload.artworkURL,
+            releaseDate: payload.releaseDate, artistIDs: payload.artistIDs, artistNames: payload.artistNames,
+            editorialText: payload.editorialText, genreNames: payload.genreNames, copyright: payload.copyright,
+            recordLabelName: payload.recordLabelName, contentRatingRawValue: payload.contentRatingRawValue,
+            audioVariantRawValues: payload.audioVariantRawValues, isAppleDigitalMaster: payload.isAppleDigitalMaster,
+            isCompilation: payload.isCompilation, isSingle: payload.isSingle, appleMusicURL: payload.appleMusicURL,
+            orderedTrackIDs: payload.orderedTrackIDs, updatedAt: updatedAt
+        )
+    }
+
+    func apply(payload: ListeningCatalogAlbumPayload, updatedAt: Date) {
+        title = payload.title
+        artworkURL = payload.artworkURL
+        releaseDate = payload.releaseDate
+        artistIDs = payload.artistIDs
+        storedArtistNames = payload.artistNames
+        editorialText = payload.editorialText
+        storedGenreNames = payload.genreNames
+        copyright = payload.copyright
+        recordLabelName = payload.recordLabelName
+        contentRatingRawValue = payload.contentRatingRawValue
+        storedAudioVariantRawValues = payload.audioVariantRawValues
+        isAppleDigitalMaster = payload.isAppleDigitalMaster
+        isCompilation = payload.isCompilation
+        isSingle = payload.isSingle
+        appleMusicURL = payload.appleMusicURL
+        orderedTrackIDs = payload.orderedTrackIDs
         self.updatedAt = updatedAt
     }
 }

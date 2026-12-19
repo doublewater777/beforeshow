@@ -126,7 +126,7 @@ struct BSZoomableImagePage: View {
             }
             .disabled(isSaving)
         }
-        .bsToastOverlay(toast, bottomPadding: 36)
+        .bsToastOverlay($toast, bottomPadding: 36)
         .task(id: source) {
             guard image == nil else { return }
             let loaded = await Self.load(source)
@@ -147,9 +147,6 @@ struct BSZoomableImagePage: View {
             let message = (error as? LocalizedError)?.errorDescription ?? BSLocalization.text("照片保存失败，请重试。")
             toast = BSToastPayload(tone: .failure, message: message)
         }
-        let shown = toast
-        try? await Task.sleep(for: .milliseconds(2200))
-        if toast == shown { toast = nil }
     }
 
     private static func immediateImage(for source: BSFullscreenImageSource) -> UIImage? {

@@ -148,7 +148,7 @@ struct LocalNotificationScheduler {
             planned.append((.oneDayBefore, dayRelativeToShow(timeState, offset: -1, hour: 20, calendar: calendar)))
 
             // 普通演出当天只保留开场前 3 小时；音乐节额外保留早上的时刻表提醒。
-            if ShowFlavor.inferred(from: show) == .festival {
+            if ShowFlavor.isFestival(show) {
                 planned.append((
                     .showDayMorning,
                     morningDate(timeState, showStart: showStart, showDayDate: showDayDate, calendar: calendar)

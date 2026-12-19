@@ -21,8 +21,6 @@ enum ModelContainerFactory {
         ShowRecentListening.self,
         ListeningLoadedDiscState.self,
         ShowArtistListeningPreference.self,
-        ShowOpeningFamiliarityBaseline.self,
-        ShowOpeningArtistTier.self,
         ShowSetlistMemory.self,
         FeatureRecommendationRecord.self,
     ]

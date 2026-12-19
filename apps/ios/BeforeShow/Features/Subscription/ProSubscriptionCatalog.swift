@@ -22,7 +22,6 @@ struct ProSubscriptionProduct: Equatable {
     let plan: ProSubscriptionPlan
     let displayName: String
     let priceText: String
-    let benefitCopy: [String]
     /// Store 是否真实返回了该产品。catalog 参考价仅供占位，不可作为生产购买价格。
     let isAvailable: Bool
     /// 年度方案按月折算的文案（如「约 $0.42 / 月」），仅当 store 提供真实价格时有值。
@@ -37,7 +36,6 @@ struct ProSubscriptionProduct: Equatable {
         plan: ProSubscriptionPlan,
         displayName: String,
         priceText: String,
-        benefitCopy: [String],
         isAvailable: Bool = false,
         perMonthEquivalentText: String? = nil,
         priceAmount: Decimal? = nil,
@@ -47,7 +45,6 @@ struct ProSubscriptionProduct: Equatable {
         self.plan = plan
         self.displayName = displayName
         self.priceText = priceText
-        self.benefitCopy = benefitCopy
         self.isAvailable = isAvailable
         self.perMonthEquivalentText = perMonthEquivalentText
         self.priceAmount = priceAmount
@@ -60,7 +57,6 @@ struct ProSubscriptionProduct: Equatable {
             plan: plan,
             displayName: displayName,
             priceText: priceText,
-            benefitCopy: benefitCopy,
             isAvailable: available,
             perMonthEquivalentText: perMonthEquivalentText,
             priceAmount: priceAmount,
@@ -84,21 +80,8 @@ enum ProSubscriptionCatalog {
     static let yearlyDiscountProductID = "com.doublewaterapps.beforeshow.pro.yearly.discount"
     static let lifetimeDiscountProductID = "com.doublewaterapps.beforeshow.pro.lifetime.discount"
 
-    /// Pro 权益：与现场数量、时刻表识别额度、听歌样式、足迹星空、海报样式、歌单导出、App 图标的实际门禁保持一致。
-    static let proBenefitCopy = [
-        "无限添加现场",
-        "不限次时刻表智能识别",
-        "解锁全部听歌样式",
-        "解锁足迹星空全部音阶与形状",
-        "解锁全部分享海报样式",
-        "现场歌单导出到音乐 App",
-        "更换 App 图标"
-    ]
-
     /// 标准在售方案：年度 / 终身。
     static let standardPlans: [ProSubscriptionPlan] = [.yearly, .lifetime]
-    /// 挽回优惠方案：仅在挽留弹窗与长按图标入口展示。
-    static let winbackPlans: [ProSubscriptionPlan] = [.yearlyDiscount, .lifetimeDiscount]
 
     /// 目录参考价：仅用于 UI 占位（产品 ID / 方案映射），`isAvailable == false`，
     /// 生产环境不会展示这些 USD 价格，也不会据此允许购买。
@@ -107,29 +90,25 @@ enum ProSubscriptionCatalog {
             id: yearlyProductID,
             plan: .yearly,
             displayName: BSLocalization.text("BeforeShow Pro 年度"),
-            priceText: BSLocalization.text("$4.99/年"),
-            benefitCopy: ProSubscriptionCatalog.proBenefitCopy
+            priceText: BSLocalization.text("$4.99/年")
         ),
         ProSubscriptionProduct(
             id: lifetimeProductID,
             plan: .lifetime,
             displayName: BSLocalization.text("BeforeShow Pro 终身"),
-            priceText: BSLocalization.text("$8.99"),
-            benefitCopy: ProSubscriptionCatalog.proBenefitCopy
+            priceText: BSLocalization.text("$8.99")
         ),
         ProSubscriptionProduct(
             id: yearlyDiscountProductID,
             plan: .yearlyDiscount,
             displayName: BSLocalization.text("BeforeShow Pro 特惠年度"),
-            priceText: BSLocalization.text("$3.99/年"),
-            benefitCopy: ProSubscriptionCatalog.proBenefitCopy
+            priceText: BSLocalization.text("$3.99/年")
         ),
         ProSubscriptionProduct(
             id: lifetimeDiscountProductID,
             plan: .lifetimeDiscount,
             displayName: BSLocalization.text("BeforeShow Pro 特惠终身"),
-            priceText: BSLocalization.text("$6.99"),
-            benefitCopy: ProSubscriptionCatalog.proBenefitCopy
+            priceText: BSLocalization.text("$6.99")
         )
     ]
 }

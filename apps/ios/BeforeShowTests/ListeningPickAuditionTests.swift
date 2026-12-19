@@ -20,7 +20,7 @@ final class ListeningPickAuditionTests: XCTestCase {
         let room = ListeningRoomCoordinator(
             context: container.mainContext,
             catalogService: ListeningFixtureCatalog(scenario: .multiFull),
-            artistSearchService: PickAuditionArtistSearch(),
+            artistSearchService: TestClosureArtistSearch(),
             playbackFactory: { _ in player }
         )
         defer { room.stop() }
@@ -38,8 +38,4 @@ final class ListeningPickAuditionTests: XCTestCase {
         audition.stop(resumeListening: true)
         XCTAssertEqual(room.loadedDisc?.id, "playing")
     }
-}
-
-private struct PickAuditionArtistSearch: ArtistSearchServicing {
-    func searchArtists(query: String) async throws -> [RecognizedArtist] { [] }
 }

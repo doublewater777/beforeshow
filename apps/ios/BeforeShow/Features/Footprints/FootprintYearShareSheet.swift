@@ -34,13 +34,12 @@ struct FootprintYearShareSheet: View {
                     isShowingPaywall = true
                 }
                 .padding(.top, 12)
-                HStack(spacing: 9) {
-                    Button { Task { await save() } } label: { label(BSLocalization.text("保存图片"), isLoading: isSaving, isPrimary: false) }
-                        .buttonStyle(BSSecondaryButtonStyle())
-                    Button { Task { await share() } } label: { label(BSLocalization.text("分享"), isLoading: isSharing, isPrimary: true) }
-                        .buttonStyle(BSPrimaryButtonStyle())
-                }
-                .disabled(isBusy)
+                BSShareExportActionBar(
+                    isSaving: isSaving,
+                    isSharing: isSharing,
+                    onSave: { Task { await save() } },
+                    onShare: { Task { await share() } }
+                )
                 .padding(.horizontal, 20)
                 .padding(.top, 12)
                 .padding(.bottom, 12)
@@ -49,7 +48,7 @@ struct FootprintYearShareSheet: View {
             .navigationTitle(BSLocalization.text("分享这一年"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { BSChromeToolbarCloseButton { dismiss() } }
-            .bsToastOverlay(toast, bottomPadding: 24)
+            .bsToastOverlay($toast, bottomPadding: 24)
         }
         .tint(BSColor.Stage.foreground)
         .preferredColorScheme(.dark)
@@ -67,18 +66,6 @@ struct FootprintYearShareSheet: View {
         return min((availableSize.width - 44) / size.width, (availableSize.height - 16) / size.height)
     }
 
-    private func label(_ title: String, isLoading: Bool, isPrimary: Bool) -> some View {
-        HStack(spacing: BSSpacing.sm) {
-            if isLoading {
-                ProgressView()
-                    .controlSize(.small)
-                    .tint(isPrimary ? BSColor.Stage.background : BSColor.Stage.foreground)
-            }
-            Text(title)
-        }
-        .frame(maxWidth: .infinity)
-    }
-
     @MainActor
     private func render() -> UIImage? {
         FootprintShareImageExport.render(
@@ -93,21 +80,10 @@ struct FootprintYearShareSheet: View {
         guard !isBusy else { return }
         isSaving = true
         defer { isSaving = false }
-        guard let image = render() else {
-            toast = BSToastPayload(tone: .failure, message: BSLocalization.text("分享图片生成失败，请重试"))
-            return
-        }
-        do {
-            try await FootprintPhotoLibrary.save(image)
+        toast = await BSShareImageExporter.saveToPhotos(render: { render() }) {
             ProductAnalytics.capture(.yearPosterShared(
-                year: recap.year,
-                showCount: recap.shows.count,
-                style: style.rawValue,
-                action: .save
+                year: recap.year, showCount: recap.shows.count, style: style.rawValue, action: .save
             ))
-            toast = BSToastPayload(tone: .success, message: BSLocalization.text("已保存到相册"))
-        } catch {
-            toast = BSToastPayload(tone: .failure, message: BSLocalization.text("保存失败，请检查相册权限"))
         }
     }
 
@@ -116,21 +92,16 @@ struct FootprintYearShareSheet: View {
         guard !isBusy else { return }
         isSharing = true
         defer { isSharing = false }
-        let file = FileManager.default.temporaryDirectory.appendingPathComponent("BeforeShow-\(recap.year)-\(UUID().uuidString).png")
-        guard let data = render()?.pngData(), (try? data.write(to: file, options: .atomic)) != nil else {
-            toast = BSToastPayload(tone: .failure, message: BSLocalization.text("分享图片生成失败，请重试"))
-            return
+        let failure = await BSShareImageExporter.sharePNG(
+            filePrefix: "BeforeShow-\(recap.year)",
+            render: { render() }
+        ) {
+            ProductAnalytics.capture(.yearPosterShared(
+                year: recap.year, showCount: recap.shows.count, style: style.rawValue, action: .share
+            ))
         }
-        guard SystemPNGSharePresenter.present(items: [file], cleanup: file) else {
-            try? FileManager.default.removeItem(at: file)
-            toast = BSToastPayload(tone: .failure, message: BSLocalization.text("系统分享面板暂时无法打开"))
-            return
+        if let failure {
+            toast = failure
         }
-        ProductAnalytics.capture(.yearPosterShared(
-            year: recap.year,
-            showCount: recap.shows.count,
-            style: style.rawValue,
-            action: .share
-        ))
     }
 }

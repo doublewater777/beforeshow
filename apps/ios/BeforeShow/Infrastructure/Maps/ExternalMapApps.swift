@@ -29,9 +29,6 @@ enum ExternalMapApp: String, CaseIterable, Identifiable, Hashable {
         }
     }
 
-    /// URL scheme 查询白名单（写入 Info.plist `LSApplicationQueriesSchemes`）。
-    static let querySchemes = ["iosamap", "baidumap", "comgooglemaps"]
-
     /// 用于 `canOpenURL` 的 scheme 探针（不带业务参数）。
     var installProbeURL: URL? {
         switch self {

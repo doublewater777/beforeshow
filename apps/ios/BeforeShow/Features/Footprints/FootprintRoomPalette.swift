@@ -93,3 +93,40 @@ enum FootprintRoomPalette {
     static let badgeEnamel = Color(red: 0.086, green: 0.082, blue: 0.094)
     static let badgeLocked = Color(red: 0.180, green: 0.176, blue: 0.192)
 }
+
+struct FootprintDecorativeBarcode: View {
+    let widths: [CGFloat]
+    let color: Color
+
+    var body: some View {
+        Canvas { canvas, size in
+            guard size.width.isFinite, size.width > 0, size.height.isFinite, size.height > 0 else { return }
+            var x: CGFloat = 0
+            for (index, width) in widths.enumerated() where x < size.width {
+                if index.isMultiple(of: 2) {
+                    canvas.fill(Path(CGRect(x: x, y: 0, width: width, height: size.height)), with: .color(color))
+                }
+                x += width + 1
+            }
+        }
+        .accessibilityHidden(true)
+    }
+}
+
+struct FootprintFilmSprockets: View {
+    let holeWidth: CGFloat
+    let step: CGFloat
+    let height: CGFloat
+
+    var body: some View {
+        Canvas { canvas, size in
+            guard size.width.isFinite, size.width > 0, size.height.isFinite, size.height > 0 else { return }
+            var x: CGFloat = 0
+            while x < size.width {
+                canvas.fill(Path(CGRect(x: x, y: 0, width: holeWidth, height: size.height)), with: .color(FootprintRoomPalette.paper.opacity(0.18)))
+                x += step
+            }
+        }
+        .frame(height: height)
+    }
+}

@@ -1,4 +1,3 @@
-import SafariServices
 import UIKit
 import SwiftUI
 

@@ -46,16 +46,4 @@ enum MemoryMomentTimeline {
             MemoryMomentSection(phase: phase, moments: grouped[phase] ?? [])
         }
     }
-
-    /// How many moments fall in each equal slice of the evening, first to last.
-    static func density(_ moments: [MemoryMoment], buckets: Int) -> [Int] {
-        guard buckets > 0, let first = moments.first?.date, let last = moments.last?.date else { return [] }
-        var counts = Array(repeating: 0, count: buckets)
-        let span = last.timeIntervalSince(first)
-        for moment in moments {
-            let offset = span > 0 ? moment.date.timeIntervalSince(first) / span : 0
-            counts[min(buckets - 1, Int(offset * Double(buckets)))] += 1
-        }
-        return counts
-    }
 }

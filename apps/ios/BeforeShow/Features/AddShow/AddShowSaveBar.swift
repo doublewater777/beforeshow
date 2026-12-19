@@ -169,12 +169,6 @@ enum AddShowFailureReason {
             case .parseFailed: return "parse_failed"
             }
         }
-        if let error = error as? ShowLinkDraftParser.ParseError {
-            switch error {
-            case .unsupportedSource: return "unsupported_source"
-            case .missingDate: return "missing_date"
-            }
-        }
         if let error = error as? ShowValidationError {
             return "validation_\(error)"
         }

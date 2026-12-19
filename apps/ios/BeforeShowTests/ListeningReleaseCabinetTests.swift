@@ -53,7 +53,7 @@ final class ListeningReleaseCabinetTests: XCTestCase {
         await room.load(show: show)
         XCTAssertEqual(catalog.featuredArtistIDs, [])
         XCTAssertEqual(room.browser.scope, .all)
-        XCTAssertEqual(room.artistPresentation("a")?.all.count, 2)
+        XCTAssertEqual(room.artistPresentations["a"]?.all.count, 2)
 
         room.selectScope(.artist("a"))
         for _ in 0..<100 where catalog.featuredArtistIDs.isEmpty {
@@ -65,7 +65,7 @@ final class ListeningReleaseCabinetTests: XCTestCase {
             try await Task.sleep(for: .milliseconds(10))
         }
         XCTAssertTrue(room.libraryDiscs.contains { $0.id == "featured-on-demand" })
-        XCTAssertEqual(room.artistPresentation("a")?.all.count, 2, "browse-only guest songs must not change familiarity denominator")
+        XCTAssertEqual(room.artistPresentations["a"]?.all.count, 2, "browse-only guest songs must not change familiarity denominator")
 
         room.selectScope(.all)
         room.selectScope(.artist("a"))
@@ -95,18 +95,7 @@ final class ListeningReleaseCabinetTests: XCTestCase {
             appleMusicURL: "https://music.apple.com/playlist/featured",
             orderedTrackIDs: ["a2", "playlist-guest", "a1"]
         )
-        _ = try ListeningRepository(modelContext: context).upsertArtistCatalogSnapshot(
-            artistID: snapshot.artistID,
-            artistName: snapshot.artistName,
-            artworkURL: snapshot.artworkURL,
-            editorialText: snapshot.editorialText,
-            genreNames: snapshot.genreNames,
-            orderedSongIDs: snapshot.orderedSongIDs,
-            topSongIDs: snapshot.topSongIDs,
-            albumIDs: snapshot.albumIDs,
-            featuredPlaylists: [playlist],
-            fetchedAt: snapshot.fetchedAt
-        )
+        snapshot.updateFeaturedPlaylists([playlist])
         try context.save()
 
         let room = ListenTestData.room(context)
@@ -126,36 +115,6 @@ final class ListeningReleaseCabinetTests: XCTestCase {
         XCTAssertFalse(snapshot.orderedSongIDs.contains("playlist-guest"))
     }
 
-    func testArtistLibraryPlaybackPrefersFormalAlbumWhenFeaturedPlaylistContainsSameSong() async throws {
-        let (container, show) = try ListenTestData.make()
-        let context = container.mainContext
-        try installFeaturedPlaylist(
-            in: context,
-            orderedTrackIDs: ["a2"],
-            playlistID: "featured-overlap"
-        )
-
-        let room = ListenTestData.room(context)
-        await room.load(show: show)
-        let artist = try XCTUnwrap(room.artistPresentation("a"))
-        XCTAssertEqual(artist.albums.first?.id, "featured-overlap")
-        let song = try XCTUnwrap(artist.all.first { $0.id == "a2" })
-
-        room.playLibrarySong(song, artistID: "a")
-        try await ListenTestData.settle(room) {
-            room.loadedDisc?.id == "album"
-        }
-
-        XCTAssertEqual(room.loadedDisc?.id, "album")
-        if case .album = room.loadedDisc?.origin {
-            // Expected: the formal release remains the playback context.
-        } else {
-            XCTFail("Expected album playback context")
-        }
-        XCTAssertEqual(room.track?.id, "a2")
-        room.stop()
-    }
-
     func testFeaturedPlaylistLoadedDiscRestoresAcrossCoordinatorRecreationWithoutAutoplay() async throws {
         let (container, show) = try ListenTestData.make()
         let context = container.mainContext
@@ -168,7 +127,7 @@ final class ListeningReleaseCabinetTests: XCTestCase {
         let room = ListenTestData.room(context)
         await room.load(show: show)
         let featured = try XCTUnwrap(
-            room.artistPresentation("a")?.albums.first { $0.id == "featured-cold-start" }
+            room.artistPresentations["a"]?.albums.first { $0.id == "featured-cold-start" }
         )
         room.restoreDisc(featured, songID: "a1")
 
@@ -226,7 +185,7 @@ final class ListeningReleaseCabinetTests: XCTestCase {
         var now = Date()
         room.deck.now = { now }
 
-        let before = try XCTUnwrap(room.artistPresentation("a"))
+        let before = try XCTUnwrap(room.artistPresentations["a"])
         let beforeDenominator = before.all.count
         XCTAssertEqual(beforeDenominator, 2)
         let featured = try XCTUnwrap(
@@ -247,7 +206,7 @@ final class ListeningReleaseCabinetTests: XCTestCase {
         XCTAssertNotNil(evidence?.actualListeningAt, "featured-playlist playback must create heard-song evidence")
         XCTAssertTrue(room.containsHeardSongs(featured))
 
-        let after = try XCTUnwrap(room.artistPresentation("a"))
+        let after = try XCTUnwrap(room.artistPresentations["a"])
         let snapshot = try XCTUnwrap(
             context.fetch(FetchDescriptor<ArtistCatalogSnapshot>())
                 .first { $0.artistID == "a" }
@@ -270,18 +229,15 @@ final class ListeningReleaseCabinetTests: XCTestCase {
             appleMusicURL: "https://music.apple.com/playlist/featured",
             orderedTrackIDs: ["one", "two"]
         )
-        _ = try ListeningRepository(modelContext: context).upsertArtistCatalogSnapshot(
+        context.insert(ArtistCatalogSnapshot(
             artistID: "artist",
             artistName: "Artist",
-            artworkURL: nil,
-            editorialText: nil,
-            genreNames: [],
             orderedSongIDs: ["one"],
             topSongIDs: ["one"],
             albumIDs: [],
             featuredPlaylists: [playlist],
             fetchedAt: Date()
-        )
+        ))
         try context.save()
 
         let reopened = try XCTUnwrap(
@@ -310,18 +266,7 @@ final class ListeningReleaseCabinetTests: XCTestCase {
             appleMusicURL: "https://music.apple.com/playlist/featured",
             orderedTrackIDs: orderedTrackIDs
         )
-        _ = try ListeningRepository(modelContext: context).upsertArtistCatalogSnapshot(
-            artistID: snapshot.artistID,
-            artistName: snapshot.artistName,
-            artworkURL: snapshot.artworkURL,
-            editorialText: snapshot.editorialText,
-            genreNames: snapshot.genreNames,
-            orderedSongIDs: snapshot.orderedSongIDs,
-            topSongIDs: snapshot.topSongIDs,
-            albumIDs: snapshot.albumIDs,
-            featuredPlaylists: [playlist],
-            fetchedAt: snapshot.fetchedAt
-        )
+        snapshot.updateFeaturedPlaylists([playlist])
         try context.save()
     }
 }

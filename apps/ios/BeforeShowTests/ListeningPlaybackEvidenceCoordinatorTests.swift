@@ -62,8 +62,7 @@ final class ListeningPlaybackEvidenceCoordinatorTests: XCTestCase {
         let coordinator = try ListeningPlaybackEvidenceCoordinator(
             modelContext: context,
             persistActualFamiliarity: { songID, date in
-                _ = try ListeningRepository(modelContext: context)
-                    .confirmActualFamiliarity(songID: songID, at: date)
+                try ListeningPlaybackEvidenceCoordinator.confirmActualFamiliarity(songID: songID, at: date, in: context)
                 if shouldFail {
                     shouldFail = false
                     throw EvidencePersistenceTestError.expectedFailure
@@ -97,8 +96,7 @@ final class ListeningPlaybackEvidenceCoordinatorTests: XCTestCase {
         let coordinator = try ListeningPlaybackEvidenceCoordinator(
             modelContext: context,
             persistActualFamiliarity: { songID, date in
-                _ = try ListeningRepository(modelContext: context)
-                    .confirmActualFamiliarity(songID: songID, at: date)
+                try ListeningPlaybackEvidenceCoordinator.confirmActualFamiliarity(songID: songID, at: date, in: context)
                 guard self.persistenceAvailable else {
                     throw EvidencePersistenceTestError.expectedFailure
                 }
@@ -142,8 +140,7 @@ final class ListeningPlaybackEvidenceCoordinatorTests: XCTestCase {
             modelContext: context,
             persistActualFamiliarity: { songID, date in
                 attempts.append(songID)
-                _ = try ListeningRepository(modelContext: context)
-                    .confirmActualFamiliarity(songID: songID, at: date)
+                try ListeningPlaybackEvidenceCoordinator.confirmActualFamiliarity(songID: songID, at: date, in: context)
                 guard self.persistenceAvailable, self.failSongID != songID else {
                     throw EvidencePersistenceTestError.expectedFailure
                 }

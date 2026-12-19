@@ -13,19 +13,6 @@ final class ListeningDeletionTests: XCTestCase {
         context.insert(show)
         context.insert(selection)
         context.insert(ShowArtistListeningPreference(showID: show.id, artistID: "artist", isExcluded: true))
-        context.insert(ShowOpeningFamiliarityBaseline(
-            showID: show.id,
-            effectiveStartAtCapture: start,
-            familiarSongIDsAtCapture: ["song"]
-        ))
-        context.insert(ShowOpeningArtistTier(
-            showID: show.id,
-            artistID: "artist",
-            artistNameAtCapture: "Artist",
-            tierRawValue: "familiar",
-            baselineCapturedAt: start,
-            catalogSnapshotFetchedAt: start
-        ))
         context.insert(ShowSetlistMemory(showID: show.id, catalogSongID: "song"))
         context.insert(SongFamiliarityRecord(songID: "song", manualConfirmedAt: start))
         context.insert(CatalogSong(appleMusicSongID: "song", title: "Song", artistName: "Artist"))
@@ -47,8 +34,6 @@ final class ListeningDeletionTests: XCTestCase {
         )
 
         XCTAssertEqual(try context.fetchCount(FetchDescriptor<ShowArtistListeningPreference>()), 0)
-        XCTAssertEqual(try context.fetchCount(FetchDescriptor<ShowOpeningFamiliarityBaseline>()), 0)
-        XCTAssertEqual(try context.fetchCount(FetchDescriptor<ShowOpeningArtistTier>()), 0)
         XCTAssertEqual(try context.fetchCount(FetchDescriptor<ShowSetlistMemory>()), 0)
         XCTAssertEqual(try context.fetchCount(FetchDescriptor<SongFamiliarityRecord>()), 1)
         XCTAssertEqual(try context.fetchCount(FetchDescriptor<CatalogSong>()), 1)
@@ -67,19 +52,6 @@ final class ListeningDeletionTests: XCTestCase {
         context.insert(SongFamiliarityRecord(songID: "song", actualListeningAt: now))
         context.insert(ListeningLoadedDiscState(discData: Data([0x01]), songID: "song"))
         context.insert(ShowArtistListeningPreference(showID: showID, artistID: "artist", isExcluded: true))
-        context.insert(ShowOpeningFamiliarityBaseline(
-            showID: showID,
-            effectiveStartAtCapture: now,
-            familiarSongIDsAtCapture: ["song"]
-        ))
-        context.insert(ShowOpeningArtistTier(
-            showID: showID,
-            artistID: "artist",
-            artistNameAtCapture: "Artist",
-            tierRawValue: "deepListener",
-            baselineCapturedAt: now,
-            catalogSnapshotFetchedAt: now
-        ))
         context.insert(ShowSetlistMemory(showID: showID, catalogSongID: "song"))
         try context.save()
 
@@ -92,8 +64,6 @@ final class ListeningDeletionTests: XCTestCase {
         XCTAssertEqual(try context.fetchCount(FetchDescriptor<SongFamiliarityRecord>()), 0)
         XCTAssertEqual(try context.fetchCount(FetchDescriptor<ListeningLoadedDiscState>()), 0)
         XCTAssertEqual(try context.fetchCount(FetchDescriptor<ShowArtistListeningPreference>()), 0)
-        XCTAssertEqual(try context.fetchCount(FetchDescriptor<ShowOpeningFamiliarityBaseline>()), 0)
-        XCTAssertEqual(try context.fetchCount(FetchDescriptor<ShowOpeningArtistTier>()), 0)
         XCTAssertEqual(try context.fetchCount(FetchDescriptor<ShowSetlistMemory>()), 0)
     }
 

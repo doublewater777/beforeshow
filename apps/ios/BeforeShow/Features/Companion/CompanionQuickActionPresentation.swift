@@ -7,8 +7,6 @@ struct CompanionQuickActionPresentation: Equatable {
     let companionName: String?
     let companionNames: [String]
 
-    var showsAvatars: Bool { !companionNames.isEmpty }
-
     init(companionNames: [String]) {
         let names = CompanionNameList.normalized(companionNames)
         self.companionNames = names

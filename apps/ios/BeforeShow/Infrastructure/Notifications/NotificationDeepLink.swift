@@ -32,15 +32,6 @@ struct NotificationDeepLink: Equatable, Sendable {
         case nextShow
         case addShow
         case weatherDetail
-
-        var requiresFeaturePresentation: Bool {
-            switch self {
-            case .memoryFragments, .memoryCreate:
-                return true
-            default:
-                return false
-            }
-        }
     }
 
     let showID: UUID

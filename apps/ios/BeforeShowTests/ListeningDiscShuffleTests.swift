@@ -62,7 +62,7 @@ final class ListeningDiscShuffleRoomTests: XCTestCase {
         let room = ListeningRoomCoordinator(
             context: container.mainContext,
             catalogService: ListeningFixtureCatalog(scenario: .multiFull),
-            artistSearchService: ShuffleArtistSearch(),
+            artistSearchService: TestClosureArtistSearch(),
             playbackFactory: { _ in player }
         )
         defer { room.stop() }
@@ -89,8 +89,4 @@ final class ListeningDiscShuffleRoomTests: XCTestCase {
         room.play(source)
         XCTAssertNil(room.shuffleRun)
     }
-}
-
-private struct ShuffleArtistSearch: ArtistSearchServicing {
-    func searchArtists(query: String) async throws -> [RecognizedArtist] { [] }
 }

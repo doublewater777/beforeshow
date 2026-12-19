@@ -15,9 +15,6 @@ enum CurrentShowPlaybackPolicy {
 
 private enum CurrentShowHomeSheet: String, Identifiable {
     case addCoordinator
-    #if DEBUG
-    case addReview
-    #endif
     case settings
     case showLibrary
 
@@ -31,14 +28,10 @@ struct CurrentShowHomeView: View {
     @Environment(\.modelContext) private var modelContext
     @Query(sort: \Show.date) private var shows: [Show]
     @Query private var selections: [CurrentShowSelection]
-    @Query private var notificationStates: [NotificationSchedulingState]
     @Environment(\.scenePhase) private var scenePhase
     @AppStorage(LiveModeFocusStore.key, store: LiveModeFocusStore.defaults) private var focusedPerformanceID: String?
     @AppStorage("home.notificationHintDismissed") private var notificationHintDismissed = false
     @State private var presentedSheet: CurrentShowHomeSheet?
-    #if DEBUG
-    @State private var isShowingWidgetPreview = false
-    #endif
     @State private var toast: BSToastPayload?
     /// 刚刚散场确认成功后由 `ceremonyLightsOutShowID` 拉起独立 fullScreen 熄灯；
     /// 熄灯结束后再串行切到 `ceremonySheetShowID`。补记散场时间则直接进入仪式 sheet。
@@ -67,14 +60,7 @@ struct CurrentShowHomeView: View {
     }
 
     private var isHomePresentationActive: Bool {
-        #if DEBUG
-        let debugPresentationActive = isShowingWidgetPreview
-        #else
-        let debugPresentationActive = false
-        #endif
-
-        return presentedSheet != nil
-            || debugPresentationActive
+        presentedSheet != nil
     }
 
     private var canStartHomeArrival: Bool {
@@ -161,23 +147,18 @@ struct CurrentShowHomeView: View {
                     .ignoresSafeArea()
             }
             .containerRelativeFrame(.horizontal)
-            .bsToastOverlay(toast, bottomPadding: 90)
+            .bsToastOverlay($toast, bottomPadding: 90)
             .toolbar(.hidden, for: .navigationBar)
             .bsRootBottomChrome()
             .navigationDestination(item: $homeRoute) { route in
                 HomeRouteDestination(route: route, shows: liveShows)
             }
-            #if DEBUG
-            .fullScreenCover(isPresented: $isShowingWidgetPreview) {
-                LiveAndWidgetShowcaseView()
-            }
-            #endif
             .task(id: widgetSyncFingerprint) {
                 WidgetDataSync.sync(shows: liveShows, manualSelection: CurrentShowSelectionStore.canonical(in: selections))
             }
             .onChange(of: focusedPerformanceID) {
                 BeforeShowWidgetKind.reloadAllTimelines()
-                WidgetDataSync.sync(shows: liveShows, manualSelection: selections.first)
+                WidgetDataSync.sync(shows: liveShows, manualSelection: CurrentShowSelectionStore.canonical(in: selections))
             }
             .onChange(of: currentShow?.id, initial: true) { _, newShowID in
                 homeArrivalLifecycle.observeCurrentShow(newShowID)
@@ -238,16 +219,6 @@ struct CurrentShowHomeView: View {
                 switch sheet {
                 case .addCoordinator:
                     AddShowCoordinatorSheet()
-                #if DEBUG
-                case .addReview:
-                    NavigationStack {
-                        AddShowFlowView(
-                            sheet: .link,
-                            prefilledDraft: DebugSampleShowSeeder.appStoreReviewDraft()
-                        )
-                    }
-                    .preferredColorScheme(.dark)
-                #endif
                 case .settings:
                     NavigationStack {
                         SettingsView()
@@ -266,39 +237,6 @@ struct CurrentShowHomeView: View {
                 if ProcessInfo.processInfo.arguments.contains("--open-show-library") {
                     try? await Task.sleep(for: .milliseconds(900))
                     presentedSheet = .showLibrary
-                }
-                if ProcessInfo.processInfo.arguments.contains("--open-add-show-review") {
-                    try? await Task.sleep(for: .milliseconds(900))
-                    presentedSheet = .addReview
-                }
-                if ProcessInfo.processInfo.arguments.contains("--open-widget-preview") {
-                    try? await Task.sleep(for: .milliseconds(900))
-                    isShowingWidgetPreview = true
-                }
-                // 截图 / 验证用:跳过熄灯动画，直接打开散场评分分档页（默认选中「夯爆了」）。
-                if ProcessInfo.processInfo.arguments.contains("--open-dispersal-rating") {
-                    try? await Task.sleep(for: .milliseconds(1200))
-                    if let target = currentShow {
-                        let cal = Calendar(identifier: .gregorian)
-                        target.name = "草东没有派对 · 如常"
-                        target.city = "杭州"
-                        target.venueName = "杭州奥体中心体育馆"
-                        target.startTime = cal.date(from: DateComponents(year: 2026, month: 11, day: 2, hour: 19, minute: 30)) ?? Date()
-                        target.markEnded(at: cal.date(from: DateComponents(year: 2026, month: 11, day: 2, hour: 22, minute: 15)) ?? Date())
-                        let card = ProcessInfo.processInfo.arguments.contains("--open-dispersal-card")
-                        target.hasCompletedDispersalCeremony = card
-                        target.hasGeneratedDispersalCard = card ? true : nil
-                        try? target.setClosingRitual(rating: 5, note: "最后一首歌结束的时候，灯亮得特别慢，全场都在喊安可，舍不得走。", markCeremonyCompleted: card, generatesCard: card ? true : nil)
-                        try? modelContext.save()
-                        ceremonySheetShowID = target.id
-                    }
-                }
-                if ProcessInfo.processInfo.arguments.contains("--auto-fire-dispersal"),
-                   let live = shows.first(where: { $0.endedAt == nil }) {
-                    try? await Task.sleep(for: .milliseconds(600))
-                    live.markEnded(at: Date())
-                    try? modelContext.save()
-                    ceremonyLightsOutShowID = live.id
                 }
             }
             #endif
@@ -370,8 +308,6 @@ struct CurrentShowHomeView: View {
             generatesCard: generatesCard,
             show: show,
             shows: shows,
-            selections: selections,
-            notificationStates: notificationStates,
             in: modelContext,
             session: session
         )
@@ -390,8 +326,6 @@ struct CurrentShowHomeView: View {
         do {
             let state = try ShowMutationCoordinator.commitCurrentShowState(
                 shows: liveShows,
-                selections: selections,
-                notificationStates: notificationStates,
                 in: modelContext
             )
             _ = await ShowMutationCoordinator.syncPostCommit(state, in: modelContext)
@@ -405,8 +339,6 @@ struct CurrentShowHomeView: View {
         do {
             _ = try await ShowMutationCoordinator.commitCurrentShowChange(
                 shows: shows,
-                selections: selections,
-                notificationStates: notificationStates,
                 in: modelContext,
                 session: session
             ) {
@@ -418,18 +350,11 @@ struct CurrentShowHomeView: View {
     }
 
     private func selectCurrentShow(_ target: Show) {
-        guard session.isManuallySelectable(target) else {
-            presentToast(.neutral, message: BSLocalization.text("这场不能设为当前现场"))
-            return
-        }
-
         Task { @MainActor in
             do {
                 let didSync = try await ShowMutationCoordinator.selectCurrentShow(
                     showID: target.id,
                     shows: liveShows,
-                    selections: selections,
-                    notificationStates: notificationStates,
                     in: modelContext,
                     session: session
                 )
@@ -461,8 +386,6 @@ struct CurrentShowHomeView: View {
             // The lights-out / ceremony that follows is the feedback; no toast in front of it.
             _ = try await ShowMutationCoordinator.commitCurrentShowChange(
                 shows: shows,
-                selections: selections,
-                notificationStates: notificationStates,
                 in: modelContext,
                 session: session
             ) {
@@ -477,13 +400,6 @@ struct CurrentShowHomeView: View {
     }
 
     private func presentToast(_ tone: BSToastTone, message: String) {
-        let payload = BSToastPayload(tone: tone, message: message)
-        toast = payload
-        Task { @MainActor in
-            try? await Task.sleep(for: .milliseconds(2200))
-            if toast == payload {
-                toast = nil
-            }
-        }
+        toast = BSToastPayload(tone: tone, message: message)
     }
 }

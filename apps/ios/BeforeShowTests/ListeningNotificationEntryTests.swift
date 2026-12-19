@@ -14,7 +14,7 @@ final class ListeningNotificationEntryTests: XCTestCase {
         let catalog = HomePlaybackCatalog(status: .notDetermined, requestResult: .authorized)
         let dependencies = ListeningWidgetPlaybackDependencies(
             catalogService: catalog,
-            artistSearchService: HomePlaybackArtistSearch(),
+            artistSearchService: TestClosureArtistSearch(),
             playbackFactory: { ListeningTestPlayer(source: $0) }
         )
         let result = await ListeningHomePlaybackCoordinator.start(
@@ -45,7 +45,7 @@ final class ListeningNotificationEntryTests: XCTestCase {
         let catalog = HomePlaybackCatalog(status: .authorized, requestResult: .authorized)
         let dependencies = ListeningWidgetPlaybackDependencies(
             catalogService: catalog,
-            artistSearchService: HomePlaybackArtistSearch(),
+            artistSearchService: TestClosureArtistSearch(),
             playbackFactory: { ListeningTestPlayer(source: $0) }
         )
         let result = await ListeningHomePlaybackCoordinator.start(
@@ -74,7 +74,7 @@ final class ListeningNotificationEntryTests: XCTestCase {
         let catalog = HomePlaybackCatalog(status: .notDetermined, requestResult: .denied)
         let dependencies = ListeningWidgetPlaybackDependencies(
             catalogService: catalog,
-            artistSearchService: HomePlaybackArtistSearch(),
+            artistSearchService: TestClosureArtistSearch(),
             playbackFactory: { ListeningTestPlayer(source: $0) }
         )
         let result = await ListeningHomePlaybackCoordinator.start(
@@ -106,7 +106,7 @@ final class ListeningNotificationEntryTests: XCTestCase {
         let catalog = HomePlaybackCatalog(status: .authorized, requestResult: .authorized)
         let dependencies = ListeningWidgetPlaybackDependencies(
             catalogService: catalog,
-            artistSearchService: HomePlaybackArtistSearch(),
+            artistSearchService: TestClosureArtistSearch(),
             playbackFactory: { ListeningTestPlayer(source: $0) }
         )
         let result = await ListeningHomePlaybackCoordinator.start(
@@ -131,7 +131,7 @@ final class ListeningNotificationEntryTests: XCTestCase {
         let catalog = HomePlaybackCatalog(status: .authorized, requestResult: .authorized)
         let dependencies = ListeningWidgetPlaybackDependencies(
             catalogService: catalog,
-            artistSearchService: HomePlaybackArtistSearch(),
+            artistSearchService: TestClosureArtistSearch(),
             playbackFactory: { ListeningTestPlayer(source: $0) }
         )
         let result = await ListeningHomePlaybackCoordinator.start(
@@ -260,7 +260,7 @@ final class ListeningNotificationEntryTests: XCTestCase {
             try container.mainContext.save()
             let catalog = NotificationEntryCatalog()
             let room = ListeningRoomCoordinator(context: container.mainContext, catalogService: catalog,
-                artistSearchService: NotificationEntryArtistSearch(), playbackFactory: { ListeningTestPlayer(source: $0) })
+                artistSearchService: TestClosureArtistSearch { _ in [RecognizedArtist(id: "b", canonicalName: "B", avatarURL: URL(string: "https://example.com/portrait.jpg"), appleMusicURL: nil)] }, playbackFactory: { ListeningTestPlayer(source: $0) })
             defer { room.stop() }
             let link = try XCTUnwrap(NotificationDeepLink(userInfo: [
                 "showID": show.id.uuidString, "destination": "listen", "artistID": connected ? "b" : "unconnected-0", "artistName": "B"
@@ -268,7 +268,10 @@ final class ListeningNotificationEntryTests: XCTestCase {
             await ListeningNotificationEntry.open(link, show: show, room: room)
             XCTAssertTrue(room.showsRack)
             XCTAssertEqual(room.browsingArtist?.name, "B")
-            XCTAssertTrue(room.rackGroups.contains { $0.scope == .artist("b") && $0.name == "B" })
+            XCTAssertTrue(room.rackGroups.contains {
+                if case .artist("b", _, _) = $0.kind { return $0.name == "B" }
+                return false
+            })
             XCTAssertEqual(catalog.authorizationRequests, 0)
         }
     }
@@ -350,16 +353,6 @@ private final class HomePlaybackCatalog: ListeningMusicCatalogServicing, Sendabl
 
     func fetchArtistCatalog(artistID: String, fetchedAt: Date) async throws -> ListeningArtistCatalogPayload {
         throw ListeningCatalogError.artistNotFound(artistID)
-    }
-}
-
-private struct HomePlaybackArtistSearch: ArtistSearchServicing {
-    func searchArtists(query: String) async throws -> [RecognizedArtist] { [] }
-}
-
-private struct NotificationEntryArtistSearch: ArtistSearchServicing {
-    func searchArtists(query: String) async throws -> [RecognizedArtist] {
-        [RecognizedArtist(id: "b", canonicalName: "B", avatarURL: URL(string: "https://example.com/portrait.jpg"), appleMusicURL: nil)]
     }
 }
 

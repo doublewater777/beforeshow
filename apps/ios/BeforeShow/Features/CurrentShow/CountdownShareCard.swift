@@ -13,25 +13,6 @@ enum CountdownShareExport {
         return CGSize(width: renderSize.width, height: CountdownSharePosterLayout.height(poster: poster))
     }
 
-    /// The detail button is always there, including after the show has ended.
-    static func isAvailable(_ snapshot: HomeHeroSnapshot) -> Bool {
-        _ = snapshot
-        return true
-    }
-
-    /// Draws the card and opens the share sheet; false when either fails.
-    @MainActor
-    static func share(show: Show, snapshot: HomeHeroSnapshot) async -> Bool {
-        guard let data = await renderImage(show: show, snapshot: snapshot)?.pngData() else { return false }
-        let url = FileManager.default.temporaryDirectory.appendingPathComponent("BeforeShow-show-\(UUID().uuidString).png")
-        guard (try? data.write(to: url, options: .atomic)) != nil else { return false }
-        guard SystemPNGSharePresenter.present(url: url) else {
-            try? FileManager.default.removeItem(at: url)
-            return false
-        }
-        return true
-    }
-
     @MainActor
     static func renderImage(show: Show, snapshot: HomeHeroSnapshot, style: CountdownShareCardStyle = .classic) async -> UIImage? {
         // A poster this app has already saved. Missing covers stay a plain card; sharing does not wait on the network.
@@ -339,14 +320,12 @@ struct ShowSharePreviewSheet: View {
                 BSSharePosterStylePicker(selection: $style, isProActive: true) {}
                 .padding(.top, 12)
 
-                HStack(spacing: 9) {
-                    exportButton(title: BSLocalization.text("保存图片"), isLoading: isSaving, isPrimary: false) {
-                        Task { await saveToPhotos() }
-                    }
-                    exportButton(title: BSLocalization.text("分享"), isLoading: isSharing, isPrimary: true) {
-                        Task { await shareImage() }
-                    }
-                }
+                BSShareExportActionBar(
+                    isSaving: isSaving,
+                    isSharing: isSharing,
+                    onSave: { Task { await saveToPhotos() } },
+                    onShare: { Task { await shareImage() } }
+                )
                 .padding(.horizontal, 20)
                 .padding(.top, 8)
                 .padding(.bottom, 12)
@@ -355,7 +334,7 @@ struct ShowSharePreviewSheet: View {
             .navigationTitle(BSLocalization.text("分享这场"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { BSChromeToolbarCloseButton { dismiss() } }
-            .bsToastOverlay(toast, bottomPadding: 24)
+            .bsToastOverlay($toast, bottomPadding: 24)
         }
         .tint(BSColor.Stage.foreground)
         .interactiveDismissDisabled(isBusy)
@@ -374,49 +353,13 @@ struct ShowSharePreviewSheet: View {
         }
     }
 
-    private func exportButton(
-        title: String,
-        isLoading: Bool,
-        isPrimary: Bool,
-        action: @escaping () -> Void
-    ) -> some View {
-        let label = HStack(spacing: BSSpacing.sm) {
-            if isLoading {
-                ProgressView()
-                    .controlSize(.small)
-                    .tint(isPrimary ? BSColor.Stage.background : BSColor.Stage.foreground)
-            }
-            Text(title)
-        }
-        .frame(maxWidth: .infinity)
-
-        return Group {
-            if isPrimary {
-                Button(action: action) { label }
-                    .buttonStyle(BSPrimaryButtonStyle())
-            } else {
-                Button(action: action) { label }
-                    .buttonStyle(BSSecondaryButtonStyle())
-            }
-        }
-        .disabled(isBusy)
-    }
-
     @MainActor
     private func saveToPhotos() async {
         guard !isBusy else { return }
         isSaving = true
         defer { isSaving = false }
-        guard let image = await CountdownShareExport.renderImage(show: show, snapshot: snapshot, style: style) else {
-            presentFailure(BSLocalization.text("分享图片生成失败，请重试"))
-            return
-        }
-        do {
-            try await FootprintPhotoLibrary.save(image)
-            let payload = BSToastPayload(tone: .success, message: BSLocalization.text("已保存到相册"))
-            toast = payload
-        } catch {
-            presentFailure(BSLocalization.text("保存失败，请检查相册权限"))
+        toast = await BSShareImageExporter.saveToPhotos {
+            await CountdownShareExport.renderImage(show: show, snapshot: snapshot, style: style)
         }
     }
 
@@ -425,26 +368,13 @@ struct ShowSharePreviewSheet: View {
         guard !isBusy else { return }
         isSharing = true
         defer { isSharing = false }
-        guard let data = await CountdownShareExport.renderImage(show: show, snapshot: snapshot, style: style)?.pngData() else {
-            presentFailure(BSLocalization.text("分享图片生成失败，请重试"))
-            return
+        let failure = await BSShareImageExporter.sharePNG(
+            filePrefix: "BeforeShow-show",
+            extraItems: [ShowShareLink.url(for: show)],
+            render: { await CountdownShareExport.renderImage(show: show, snapshot: snapshot, style: style) }
+        )
+        if let failure {
+            toast = failure
         }
-        let file = FileManager.default.temporaryDirectory
-            .appendingPathComponent("BeforeShow-show-\(UUID().uuidString).png")
-        do {
-            try data.write(to: file, options: .atomic)
-        } catch {
-            presentFailure(BSLocalization.text("分享图片生成失败，请重试"))
-            return
-        }
-        guard SystemPNGSharePresenter.present(items: [file, ShowShareLink.url(for: show)], cleanup: file) else {
-            try? FileManager.default.removeItem(at: file)
-            presentFailure(BSLocalization.text("系统分享面板暂时无法打开"))
-            return
-        }
-    }
-
-    private func presentFailure(_ message: String) {
-        toast = BSToastPayload(tone: .failure, message: message)
     }
 }

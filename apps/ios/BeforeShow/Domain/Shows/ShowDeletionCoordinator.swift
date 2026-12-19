@@ -23,8 +23,8 @@ enum ShowDeletionCoordinator {
     static func delete(
         _ show: Show,
         from shows: [Show],
-        selections: [CurrentShowSelection],
-        notificationStates: [NotificationSchedulingState],
+        selections: [CurrentShowSelection] = [],
+        notificationStates: [NotificationSchedulingState] = [],
         in modelContext: ModelContext,
         onRecordDeleted: @MainActor () -> Void = {},
         effects: CurrentShowPostCommitEffects = .live
@@ -95,12 +95,6 @@ enum ShowDeletionCoordinator {
                 committedState,
                 in: modelContext,
                 effects: effects
-            )
-            FreeShowCapacityCoordinator().synchronizeFreeCapacity(
-                from: remainingShows,
-                entitlement: ProEntitlementStorage.decode(
-                    UserDefaults.standard.string(forKey: ProEntitlementStorage.appStorageKey) ?? ""
-                )
             )
             await ShowAssetMediaStore.shared.releaseCommitGate()
             return cleanupPending

@@ -1,5 +1,3 @@
-import SafariServices
-import UIKit
 import SwiftUI
 
 struct BSStageSheetHeader: View {
@@ -102,7 +100,6 @@ struct BSStageScaffold<Content: View>: View {
     let title: String
     var subtitle: String?
     var bottomPadding: CGFloat = 32
-    var topBarBackAction: (() -> Void)? = nil
     @ViewBuilder var content: Content
 
     var body: some View {
@@ -110,67 +107,37 @@ struct BSStageScaffold<Content: View>: View {
             CurrentShowStageBackground()
                 .ignoresSafeArea()
 
-            VStack(spacing: 0) {
-                if let topBarBackAction {
-                    HStack(spacing: 12) {
-                        BSChromeIconButton(
-                            systemName: "chevron.left",
-                            accessibilityLabel: "返回",
-                            action: topBarBackAction
-                        )
-
-                        Text(title)
-                            .font(.system(size: 30, weight: .bold))
-                            .foregroundStyle(BSColor.textPrimary)
-                            .lineLimit(1)
-                            .minimumScaleFactor(0.82)
-
-                        Spacer(minLength: 0)
-                    }
-                    .padding(.horizontal, BSSpacing.md)
-                    .padding(.vertical, 4)
-                }
-
-                ScrollView {
-                    VStack(alignment: .leading, spacing: BSSpacing.lg) {
-                        if topBarBackAction == nil {
-                            if !title.isEmpty || subtitle != nil {
-                                VStack(alignment: .leading, spacing: BSSpacing.xs) {
-                                    if !title.isEmpty {
-                                        Text(title)
-                                            .font(.system(size: 30, weight: .bold))
-                                            .foregroundStyle(BSColor.textPrimary)
-                                            .lineLimit(2)
-                                            .minimumScaleFactor(0.82)
-                                    }
-
-                                    if let subtitle {
-                                        subtitleText(subtitle)
-                                    }
-                                }
-                                .frame(maxWidth: .infinity, alignment: .leading)
+            ScrollView {
+                VStack(alignment: .leading, spacing: BSSpacing.lg) {
+                    if !title.isEmpty || subtitle != nil {
+                        VStack(alignment: .leading, spacing: BSSpacing.xs) {
+                            if !title.isEmpty {
+                                Text(title)
+                                    .font(.system(size: 30, weight: .bold))
+                                    .foregroundStyle(BSColor.textPrimary)
+                                    .lineLimit(2)
+                                    .minimumScaleFactor(0.82)
                             }
-                        } else if let subtitle {
-                            subtitleText(subtitle)
+
+                            if let subtitle {
+                                Text(subtitle)
+                                    .font(BSFont.caption)
+                                    .foregroundStyle(BSColor.textTertiary)
+                                    .lineLimit(2)
+                            }
                         }
-
-                        content
+                        .frame(maxWidth: .infinity, alignment: .leading)
                     }
-                    .padding(.horizontal, BSSpacing.md)
-                    .padding(.top, topBarBackAction == nil ? BSSpacing.lg : 12)
-                    .padding(.bottom, bottomPadding)
-                }
-                .scrollIndicators(.hidden)
-                .bsNavigationScrollEdge()
-            }
-        }
-    }
 
-    private func subtitleText(_ subtitle: String) -> some View {
-        Text(subtitle)
-            .font(BSFont.caption)
-            .foregroundStyle(BSColor.textTertiary)
-            .lineLimit(2)
+                    content
+                }
+                .padding(.horizontal, BSSpacing.md)
+                .padding(.top, BSSpacing.lg)
+                .padding(.bottom, bottomPadding)
+            }
+            .scrollIndicators(.hidden)
+            .bsNavigationScrollEdge()
+        }
     }
 }
 
@@ -272,6 +239,3 @@ struct BSSettingsSurface<Content: View>: View {
             )
     }
 }
-
-/// In-app Safari page, presented with `.sheet(item:)`. Keeps users inside the
-/// app instead of jumping to the separate Safari app.

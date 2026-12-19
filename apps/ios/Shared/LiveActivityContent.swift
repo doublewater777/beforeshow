@@ -41,10 +41,8 @@ struct LiveActivityContent {
     let mode: Mode
     let kicker: String
     let timerInterval: ClosedRange<Date>
-    let caption: String?
     let isStale: Bool
     let title: String
-    let subtitle: String?
     let timeRange: String?
     let progress: ClosedRange<Date>?
     let next: Next?
@@ -87,9 +85,7 @@ struct LiveActivityContent {
                     kicker = state.endDate == nil ? BSLocalization.text("本次跟踪已结束") : BSLocalization.text("已散场")
                 }
             }
-            caption = nil
             title = state.showName
-            subtitle = state.venueName
             timeRange = nil
             progress = nil
             next = nil
@@ -97,14 +93,7 @@ struct LiveActivityContent {
         } else if hasValidReminder, let reminderArtist = state.reminderArtistName {
             mode = .reminder
             kicker = BSLocalization.text("快开始了")
-            caption = nil
             title = reminderArtist
-            let startsText = state.reminderStartsAt.map { LiveActivityCopy.reminderOpening($0, calendar: state.startCalendar) }
-            if let stage = state.reminderStageName, !stage.isEmpty {
-                subtitle = startsText.map { BSLocalization.format("%1$@ · %2$@", stage, $0) } ?? stage
-            } else {
-                subtitle = startsText
-            }
             timeRange = state.reminderStartsAt.map(clock)
             nextStartText = timeRange
             progress = nil
@@ -126,11 +115,7 @@ struct LiveActivityContent {
             let end = state.currentEndsAt ?? state.endDate ?? state.startDate
             mode = .set
             kicker = BSLocalization.text("正在演出")
-            // 与普通演出同一语义:正计时「已开场」，剩余交给进度条与静态结束时刻。
-            caption = BSLocalization.text("已开场")
             title = artist
-            let ends = BSLocalization.format("%@ 结束", clock(end))
-            subtitle = state.currentStageName.map { BSLocalization.format("%1$@ · %2$@", $0, ends) } ?? ends
             timeRange = state.startCalendar.isDate(start, inSameDayAs: end)
                 ? "\(clock(start))–\(clock(end))"
                 : BSLocalization.format("%1$@–次日 %2$@", clock(start), clock(end))
@@ -149,9 +134,7 @@ struct LiveActivityContent {
             // 场间:倒数下一场开演。
             mode = .between
             kicker = BSLocalization.text("下一场")
-            caption = nil
             title = artist
-            subtitle = state.nextStageName
             timeRange = state.nextStartsAt.map(clock)
             nextStartText = timeRange
             progress = nil
@@ -162,10 +145,7 @@ struct LiveActivityContent {
         } else if standardPhase == .live {
             mode = .started
             kicker = BSLocalization.text("已开场")
-            caption = BSLocalization.text("已开场")
             title = state.showName
-            subtitle = state.endDate.map { LiveActivityCopy.expectedEnd($0, state: state) }
-                ?? state.venueName
             timeRange = nil
             // 普通演出:开场到预计散场的进度，与现场模式同一条进度条。
             progress = state.endDate.flatMap { $0 > state.startDate ? state.startDate...$0 : nil }
@@ -174,14 +154,7 @@ struct LiveActivityContent {
         } else {
             mode = .pre
             kicker = BSLocalization.text("距离开场")
-            caption = nil
             title = state.showName
-            let opening = BSLocalization.format("%@ 开场", clock(state.startDate))
-            if let venue = state.venueName, !venue.isEmpty {
-                subtitle = BSLocalization.format("%1$@ · %2$@", opening, venue)
-            } else {
-                subtitle = opening
-            }
             timeRange = nil
             progress = nil
             next = upcoming

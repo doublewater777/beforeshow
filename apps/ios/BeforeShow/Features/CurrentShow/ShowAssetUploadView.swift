@@ -69,7 +69,7 @@ struct ShowAssetUploadView: View {
         .navigationTitle(replacingAsset == nil ? "" : editorTitle)
         .navigationBarTitleDisplayMode(.inline)
         .showTicketBrightnessBoost(enabled: kind == .ticket && ShowExtrasStore.shared.seatNote(for: showID) != nil)
-        .bsToastOverlay(toast, bottomPadding: 36)
+        .bsToastOverlay($toast, bottomPadding: 36)
         .photosPicker(
             isPresented: $isPhotoPickerPresented,
             selection: $selectedItem,
@@ -391,13 +391,6 @@ struct ShowAssetUploadView: View {
     }
 
     private func presentToast(_ tone: BSToastTone, message: String) {
-        let payload = BSToastPayload(tone: tone, message: message)
-        toast = payload
-        Task { @MainActor in
-            try? await Task.sleep(for: .milliseconds(2200))
-            if toast == payload {
-                toast = nil
-            }
-        }
+        toast = BSToastPayload(tone: tone, message: message)
     }
 }

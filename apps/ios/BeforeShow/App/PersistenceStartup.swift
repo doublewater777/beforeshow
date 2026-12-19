@@ -47,7 +47,6 @@ final class PersistenceStartup {
                 ListeningIntentHandler.shared.configure(with: container)
                 LocalNotificationCenter.shared.configure(with: container)
                 AppPersistenceMigrationRunner.run(in: container.mainContext)
-                synchronizeFreeShowCapacity(in: container.mainContext)
                 syncLiveActivitiesOnLaunch(in: container.mainContext)
             }
         )

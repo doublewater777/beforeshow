@@ -95,25 +95,11 @@ struct CurrentShowEndConfirmationSheet: View {
                 tint: BSColor.Stage.accent
             )
 
-            BSSurfacePanel {
-                VStack(spacing: BSSpacing.sm) {
-                    DatePicker(
-                        "散场日期",
-                        selection: $selectedEnd,
-                        in: showStart...Date(),
-                        displayedComponents: .date
-                    )
-                    DatePicker(
-                        "散场时间",
-                        selection: $selectedEnd,
-                        in: showStart...Date(),
-                        displayedComponents: .hourAndMinute
-                    )
-                }
-                .tint(BSColor.Stage.accent)
-                .environment(\.calendar, calendar)
-                .environment(\.timeZone, calendar.timeZone)
-            }
+            ShowEndTimePickerPanel(
+                selection: $selectedEnd,
+                showStart: showStart,
+                calendar: calendar
+            )
 
             HStack {
                 Text("现场时长")

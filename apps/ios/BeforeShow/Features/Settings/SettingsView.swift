@@ -77,7 +77,7 @@ struct SettingsView: View {
             Section {
                 NavigationLink {
                     FeedbackView {
-                        presentToast(BSLocalization.text("已收到，谢谢你的反馈"))
+                        toast = BSToastPayload(tone: .success, message: BSLocalization.text("已收到，谢谢你的反馈"))
                     }
                 } label: {
                     BSSettingsRow(
@@ -179,16 +179,7 @@ struct SettingsView: View {
         .sheet(isPresented: $isShowingProPaywall) {
             ProPaywallSheetView()
         }
-        .bsToastOverlay(toast, bottomPadding: 28)
-    }
-
-    private func presentToast(_ message: String) {
-        let payload = BSToastPayload(tone: .success, message: message)
-        toast = payload
-        Task { @MainActor in
-            try? await Task.sleep(for: .seconds(2))
-            if toast == payload { toast = nil }
-        }
+        .bsToastOverlay($toast, bottomPadding: 28)
     }
 
     // MARK: - 舞台深邃背景与微光

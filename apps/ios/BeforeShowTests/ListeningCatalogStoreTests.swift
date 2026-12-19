@@ -238,18 +238,12 @@ final class ListeningCatalogStoreTests: XCTestCase {
         fetchedAt: Date,
         in context: ModelContext
     ) throws {
-        let repository = ListeningRepository(modelContext: context)
-        _ = try repository.upsertArtistCatalogSnapshot(
+        context.insert(ArtistCatalogSnapshot(
             artistID: artistID,
             artistName: artistName,
-            artworkURL: nil,
-            editorialText: nil,
-            genreNames: [],
             orderedSongIDs: ["old-song"],
-            topSongIDs: [],
-            albumIDs: [],
             fetchedAt: fetchedAt
-        )
+        ))
         try context.save()
     }
 

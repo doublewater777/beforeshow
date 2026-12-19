@@ -144,6 +144,95 @@ extension View {
         }
         .animation(.spring(response: 0.28, dampingFraction: 0.86), value: payload?.id)
     }
+
+    func bsToastOverlay(_ toast: Binding<BSToastPayload?>, bottomPadding: CGFloat = 94) -> some View {
+        bsToastOverlay(toast.wrappedValue, bottomPadding: bottomPadding)
+            .task(id: toast.wrappedValue?.id) {
+                guard let id = toast.wrappedValue?.id else { return }
+                try? await Task.sleep(for: .milliseconds(2200))
+                if toast.wrappedValue?.id == id {
+                    toast.wrappedValue = nil
+                }
+            }
+    }
+}
+
+struct BSShareExportActionBar: View {
+    let isSaving: Bool
+    let isSharing: Bool
+    let onSave: () -> Void
+    let onShare: () -> Void
+
+    private var isBusy: Bool { isSaving || isSharing }
+
+    var body: some View {
+        HStack(spacing: 9) {
+            button(BSLocalization.text("保存图片"), isLoading: isSaving, isPrimary: false, action: onSave)
+            button(BSLocalization.text("分享"), isLoading: isSharing, isPrimary: true, action: onShare)
+        }
+        .disabled(isBusy)
+    }
+
+    @ViewBuilder
+    private func button(_ title: String, isLoading: Bool, isPrimary: Bool, action: @escaping () -> Void) -> some View {
+        let label = HStack(spacing: BSSpacing.sm) {
+            if isLoading {
+                ProgressView()
+                    .controlSize(.small)
+                    .tint(isPrimary ? BSColor.Stage.background : BSColor.Stage.foreground)
+            }
+            Text(title)
+        }
+        .frame(maxWidth: .infinity)
+        if isPrimary {
+            Button(action: action) { label }.buttonStyle(BSPrimaryButtonStyle())
+        } else {
+            Button(action: action) { label }.buttonStyle(BSSecondaryButtonStyle())
+        }
+    }
+}
+
+@MainActor
+enum BSShareImageExporter {
+    static func saveToPhotos(
+        render: () async -> UIImage?,
+        onSaved: () -> Void = {}
+    ) async -> BSToastPayload {
+        guard let image = await render() else {
+            return BSToastPayload(tone: .failure, message: BSLocalization.text("分享图片生成失败，请重试"))
+        }
+        do {
+            try await FootprintPhotoLibrary.save(image)
+            onSaved()
+            return BSToastPayload(tone: .success, message: BSLocalization.text("已保存到相册"))
+        } catch {
+            return BSToastPayload(tone: .failure, message: BSLocalization.text("保存失败，请检查相册权限"))
+        }
+    }
+
+    static func sharePNG(
+        filePrefix: String,
+        extraItems: [Any] = [],
+        render: () async -> UIImage?,
+        onPresented: () -> Void = {}
+    ) async -> BSToastPayload? {
+        guard let data = await render()?.pngData() else {
+            return BSToastPayload(tone: .failure, message: BSLocalization.text("分享图片生成失败，请重试"))
+        }
+        let file = FileManager.default.temporaryDirectory
+            .appendingPathComponent("\(filePrefix)-\(UUID().uuidString).png")
+        do {
+            try data.write(to: file, options: .atomic)
+        } catch {
+            return BSToastPayload(tone: .failure, message: BSLocalization.text("分享图片生成失败，请重试"))
+        }
+        guard SystemPNGSharePresenter.present(items: [file] + extraItems, cleanup: file) else {
+            try? FileManager.default.removeItem(at: file)
+            return BSToastPayload(tone: .failure, message: BSLocalization.text("系统分享面板暂时无法打开"))
+        }
+        onPresented()
+        return nil
+    }
 }
 
 

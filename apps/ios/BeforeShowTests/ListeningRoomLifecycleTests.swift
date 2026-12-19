@@ -24,7 +24,7 @@ import SwiftData
         try context.save()
         room.setActive(true)
 
-        XCTAssertEqual(room.artistPresentation("a")?.top.first?.title, "Updated title")
+        XCTAssertEqual(room.artistPresentations["a"]?.top.first?.title, "Updated title")
         XCTAssertTrue(room.compilationDiscs.flatMap(\.tracks).contains { $0.id == "a2" && $0.title == "Updated title" })
     }
 
@@ -107,7 +107,7 @@ import SwiftData
         XCTAssertEqual(room.browseArtists.map(\.id), ["123"])
         XCTAssertEqual(room.browseArtists.first?.artworkURL?.absoluteString, "https://example.com/new.jpg")
         XCTAssertEqual(Set(room.compilationDiscs.flatMap(\.tracks).map(\.id)), ["new-song"])
-        XCTAssertNil(room.artistPresentation("a"))
+        XCTAssertNil(room.artistPresentations["a"])
         XCTAssertFalse(room.catalogSongs.contains { $0.appleMusicSongID == "a2" })
     }
 
@@ -203,8 +203,7 @@ import SwiftData
                 try ListeningPlaybackEvidenceCoordinator(
                     modelContext: modelContext,
                     persistActualFamiliarity: { songID, date in
-                        _ = try ListeningRepository(modelContext: modelContext)
-                            .confirmActualFamiliarity(songID: songID, at: date)
+                        try ListeningPlaybackEvidenceCoordinator.confirmActualFamiliarity(songID: songID, at: date, in: modelContext)
                         guard persistenceAvailable else {
                             throw LifecycleEvidencePersistenceTestError.expectedFailure
                         }
@@ -250,8 +249,7 @@ import SwiftData
                 try ListeningPlaybackEvidenceCoordinator(
                     modelContext: modelContext,
                     persistActualFamiliarity: { songID, date in
-                        _ = try ListeningRepository(modelContext: modelContext)
-                            .confirmActualFamiliarity(songID: songID, at: date)
+                        try ListeningPlaybackEvidenceCoordinator.confirmActualFamiliarity(songID: songID, at: date, in: modelContext)
                         guard persistenceAvailable, failSongID != songID else {
                             throw LifecycleEvidencePersistenceTestError.expectedFailure
                         }
@@ -278,9 +276,7 @@ import SwiftData
         room.playPause()
 
         XCTAssertTrue(room.actualSongIDs.contains(firstSongID))
-        XCTAssertTrue(room.familiarSongIDs.contains(firstSongID))
         XCTAssertFalse(room.actualSongIDs.contains(secondSongID))
-        XCTAssertFalse(room.familiarSongIDs.contains(secondSongID))
         XCTAssertNotNil(room.errorText)
         XCTAssertEqual(
             Set(try context.fetch(FetchDescriptor<SongFamiliarityRecord>())
@@ -303,8 +299,7 @@ import SwiftData
                 try ListeningPlaybackEvidenceCoordinator(
                     modelContext: modelContext,
                     persistActualFamiliarity: { songID, date in
-                        _ = try ListeningRepository(modelContext: modelContext)
-                            .confirmActualFamiliarity(songID: songID, at: date)
+                        try ListeningPlaybackEvidenceCoordinator.confirmActualFamiliarity(songID: songID, at: date, in: modelContext)
                         guard persistenceAvailable else {
                             throw LifecycleEvidencePersistenceTestError.expectedFailure
                         }
@@ -337,8 +332,6 @@ import SwiftData
         )
         XCTAssertTrue(room.actualSongIDs.contains(firstSongID))
         XCTAssertTrue(room.actualSongIDs.contains(secondSongID))
-        XCTAssertTrue(room.familiarSongIDs.contains(firstSongID))
-        XCTAssertTrue(room.familiarSongIDs.contains(secondSongID))
     }
 
     func testEvidenceFailureDoesNotOverrideExistingUnrelatedErrorOrClearItOnRecovery() async throws {
@@ -355,8 +348,7 @@ import SwiftData
                 try ListeningPlaybackEvidenceCoordinator(
                     modelContext: modelContext,
                     persistActualFamiliarity: { songID, date in
-                        _ = try ListeningRepository(modelContext: modelContext)
-                            .confirmActualFamiliarity(songID: songID, at: date)
+                        try ListeningPlaybackEvidenceCoordinator.confirmActualFamiliarity(songID: songID, at: date, in: modelContext)
                         guard persistenceAvailable else {
                             throw LifecycleEvidencePersistenceTestError.expectedFailure
                         }
@@ -738,34 +730,11 @@ private final class GatedRematchCatalog: @unchecked Sendable, ListeningMusicCata
     func fetchArtistCatalog(artistID: String, fetchedAt: Date) async throws -> ListeningArtistCatalogPayload {
         guard artistID == "replacement" else { throw ListeningCatalogError.artistNotFound(artistID) }
         try await waitForRelease()
-        return ListeningArtistCatalogPayload(
-            artistID: artistID,
-            artistName: "Replacement",
-            artworkURL: nil,
-            editorialText: nil,
-            genreNames: [],
-            orderedSongIDs: [replacementSong.songID],
-            topSongIDs: [replacementSong.songID],
-            albumIDs: [],
-            songs: [replacementSong],
-            albums: [],
-            fetchedAt: fetchedAt
-        )
+        return .stub(artistID: artistID, artistName: "Replacement", songs: [replacementSong], fetchedAt: fetchedAt)
     }
 
     private var replacementSong: ListeningCatalogSongPayload {
-        .init(
-            songID: "replacement-song",
-            title: "Replacement Song",
-            artistName: "Replacement",
-            albumID: nil,
-            albumTitle: nil,
-            artworkURL: nil,
-            duration: 180,
-            performerArtistIDs: ["replacement"],
-            performerArtistNames: ["Replacement"],
-            previewURL: nil
-        )
+        .stub(id: "replacement-song", title: "Replacement Song", artistID: "replacement", artistName: "Replacement")
     }
 
     private func waitForRelease() async throws {
@@ -844,34 +813,11 @@ private final class CatalogStageRaceCatalog: @unchecked Sendable, ListeningMusic
     }
 
     private var replacementSong: ListeningCatalogSongPayload {
-        .init(
-            songID: "replacement-song",
-            title: "Replacement Song",
-            artistName: "Replacement",
-            albumID: nil,
-            albumTitle: nil,
-            artworkURL: nil,
-            duration: 180,
-            performerArtistIDs: ["replacement"],
-            performerArtistNames: ["Replacement"],
-            previewURL: nil
-        )
+        .stub(id: "replacement-song", title: "Replacement Song", artistID: "replacement", artistName: "Replacement")
     }
 
     private func replacementPayload(fetchedAt: Date) -> ListeningArtistCatalogPayload {
-        ListeningArtistCatalogPayload(
-            artistID: "replacement",
-            artistName: "Replacement",
-            artworkURL: nil,
-            editorialText: nil,
-            genreNames: [],
-            orderedSongIDs: [replacementSong.songID],
-            topSongIDs: [replacementSong.songID],
-            albumIDs: [],
-            songs: [replacementSong],
-            albums: [],
-            fetchedAt: fetchedAt
-        )
+        .stub(artistID: "replacement", artistName: "Replacement", songs: [replacementSong], fetchedAt: fetchedAt)
     }
 }
 

@@ -138,6 +138,6 @@ private actor RecordingLinkParsingService: ShowLinkParsingService {
 
     func parse(link: String) async throws -> ShowDraft {
         requestedLinks.append(link)
-        throw ShowLinkDraftParser.ParseError.unsupportedSource
+        throw ShowLinkParsingError.unsupportedSource
     }
 }

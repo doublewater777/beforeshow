@@ -121,27 +121,13 @@ extension ShowNotificationMilestone {
 }
 
 enum ShowFlavor {
-    case festival
-    case livehouse
-    case concert
-
-    static func inferred(from show: Show) -> ShowFlavor {
-        inferred(name: show.name, venue: show.venueName)
+    static func isFestival(_ show: Show) -> Bool {
+        isFestival(name: show.name, venue: show.venueName)
     }
 
-    static func inferred(name: String, venue: String?) -> ShowFlavor {
-        let haystack = [name, venue ?? ""]
-            .joined(separator: " ")
-            .lowercased()
-
-        if haystack.contains("音乐节") || haystack.contains("音樂節") || haystack.contains("festival") {
-            return .festival
-        }
-        if haystack.contains("livehouse") || haystack.contains("live house")
-            || haystack.contains("酒球会") || haystack.contains("club") {
-            return .livehouse
-        }
-        return .concert
+    static func isFestival(name: String, venue: String?) -> Bool {
+        let haystack = "\(name) \(venue ?? "")".lowercased()
+        return haystack.contains("音乐节") || haystack.contains("音樂節") || haystack.contains("festival")
     }
 }
 
@@ -161,7 +147,7 @@ struct NotificationCopyContext {
             .map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
             .filter { !$0.isEmpty }
         self.artistName = artists.count == 1 ? artists[0] : nil
-        self.isFestival = ShowFlavor.inferred(from: show) == .festival
+        self.isFestival = ShowFlavor.isFestival(show)
 
         let venue = show.venueName?.trimmingCharacters(in: .whitespacesAndNewlines)
         let city = show.city?.trimmingCharacters(in: .whitespacesAndNewlines)

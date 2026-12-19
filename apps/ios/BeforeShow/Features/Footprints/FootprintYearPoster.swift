@@ -57,22 +57,14 @@ enum FootprintYearPosterArtwork {
             case .remote(let url):
                 images[show.id] = await ShowCoverImageCache.shared.image(from: url)
             case .local(let url):
-                images[show.id] = await Task.detached(priority: .userInitiated) { thumbnail(url) }.value
+                images[show.id] = await Task.detached(priority: .userInitiated) {
+                    FootprintLocalCoverCache.decode(url, maxPixelSize: 900, cacheImmediately: false)
+                }.value
             case .archive, nil:
                 break
             }
         }
         return images
-    }
-
-    nonisolated private static func thumbnail(_ url: URL) -> UIImage? {
-        guard let source = CGImageSourceCreateWithURL(url as CFURL, nil) else { return nil }
-        let options: [CFString: Any] = [
-            kCGImageSourceCreateThumbnailFromImageAlways: true,
-            kCGImageSourceCreateThumbnailWithTransform: true,
-            kCGImageSourceThumbnailMaxPixelSize: 900,
-        ]
-        return CGImageSourceCreateThumbnailAtIndex(source, 0, options as CFDictionary).map { UIImage(cgImage: $0) }
     }
 }
 
@@ -166,9 +158,9 @@ struct FootprintYearPoster: View {
                     ZStack {
                         Color(white: 0.02)
                         VStack {
-                            sprockets
+                            FootprintFilmSprockets(holeWidth: 8, step: 15, height: 6)
                             Spacer(minLength: 0)
-                            sprockets
+                            FootprintFilmSprockets(holeWidth: 8, step: 15, height: 6)
                         }
                         .padding(.vertical, 4)
                         HStack(spacing: 4) {
@@ -186,18 +178,6 @@ struct FootprintYearPoster: View {
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
         }
-    }
-
-    private var sprockets: some View {
-        Canvas { canvas, size in
-            guard size.width.isFinite, size.width > 0, size.height.isFinite, size.height > 0 else { return }
-            var x: CGFloat = 0
-            while x < size.width {
-                canvas.fill(Path(CGRect(x: x, y: 0, width: 8, height: size.height)), with: .color(FootprintRoomPalette.paper.opacity(0.18)))
-                x += 15
-            }
-        }
-        .frame(height: 6)
     }
 
     // MARK: Ticket
@@ -256,7 +236,7 @@ struct FootprintYearPoster: View {
                     VStack(alignment: .leading, spacing: spacing) {
                         ForEach(column, id: \.id) { show in
                             HStack(alignment: .firstTextBaseline, spacing: columns == 1 ? 10 : 6) {
-                                Text(columns == 1 ? FootprintBookText.monthDay(show.effectiveDate, calendar: show.timingCalendar()) : Self.shortDate(show))
+                                Text(columns == 1 ? FootprintBookText.monthDay(show.effectiveDate, calendar: show.timingCalendar()) : footprintDayText(show.effectiveDate, calendar: show.timingCalendar()))
                                     .font(.system(size: size - 2).monospacedDigit())
                                     .foregroundStyle(FootprintRoomPalette.inkMuted)
                                     .fixedSize()
@@ -272,12 +252,6 @@ struct FootprintYearPoster: View {
                 }
             }
         }
-    }
-
-    /// "05.12": the month and day in the width of a narrow column.
-    private static func shortDate(_ show: Show) -> String {
-        let parts = show.timingCalendar().dateComponents([.month, .day], from: show.effectiveDate)
-        return String(format: "%02d.%02d", parts.month ?? 0, parts.day ?? 0)
     }
 
     private var perforation: some View {

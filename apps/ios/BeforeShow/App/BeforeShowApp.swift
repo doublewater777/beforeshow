@@ -117,10 +117,6 @@ struct BeforeShowApp: App {
                     .task {
                         guard !Self.isSocialVideoShowcase else { return }
                         await Task.yield()
-                        synchronizeFreeShowCapacity(
-                            in: modelContainer.mainContext,
-                            entitlement: ProEntitlementStorage.decode(entitlementRawValue)
-                        )
 
                         isLocalMediaMaintenanceRunning = true
                         await MediaBackupInclusion.includeIfNeeded()
@@ -133,12 +129,6 @@ struct BeforeShowApp: App {
                             in: modelContainer.mainContext
                         )
                     }
-                    .onChange(of: entitlementRawValue) { _, rawValue in
-                        synchronizeFreeShowCapacity(
-                            in: modelContainer.mainContext,
-                            entitlement: ProEntitlementStorage.decode(rawValue)
-                        )
-                    }
                     .onChange(of: scenePhase) { _, newPhase in
                         guard newPhase == .active, !Self.isSocialVideoShowcase else { return }
                         let shouldRunMediaMaintenance = ForegroundMediaMaintenancePolicy.shouldRun(
@@ -149,10 +139,6 @@ struct BeforeShowApp: App {
                             isLocalMediaMaintenanceRunning = true
                         }
                         Task {
-                            synchronizeFreeShowCapacity(
-                                in: modelContainer.mainContext,
-                                entitlement: ProEntitlementStorage.decode(entitlementRawValue)
-                            )
                             if shouldRunMediaMaintenance {
                                 await reconcileAllMemoryMedia(in: modelContainer.mainContext, includesStagingCleanup: false)
                                 await reconcileAllShowAssets(in: modelContainer.mainContext)

@@ -56,14 +56,6 @@ struct TimetableAddPerformanceSheet: View {
         return max(0, Int((seconds / 60).rounded()))
     }
 
-    private var isPlayingPreview: Bool {
-        TimetablePreviewPlayer.shared.isPlaying(performanceID: previewSessionID)
-    }
-
-    private var isLoadingPreview: Bool {
-        TimetablePreviewPlayer.shared.isLoading(performanceID: previewSessionID)
-    }
-
     private var activeTrackTitle: String? {
         TimetablePreviewPlayer.shared.currentTrackTitle(for: previewSessionID)
     }
@@ -120,7 +112,7 @@ struct TimetableAddPerformanceSheet: View {
             }
             .scrollContentBackground(.hidden)
             .overlay(alignment: .top) {
-                errorBanner
+                TimetableErrorBanner(message: $saveErrorMessage)
             }
             .task(id: "\(artistName)|\(connectedArtist?.id ?? "")|\(searchAttempt)") {
                 await searchArtists()
@@ -152,44 +144,6 @@ struct TimetableAddPerformanceSheet: View {
         .preferredColorScheme(.dark)
         .onAppear {
             isNameFocused = true
-        }
-    }
-
-    @ViewBuilder
-    private var errorBanner: some View {
-        if let saveErrorMessage {
-            HStack(spacing: 8) {
-                Image(systemName: "exclamationmark.circle.fill")
-                    .font(.system(size: 14, weight: .semibold))
-                    .foregroundStyle(TimetableStyle.attention)
-                Text(saveErrorMessage)
-                    .font(BSFont.caption.weight(.medium))
-                    .foregroundStyle(TimetableStyle.foreground)
-            }
-            .padding(.horizontal, 16)
-            .padding(.vertical, 10)
-            .background(
-                Capsule()
-                    .fill(Color(red: 0.16, green: 0.16, blue: 0.18).opacity(0.96))
-                    .shadow(color: Color.black.opacity(0.35), radius: 10, y: 4)
-            )
-            .overlay(
-                Capsule()
-                    .strokeBorder(TimetableStyle.attention.opacity(0.35), lineWidth: 1)
-            )
-            .padding(.top, 8)
-            .transition(.move(edge: .top).combined(with: .opacity))
-            .onTapGesture {
-                withAnimation(.spring(response: 0.3, dampingFraction: 0.8)) {
-                    self.saveErrorMessage = nil
-                }
-            }
-            .task(id: saveErrorMessage) {
-                try? await Task.sleep(for: .seconds(3.5))
-                withAnimation(.spring(response: 0.3, dampingFraction: 0.8)) {
-                    self.saveErrorMessage = nil
-                }
-            }
         }
     }
 
@@ -230,37 +184,13 @@ struct TimetableAddPerformanceSheet: View {
 
                 Spacer()
 
-                Button {
-                    TimetablePreviewPlayer.shared.toggle(
-                        performanceID: previewSessionID,
-                        artistName: trimmedName,
-                        artistID: connectedArtist?.id
-                    )
-                } label: {
-                    ZStack {
-                        Circle()
-                            .fill(isPlayingPreview ? TimetableStyle.mine.opacity(0.28) : Color.white.opacity(0.14))
-                            .frame(width: 40, height: 40)
-                        if isLoadingPreview {
-                            ProgressView()
-                                .controlSize(.small)
-                                .tint(.white)
-                        } else if isPlayingPreview {
-                            Image(systemName: "pause.fill")
-                                .font(.system(size: 15, weight: .bold))
-                                .foregroundStyle(TimetableStyle.mine)
-                        } else {
-                            Image(systemName: TimetablePreviewPlayer.shared.failedPerformanceID == previewSessionID ? "arrow.clockwise" : "play.fill")
-                                .font(.system(size: 14, weight: .bold))
-                                .foregroundStyle(.white)
-                                .offset(x: 1)
-                        }
-                    }
-                }
-                .buttonStyle(.plain)
-                .disabled(trimmedName.isEmpty)
-                .opacity(trimmedName.isEmpty ? 0.35 : 1)
-                .accessibilityLabel(BSLocalization.text(isPlayingPreview ? "暂停试听" : "试听"))
+                TimetablePreviewPlayButton(
+                    performanceID: previewSessionID,
+                    artistName: trimmedName,
+                    artistID: connectedArtist?.id,
+                    diameter: 40,
+                    isDisabled: trimmedName.isEmpty
+                )
             }
 
             if TimetablePreviewPlayer.shared.failedPerformanceID == previewSessionID,
@@ -300,68 +230,27 @@ struct TimetableAddPerformanceSheet: View {
         isSearchingLoading = false
         guard needsArtistSearch else { return }
         let name = artistName
-        let query = name.trimmingCharacters(in: .whitespacesAndNewlines)
-        artistCandidates = ArtistNameMatching.searchCandidates(linker.savedCandidates(for: query))
         isSearchingLoading = true
-        do {
-            try await Task.sleep(for: .milliseconds(350))
-            let results = try await linker.candidates(for: query)
-            try Task.checkCancellation()
-            guard artistName == name, connectedArtist == nil else { return }
-            artistCandidates = results
-            isSearchingLoading = false
-            if let match = ArtistNameMatching.matchForTypedName(query, among: results) {
-                connectArtist(match)
-            }
-        } catch {
-            guard !Task.isCancelled else { return }
-            searchFailure = ArtistSearchFailureMessage(error: error)
-            isSearchingLoading = false
-        }
+        await TimetableArtistSearchHelper.search(
+            query: name,
+            linker: linker,
+            shouldContinue: { artistName == name && connectedArtist == nil },
+            allowsAutoConnect: true,
+            onSavedCandidates: { artistCandidates = $0 },
+            onResults: { artistCandidates = $0; isSearchingLoading = false },
+            onAutoConnect: connectArtist,
+            onFailure: { searchFailure = $0; isSearchingLoading = false }
+        )
     }
 
     // MARK: - Stage Selector
 
     private var stageSection: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            Text(BSLocalization.text("所属舞台"))
-                .font(.system(size: 13, weight: .semibold))
-                .foregroundStyle(TimetableStyle.muted)
-
-            ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: 8) {
-                    ForEach(day.orderedStages) { stage in
-                        let isSelected = stage.id == stageID
-                        let color = TimetableStageLight.color(stage.sortOrder)
-                        Button {
-                            withAnimation(.spring(response: 0.35, dampingFraction: 0.75)) {
-                                stageID = stage.id
-                            }
-                        } label: {
-                            HStack(spacing: 6) {
-                                TimetableStageLight.marker(stage.sortOrder)
-                                    .fill(color)
-                                    .frame(width: 8, height: 8)
-                                Text(stage.name)
-                                    .font(.system(size: 14, weight: isSelected ? .bold : .medium))
-                            }
-                            .padding(.horizontal, 14)
-                            .padding(.vertical, 8)
-                            .background(
-                                Capsule()
-                                    .fill(isSelected ? color.opacity(0.2) : Color.white.opacity(0.06))
-                            )
-                            .overlay(
-                                Capsule()
-                                    .strokeBorder(isSelected ? color.opacity(0.8) : Color.white.opacity(0.1), lineWidth: 1)
-                            )
-                            .foregroundStyle(isSelected ? TimetableStyle.foreground : TimetableStyle.muted)
-                        }
-                        .buttonStyle(.plain)
-                    }
-                }
-            }
-        }
+        TimetableStagePickerSection(
+            stages: day.orderedStages,
+            selectedStageID: stageID,
+            enclosedInCard: false
+        ) { stageID = $0 }
     }
 
     // MARK: - Time Section

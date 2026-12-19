@@ -101,7 +101,6 @@ final class PurchaseRevenueTests: XCTestCase {
             plan: .yearly,
             displayName: "Test",
             priceText: "$4.99/年",
-            benefitCopy: [],
             isAvailable: true,
             priceAmount: amount,
             priceCurrency: currency

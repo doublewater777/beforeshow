@@ -84,7 +84,7 @@ final class FootprintNumberSongDeckTests: XCTestCase {
         let room = ListeningRoomCoordinator(
             context: container.mainContext,
             catalogService: ListeningFixtureCatalog(scenario: .singleFull),
-            artistSearchService: NumberSongArtistSearch(),
+            artistSearchService: TestClosureArtistSearch(),
             playbackFactory: { _ in deckPlayer }
         )
         defer { room.stop() }
@@ -107,8 +107,4 @@ final class FootprintNumberSongDeckTests: XCTestCase {
         controller.stopAll()
         XCTAssertEqual(room.loadedDisc?.id, FootprintNumberSongPlayer.discID(7), "leaving footprints keeps it playing")
     }
-}
-
-private struct NumberSongArtistSearch: ArtistSearchServicing {
-    func searchArtists(query: String) async throws -> [RecognizedArtist] { [] }
 }

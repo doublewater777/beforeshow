@@ -6,7 +6,6 @@ struct ShowDetailView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.modelContext) private var modelContext
     @Query private var selections: [CurrentShowSelection]
-    @Query private var notificationStates: [NotificationSchedulingState]
     @Query(sort: \Show.date) private var shows: [Show]
     @Query private var allShowAssets: [ShowAsset]
     @Query private var allMemoryFragments: [MemoryFragment]
@@ -51,7 +50,7 @@ struct ShowDetailView: View {
     private var timeState: CurrentShowTimeState { snapshot.phase }
 
     private var isCurrentShow: Bool {
-        session.isCurrent(show, among: shows, manualSelection: selections.first)
+        session.isCurrent(show, among: shows, manualSelection: CurrentShowSelectionStore.canonical(in: selections))
     }
 
 
@@ -112,7 +111,7 @@ struct ShowDetailView: View {
                 .bsStageNavigationChrome()
             }
         }
-        .bsToastOverlay(toast, bottomPadding: 90)
+        .bsToastOverlay($toast, bottomPadding: 90)
         // The stage carries the page; the bar keeps only its buttons. The title still names the page for Back.
         .navigationTitle(BSLocalization.text("现场详情"))
         .toolbar { ToolbarItem(placement: .principal) { Color.clear.frame(width: 1, height: 1) } }
@@ -133,7 +132,7 @@ struct ShowDetailView: View {
                             Label(BSLocalization.text("当前展示中"), systemImage: "checkmark.circle")
                         }
                         .disabled(true)
-                    } else if session.isManuallySelectable(show) {
+                    } else {
                         Button(BSLocalization.text("设为当前现场"), systemImage: "music.note.house", action: selectCurrent)
                     }
                     Menu {
@@ -387,18 +386,11 @@ struct ShowDetailView: View {
     }
 
     private func selectCurrent() {
-        guard session.isManuallySelectable(show) else {
-            presentToast(.neutral, message: BSLocalization.text("这场不能设为当前现场"))
-            return
-        }
-
         Task { @MainActor in
             do {
                 let didSync = try await ShowMutationCoordinator.selectCurrentShow(
                     showID: show.id,
                     shows: shows,
-                    selections: selections,
-                    notificationStates: notificationStates,
                     in: modelContext,
                     session: session
                 )
@@ -423,8 +415,6 @@ struct ShowDetailView: View {
             do {
                 let didSync = try await ShowMutationCoordinator.commitCurrentShowChange(
                     shows: shows,
-                    selections: selections,
-                    notificationStates: notificationStates,
                     in: modelContext,
                     session: session
                 ) {
@@ -446,8 +436,6 @@ struct ShowDetailView: View {
             do {
                 let didSync = try await ShowMutationCoordinator.commitCurrentShowChange(
                     shows: shows,
-                    selections: selections,
-                    notificationStates: notificationStates,
                     in: modelContext,
                     session: session
                 ) {
@@ -467,14 +455,7 @@ struct ShowDetailView: View {
     }
 
     private func presentToast(_ tone: BSToastTone, message: String) {
-        let payload = BSToastPayload(tone: tone, message: message)
-        toast = payload
-        Task { @MainActor in
-            try? await Task.sleep(for: .milliseconds(2200))
-            if toast == payload {
-                toast = nil
-            }
-        }
+        toast = BSToastPayload(tone: tone, message: message)
     }
 
     @MainActor
@@ -483,8 +464,6 @@ struct ShowDetailView: View {
             draft,
             to: show,
             shows: shows,
-            selections: selections,
-            notificationStates: notificationStates,
             in: modelContext,
             session: session
         )
@@ -505,8 +484,6 @@ struct ShowDetailView: View {
             show: show,
             message: message,
             shows: shows,
-            selections: selections,
-            notificationStates: notificationStates,
             in: modelContext,
             session: session,
             mutation: mutation
@@ -530,8 +507,6 @@ struct ShowDetailView: View {
             let result = try await ShowDeletionCoordinator.delete(
                 show,
                 from: shows,
-                selections: selections,
-                notificationStates: notificationStates,
                 in: modelContext,
                 onRecordDeleted: {
                     isDeleting = true

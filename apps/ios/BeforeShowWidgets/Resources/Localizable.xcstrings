@@ -50,28 +50,6 @@
       },
       "shouldTranslate" : false
     },
-    "%@ %@ 再开" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Starts again %1$@ at %2$@"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%1$@ %2$@ 再开"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%1$@ %2$@ 再開"
-          }
-        }
-      }
-    },
     "%@ %@ 继续" : {
       "localizations" : {
         "en" : {
@@ -176,22 +154,6 @@
         }
       }
     },
-    "%@ 结束" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ends at %@"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ 結束"
-          }
-        }
-      }
-    },
     "%@–%@" : {
       "localizations" : {
         "zh-Hans" : {
@@ -269,22 +231,6 @@
     },
     "%lld" : {
       "shouldTranslate" : false
-    },
-    "%lld 分钟前" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld minutes ago"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld 分鐘前"
-          }
-        }
-      }
     },
     "%lld 分钟后" : {
       "localizations" : {
@@ -388,22 +334,6 @@
         }
       }
     },
-    "%lld 小时前" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld hours ago"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld 小時前"
-          }
-        }
-      }
-    },
     "%lld 小时后" : {
       "localizations" : {
         "en" : {
@@ -416,71 +346,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld 小時後"
-          }
-        }
-      }
-    },
-    "%lld年%lld月%lld日 %@" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld/%lld/%lld at %@"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld年%lld月%lld日 %@"
-          }
-        }
-      }
-    },
-    "%lld月%lld日 %@" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld/%lld at %@"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld月%lld日 %@"
-          }
-        }
-      }
-    },
-    "%lld月%lld日 %@ 结束" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ends %lld/%lld at %@"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld月%lld日 %@ 結束"
-          }
-        }
-      }
-    },
-    "COUNTDOWN" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "COUNTDOWN"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "COUNTDOWN"
           }
         }
       }
@@ -523,22 +388,6 @@
         }
       }
     },
-    "LIVE · 开场中" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "LIVE · Show in progress"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "LIVE · 現場進行中"
-          }
-        }
-      }
-    },
     "下一场" : {
       "localizations" : {
         "en" : {
@@ -571,23 +420,6 @@
         }
       }
     },
-    "下一场 %@" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Next %@"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "下一場 %@"
-          }
-        }
-      }
-    },
     "下一场 %@ · %@" : {
       "localizations" : {
         "en" : {
@@ -606,22 +438,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "下一場 %1$@ · %2$@"
-          }
-        }
-      }
-    },
-    "不到 1 小时" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Under 1 hour"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "不到 1 小時"
           }
         }
       }
@@ -686,22 +502,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "今天這張"
-          }
-        }
-      }
-    },
-    "今日" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Today"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "今日"
           }
         }
       }
@@ -792,39 +592,6 @@
         }
       }
     },
-    "信息待更新" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Update pending"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "資訊待更新"
-          }
-        }
-      }
-    },
-    "停留期还剩 %@" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ left in this period"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "停留期還剩 %@"
-          }
-        }
-      }
-    },
     "全部" : {
       "localizations" : {
         "en" : {
@@ -889,22 +656,6 @@
         }
       }
     },
-    "出门之前，再确认一下" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "One more check before you leave"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "出門之前，再確認一下"
-          }
-        }
-      }
-    },
     "分钟" : {
       "localizations" : {
         "en" : {
@@ -921,38 +672,6 @@
         }
       }
     },
-    "刚" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Just now"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "剛"
-          }
-        }
-      }
-    },
-    "刚刚" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Just now"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "剛剛"
-          }
-        }
-      }
-    },
     "即将开场" : {
       "localizations" : {
         "en" : {
@@ -965,39 +684,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "即將開場"
-          }
-        }
-      }
-    },
-    "即将开场 · %@站" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Opening soon · %@"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "即將開場 · %@站"
-          }
-        }
-      }
-    },
-    "原定 %@ 开演" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Scheduled for %@"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "原定 %@ 開演"
           }
         }
       }
@@ -1046,23 +732,6 @@
         }
       }
     },
-    "同时" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Also"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "同時"
-          }
-        }
-      }
-    },
     "同时在演" : {
       "localizations" : {
         "en" : {
@@ -1091,23 +760,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "聽歌"
-          }
-        }
-      }
-    },
-    "在小组件上直接控制听模块播放或暂停" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Play or pause Listen right from the widget"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "在小工具上直接控制聽模組播放或暫停"
           }
         }
       }
@@ -1220,22 +872,6 @@
         }
       }
     },
-    "天前" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "days ago"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "天前"
-          }
-        }
-      }
-    },
     "小时" : {
       "localizations" : {
         "en" : {
@@ -1248,22 +884,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "小時"
-          }
-        }
-      }
-    },
-    "小时前" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "hours ago"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "小時前"
           }
         }
       }
@@ -1396,22 +1016,6 @@
         }
       }
     },
-    "已落幕 · %@站" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Show ended · %@"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "已落幕 · %@站"
-          }
-        }
-      }
-    },
     "开场倒计时" : {
       "localizations" : {
         "en" : {
@@ -1524,22 +1128,6 @@
         }
       }
     },
-    "慢慢进入状态" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ease into the moment"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "慢慢進入狀態"
-          }
-        }
-      }
-    },
     "打开听" : {
       "localizations" : {
         "en" : {
@@ -1600,23 +1188,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "播放聽模組目前的唱片"
-          }
-        }
-      }
-    },
-    "播放或暂停" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Play or pause"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "播放或暫停"
           }
         }
       }
@@ -1733,38 +1304,6 @@
         }
       }
     },
-    "明天 %@ 再开" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Starts again tomorrow at %@"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "明天 %@ 再開"
-          }
-        }
-      }
-    },
-    "昨天 %@" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Yesterday at %@"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "昨天 %@"
-          }
-        }
-      }
-    },
     "暂停" : {
       "localizations" : {
         "en" : {
@@ -1809,22 +1348,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "本次追蹤已結束"
-          }
-        }
-      }
-    },
-    "正在" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Now"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "正在"
           }
         }
       }
@@ -1921,23 +1444,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "現場"
-          }
-        }
-      }
-    },
-    "现场计时" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Show timer"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "現場計時"
           }
         }
       }
@@ -2060,22 +1566,6 @@
         }
       }
     },
-    "这场已结束" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "This show has ended"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "這場已結束"
-          }
-        }
-      }
-    },
     "这场现场已取消，记录仍会留在我的现场。" : {
       "localizations" : {
         "en" : {
@@ -2088,38 +1578,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "這場現場已取消，記錄仍會留在我的現場。"
-          }
-        }
-      }
-    },
-    "这场还会在这里停留" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "This show will stay here for a while"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "這場還會在這裡停留"
-          }
-        }
-      }
-    },
-    "这场还没有真正结束" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "This show is not quite over"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "這場還沒有真正結束"
           }
         }
       }

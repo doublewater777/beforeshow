@@ -38,41 +38,36 @@ enum CurrentShowQuickAction: Hashable {
 
     /// 快捷入口按生命周期排序:主行动已在卡片上,这里保留其余入口,
     /// 但把当前阶段次相关的动作后置,避免 ended 后路线/票根抢占记忆。
-    /// `embedsRouteInLocation` 为真时路线收进倒计时地点,不再占一格。
     static func actions(
         for phase: HomeShowPhase,
         canRecordEnd: Bool = true,
-        embedsRouteInLocation: Bool = false,
         isPostShowRetention: Bool = false,
         hasCompletedDispersalCeremony: Bool = false
     ) -> [Self] {
-        let actions: [Self]
         switch phase {
         case .pre:
-            actions = [.route, .ticket, .timetable, .companion, .memoryFragments]
+            return [.route, .ticket, .timetable, .companion, .memoryFragments]
         case .live:
             var live: [Self] = [.memoryFragments, .companion, .route, .timetable, .ticket]
             if canRecordEnd {
                 live.append(.endShow)
             }
-            actions = live
+            return live
         case .ended:
             if isPostShowRetention {
-                actions = [
+                return [
                     .dispersal(completed: hasCompletedDispersalCeremony),
                     .memoryFragments,
                     .ticket,
                     .companion,
                     .timetable
                 ]
-            } else {
-                // 散场后路线已经用不上。
-                actions = [.memoryFragments, .ticket, .companion, .timetable]
             }
+            // 散场后路线已经用不上。
+            return [.memoryFragments, .ticket, .companion, .timetable]
         case .inactive:
-            actions = [.route, .companion, .timetable, .memoryFragments, .ticket]
+            return [.route, .companion, .timetable, .memoryFragments, .ticket]
         }
-        return embedsRouteInLocation ? actions.filter { $0 != .route } : actions
     }
     /// 主按钮已经是路线时，不再重复路线入口。
     static func deduplicated(

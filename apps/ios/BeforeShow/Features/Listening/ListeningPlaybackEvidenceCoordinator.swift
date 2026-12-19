@@ -20,8 +20,7 @@ final class ListeningPlaybackEvidenceCoordinator {
     ) throws {
         self.modelContext = modelContext
         self.persistActualFamiliarity = persistActualFamiliarity ?? { songID, date in
-            _ = try ListeningRepository(modelContext: modelContext)
-                .confirmActualFamiliarity(songID: songID, at: date)
+            try Self.confirmActualFamiliarity(songID: songID, at: date, in: modelContext)
             try modelContext.save()
         }
         let existingActualSongIDs = Set(
@@ -30,6 +29,22 @@ final class ListeningPlaybackEvidenceCoordinator {
             }
         )
         tracker = ListeningPlaybackEvidenceTracker(alreadyRecordedSongIDs: existingActualSongIDs)
+    }
+
+    @discardableResult
+    static func confirmActualFamiliarity(
+        songID: String,
+        at date: Date,
+        in modelContext: ModelContext
+    ) throws -> SongFamiliarityRecord {
+        let rows = try modelContext.fetch(FetchDescriptor<SongFamiliarityRecord>())
+        if let existing = rows.first(where: { $0.songID == songID }) {
+            existing.confirmActualListening(at: date)
+            return existing
+        }
+        let created = SongFamiliarityRecord(songID: songID, actualListeningAt: date, updatedAt: date)
+        modelContext.insert(created)
+        return created
     }
 
     @discardableResult

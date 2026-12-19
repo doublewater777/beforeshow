@@ -1,6 +1,18 @@
 import SwiftUI
 import UIKit
 
+struct FootprintNavigationTitle: View {
+    let title: String
+
+    var body: some View {
+        Text(title)
+            .font(.system(size: 17, weight: .semibold))
+            .foregroundStyle(BSColor.Stage.foreground)
+            .lineLimit(1)
+            .accessibilityElement(children: .combine)
+    }
+}
+
 /// Title + one-line summary in the navigation bar of the newer archive rooms.
 struct FootprintArchiveTitle: View {
     let title: String

@@ -42,27 +42,25 @@ final class CatalogSong {
         self.updatedAt = updatedAt
     }
 
-    func update(
-        title: String,
-        artistName: String,
-        albumID: String?,
-        albumTitle: String?,
-        artworkURL: String?,
-        duration: TimeInterval?,
-        performerArtistIDs: [String],
-        performerArtistNames: [String],
-        previewURL: String?,
-        updatedAt: Date
-    ) {
-        self.title = title
-        self.artistName = artistName
-        self.albumID = albumID
-        self.albumTitle = albumTitle
-        self.artworkURL = artworkURL
-        self.duration = duration
-        self.performerArtistIDs = performerArtistIDs
-        self.performerArtistNames = performerArtistNames
-        self.previewURL = previewURL
+    convenience init(payload: ListeningCatalogSongPayload, updatedAt: Date) {
+        self.init(
+            appleMusicSongID: payload.songID, title: payload.title, artistName: payload.artistName,
+            albumID: payload.albumID, albumTitle: payload.albumTitle, artworkURL: payload.artworkURL,
+            duration: payload.duration, performerArtistIDs: payload.performerArtistIDs,
+            performerArtistNames: payload.performerArtistNames, previewURL: payload.previewURL, updatedAt: updatedAt
+        )
+    }
+
+    func apply(payload: ListeningCatalogSongPayload, updatedAt: Date) {
+        title = payload.title
+        artistName = payload.artistName
+        albumID = payload.albumID
+        albumTitle = payload.albumTitle
+        artworkURL = payload.artworkURL
+        duration = payload.duration
+        performerArtistIDs = payload.performerArtistIDs
+        performerArtistNames = payload.performerArtistNames
+        previewURL = payload.previewURL
         self.updatedAt = updatedAt
     }
 }

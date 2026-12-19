@@ -55,19 +55,10 @@ struct FeedbackShakeShortcutModifier: ViewModifier {
             }
             .sheet(isPresented: $isShowingFeedback) {
                 FeedbackShakeSheet {
-                    presentToast(BSLocalization.text("已收到，谢谢你的反馈"))
+                    toast = BSToastPayload(tone: .success, message: BSLocalization.text("已收到，谢谢你的反馈"))
                 }
             }
-            .bsToastOverlay(toast, bottomPadding: 100)
-    }
-
-    private func presentToast(_ message: String) {
-        let payload = BSToastPayload(tone: .success, message: message)
-        toast = payload
-        Task { @MainActor in
-            try? await Task.sleep(for: .seconds(2))
-            if toast == payload { toast = nil }
-        }
+            .bsToastOverlay($toast, bottomPadding: 100)
     }
 
     @MainActor

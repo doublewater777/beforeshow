@@ -4,14 +4,6 @@ enum FootprintCoverBadge: String, Equatable {
     case memory = "MEMORY"
     case keepsake = "KEEPSAKE"
     case archive = "ARCHIVE"
-
-    var localizedTitle: String {
-        switch self {
-        case .memory: return BSLocalization.text("回忆")
-        case .keepsake: return BSLocalization.text("留念")
-        case .archive: return BSLocalization.text("归档")
-        }
-    }
 }
 
 enum FootprintCoverSource: Equatable {
@@ -26,8 +18,6 @@ struct FootprintCover: Identifiable, Equatable {
     let badge: FootprintCoverBadge
     let ordinal: Int
     let variant: Int
-    /// 记忆封面对应的原始媒体是否为视频;仅 badge == .memory 时有意义。
-    var isVideoMemory = false
 
     var id: UUID { showID }
 }
@@ -98,8 +88,7 @@ enum FootprintCoverResolver {
                 source: .local(MemoryMediaLocation.applicationSupport().url(for: path)),
                 badge: .memory,
                 ordinal: ordinal,
-                variant: FootprintArchiveCoverLayout.variant(for: show.id),
-                isVideoMemory: memory.kind == .video
+                variant: FootprintArchiveCoverLayout.variant(for: show.id)
             )
         }
 

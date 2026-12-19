@@ -3,18 +3,6 @@ import SwiftData
 
 // MARK: - Footprint Archive Domain
 
-enum FootprintCategory: String, CaseIterable, Identifiable {
-    case overview = "总览"
-    case artist = "艺人"
-    case city = "城市"
-    case venue = "场馆"
-
-    var id: String { rawValue }
-
-    /// 展示用本地化标题(rawValue 是稳定标识,不直接上屏)。
-    var title: String { BSLocalization.text(key: rawValue) }
-}
-
 struct FootprintRankItem: Identifiable, Equatable, Hashable {
     /// 默认用 name;同名不同实体的排行项(如不同城市的同名场馆)必须显式传 id。
     let id: String
@@ -45,20 +33,10 @@ struct FootprintArchiveSnapshot {
     let cities: [FootprintRankItem]
     let venues: [FootprintRankItem]
     let years: [FootprintYearGroup]
-    let currentYearCount: Int
     /// 全部归档现场的观看时长合计(分钟),动态计算不持久化。
     let totalDurationMinutes: Int
 
     var firstShow: Show? { shows.last }
-
-    func ranking(for category: FootprintCategory) -> [FootprintRankItem] {
-        switch category {
-        case .overview: return []
-        case .artist: return artists
-        case .city: return cities
-        case .venue: return venues
-        }
-    }
 }
 
 enum FootprintEmptyStateCopy {
@@ -125,30 +103,23 @@ enum FootprintArchiveBuilder {
 
         return FootprintArchiveSnapshot(
             shows: archived,
-            artists: FootprintArchiveRankingBuilder.artists(in: archived).map(\.rankItem),
-            cities: rank(archived.compactMap { normalized($0.city) }),
+            artists: FootprintArchiveRankingBuilder.artists(in: archived),
+            cities: FootprintArchiveRankingBuilder.cities(in: archived).map { FootprintRankItem(name: $0.name, count: $0.count) },
             venues: FootprintArchiveRankingBuilder.venues(in: archived).map(\.rankItem),
             years: grouped.keys.sorted(by: >).map {
                 FootprintYearGroup(year: $0, shows: grouped[$0] ?? [])
             },
-            currentYearCount: grouped[calendar.component(.year, from: now)]?.count ?? 0,
             totalDurationMinutes: totalDurationMinutes
         )
     }
+}
 
-    private static func normalized(_ value: String?) -> String? {
-        guard let value else { return nil }
-        let trimmed = value.trimmingCharacters(in: .whitespacesAndNewlines)
-        return trimmed.isEmpty ? nil : trimmed
-    }
+func footprintDayText(_ date: Date, calendar: Calendar = .current) -> String {
+    let components = calendar.dateComponents([.month, .day], from: date)
+    return String(format: "%02d.%02d", components.month ?? 0, components.day ?? 0)
+}
 
-    private static func rank(_ values: [String]) -> [FootprintRankItem] {
-        Dictionary(grouping: values, by: { $0 })
-            .map { FootprintRankItem(name: $0.key, count: $0.value.count) }
-            .sorted {
-                $0.count == $1.count
-                    ? $0.name.localizedStandardCompare($1.name) == .orderedAscending
-                    : $0.count > $1.count
-            }
-    }
+func footprintFullDateText(_ date: Date, calendar: Calendar = .current) -> String {
+    let components = calendar.dateComponents([.year, .month, .day], from: date)
+    return String(format: "%04d.%02d.%02d", components.year ?? 0, components.month ?? 0, components.day ?? 0)
 }

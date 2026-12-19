@@ -108,7 +108,6 @@ enum MapChooserPresentation {
 enum DangerConfirmation: Equatable {
     case deleteShow
     case cancelShow
-    case deleteShowFromEditor
     case cancelShowFromEditor
     case clearLocalData
     case deleteAsset(ShowAssetKind)
@@ -120,8 +119,6 @@ enum DangerConfirmation: Equatable {
             return BSLocalization.text("删除这条现场记录？")
         case .cancelShow:
             return BSLocalization.text("取消这场演出？")
-        case .deleteShowFromEditor:
-            return BSLocalization.text("删除现场")
         case .cancelShowFromEditor:
             return BSLocalization.text("记录取消")
         case .clearLocalData:
@@ -139,8 +136,6 @@ enum DangerConfirmation: Equatable {
             return BSLocalization.text("删除后不会出现在“我的现场”和足迹中，此操作无法恢复。")
         case .cancelShow:
             return BSLocalization.text("取消后会停止倒计时和提醒，这场仍会保留在“我的现场”。")
-        case .deleteShowFromEditor:
-            return BSLocalization.text("删除后，这场现场将无法恢复，也会从足迹统计中移除。")
         case .cancelShowFromEditor:
             return BSLocalization.text("记录为取消后，这场现场仍会保留在“我的现场”中，但不会出现在当前现场。")
         case .clearLocalData:
@@ -158,8 +153,6 @@ enum DangerConfirmation: Equatable {
             return BSLocalization.text("确认删除")
         case .cancelShow:
             return BSLocalization.text("确认取消演出")
-        case .deleteShowFromEditor:
-            return BSLocalization.text("删除")
         case .cancelShowFromEditor:
             return BSLocalization.text("确认取消")
         case .clearLocalData:

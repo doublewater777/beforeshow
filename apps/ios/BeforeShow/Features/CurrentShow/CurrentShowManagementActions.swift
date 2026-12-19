@@ -238,16 +238,7 @@ struct CurrentShowClosableSheet<Content: View>: View {
     var body: some View {
         NavigationStack {
             content()
-                .toolbar {
-                    ToolbarItem(placement: .topBarLeading) {
-                        Button {
-                            dismiss()
-                        } label: {
-                            Image(systemName: "xmark")
-                        }
-                        .accessibilityLabel(BSLocalization.text("关闭"))
-                    }
-                }
+                .toolbar { BSChromeToolbarCloseButton { dismiss() } }
         }
     }
 }

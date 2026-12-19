@@ -4,9 +4,6 @@ import Foundation
 enum BeforeShowOpenURL {
     static let scheme = "beforeshow"
     static let host = "open"
-    /// 与 App 内 `NotificationDeepLink.Destination` 的原始值一致。
-    static let routeDestination = "route"
-    static let memoryCreateDestination = "memoryCreate"
 
     static func make(showID: String, destination: String) -> URL? {
         var components = URLComponents()

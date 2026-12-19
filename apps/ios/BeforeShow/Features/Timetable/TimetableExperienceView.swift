@@ -46,11 +46,7 @@ struct TimetableExperienceView: View {
         self.avatarURL = avatarURL
         self.onManage = onManage
         self.allowsSharing = allowsSharing
-        var wantOnly = false
-        #if DEBUG
-        wantOnly = ProcessInfo.processInfo.arguments.contains("--timetable-filter-interested")
-        #endif
-        _wantOnly = State(initialValue: wantOnly)
+        _wantOnly = State(initialValue: false)
     }
 
     private var currentDay: TimetableDay? {

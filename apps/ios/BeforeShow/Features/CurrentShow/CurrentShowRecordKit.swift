@@ -60,10 +60,6 @@ enum CurrentShowRecordKit {
         }
     }
 
-    static func rows(phase: HomeShowPhase, facts: CurrentShowRecordFacts) -> [CurrentShowRecordRow] {
-        kinds(for: phase).map { row($0, phase: phase, facts: facts) }
-    }
-
     static func row(_ kind: CurrentShowRecordKind, phase: HomeShowPhase, facts: CurrentShowRecordFacts) -> CurrentShowRecordRow {
         let open = "›"
         switch kind {

@@ -27,9 +27,7 @@ enum FootprintDetailIdentityBuilder {
         archive: FootprintArchiveSnapshot,
         calendar: Calendar = .current
     ) -> FootprintDetailIdentity {
-        let orderedShows = archive.shows.sorted {
-            compare($0, $1, calendar: calendar)
-        }
+        let orderedShows = FootprintArchiveRankingBuilder.chronological(archive.shows, calendar: calendar)
         let showOrdinal = orderedShows.firstIndex { $0.id == show.id }.map { $0 + 1 } ?? 1
 
         let city = FootprintTextNormalizer.nonEmptyTrimmed(show.city)
@@ -53,28 +51,6 @@ enum FootprintDetailIdentityBuilder {
             companions: companions
         )
     }
-
-    private static func compare(_ lhs: Show, _ rhs: Show, calendar: Calendar) -> Bool {
-        let lhsStart = effectiveStart(for: lhs, calendar: calendar)
-        let rhsStart = effectiveStart(for: rhs, calendar: calendar)
-        if lhsStart != rhsStart { return lhsStart < rhsStart }
-        if lhs.createdAt != rhs.createdAt { return lhs.createdAt < rhs.createdAt }
-        return lhs.id.uuidString < rhs.id.uuidString
-    }
-
-    private static func effectiveStart(for show: Show, calendar: Calendar) -> Date {
-        let day = calendar.dateComponents([.year, .month, .day], from: show.effectiveDate)
-        let time = calendar.dateComponents([.hour, .minute, .second], from: show.startTime)
-        var components = DateComponents()
-        components.year = day.year
-        components.month = day.month
-        components.day = day.day
-        components.hour = time.hour
-        components.minute = time.minute
-        components.second = time.second
-        return calendar.date(from: components) ?? show.effectiveDate
-    }
-
 }
 
 enum FootprintTextNormalizer {
@@ -104,36 +80,5 @@ enum FootprintAccessibilityPolicy {
         guard let text = FootprintTextNormalizer.nonEmptyTrimmed(text) else { return nil }
         let summary = String(text.prefix(24))
         return summary.count < text.count ? "\(summary)…" : summary
-    }
-}
-
-enum FootprintExportContentPolicy {
-    static let timelineShowLimit = 12
-    static let yearShowLimit = 12
-
-    static func prefix<T>(_ items: [T], limit: Int) -> [T] {
-        Array(items.prefix(limit))
-    }
-
-    static func remainingCount(total: Int, limit: Int) -> Int {
-        max(0, total - limit)
-    }
-
-    static func remainingText(total: Int, limit: Int) -> String? {
-        let remaining = remainingCount(total: total, limit: limit)
-        guard remaining > 0 else { return nil }
-        return BSLocalization.format("还有 %lld 场现场", Int64(remaining))
-    }
-
-    static func cappedYearGroups(_ years: [FootprintYearGroup], limit: Int) -> [FootprintYearGroup] {
-        var remaining = limit
-        var result: [FootprintYearGroup] = []
-        for group in years {
-            guard remaining > 0 else { break }
-            let shows = Array(group.shows.prefix(remaining))
-            remaining -= shows.count
-            result.append(FootprintYearGroup(year: group.year, shows: shows))
-        }
-        return result
     }
 }

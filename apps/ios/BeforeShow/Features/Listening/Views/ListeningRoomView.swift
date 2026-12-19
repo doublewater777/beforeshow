@@ -345,12 +345,6 @@ struct ListeningRoomView: View {
             pickFeedStart = nil
         }
         #endif
-        .task {
-            if ProcessInfo.processInfo.arguments.contains("--listen-open-pick") {
-                try? await Task.sleep(for: .milliseconds(500))
-                openPickFeed()
-            }
-        }
         .task(id: show.sourceURL) {
             await enrichFromSourceURLIfNeeded()
         }

@@ -519,7 +519,7 @@ final class ListeningWidgetTests: XCTestCase {
         try context.save()
         let room = ListeningRoomCoordinator(
             context: context,
-            catalogService: PreviewGapCatalog(),
+            catalogService: TestStaticCatalog(canPlayCatalogContent: false),
             artistSearchService: ListeningFixtureArtistSearch(),
             playbackFactory: { ListeningFixturePlayer(source: $0) }
         )
@@ -579,7 +579,7 @@ final class ListeningWidgetTests: XCTestCase {
         let prepared = await ListeningChromeBootstrapper.prepare(
             show: next,
             context: context,
-            catalogService: WidgetReviewCatalog(),
+            catalogService: TestStaticCatalog(),
             artistSearchService: ListeningFixtureArtistSearch(),
             playbackFactory: { ListeningFixturePlayer(source: $0) }
         )
@@ -598,7 +598,7 @@ final class ListeningWidgetTests: XCTestCase {
         let handler = ListeningIntentHandler.shared
         handler.configure(with: container)
         handler.playbackDependencies = ListeningWidgetPlaybackDependencies(
-            catalogService: WidgetReviewCatalog(),
+            catalogService: TestStaticCatalog(),
             artistSearchService: ListeningFixtureArtistSearch(),
             playbackFactory: { ListeningFixturePlayer(source: $0) }
         )
@@ -677,27 +677,5 @@ final class ListeningWidgetTests: XCTestCase {
             hasSession: true,
             generatedAt: now
         )
-    }
-}
-
-private struct PreviewGapCatalog: ListeningMusicCatalogServicing {
-    func currentAuthorizationStatus() -> ListeningMusicAuthorizationStatus { .authorized }
-    func requestAuthorization() async -> ListeningMusicAuthorizationStatus { .authorized }
-    func currentAccess() async -> ListeningMusicAccess {
-        ListeningMusicAccess(authorizationStatus: .authorized, canPlayCatalogContent: false)
-    }
-    func fetchArtistCatalog(artistID: String, fetchedAt: Date) async throws -> ListeningArtistCatalogPayload {
-        throw ListeningCatalogError.artistNotFound(artistID)
-    }
-}
-
-private struct WidgetReviewCatalog: ListeningMusicCatalogServicing {
-    func currentAuthorizationStatus() -> ListeningMusicAuthorizationStatus { .authorized }
-    func requestAuthorization() async -> ListeningMusicAuthorizationStatus { .authorized }
-    func currentAccess() async -> ListeningMusicAccess {
-        ListeningMusicAccess(authorizationStatus: .authorized, canPlayCatalogContent: true)
-    }
-    func fetchArtistCatalog(artistID: String, fetchedAt: Date) async throws -> ListeningArtistCatalogPayload {
-        throw ListeningCatalogError.artistNotFound(artistID)
     }
 }

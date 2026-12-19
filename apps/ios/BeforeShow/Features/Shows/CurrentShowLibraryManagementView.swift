@@ -16,7 +16,6 @@ struct CurrentShowLibraryManagementView: View {
     @Environment(\.dismiss) private var dismiss
     @Query(sort: \Show.date) private var shows: [Show]
     @Query private var selections: [CurrentShowSelection]
-    @Query private var notificationStates: [NotificationSchedulingState]
 
     @State private var searchText = ""
     @State private var destination: CurrentShowLibraryDestination?
@@ -136,8 +135,7 @@ struct CurrentShowLibraryManagementView: View {
                 isPostponed: show.changeStatus == .postponed
             ) { draft in
                 let didSync = try await ShowMutationCoordinator.applyDraft(
-                    draft, to: show, shows: shows, selections: selections,
-                    notificationStates: notificationStates, in: modelContext, session: session
+                    draft, to: show, shows: shows, in: modelContext, session: session
                 )
                 presentToast(
                     didSync ? .success : .neutral,
@@ -188,7 +186,7 @@ struct CurrentShowLibraryManagementView: View {
         } message: { show in
             Text(BSLocalization.format("“%@”删除后无法恢复，也会从足迹统计中移除。", show.name))
         }
-        .bsToastOverlay(toast, bottomPadding: 28)
+        .bsToastOverlay($toast, bottomPadding: 28)
     }
 
     private func sectionHeader(_ title: String, count: Int) -> some View {
@@ -213,7 +211,7 @@ struct CurrentShowLibraryManagementView: View {
     }
 
     private var selectedShowID: UUID? {
-        session.selectCurrentShow(from: visibleShows, manualSelection: selections.first)?.id
+        session.selectCurrentShow(from: visibleShows, manualSelection: CurrentShowSelectionStore.canonical(in: selections))?.id
     }
 
     /// 未开场 / 当天的正常现场，加上所有延期现场。
@@ -267,7 +265,7 @@ struct CurrentShowLibraryManagementView: View {
         CurrentShowLibraryMenuPolicy.actions(
             for: show.changeStatus,
             timeKind: session.phase(for: show, now: now).kind,
-            canSetCurrent: show.id != selectedShowID && session.isManuallySelectable(show)
+            canSetCurrent: show.id != selectedShowID
         )
     }
 
@@ -315,17 +313,11 @@ struct CurrentShowLibraryManagementView: View {
     }
 
     private func selectCurrent(_ show: Show) {
-        guard session.isManuallySelectable(show) else {
-            presentToast(.neutral, message: BSLocalization.text("这场不能设为当前现场"))
-            return
-        }
         Task { @MainActor in
             do {
                 let didSync = try await ShowMutationCoordinator.selectCurrentShow(
                     showID: show.id,
                     shows: shows,
-                    selections: selections,
-                    notificationStates: notificationStates,
                     in: modelContext,
                     session: session
                 )
@@ -350,8 +342,6 @@ struct CurrentShowLibraryManagementView: View {
                 show: show,
                 message: message,
                 shows: shows,
-                selections: selections,
-                notificationStates: notificationStates,
                 in: modelContext,
                 session: session,
                 mutation: mutation
@@ -373,8 +363,6 @@ struct CurrentShowLibraryManagementView: View {
                 let result = try await ShowDeletionCoordinator.delete(
                     show,
                     from: sourceShows,
-                    selections: selections,
-                    notificationStates: notificationStates,
                     in: modelContext,
                     onRecordDeleted: {
                         deletingPersistentID = targetPersistentID
@@ -399,14 +387,9 @@ struct CurrentShowLibraryManagementView: View {
         }
     }
 
-   private func presentToast(_ tone: BSToastTone, message: String) {
-       let payload = BSToastPayload(tone: tone, message: message)
-       toast = payload
-       Task { @MainActor in
-           try? await Task.sleep(for: .milliseconds(2200))
-           if toast == payload { toast = nil }
-       }
-   }
+    private func presentToast(_ tone: BSToastTone, message: String) {
+        toast = BSToastPayload(tone: tone, message: message)
+    }
 
     private var emptyStateView: some View {
         VStack(spacing: BSSpacing.md) {

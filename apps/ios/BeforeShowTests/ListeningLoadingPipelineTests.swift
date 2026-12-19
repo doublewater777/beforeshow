@@ -425,7 +425,7 @@ final class ListeningPresentationTests: XCTestCase {
             XCTAssertEqual(room.track?.id, nextTrack.id)
             XCTAssertTrue(room.wantsPlayback)
             XCTAssertEqual(room.display.player.source, .fullCatalog)
-            XCTAssertTrue(room.display.player.shouldRotateDisc)
+            XCTAssertTrue(room.display.player.isPlaybackActive)
             XCTAssertEqual(
                 playbackServices.count,
                 1,

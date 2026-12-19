@@ -138,26 +138,6 @@ final class DispersalCeremonyTests: XCTestCase {
 
     // MARK: - DispersalCeremonyPolicy
 
-    func testPolicySnapRoundsAndClamps() {
-        XCTAssertEqual(DispersalCeremonyPolicy.snap(0.4), 1)
-        XCTAssertEqual(DispersalCeremonyPolicy.snap(1.6), 2)
-        XCTAssertEqual(DispersalCeremonyPolicy.snap(2.5), 3)
-        XCTAssertEqual(DispersalCeremonyPolicy.snap(3.4), 3)
-        XCTAssertEqual(DispersalCeremonyPolicy.snap(4.7), 5)
-        XCTAssertEqual(DispersalCeremonyPolicy.snap(-1.0), 1)
-        XCTAssertEqual(DispersalCeremonyPolicy.snap(99.0), 5)
-    }
-
-    func testSnapSliderTrackEndsOnFirstAndLastNodeCenters() {
-        let width: CGFloat = 320
-        let inset = DispersalSnapSliderLayout.trackInset(width: width, nodeCount: 5)
-        XCTAssertEqual(inset, 32, accuracy: 0.001)
-        XCTAssertEqual(inset, width * 0.10, accuracy: 0.001)
-        XCTAssertEqual(width - inset, width * 0.90, accuracy: 0.001)
-        let fillAtMax = width - inset * 2
-        XCTAssertEqual(inset + fillAtMax, width - inset, accuracy: 0.001)
-    }
-
     func testLightsOutCeremonyStaysNearThreeSeconds() {
         let total = DispersalCeremonyPolicy.lightsOutTransitionLeadIn
             + DispersalCeremonyPolicy.lightsOutDuration
@@ -212,9 +192,8 @@ final class DispersalCeremonyTests: XCTestCase {
 
     // MARK: - DispersalRating metadata
 
-    func testRatingHasConsistentEmojiAndLabel() {
+    func testRatingHasConsistentLabel() {
         for rating in DispersalRating.allCases {
-            XCTAssertFalse(rating.emoji.isEmpty, "emoji missing for \(rating)")
             XCTAssertFalse(rating.label.isEmpty, "label missing for \(rating)")
             XCTAssertTrue(rating.accessibilityLabel.contains(rating.label))
         }
@@ -310,47 +289,6 @@ final class DispersalCeremonyTests: XCTestCase {
     }
 
     // MARK: - DispersalCeremonyCardCopy
-
-    func testCardEventLinesSplitsArtistPrefix() {
-        XCTAssertEqual(
-            DispersalCeremonyCardCopy.eventLines(
-                name: "草东没有派对 · 散场仪式 DEMO",
-                artistNames: ["草东没有派对"]
-            ),
-            ["草东没有派对", "散场仪式 DEMO"]
-        )
-    }
-
-    func testCardEventLinesKeepsBareName() {
-        XCTAssertEqual(
-            DispersalCeremonyCardCopy.eventLines(name: "陈绮贞", artistNames: []),
-            ["陈绮贞"]
-        )
-        XCTAssertEqual(
-            DispersalCeremonyCardCopy.eventLines(name: "陈绮贞", artistNames: ["陈绮贞"]),
-            ["陈绮贞"]
-        )
-    }
-
-    func testCardEventLinesStacksArtistWhenTitleIsIndependent() {
-        XCTAssertEqual(
-            DispersalCeremonyCardCopy.eventLines(
-                name: "漫漫长夜 Cheer20",
-                artistNames: ["陈绮贞"]
-            ),
-            ["陈绮贞", "漫漫长夜 Cheer20"]
-        )
-    }
-
-    func testCardEventLinesOmitsArtistsForMultiArtistShow() {
-        XCTAssertEqual(
-            DispersalCeremonyCardCopy.eventLines(
-                name: "草莓音乐节 · 上海站",
-                artistNames: ["草东没有派对", "陈绮贞"]
-            ),
-            ["草莓音乐节 · 上海站"]
-        )
-    }
 
     func testCardFooterPrefersCompanionOverOrdinal() {
         let withCompanion = FootprintDetailIdentity(

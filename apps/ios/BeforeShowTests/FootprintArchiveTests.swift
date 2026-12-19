@@ -181,7 +181,7 @@ final class FootprintArchiveTests: XCTestCase {
     func testUnifiedEndedAddPreservesCurrentSelectionAndPermissionHistory() async throws {
         let container = try ModelContainer(
             for: Show.self, CurrentShowSelection.self, NotificationSchedulingState.self,
-            ShowOpeningFamiliarityBaseline.self, ShowOpeningArtistTier.self, ShowArtistListeningPreference.self,
+            ShowArtistListeningPreference.self,
             configurations: ModelConfiguration(isStoredInMemoryOnly: true, cloudKitDatabase: .none)
         )
         let context = container.mainContext
@@ -214,7 +214,7 @@ final class FootprintArchiveTests: XCTestCase {
     func testUnifiedHistoricalAddLeavesCurrentEmpty() async throws {
         let container = try ModelContainer(
             for: Show.self, CurrentShowSelection.self, NotificationSchedulingState.self,
-            ShowOpeningFamiliarityBaseline.self, ShowOpeningArtistTier.self, ShowArtistListeningPreference.self,
+            ShowArtistListeningPreference.self,
             configurations: ModelConfiguration(isStoredInMemoryOnly: true, cloudKitDatabase: .none)
         )
         let context = container.mainContext
@@ -250,7 +250,7 @@ final class FootprintArchiveTests: XCTestCase {
     func testHistoricalAddDoesNotOverrideManualSelection() async throws {
         let container = try ModelContainer(
             for: Show.self, CurrentShowSelection.self, NotificationSchedulingState.self,
-            ShowOpeningFamiliarityBaseline.self, ShowOpeningArtistTier.self, ShowArtistListeningPreference.self,
+            ShowArtistListeningPreference.self,
             configurations: ModelConfiguration(isStoredInMemoryOnly: true, cloudKitDatabase: .none)
         )
         let context = container.mainContext
@@ -282,7 +282,7 @@ final class FootprintArchiveTests: XCTestCase {
     func testUnifiedConfirmedEndedAddReplansAfterShowWithoutStealingCurrent() async throws {
         let container = try ModelContainer(
             for: Show.self, CurrentShowSelection.self, NotificationSchedulingState.self,
-            ShowOpeningFamiliarityBaseline.self, ShowOpeningArtistTier.self, ShowArtistListeningPreference.self,
+            ShowArtistListeningPreference.self,
             configurations: ModelConfiguration(isStoredInMemoryOnly: true, cloudKitDatabase: .none)
         )
         let context = container.mainContext
@@ -336,7 +336,7 @@ final class FootprintArchiveTests: XCTestCase {
     func testUnifiedFutureAddDoesNotStealExistingCurrentShow() async throws {
         let container = try ModelContainer(
             for: Show.self, CurrentShowSelection.self, NotificationSchedulingState.self,
-            ShowOpeningFamiliarityBaseline.self, ShowOpeningArtistTier.self, ShowArtistListeningPreference.self,
+            ShowArtistListeningPreference.self,
             configurations: ModelConfiguration(isStoredInMemoryOnly: true, cloudKitDatabase: .none)
         )
         let context = container.mainContext
@@ -379,7 +379,7 @@ final class FootprintArchiveTests: XCTestCase {
     func testUnifiedFutureAddBootstrapsCurrentOnlyWhenNoDurableSelectionExists() async throws {
         let container = try ModelContainer(
             for: Show.self, CurrentShowSelection.self, NotificationSchedulingState.self,
-            ShowOpeningFamiliarityBaseline.self, ShowOpeningArtistTier.self, ShowArtistListeningPreference.self,
+            ShowArtistListeningPreference.self,
             configurations: ModelConfiguration(isStoredInMemoryOnly: true, cloudKitDatabase: .none)
         )
         let context = container.mainContext
@@ -424,7 +424,7 @@ final class FootprintArchiveTests: XCTestCase {
     func testUnifiedFutureAddDoesNotPreventNewShowFromBecomingLiveCurrent() async throws {
         let container = try ModelContainer(
             for: Show.self, CurrentShowSelection.self, NotificationSchedulingState.self,
-            ShowOpeningFamiliarityBaseline.self, ShowOpeningArtistTier.self, ShowArtistListeningPreference.self,
+            ShowArtistListeningPreference.self,
             configurations: ModelConfiguration(isStoredInMemoryOnly: true, cloudKitDatabase: .none)
         )
         let context = container.mainContext
@@ -465,7 +465,7 @@ final class FootprintArchiveTests: XCTestCase {
     func testUnifiedFirstFutureAddBecomesCurrentShow() async throws {
         let container = try ModelContainer(
             for: Show.self, CurrentShowSelection.self, NotificationSchedulingState.self,
-            ShowOpeningFamiliarityBaseline.self, ShowOpeningArtistTier.self, ShowArtistListeningPreference.self,
+            ShowArtistListeningPreference.self,
             configurations: ModelConfiguration(isStoredInMemoryOnly: true, cloudKitDatabase: .none)
         )
         let context = container.mainContext
@@ -490,7 +490,7 @@ final class FootprintArchiveTests: XCTestCase {
     func testUnifiedConfirmedLiveAddBecomesCurrentShow() async throws {
         let container = try ModelContainer(
             for: Show.self, CurrentShowSelection.self, NotificationSchedulingState.self,
-            ShowOpeningFamiliarityBaseline.self, ShowOpeningArtistTier.self, ShowArtistListeningPreference.self,
+            ShowArtistListeningPreference.self,
             configurations: ModelConfiguration(isStoredInMemoryOnly: true, cloudKitDatabase: .none)
         )
         let context = container.mainContext
@@ -603,30 +603,6 @@ final class FootprintArchiveTests: XCTestCase {
         XCTAssertNil(identity.companionOrdinal)
     }
 
-    func testExportPolicyCapsTimelineYearGroupsAndReportsRemaining() {
-        XCTAssertEqual(FootprintExportContentPolicy.timelineShowLimit, 12)
-        XCTAssertEqual(FootprintExportContentPolicy.remainingCount(total: 20, limit: 12), 8)
-        XCTAssertNil(FootprintExportContentPolicy.remainingText(total: 4, limit: 12))
-        XCTAssertEqual(
-            FootprintExportContentPolicy.remainingText(total: 20, limit: 12),
-            "还有 8 场现场"
-        )
-    }
-
-    func testExportPolicyKeepsNewestShowsWhenCappingYearGroups() throws {
-        let newer = try makeShow("新", year: 2026, artist: "A", city: "上海", venue: "MAO")
-        let older = try makeShow("旧", year: 2025, artist: "A", city: "上海", venue: "MAO")
-        let mid = try makeShow("中", year: 2026, artist: "A", city: "杭州", venue: "MAO")
-        let years = [
-            FootprintYearGroup(year: 2026, shows: [newer, mid]),
-            FootprintYearGroup(year: 2025, shows: [older])
-        ]
-        let capped = FootprintExportContentPolicy.cappedYearGroups(years, limit: 2)
-        XCTAssertEqual(capped.map(\.year), [2026])
-        XCTAssertEqual(capped.first?.shows.map(\.name), ["新", "中"])
-        XCTAssertEqual(FootprintExportContentPolicy.remainingCount(total: 3, limit: 2), 1)
-    }
-
     func testMemoryAccessibilityLabelIncludesTimeAndSummary() {
         let memoryLabel = FootprintAccessibilityPolicy.memoryLabel(
             ordinal: 2,
@@ -658,77 +634,6 @@ final class FootprintArchiveTests: XCTestCase {
         XCTAssertEqual(luminance(atX: 1077, y: 1097, in: cgImage), 255)
     }
 
-    func testPageShareExportUsesIntegerRetinaScale() {
-        XCTAssertEqual(FootprintPageExportLayout.scale, 3)
-        XCTAssertEqual(
-            Int(FootprintPageExportLayout.width * FootprintPageExportLayout.scale),
-            1260
-        )
-    }
-
-    func testPageSharePreviewShrinksForShortImagesAndCapsLongImages() {
-        XCTAssertEqual(FootprintPageSharePreviewLayout.height(for: nil), 368)
-        XCTAssertEqual(FootprintPageSharePreviewLayout.height(for: 241.2), 242)
-        XCTAssertEqual(FootprintPageSharePreviewLayout.height(for: 640), 368)
-        XCTAssertEqual(FootprintPageSharePreviewLayout.sheetHeight(for: 241.2), 390)
-        XCTAssertEqual(FootprintPageSharePreviewLayout.sheetHeight(for: 640), 516)
-    }
-
-    func testLongShareExportRejectsStitchedBitmapBeyondMemoryBudget() {
-        // 420pt × 3x = 1260px 宽,预算 50M px ≈ 高度上限约 13_227pt。
-        XCTAssertTrue(FootprintShareImageExport.fitsStitchedMemoryBudget(width: 420, height: 5_000, scale: 3))
-        XCTAssertTrue(FootprintShareImageExport.fitsStitchedMemoryBudget(width: 420, height: 13_000, scale: 3))
-        XCTAssertFalse(FootprintShareImageExport.fitsStitchedMemoryBudget(width: 420, height: 20_000, scale: 3))
-        XCTAssertFalse(FootprintShareImageExport.fitsStitchedMemoryBudget(width: 420, height: 100_000, scale: 3))
-        XCTAssertFalse(FootprintShareImageExport.fitsStitchedMemoryBudget(width: 0, height: 100, scale: 3))
-    }
-
-    func testLongShareExportKeepsTileBoundarySharpAndOpaque() {
-        let content = VStack(spacing: 0) {
-            Color.black.frame(height: 2_333)
-            Color.white.frame(height: 1)
-            Color.black.frame(height: 100)
-        }
-        .frame(width: 20)
-
-        guard let image = FootprintShareImageExport.renderLong(content, width: 20, scale: 3),
-              let cgImage = image.cgImage,
-              let pixels = rgbaBytes(in: cgImage) else {
-            XCTFail("long share export produced no readable image")
-            return
-        }
-
-        XCTAssertEqual(cgImage.width, 60)
-        XCTAssertEqual(cgImage.height, 7_302)
-
-        let x = cgImage.width / 2
-        var whiteRows = 0
-        var intermediateRows = 0
-        var transparentRows = 0
-        var firstWhiteRow: Int?
-        for y in 0..<cgImage.height {
-            let offset = (y * cgImage.width + x) * 4
-            let red = pixels[offset]
-            let alpha = pixels[offset + 3]
-            if red == 255 {
-                if firstWhiteRow == nil { firstWhiteRow = y }
-                whiteRows += 1
-            } else if red != 0 {
-                intermediateRows += 1
-            }
-            if alpha != 255 {
-                transparentRows += 1
-            }
-        }
-
-        // The 1pt white line starts exactly at the 2333pt tile seam, so its
-        // 3px must begin at pixel 2333*3: tile boundaries stay pixel-aligned.
-        XCTAssertEqual(whiteRows, 3)
-        XCTAssertEqual(firstWhiteRow, 6_999)
-        XCTAssertEqual(intermediateRows, 0)
-        XCTAssertEqual(transparentRows, 0)
-    }
-
     private func luminance(atX x: Int, y: Int, in image: CGImage) -> UInt8 {
         precondition(x >= 0 && y >= 0 && x < image.width && y < image.height)
         let colorSpace = CGColorSpaceCreateDeviceRGB()
@@ -744,22 +649,6 @@ final class FootprintArchiveTests: XCTestCase {
         )!
         context.draw(image, in: CGRect(x: -x, y: -y, width: image.width, height: image.height))
         return pixel[0]
-    }
-
-    private func rgbaBytes(in image: CGImage) -> [UInt8]? {
-        let bytesPerRow = image.width * 4
-        var pixels = [UInt8](repeating: 0, count: bytesPerRow * image.height)
-        guard let context = CGContext(
-            data: &pixels,
-            width: image.width,
-            height: image.height,
-            bitsPerComponent: 8,
-            bytesPerRow: bytesPerRow,
-            space: CGColorSpaceCreateDeviceRGB(),
-            bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue
-        ) else { return nil }
-        context.draw(image, in: CGRect(x: 0, y: 0, width: image.width, height: image.height))
-        return pixels
     }
 
     private func makeShow(

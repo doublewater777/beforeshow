@@ -331,12 +331,7 @@ final class TimetableExperienceTests: XCTestCase {
         stage1.day = day
         stage2.day = day
 
-        // 1. Shift time by +10 minutes
-        p1.shiftTimes(by: 600)
-        XCTAssertEqual(p1.startsAt, date(2026, 8, 15, 18, 10))
-        XCTAssertEqual(p1.endsAt, date(2026, 8, 15, 19, 10))
-
-        // 2. Move p1 to stage2
+        // 1. Move p1 to stage2
         p1.moveTo(stage: stage2)
         XCTAssertEqual(p1.stage?.id, stage2.id)
 

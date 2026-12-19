@@ -71,10 +71,9 @@ final class ListeningReminderRosterTests: XCTestCase {
         show.timetable = try Timetable(timeZoneIdentifier: "UTC", days: [
             TimetableDay(date: calendar.startOfDay(for: start), stages: [TimetableStage(name: "主舞台", performances: [b, c])])
         ])
-        let repository = ListeningRepository(modelContext: context)
-        try repository.setArtistExcluded(showID: show.id, artistID: "d", isExcluded: true)
-        try repository.confirmActualFamiliarity(songID: "a2", at: start)
-        try repository.confirmManualFamiliarity(songID: "a1", at: start)
+        context.insert(ShowArtistListeningPreference(showID: show.id, artistID: "d", isExcluded: true))
+        try ListeningPlaybackEvidenceCoordinator.confirmActualFamiliarity(songID: "a2", at: start, in: context)
+        context.insert(SongFamiliarityRecord(songID: "a1", manualConfirmedAt: start))
         let playedAt = start.addingTimeInterval(-100)
         context.insert(ShowRecentListening(showID: show.id, discID: "album", songID: "a2", playedAt: playedAt))
         try context.save()
@@ -92,12 +91,8 @@ final class ListeningReminderRosterTests: XCTestCase {
         XCTAssertNotNil(roster.wanted)
         XCTAssertTrue(room.compilationDiscs.contains { $0.id == roster.wanted?.id })
         XCTAssertFalse(room.compilationDiscs.flatMap(\.tracks).contains { $0.id == "d1" })
-        room.excludeArtist("d", excluded: false)
-        XCTAssertTrue(room.compilationDiscs.flatMap(\.tracks).contains { $0.id == "d1" })
-        room.excludeArtist("d", excluded: true)
-        XCTAssertFalse(room.compilationDiscs.flatMap(\.tracks).contains { $0.id == "d1" })
 
-        try repository.confirmActualFamiliarity(songID: "a1", at: start)
+        try ListeningPlaybackEvidenceCoordinator.confirmActualFamiliarity(songID: "a1", at: start, in: context)
         try context.save()
         XCTAssertTrue(try ListeningReminderRosterReader.read(show: show, in: context).completedDiscIDs.contains("album"))
     }

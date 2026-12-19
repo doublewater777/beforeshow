@@ -49,7 +49,7 @@ import XCTest
         context.insert(ArtistCatalogSnapshot(artistID: "artist", artistName: "Artist", orderedSongIDs: ["a", "b"], topSongIDs: ["a", "b"]))
         try context.save()
         let service = ListeningTestPlayer(source: .preview)
-        let room = ListeningRoomCoordinator(context: context, catalogService: ListeningMVPCatalogStub(), playbackFactory: { _ in service })
+        let room = ListeningRoomCoordinator(context: context, catalogService: TestStaticCatalog(canPlayCatalogContent: false), playbackFactory: { _ in service })
         await room.load(show: show)
         let disc = try XCTUnwrap(room.discs.first)
         defer { room.setActive(false) }
@@ -93,7 +93,7 @@ import XCTest
         context.insert(ArtistCatalogSnapshot(artistID: "artist", artistName: "Artist", orderedSongIDs: ["a", "b"], topSongIDs: ["a", "b"]))
         try context.save()
         let service = ListeningTestPlayer(source: .preview)
-        let room = ListeningRoomCoordinator(context: context, catalogService: ListeningMVPCatalogStub(), playbackFactory: { _ in service })
+        let room = ListeningRoomCoordinator(context: context, catalogService: TestStaticCatalog(canPlayCatalogContent: false), playbackFactory: { _ in service })
         await room.load(show: show)
         let disc = try XCTUnwrap(room.discs.first)
         defer { room.setActive(false) }
@@ -121,7 +121,7 @@ import XCTest
         context.insert(ArtistCatalogSnapshot(artistID: "artist", artistName: "Artist", orderedSongIDs: ["a", "b"], topSongIDs: ["a", "b"]))
         try context.save()
         let service = ListeningTestPlayer(source: .preview)
-        let room = ListeningRoomCoordinator(context: context, catalogService: ListeningMVPCatalogStub(), playbackFactory: { _ in service })
+        let room = ListeningRoomCoordinator(context: context, catalogService: TestStaticCatalog(canPlayCatalogContent: false), playbackFactory: { _ in service })
         await room.load(show: show)
         let first = ListeningDisc(id: "first", title: "First", artworkURL: nil,
                                   tracks: [ListeningDiscTrack(songA)])
@@ -146,14 +146,5 @@ import XCTest
             try await Task.sleep(for: .milliseconds(2))
         }
         XCTFail("Timed out waiting for the listening transition")
-    }
-}
-
-private struct ListeningMVPCatalogStub: ListeningMusicCatalogServicing {
-    func currentAuthorizationStatus() -> ListeningMusicAuthorizationStatus { .authorized }
-    func requestAuthorization() async -> ListeningMusicAuthorizationStatus { .authorized }
-    func currentAccess() async -> ListeningMusicAccess { ListeningMusicAccess(authorizationStatus: .authorized, canPlayCatalogContent: false) }
-    func fetchArtistCatalog(artistID: String, fetchedAt: Date) async throws -> ListeningArtistCatalogPayload {
-        throw ListeningCatalogError.artistNotFound(artistID)
     }
 }

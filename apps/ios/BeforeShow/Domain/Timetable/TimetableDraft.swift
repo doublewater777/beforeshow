@@ -134,25 +134,6 @@ struct TimetableDraftDay: Identifiable, Equatable, Hashable, Sendable {
     }
 }
 
-struct TimetableDraftSummary: Equatable, Sendable {
-    let dayCount: Int
-    let stageCount: Int
-    let performanceCount: Int
-    let dateRangeDescription: String
-
-    init(
-        dayCount: Int,
-        stageCount: Int,
-        performanceCount: Int,
-        dateRangeDescription: String
-    ) {
-        self.dayCount = dayCount
-        self.stageCount = stageCount
-        self.performanceCount = performanceCount
-        self.dateRangeDescription = dateRangeDescription
-    }
-}
-
 struct TimetableDraft: Equatable, Sendable {
     var timeZoneIdentifier: String
     var days: [TimetableDraftDay]
@@ -167,103 +148,8 @@ struct TimetableDraft: Equatable, Sendable {
         self.days = timetable.orderedDays.map(TimetableDraftDay.init)
     }
 
-    var summary: TimetableDraftSummary {
-        let dCount = days.count
-        let allStages = days.flatMap(\.stages)
-        let uniqueStageNames = Set(allStages.map { $0.name.trimmingCharacters(in: .whitespacesAndNewlines) }.filter { !$0.isEmpty })
-        let sCount = max(uniqueStageNames.count, allStages.isEmpty ? 0 : 1)
-        let pCount = allStages.flatMap(\.performances).count
-
-        let rangeDesc: String
-        if days.isEmpty {
-            rangeDesc = ""
-        } else {
-            let sortedDays = days.sorted(by: { $0.date < $1.date })
-            var calendar = Calendar(identifier: .gregorian)
-            if let tz = TimeZone(identifier: timeZoneIdentifier) {
-                calendar.timeZone = tz
-            }
-            let formatter = DateFormatter()
-            formatter.calendar = calendar
-            formatter.timeZone = calendar.timeZone
-            formatter.dateFormat = "MM.dd"
-            let firstStr = formatter.string(from: sortedDays.first!.date)
-            let lastStr = formatter.string(from: sortedDays.last!.date)
-            if sortedDays.count == 1 || firstStr == lastStr {
-                rangeDesc = firstStr
-            } else {
-                rangeDesc = "\(firstStr) - \(lastStr)"
-            }
-        }
-
-        return TimetableDraftSummary(
-            dayCount: dCount,
-            stageCount: sCount,
-            performanceCount: pCount,
-            dateRangeDescription: rangeDesc
-        )
-    }
-
     func buildTimetable(id: UUID = UUID()) throws -> Timetable {
         let builtDays = try days.map { try $0.buildDay() }
         return try Timetable(id: id, timeZoneIdentifier: timeZoneIdentifier, days: builtDays)
-    }
-
-    mutating func updatePerformance(id: UUID, artistName: String, startsAt: Date, endsAt: Date) {
-        for dIndex in days.indices {
-            for sIndex in days[dIndex].stages.indices {
-                if let pIndex = days[dIndex].stages[sIndex].performances.firstIndex(where: { $0.id == id }) {
-                    days[dIndex].stages[sIndex].performances[pIndex].artistName = artistName.trimmingCharacters(in: .whitespacesAndNewlines)
-                    days[dIndex].stages[sIndex].performances[pIndex].startsAt = startsAt
-                    days[dIndex].stages[sIndex].performances[pIndex].endsAt = endsAt
-                    return
-                }
-            }
-        }
-    }
-
-    mutating func updateStageName(stageID: UUID, newName: String) {
-        let trimmed = newName.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !trimmed.isEmpty else { return }
-        for dIndex in days.indices {
-            if let sIndex = days[dIndex].stages.firstIndex(where: { $0.id == stageID }) {
-                days[dIndex].stages[sIndex].name = trimmed
-            }
-        }
-    }
-
-    mutating func removePerformance(id: UUID) {
-        for dIndex in days.indices {
-            for sIndex in days[dIndex].stages.indices {
-                days[dIndex].stages[sIndex].performances.removeAll { $0.id == id }
-            }
-            days[dIndex].stages.removeAll { $0.performances.isEmpty }
-        }
-        days.removeAll { $0.stages.isEmpty }
-    }
-
-    /// Appends a blank 45-minute set 15 minutes after the stage's last one; returns its id.
-    @discardableResult
-    mutating func addPerformance(stageID: UUID) -> UUID? {
-        for dIndex in days.indices {
-            guard let sIndex = days[dIndex].stages.firstIndex(where: { $0.id == stageID }) else { continue }
-            let lastEnd = days[dIndex].stages[sIndex].performances.map(\.endsAt).max()
-                ?? days[dIndex].date.addingTimeInterval(18 * 3600)
-            let performance = TimetableDraftPerformance(
-                artistName: "",
-                startsAt: lastEnd.addingTimeInterval(15 * 60),
-                endsAt: lastEnd.addingTimeInterval(60 * 60)
-            )
-            days[dIndex].stages[sIndex].performances.append(performance)
-            return performance.id
-        }
-        return nil
-    }
-
-    mutating func removeStage(id: UUID) {
-        for dIndex in days.indices {
-            days[dIndex].stages.removeAll { $0.id == id }
-        }
-        days.removeAll { $0.stages.isEmpty }
     }
 }

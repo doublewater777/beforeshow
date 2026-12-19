@@ -111,7 +111,7 @@ struct AnalyticsContext {
             return
         }
         self.currentShowID = current.id
-        isFestival = ShowFlavor.inferred(from: current) == .festival
+        isFestival = ShowFlavor.isFestival(current)
         let state = CurrentShowTimeState(show: current, calendar: current.timingCalendar(), now: now)
         phase = Self.phase(of: state, now: now)
         if phase == .before { daysUntil = state.dayDistance }

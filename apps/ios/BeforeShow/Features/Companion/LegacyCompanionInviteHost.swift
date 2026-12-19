@@ -20,7 +20,7 @@ struct LegacyCompanionInviteHost: View {
     var body: some View {
         Color.clear
             .allowsHitTesting(false)
-            .bsToastOverlay(toast)
+            .bsToastOverlay($toast)
             .sheet(item: $prefilledDraft) { item in
                 AddShowCoordinatorSheet(prefilledDraft: item.draft)
             }
@@ -46,7 +46,7 @@ struct LegacyCompanionInviteHost: View {
             return
         case .addedCompanion(_, let name):
             if let name {
-                show(BSLocalization.format("已记下与%@同行", name))
+                toast = BSToastPayload(tone: .success, message: BSLocalization.format("已记下与%@同行", name))
             }
         case .prefillAddShow(let draft):
             prefilledDraft = PrefilledDraft(draft: draft)
@@ -54,14 +54,5 @@ struct LegacyCompanionInviteHost: View {
             break
         }
         inbox.pending = nil
-    }
-
-    private func show(_ message: String) {
-        let payload = BSToastPayload(tone: .success, message: message)
-        toast = payload
-        Task { @MainActor in
-            try? await Task.sleep(for: .milliseconds(2200))
-            if toast == payload { toast = nil }
-        }
     }
 }

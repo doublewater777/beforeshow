@@ -249,13 +249,12 @@ struct ListeningFeatureRootView: View {
             ListenRootView(
                 isActive: isActive,
                 catalogService: ListeningFixtureCatalog(scenario: fixture.scenario),
-                artistSearchService: ListeningFixtureArtistSearch(fails: fixture.scenario == .artistSearchFailure),
+                artistSearchService: ListeningFixtureArtistSearch(),
                 playbackFactory: { ListeningFixturePlayer(source: $0) }
             )
             .modelContainer(fixture.container)
-            .task(id: fixture.seededDisc?.id ?? fixture.mosaicSeededDisc?.id) {
-                let disc = fixture.seededDisc ?? fixture.mosaicSeededDisc
-                guard let disc else { return }
+            .task(id: fixture.seededDisc?.id) {
+                guard let disc = fixture.seededDisc else { return }
                 while !Task.isCancelled {
                     if let room = ListeningRoomSessionStore.shared.room, room.show != nil {
                         room.seedDisc(disc)

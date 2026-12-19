@@ -38,7 +38,7 @@ final class MemoryFragmentTests: XCTestCase {
         XCTAssertEqual(fragment.text, "开场前的一句")
         XCTAssertEqual(try context.fetch(FetchDescriptor<MemoryFragment>()).count, 1)
 
-        try await MemoryFragmentEditCoordinator.delete(
+        try await MemoryMomentEditing.deleteFragment(
             fragment,
             showID: show.id,
             modelContext: context
@@ -191,39 +191,6 @@ final class MemoryFragmentTests: XCTestCase {
 
         XCTAssertFalse(FileManager.default.fileExists(atPath: root.appendingPathComponent("Staging/\(draftID.uuidString)").path))
     }
-
-    func testCommitAdditionsPreservesExistingFragmentDirectory() async throws {
-        let root = FileManager.default.temporaryDirectory
-            .appendingPathComponent("MemoryFragmentTests-\(UUID().uuidString)", isDirectory: true)
-        defer { try? FileManager.default.removeItem(at: root) }
-        let store = MemoryFragmentMediaStore(location: MemoryMediaLocation(rootDirectory: root))
-        let showID = UUID()
-        let fragmentID = UUID()
-        let initialDraftID = UUID()
-        let initial = try await store.stageCameraPhoto(makeJPEG(), draftID: initialDraftID)
-        let firstCommit = try await store.commit(
-            draftID: initialDraftID,
-            showID: showID,
-            fragmentID: fragmentID,
-            media: [initial]
-        )
-        try await store.finalizeCommit(draftID: initialDraftID)
-        let additionDraftID = UUID()
-        let addition = try await store.stageCameraPhoto(makeJPEG(), draftID: additionDraftID)
-
-        let secondCommit = try await store.commitAdditions(
-            draftID: additionDraftID,
-            showID: showID,
-            fragmentID: fragmentID,
-            media: [addition]
-        )
-        try await store.finalizeCommit(draftID: additionDraftID)
-
-        XCTAssertTrue(FileManager.default.fileExists(atPath: root.appendingPathComponent(firstCommit[0].relativePath).path))
-        XCTAssertTrue(FileManager.default.fileExists(atPath: root.appendingPathComponent(secondCommit[0].relativePath).path))
-        XCTAssertFalse(FileManager.default.fileExists(atPath: root.appendingPathComponent("Staging/\(additionDraftID.uuidString)").path))
-    }
-
 
     func testCommitKeepsStagingWhenSaveWouldFailAndRetrySucceeds() async throws {
         let root = FileManager.default.temporaryDirectory
@@ -968,13 +935,6 @@ final class MemoryFragmentTests: XCTestCase {
         XCTAssertThrowsError(try fragment.appendMedia(makeMedia(kind: .photo, order: 99))) {
             XCTAssertEqual($0 as? MemoryFragmentValidationError, .mediaLimitExceeded)
         }
-    }
-
-    func testRelativeTimeFormatting() {
-        let calendar = Calendar(identifier: .gregorian)
-        let now = Date()
-        XCTAssertEqual(MemoryFragmentRelativeTime.format(now.addingTimeInterval(-10), now: now, calendar: calendar), "刚刚")
-        XCTAssertEqual(MemoryFragmentRelativeTime.format(now.addingTimeInterval(-5 * 60), now: now, calendar: calendar), "5 分钟前")
     }
 
     private func makeMedia(kind: MemoryMediaKind, order: Int) -> MemoryMediaItem {

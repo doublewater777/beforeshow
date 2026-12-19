@@ -58,7 +58,7 @@ struct PlaylistExportSheet: View {
             .navigationTitle(BSLocalization.text("导出到音乐 App"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { BSChromeToolbarCloseButton { dismiss() } }
-            .bsToastOverlay(toast, bottomPadding: 96)
+            .bsToastOverlay($toast, bottomPadding: 96)
         }
         .tint(BSColor.Stage.foreground)
         .preferredColorScheme(.dark)

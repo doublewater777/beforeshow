@@ -46,7 +46,7 @@ struct MemoryMomentViewer: View {
                     .transition(.opacity)
             }
         }
-        .bsToastOverlay(toast, bottomPadding: 120)
+        .bsToastOverlay($toast, bottomPadding: 120)
         .animation(.easeOut(duration: 0.2), value: isChromeVisible)
         .preferredColorScheme(.dark)
         .gesture(
@@ -216,19 +216,10 @@ struct MemoryMomentViewer: View {
         Task { @MainActor in
             do {
                 try await BSPhotoLibrarySaver.saveFile(MemoryMediaLocation.applicationSupport().url(for: item.relativePath), as: .video)
-                show(toast: .success, BSLocalization.text("已保存到相册"))
+                toast = BSToastPayload(tone: .success, message: BSLocalization.text("已保存到相册"))
             } catch {
-                show(toast: .failure, BSLocalization.text("保存失败，请重试"))
+                toast = BSToastPayload(tone: .failure, message: BSLocalization.text("保存失败，请重试"))
             }
-        }
-    }
-
-    private func show(toast tone: BSToastTone, _ message: String) {
-        let payload = BSToastPayload(tone: tone, message: message)
-        toast = payload
-        Task { @MainActor in
-            try? await Task.sleep(for: .seconds(2))
-            if toast == payload { toast = nil }
         }
     }
 }

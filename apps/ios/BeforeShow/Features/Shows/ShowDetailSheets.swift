@@ -46,41 +46,18 @@ struct ConfirmedEndTimeEditorSheet: View {
 
     var body: some View {
         BSDrawerSheet(detents: [.medium, .large], fitsContent: true) {
-            VStack(spacing: BSSpacing.sm) {
-                Image(systemName: "clock.arrow.circlepath")
-                    .font(.system(size: 26, weight: .medium))
-                    .foregroundStyle(BSColor.Stage.accent)
-                    .frame(width: 56, height: 56)
-                    .background(BSColor.Stage.accent.opacity(0.10))
-                    .clipShape(RoundedRectangle(cornerRadius: 18))
-                Text(hasConfirmedEnd ? BSLocalization.text("修改散场时间") : BSLocalization.text("补记散场时间"))
-                    .font(BSFont.headline)
-                    .foregroundStyle(BSColor.Stage.foreground)
-                Text(showName)
-                    .font(BSFont.caption)
-                    .foregroundStyle(BSColor.Stage.muted)
-                    .lineLimit(1)
-            }
+            BSStageSheetHeader(
+                icon: "clock.arrow.circlepath",
+                title: hasConfirmedEnd ? BSLocalization.text("修改散场时间") : BSLocalization.text("补记散场时间"),
+                subtitle: showName,
+                tint: BSColor.Stage.accent
+            )
 
-            BSSurfacePanel {
-                VStack(spacing: BSSpacing.sm) {
-                    DatePicker(
-                        BSLocalization.text("散场日期"),
-                        selection: $endTime,
-                        in: showStart...Date(),
-                        displayedComponents: .date
-                    )
-                    DatePicker(
-                        BSLocalization.text("散场时间"),
-                        selection: $endTime,
-                        in: showStart...Date(),
-                        displayedComponents: .hourAndMinute
-                    )
-                }
-                .tint(BSColor.Stage.accent)
-                .environment(\.calendar, calendar)
-                .environment(\.timeZone, calendar.timeZone)
-            }
+            ShowEndTimePickerPanel(
+                selection: $endTime,
+                showStart: showStart,
+                calendar: calendar
+            )
 
             VStack(spacing: BSSpacing.sm) {
                 Button(BSLocalization.text("保存散场时间"), action: onSave)
@@ -95,6 +72,34 @@ struct ConfirmedEndTimeEditorSheet: View {
                         .clipShape(RoundedRectangle(cornerRadius: BSRadius.md))
                 }
             }
+        }
+    }
+}
+
+struct ShowEndTimePickerPanel: View {
+    @Binding var selection: Date
+    let showStart: Date
+    let calendar: Calendar
+
+    var body: some View {
+        BSSurfacePanel {
+            VStack(spacing: BSSpacing.sm) {
+                DatePicker(
+                    BSLocalization.text("散场日期"),
+                    selection: $selection,
+                    in: showStart...Date(),
+                    displayedComponents: .date
+                )
+                DatePicker(
+                    BSLocalization.text("散场时间"),
+                    selection: $selection,
+                    in: showStart...Date(),
+                    displayedComponents: .hourAndMinute
+                )
+            }
+            .tint(BSColor.Stage.accent)
+            .environment(\.calendar, calendar)
+            .environment(\.timeZone, calendar.timeZone)
         }
     }
 }

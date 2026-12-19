@@ -93,22 +93,6 @@ struct CurrentShowManagementSection: View {
                 )
             }
         }
-        #if DEBUG
-        .task {
-            if ProcessInfo.processInfo.arguments.contains("--open-memory-fragments") {
-                try? await Task.sleep(for: .milliseconds(900))
-                presentedSheet = .memory
-            }
-            if ProcessInfo.processInfo.arguments.contains("--open-timetable") {
-                try? await Task.sleep(for: .milliseconds(1500))
-                presentedSheet = .asset(.timetable)
-            }
-            if ProcessInfo.processInfo.arguments.contains("--open-show-detail") {
-                try? await Task.sleep(for: .milliseconds(1000))
-                homeRoute = .detail(show.id)
-            }
-        }
-        #endif
         .bsSheetOrCover(item: $presentedSheet, isCover: { $0 == .asset(.timetable) }, onDismiss: presentedSheetDidDismiss) { sheet in
             switch sheet {
             case .endConfirmation:
@@ -472,20 +456,6 @@ struct CurrentShowManagementSection: View {
                             }
                             .padding(.bottom, BSLayout.tabBarContentInset)
                             .frame(maxWidth: .infinity)
-                            #if DEBUG
-                            .task {
-                                if ProcessInfo.processInfo.arguments.contains("--scroll-to-live-section") {
-                                    try? await Task.sleep(for: .milliseconds(1200))
-                                    withAnimation(.easeInOut(duration: 0.4)) {
-                                        scrollProxy.scrollTo("live-section", anchor: .top)
-                                    }
-                                }
-                                if ProcessInfo.processInfo.arguments.contains("--scroll-to-bottom") {
-                                    try? await Task.sleep(for: .milliseconds(1500))
-                                    scrollProxy.scrollTo("home-bottom", anchor: .bottom)
-                                }
-                            }
-                            #endif
                         }
                     }
                 }

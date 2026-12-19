@@ -16,21 +16,21 @@ final class CurrentShowSessionTests: XCTestCase {
 
     // MARK: - Durable Current Show ownership
 
-    func testResolveRequiresDurableSelection() throws {
+    func testSelectCurrentShowRequiresDurableSelection() throws {
         let tomorrow = try makeShow(name: "明天的现场", day: 16)
         let later = try makeShow(name: "更远的现场", day: 22)
         let session = CurrentShowSession(calendar: calendar)
 
-        XCTAssertNil(session.resolve(shows: [later, tomorrow], manualSelection: nil, now: now))
+        XCTAssertNil(session.selectCurrentShow(from: [later, tomorrow], manualSelection: nil, now: now))
 
         let selection = CurrentShowSelection(selectedShowID: later.id)
-        let snapshot = session.resolve(
-            shows: [later, tomorrow],
+        let selected = try XCTUnwrap(session.selectCurrentShow(
+            from: [later, tomorrow],
             manualSelection: selection,
             now: now
-        )
-        XCTAssertEqual(snapshot?.show.id, later.id)
-        XCTAssertEqual(snapshot?.phase.kind, .before)
+        ))
+        XCTAssertEqual(selected.id, later.id)
+        XCTAssertEqual(session.snapshot(for: selected, now: now).phase.kind, .before)
     }
 
     func testSnapshotDoesNotRequireShowToBeCurrent() throws {
@@ -42,20 +42,6 @@ final class CurrentShowSessionTests: XCTestCase {
         XCTAssertEqual(session.snapshot(for: b, now: now).show.id, b.id)
         XCTAssertFalse(session.isCurrent(b, among: [a, b], manualSelection: selection, now: now))
         XCTAssertTrue(session.isCurrent(a, among: [a, b], manualSelection: selection, now: now))
-    }
-
-    func testEndedCanceledAndUndatedPostponedShowsRemainManuallySelectable() throws {
-        let undatedPostponed = try makeShow(name: "未定延期", day: 16)
-        undatedPostponed.markPostponed(newDate: nil)
-        let ended = try makeShow(name: "已结束", day: 1)
-        ended.markEnded(at: makeDate(year: 2026, month: 6, day: 1, hour: 21))
-        let canceled = try makeShow(name: "已取消", day: 17)
-        canceled.markCanceled()
-        let session = CurrentShowSession(calendar: calendar)
-
-        XCTAssertTrue(session.isManuallySelectable(undatedPostponed, now: now))
-        XCTAssertTrue(session.isManuallySelectable(ended, now: now))
-        XCTAssertTrue(session.isManuallySelectable(canceled, now: now))
     }
 
     func testInitialPolicyPrefersActualLiveThenNearestFuture() throws {

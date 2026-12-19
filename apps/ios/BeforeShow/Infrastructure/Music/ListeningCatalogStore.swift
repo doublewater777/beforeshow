@@ -198,85 +198,21 @@ private enum ListeningCatalogBatchWriter {
             }
         }
 
-        for (songID, value) in incomingSongs {
-            let song = value.0
-            let updatedAt = value.1
+        for (songID, (song, updatedAt)) in incomingSongs {
             if let existing = songsByID[songID] {
-                existing.update(
-                    title: song.title,
-                    artistName: song.artistName,
-                    albumID: song.albumID,
-                    albumTitle: song.albumTitle,
-                    artworkURL: song.artworkURL,
-                    duration: song.duration,
-                    performerArtistIDs: song.performerArtistIDs,
-                    performerArtistNames: song.performerArtistNames,
-                    previewURL: song.previewURL,
-                    updatedAt: updatedAt
-                )
+                existing.apply(payload: song, updatedAt: updatedAt)
             } else {
-                let created = CatalogSong(
-                    appleMusicSongID: song.songID,
-                    title: song.title,
-                    artistName: song.artistName,
-                    albumID: song.albumID,
-                    albumTitle: song.albumTitle,
-                    artworkURL: song.artworkURL,
-                    duration: song.duration,
-                    performerArtistIDs: song.performerArtistIDs,
-                    performerArtistNames: song.performerArtistNames,
-                    previewURL: song.previewURL,
-                    updatedAt: updatedAt
-                )
+                let created = CatalogSong(payload: song, updatedAt: updatedAt)
                 modelContext.insert(created)
                 songsByID[songID] = created
             }
         }
 
-        for (albumID, value) in incomingAlbums {
-            let album = value.0
-            let updatedAt = value.1
+        for (albumID, (album, updatedAt)) in incomingAlbums {
             if let existing = albumsByID[albumID] {
-                existing.update(
-                    title: album.title,
-                    artworkURL: album.artworkURL,
-                    releaseDate: album.releaseDate,
-                    artistIDs: album.artistIDs,
-                    artistNames: album.artistNames,
-                    editorialText: album.editorialText,
-                    genreNames: album.genreNames,
-                    copyright: album.copyright,
-                    recordLabelName: album.recordLabelName,
-                    contentRatingRawValue: album.contentRatingRawValue,
-                    audioVariantRawValues: album.audioVariantRawValues,
-                    isAppleDigitalMaster: album.isAppleDigitalMaster,
-                    isCompilation: album.isCompilation,
-                    isSingle: album.isSingle,
-                    appleMusicURL: album.appleMusicURL,
-                    orderedTrackIDs: album.orderedTrackIDs,
-                    updatedAt: updatedAt
-                )
+                existing.apply(payload: album, updatedAt: updatedAt)
             } else {
-                let created = CatalogAlbum(
-                    appleMusicAlbumID: album.albumID,
-                    title: album.title,
-                    artworkURL: album.artworkURL,
-                    releaseDate: album.releaseDate,
-                    artistIDs: album.artistIDs,
-                    artistNames: album.artistNames,
-                    editorialText: album.editorialText,
-                    genreNames: album.genreNames,
-                    copyright: album.copyright,
-                    recordLabelName: album.recordLabelName,
-                    contentRatingRawValue: album.contentRatingRawValue,
-                    audioVariantRawValues: album.audioVariantRawValues,
-                    isAppleDigitalMaster: album.isAppleDigitalMaster,
-                    isCompilation: album.isCompilation,
-                    isSingle: album.isSingle,
-                    appleMusicURL: album.appleMusicURL,
-                    orderedTrackIDs: album.orderedTrackIDs,
-                    updatedAt: updatedAt
-                )
+                let created = CatalogAlbum(payload: album, updatedAt: updatedAt)
                 modelContext.insert(created)
                 albumsByID[albumID] = created
             }
@@ -284,31 +220,9 @@ private enum ListeningCatalogBatchWriter {
 
         for (artistID, payload) in incomingSnapshots {
             if let existing = snapshotsByID[artistID] {
-                let cachedBrowseData = existing.featuredPlaylists
-                existing.update(
-                    artistName: payload.artistName,
-                    artworkURL: payload.artworkURL,
-                    editorialText: payload.editorialText,
-                    genreNames: payload.genreNames,
-                    orderedSongIDs: payload.orderedSongIDs,
-                    topSongIDs: payload.topSongIDs,
-                    albumIDs: payload.albumIDs,
-                    featuredPlaylists: cachedBrowseData,
-                    fetchedAt: payload.fetchedAt
-                )
+                existing.apply(payload: payload)
             } else {
-                let created = ArtistCatalogSnapshot(
-                    artistID: payload.artistID,
-                    artistName: payload.artistName,
-                    artworkURL: payload.artworkURL,
-                    editorialText: payload.editorialText,
-                    genreNames: payload.genreNames,
-                    orderedSongIDs: payload.orderedSongIDs,
-                    topSongIDs: payload.topSongIDs,
-                    albumIDs: payload.albumIDs,
-                    featuredPlaylists: [],
-                    fetchedAt: payload.fetchedAt
-                )
+                let created = ArtistCatalogSnapshot(payload: payload)
                 modelContext.insert(created)
                 snapshotsByID[artistID] = created
             }
@@ -340,19 +254,7 @@ private enum ListeningCatalogBatchWriter {
         // Browse-only payloads may contain guest tracks. Insert tracks that core
         // enrichment does not already own, but never overwrite richer core metadata.
         for song in payload.songs where songsByID[song.songID] == nil {
-            let created = CatalogSong(
-                appleMusicSongID: song.songID,
-                title: song.title,
-                artistName: song.artistName,
-                albumID: song.albumID,
-                albumTitle: song.albumTitle,
-                artworkURL: song.artworkURL,
-                duration: song.duration,
-                performerArtistIDs: song.performerArtistIDs,
-                performerArtistNames: song.performerArtistNames,
-                previewURL: song.previewURL,
-                updatedAt: payload.fetchedAt
-            )
+            let created = CatalogSong(payload: song, updatedAt: payload.fetchedAt)
             modelContext.insert(created)
             songsByID[song.songID] = created
         }

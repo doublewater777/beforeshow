@@ -23,7 +23,7 @@ import SwiftData
         return (container, show)
     }
     static func room(_ context: ModelContext) -> ListeningRoomCoordinator {
-        ListeningRoomCoordinator(context: context, catalogService: ListenTestCatalog(), artistSearchService: ListeningFixtureArtistSearch(), playbackFactory: { ListeningFixturePlayer(source: $0) })
+        ListeningRoomCoordinator(context: context, catalogService: TestStaticCatalog(), artistSearchService: ListeningFixtureArtistSearch(), playbackFactory: { ListeningFixturePlayer(source: $0) })
     }
     static func settle(_ room: ListeningRoomCoordinator, until condition: () -> Bool) async throws {
         for _ in 0..<1000 {
@@ -32,10 +32,4 @@ import SwiftData
         }
         XCTFail("Room did not settle")
     }
-}
-private struct ListenTestCatalog: ListeningMusicCatalogServicing {
-    func currentAuthorizationStatus() -> ListeningMusicAuthorizationStatus { .authorized }
-    func requestAuthorization() async -> ListeningMusicAuthorizationStatus { .authorized }
-    func currentAccess() async -> ListeningMusicAccess { .init(authorizationStatus: .authorized, canPlayCatalogContent: true) }
-    func fetchArtistCatalog(artistID: String, fetchedAt: Date) async throws -> ListeningArtistCatalogPayload { throw ListeningCatalogError.artistNotFound(artistID) }
 }

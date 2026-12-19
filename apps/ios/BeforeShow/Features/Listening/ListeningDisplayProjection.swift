@@ -136,8 +136,6 @@ struct ListeningPlayerPresentation: Equatable {
 
     var isPlaybackActive: Bool { phase.isPlaybackActive }
 
-    var shouldRotateDisc: Bool { isPlaybackActive }
-
     var statusText: String {
         if let errorText, phase == .failed { return errorText }
         if let blockingReason, phase == .stopped { return blockingReason }
@@ -192,25 +190,11 @@ struct ListeningDisplayProjection: Equatable {
     let headerNotice: ListeningHeaderNotice?
     let recoveryAction: ListeningRecoveryAction?
     let catalogChrome: ListeningCatalogChrome
-    let shelfDiscs: [ListeningDisc]
-    let showsAllDiscs: Bool
     let player: ListeningPlayerPresentation
     let access: ListeningMusicAccess
-
-    func discPresentation(for disc: ListeningDisc) -> ListeningDiscPresentation {
-        ListeningDisplayProjector.discPresentation(for: disc, access: access)
-    }
-
-    func trackPresentation(for track: ListeningDiscTrack) -> ListeningTrackPresentation {
-        ListeningDisplayProjector.trackPresentation(for: track, access: access)
-    }
 }
 
 enum ListeningDisplayProjector {
-    enum Shelf {
-        static let visibleCount = 3
-    }
-
     static func make(
         page: ListeningPresentation,
         access: ListeningMusicAccess,
@@ -261,8 +245,6 @@ enum ListeningDisplayProjector {
                 isCatalogEnriching: isCatalogEnriching,
                 unmatchedArtist: unmatchedArtist
             ),
-            shelfDiscs: Array(libraryDiscs.prefix(Shelf.visibleCount)),
-            showsAllDiscs: libraryDiscs.count > Shelf.visibleCount,
             player: player,
             access: access
         )
@@ -629,10 +611,6 @@ extension ListeningRoomCoordinator {
     }
 
     var hasLoadedDisc: Bool { loadedDisc != nil }
-    func disc(id: String) -> ListeningDisc? {
-        if loadedDisc?.id == id { return loadedDisc }
-        return discs.first { $0.id == id }
-    }
 
     var atmospherePhase: ListeningAtmospherePhase {
         ListeningAtmospherePhase(isPlaying: display.player.isPlaybackActive)

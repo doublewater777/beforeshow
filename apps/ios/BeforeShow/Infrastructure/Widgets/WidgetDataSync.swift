@@ -6,9 +6,6 @@ import WidgetKit
 // Both surfaces share the cover cache, so pruning keeps the union of their sources.
 
 enum WidgetDataSync {
-    static let widgetKind = BeforeShowWidgetKind.homeCountdown
-    static let lockScreenWidgetKind = BeforeShowWidgetKind.lockScreenCountdown
-
     @MainActor private static var syncGeneration: UInt64 = 0
     @MainActor private static var widgetReloadGeneration: UInt64 = 0
 

@@ -192,8 +192,6 @@ final class ArchitectureModuleTests: XCTestCase {
             state.countdownText,
             BSLocalization.format("还有 %lld %@", Int64(23), BSLocalization.text("小时"))
         )
-        XCTAssertEqual(state.countdownNumber, "23")
-        XCTAssertEqual(state.countdownUnit, BSLocalization.text("小时"))
     }
 
     func testSharedCountdownRuleUsesCalendarDaysBeyond24Hours() throws {
@@ -250,30 +248,6 @@ final class ArchitectureModuleTests: XCTestCase {
         XCTAssertEqual(
             CountdownCopy.until(remainingSeconds: 3_599),
             BSLocalization.format("%lld 分钟后", Int64(59))
-        )
-    }
-
-    func testHomeStatusSaysOpeningTodayBeforeTodayShow() throws {
-        let start = Date(timeIntervalSince1970: 2_000_000_000)
-        let show = try Show(name: "今天开场", date: start, startTime: start)
-        let now = start.addingTimeInterval(-3_600)
-        let state = CurrentShowTimeState(show: show, now: now)
-
-        XCTAssertEqual(
-            HomeShowIdentityPresentation.statusText(for: state, now: now),
-            BSLocalization.text("今天开场")
-        )
-    }
-
-    func testHomeLiveStatusUsesStartedCopy() throws {
-        let start = Date(timeIntervalSince1970: 2_000_000_000)
-        let show = try Show(name: "进行中的现场", date: start, startTime: start)
-        let now = start.addingTimeInterval(3_600)
-        let state = CurrentShowTimeState(show: show, now: now)
-
-        XCTAssertEqual(
-            HomeShowIdentityPresentation.statusText(for: state, now: now),
-            BSLocalization.text("开场了")
         )
     }
 

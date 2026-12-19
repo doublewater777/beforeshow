@@ -20,16 +20,10 @@ SOURCE_ROOTS = ("BeforeShow", "BeforeShowWidgets", "Shared")
 TEST_ROOTS = ("BeforeShowTests", "BeforeShowUITests")
 
 OVERSIZE_LINE_PINS = {
-    "BeforeShow/Features/Listening/ListeningRoomCoordinator.swift": 1201,
-    "BeforeShowTests/ShowDraftTests.swift": 1_007,
-    "BeforeShowTests/TimetableImportTests.swift": 1_033,
-    "BeforeShow/Features/Listening/ListeningDisplayProjection.swift": 692,
-    "BeforeShow/Features/Timetable/TimetablePerformanceInspectorSheet.swift": 778,
-    "BeforeShow/Supporting/Debug/LiveAndWidgetShowcaseView.swift": 725,
-    "BeforeShow/Features/Timetable/TimetableSheet.swift": 688,
+    "BeforeShow/Features/Listening/ListeningRoomCoordinator.swift": 1158,
+    "BeforeShow/Features/Listening/ListeningDisplayProjection.swift": 670,
+    "BeforeShow/Features/Timetable/TimetableSheet.swift": 685,
     "BeforeShow/Features/Timetable/TimetableShareSheet.swift": 674,
-    "Shared/CurrentShowTimeState.swift": 636,
-    "BeforeShow/Supporting/Debug/DebugSampleShowSeeder.swift": 612,
 }
 
 # Once a hotspot has been retired, do not allow a later change to recreate it
@@ -396,21 +390,6 @@ FOOTPRINT_ARCHIVE_COVERS_FORBIDDEN_TOKENS = (
     "struct FootprintVisibility",
     "enum FootprintAlbumArtworkWriteback",
 )
-
-FOOTPRINT_ARCHIVE_VISIBILITY_FORBIDDEN_TOKENS = (
-    "enum FootprintArchiveRankingBuilder",
-    "final class FootprintCityCoordinateResolver",
-    "enum FootprintCoverResolver",
-    "enum FootprintAlbumArtworkWriteback",
-)
-
-FOOTPRINT_ARTIST_WRITEBACK_FORBIDDEN_TOKENS = (
-    "enum FootprintArchiveRankingBuilder",
-    "final class FootprintCityCoordinateResolver",
-    "enum FootprintCoverResolver",
-    "struct FootprintVisibility",
-)
-
 
 APP_AUDIO_SESSION_FORBIDDEN_TOKENS = (
     "import SwiftUI",
@@ -814,18 +793,6 @@ def check_presentation_boundaries(errors: list[str]) -> None:
         "BeforeShow/Features/Footprints/FootprintArchiveCovers.swift",
         FOOTPRINT_ARCHIVE_COVERS_FORBIDDEN_TOKENS,
         "Keep archive cover selection separate from city services, visibility policy, and artist media writeback.",
-        errors,
-    )
-    check_forbidden_tokens(
-        "BeforeShow/Features/Footprints/FootprintArchiveVisibility.swift",
-        FOOTPRINT_ARCHIVE_VISIBILITY_FORBIDDEN_TOKENS,
-        "Keep archive visibility policy separate from ranking, city services, cover resolution, and model writeback.",
-        errors,
-    )
-    check_forbidden_tokens(
-        "BeforeShow/Features/Footprints/FootprintArtistArtworkWriteback.swift",
-        FOOTPRINT_ARTIST_WRITEBACK_FORBIDDEN_TOKENS,
-        "Keep artist artwork model mutation as a narrow writeback helper rather than an archive aggregate.",
         errors,
     )
     check_forbidden_tokens(

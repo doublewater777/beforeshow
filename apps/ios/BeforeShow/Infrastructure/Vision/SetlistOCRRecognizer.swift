@@ -3,6 +3,13 @@ import CoreGraphics
 import UIKit
 import Vision
 
+struct TimetableOCRObservation: Equatable, Sendable {
+    let text: String
+    let boundingBox: CGRect // Vision normalized: (0,0) is bottom-left
+
+    var top: CGFloat { 1.0 - (boundingBox.origin.y + boundingBox.size.height) }
+}
+
 struct SetlistRecognitionResult: Equatable, Sendable {
     let artistName: String?
     let songTitles: [String]

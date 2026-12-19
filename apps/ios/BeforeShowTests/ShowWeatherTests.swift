@@ -70,7 +70,7 @@ final class ShowWeatherTests: XCTestCase {
             uvIndex: 7,
             lowCelsius: 20,
             highCelsius: 28,
-            isOutdoor: true
+            venueEnvironment: .outdoor
         )
         XCTAssertTrue(list.contains(where: { $0.id == "sunglasses" }))
     }
@@ -82,7 +82,7 @@ final class ShowWeatherTests: XCTestCase {
             uvIndex: 8,
             lowCelsius: 20,
             highCelsius: 28,
-            isOutdoor: false
+            venueEnvironment: .indoor
         )
         XCTAssertTrue(list.contains(where: { $0.id == "light_pack" }))
         XCTAssertFalse(list.contains(where: { $0.id == "sunglasses" }))
@@ -90,10 +90,10 @@ final class ShowWeatherTests: XCTestCase {
     }
 
     func testVenueOutdoorHeuristicsIdentifiesIndoorAndOutdoor() {
-        XCTAssertFalse(ShowWeatherAtmospherePolicy.isLikelyOutdoorVenue(name: "专场演出", venueName: "LiveShop Uni 由你现场", venueAddress: "杭州拱墅区"))
-        XCTAssertFalse(ShowWeatherAtmospherePolicy.isLikelyOutdoorVenue(name: "巡演", venueName: "MAO Livehouse", venueAddress: "上海"))
-        XCTAssertTrue(ShowWeatherAtmospherePolicy.isLikelyOutdoorVenue(name: "草莓音乐节", venueName: "大梅沙海滨公园", venueAddress: "深圳"))
-        XCTAssertTrue(ShowWeatherAtmospherePolicy.isLikelyOutdoorVenue(name: "露天摇滚夜", venueName: "市民广场", venueAddress: "北京"))
+        XCTAssertEqual(ShowWeatherAtmospherePolicy.resolveVenueEnvironment(name: "专场演出", venueName: "LiveShop Uni 由你现场", venueAddress: "杭州拱墅区"), .indoor)
+        XCTAssertEqual(ShowWeatherAtmospherePolicy.resolveVenueEnvironment(name: "巡演", venueName: "MAO Livehouse", venueAddress: "上海"), .indoor)
+        XCTAssertEqual(ShowWeatherAtmospherePolicy.resolveVenueEnvironment(name: "草莓音乐节", venueName: "大梅沙海滨公园", venueAddress: "深圳"), .outdoor)
+        XCTAssertEqual(ShowWeatherAtmospherePolicy.resolveVenueEnvironment(name: "露天摇滚夜", venueName: "市民广场", venueAddress: "北京"), .outdoor)
     }
 
     func testPackingListRecommendsJacketOnLargeTemperatureDifferential() {
@@ -205,42 +205,6 @@ final class ShowWeatherTests: XCTestCase {
         ) { error in
             XCTAssertEqual(error as? ShowWeatherError, .forecastUnavailable)
         }
-    }
-
-    @MainActor
-    func testMockWeatherServiceThrowsWhenConfigured() async throws {
-        let show = try Show(
-            name: "不止音乐节",
-            date: Date(),
-            startTime: Date(),
-            city: "深圳",
-            venueName: "大梅沙海滨公园"
-        )
-        let service = MockShowWeatherService(shouldThrowError: ShowWeatherError.forecastUnavailable)
-
-        do {
-            _ = try await service.fetchWeather(for: show)
-            XCTFail("Expected fetchWeather to throw error")
-        } catch {
-            XCTAssertEqual(error as? ShowWeatherError, .forecastUnavailable)
-        }
-    }
-
-    @MainActor
-    func testMockWeatherServiceReturnsStubbedDTO() async throws {
-        let show = try Show(
-            name: "不止音乐节",
-            date: Date(),
-            startTime: Date(),
-            city: "深圳",
-            venueName: "大梅沙海滨公园"
-        )
-        let service = MockShowWeatherService()
-        let weather = try await service.fetchWeather(for: show)
-
-        XCTAssertEqual(weather.temperatureCelsius, 26)
-        XCTAssertEqual(weather.tone, .sunsetGold)
-        XCTAssertEqual(service.cachedWeather(for: show.id)?.showID, show.id)
     }
 
     func testNotificationCopyWeatherIntegration() throws {

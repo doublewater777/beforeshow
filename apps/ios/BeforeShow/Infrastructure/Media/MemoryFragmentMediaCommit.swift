@@ -8,25 +8,7 @@ extension MemoryFragmentMediaStore {
             draftID: draftID,
             finalRelativeDirectory: finalRelativeDirectory,
             finalDirectory: finalDirectory,
-            media: media,
-            replaceExistingDirectory: true
-        )
-    }
-
-    func commitAdditions(
-        draftID: UUID,
-        showID: UUID,
-        fragmentID: UUID,
-        media: [MemoryDraftMedia]
-    ) throws -> [MemoryCommittedMedia] {
-        let finalRelativeDirectory = "\(showID.uuidString)/\(fragmentID.uuidString)"
-        let finalDirectory = location.url(for: finalRelativeDirectory)
-        return try copyStagingToFinal(
-            draftID: draftID,
-            finalRelativeDirectory: finalRelativeDirectory,
-            finalDirectory: finalDirectory,
-            media: media,
-            replaceExistingDirectory: false
+            media: media
         )
     }
 
@@ -44,8 +26,7 @@ extension MemoryFragmentMediaStore {
         draftID: UUID,
         finalRelativeDirectory: String,
         finalDirectory: URL,
-        media: [MemoryDraftMedia],
-        replaceExistingDirectory: Bool
+        media: [MemoryDraftMedia]
     ) throws -> [MemoryCommittedMedia] {
         let stagedDirectory = location.url(for: "Staging/\(draftID.uuidString)")
         guard fileManager.fileExists(atPath: stagedDirectory.path) else {
@@ -56,7 +37,7 @@ extension MemoryFragmentMediaStore {
             at: finalDirectory.deletingLastPathComponent(),
             withIntermediateDirectories: true
         )
-        if replaceExistingDirectory, fileManager.fileExists(atPath: finalDirectory.path) {
+        if fileManager.fileExists(atPath: finalDirectory.path) {
             try fileManager.removeItem(at: finalDirectory)
         }
         try fileManager.createDirectory(at: finalDirectory, withIntermediateDirectories: true)

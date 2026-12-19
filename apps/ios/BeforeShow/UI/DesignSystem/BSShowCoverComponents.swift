@@ -1,4 +1,3 @@
-import SafariServices
 import UIKit
 import SwiftUI
 
@@ -8,41 +7,15 @@ enum ShowCoverPlaceholderReason: Equatable {
     case failed
 }
 
-enum ShowCoverFallbackAlignment: Equatable {
-    case center
-
-    var swiftUIAlignment: Alignment {
-        switch self {
-        case .center: .center
-        }
-    }
-}
-
-struct ShowCoverFallbackPresentation: Equatable {
-    let assetName: String
-    let alignment: ShowCoverFallbackAlignment
-    let visibleTexts: [String]
-
-    init(reason: ShowCoverPlaceholderReason) {
-        assetName = "default_cover"
-        alignment = .center
-        visibleTexts = []
-    }
-}
-
 struct ShowCoverPlaceholderView: View {
     let reason: ShowCoverPlaceholderReason
 
-    private var presentation: ShowCoverFallbackPresentation {
-        ShowCoverFallbackPresentation(reason: reason)
-    }
-
     var body: some View {
         ZStack {
-            Image(presentation.assetName)
+            Image("default_cover")
                 .resizable()
                 .aspectRatio(contentMode: .fill)
-                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: presentation.alignment.swiftUIAlignment)
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .center)
                 .clipped()
 
             LinearGradient(
@@ -249,6 +222,3 @@ private struct ShowCoverAspectRatioModifier: ViewModifier {
         }
     }
 }
-
-
-/// 单头像缩略;库行(28pt)、详情页(40pt)、搜索候选(28pt)共用。

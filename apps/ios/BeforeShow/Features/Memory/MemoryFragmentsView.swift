@@ -1,5 +1,3 @@
-import AVFoundation
-import PhotosUI
 import SwiftData
 import SwiftUI
 import UIKit
@@ -61,16 +59,9 @@ struct MemoryFragmentsView: View {
     @State private var onUndoAction: (() -> Void)?
     @State private var undoDismissTask: Task<Void, Never>?
 
-    // Camera & PhotosPicker
-    @State private var isCameraPresented = false
-    @State private var isPhotosPickerPresented = false
-    @State private var pickedPhotoItems: [PhotosPickerItem] = []
+    @State private var captureSource: MemoryCreateSourceOption?
+    @State private var pendingBeforeFragmentIDs: Set<UUID> = []
     @State private var didHandlePendingCreate = false
-    @State private var cameraError: String?
-
-    // Undo storage
-    @State private var lastCreatedFragmentIDs: [UUID] = []
-    @State private var lastDeletedSnapshot: DeletedFragmentSnapshot?
 
     init(show: Show, pendingCreate: MemoryCreateSourceOption? = nil) {
         self.show = show
@@ -127,9 +118,9 @@ struct MemoryFragmentsView: View {
 
                 MemoryRollInputBar(
                     draftText: $draftText,
-                    onOpenLibrary: { isPhotosPickerPresented = true },
+                    onOpenLibrary: { startCapture(.library) },
                     onSubmitText: submitText,
-                    onShoot: openCamera
+                    onShoot: { startCapture(.camera) }
                 )
             }
             .padding(.horizontal, 16)
@@ -154,41 +145,13 @@ struct MemoryFragmentsView: View {
                 handleViewerDelete(deletedMoment)
             }
         }
-        .fullScreenCover(isPresented: $isCameraPresented) {
-            SystemMemoryCameraPicker { result in
-                isCameraPresented = false
-                guard case .photo(let data) = result else { return }
-                Task { @MainActor in
-                    await savePhoto(data)
-                }
+        .memoryCapture($captureSource, show: show) { saved in
+            let newFragIDs = fragments.filter { !pendingBeforeFragmentIDs.contains($0.id) }.map(\.id)
+            if !newFragIDs.isEmpty {
+                highlightAndToastNewMoments(fragmentIDs: newFragIDs)
+            } else if !saved {
+                UINotificationFeedbackGenerator().notificationOccurred(.error)
             }
-            .ignoresSafeArea()
-        }
-        .photosPicker(
-            isPresented: $isPhotosPickerPresented,
-            selection: $pickedPhotoItems,
-            selectionBehavior: .ordered,
-            matching: .any(of: [.images, .videos])
-        )
-        .onChange(of: pickedPhotoItems) { _, items in
-            guard !items.isEmpty else { return }
-            pickedPhotoItems = []
-            Task { @MainActor in
-                await saveLibraryItems(items)
-            }
-        }
-        .alert(
-            BSLocalization.text("无法继续"),
-            isPresented: Binding(get: { cameraError != nil }, set: { if !$0 { cameraError = nil } })
-        ) {
-            if AVCaptureDevice.authorizationStatus(for: .video) == .denied {
-                Button(BSLocalization.text("前往设置")) {
-                    if let url = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(url) }
-                }
-            }
-            Button(BSLocalization.text("知道了"), role: .cancel) {}
-        } message: {
-            Text(cameraError ?? "")
         }
         .task {
             handleInitialPendingCreate()
@@ -198,34 +161,16 @@ struct MemoryFragmentsView: View {
 
     // MARK: - Capture Handlers
 
-    private func openCamera() {
-        guard UIImagePickerController.isSourceTypeAvailable(.camera) else {
-            isPhotosPickerPresented = true
-            return
-        }
-        switch AVCaptureDevice.authorizationStatus(for: .video) {
-        case .authorized:
-            isCameraPresented = true
-        case .notDetermined:
-            Task { @MainActor in
-                if await AVCaptureDevice.requestAccess(for: .video) {
-                    isCameraPresented = true
-                } else {
-                    cameraError = BSLocalization.text("没有相机权限。你可以在系统设置中允许访问。")
-                }
-            }
-        default:
-            cameraError = BSLocalization.text("没有相机权限。你可以在系统设置中允许访问。")
-        }
+    private func startCapture(_ option: MemoryCreateSourceOption) {
+        pendingBeforeFragmentIDs = Set(fragments.map(\.id))
+        captureSource = option
     }
 
     private func handleInitialPendingCreate() {
         guard let pending = pendingCreate, !didHandlePendingCreate else { return }
         didHandlePendingCreate = true
-        if pending == .camera || pending == .quick {
-            openCamera()
-        } else if pending == .library {
-            isPhotosPickerPresented = true
+        if pending == .camera || pending == .library {
+            startCapture(pending)
         }
     }
 
@@ -245,28 +190,7 @@ struct MemoryFragmentsView: View {
         }
     }
 
-    private func savePhoto(_ data: Data) async {
-        let beforeFragmentIDs = Set(fragments.map(\.id))
-        do {
-            try await MemoryCaptureCoordinator.saveCameraPhoto(data, to: show, in: modelContext)
-            let newFragIDs = fragments.filter { !beforeFragmentIDs.contains($0.id) }.map(\.id)
-            highlightAndToastNewMoments(fragmentIDs: newFragIDs)
-        } catch {
-            UINotificationFeedbackGenerator().notificationOccurred(.error)
-        }
-    }
-
-    private func saveLibraryItems(_ items: [PhotosPickerItem]) async {
-        let beforeFragmentIDs = Set(fragments.map(\.id))
-        _ = await MemoryCaptureCoordinator.saveLibraryItems(items, to: show, in: modelContext)
-        let newFragIDs = fragments.filter { !beforeFragmentIDs.contains($0.id) }.map(\.id)
-        if !newFragIDs.isEmpty {
-            highlightAndToastNewMoments(fragmentIDs: newFragIDs)
-        }
-    }
-
     private func highlightAndToastNewMoments(fragmentIDs: [UUID]) {
-        lastCreatedFragmentIDs = fragmentIDs
         let newMoments = moments.filter { fragmentIDs.contains($0.fragment.id) }
         withAnimation(.spring(response: 0.5, dampingFraction: 0.7)) {
             newlyAddedIDs = Set(newMoments.map(\.id))
@@ -316,7 +240,6 @@ struct MemoryFragmentsView: View {
                 )
             }
         )
-        lastDeletedSnapshot = snapshot
 
         Task { @MainActor in
             try? await MemoryMomentEditing.delete(moment, in: modelContext)

@@ -1,22 +1,36 @@
 import Photos
+import SwiftUI
 import UIKit
 
 // MARK: - Footprint Photo Library
 
 enum FootprintPhotoSaveError: LocalizedError {
-    case rendererFailed
     case authorizationDenied
     case saveFailed
 
     var errorDescription: String? {
         switch self {
-        case .rendererFailed:
-            return BSLocalization.text("足迹图片生成失败，请重试。")
         case .authorizationDenied:
             return BSLocalization.text("没有照片添加权限，请在系统设置中允许 BeforeShow 添加照片。")
         case .saveFailed:
             return BSLocalization.text("照片保存失败，请重试。")
         }
+    }
+}
+
+enum FootprintShareImageExport {
+    @MainActor
+    static func render<Content: View>(
+        _ content: Content,
+        size: CGSize,
+        scale: CGFloat = 1
+    ) -> UIImage? {
+        let renderer = ImageRenderer(
+            content: content.frame(width: size.width, height: size.height)
+        )
+        renderer.proposedSize = ProposedViewSize(width: size.width, height: size.height)
+        renderer.scale = scale
+        return renderer.uiImage
     }
 }
 

@@ -5,7 +5,6 @@ import UIKit
 struct FootprintCoverView: View {
     let show: Show
     let cover: FootprintCover?
-    var showsMetadata = true
 
     var body: some View {
         Color.clear
@@ -38,12 +37,13 @@ struct FootprintResolvedCoverImage: View {
     var body: some View {
         switch resolvedCover.source {
         case let .local(url):
-            FootprintCoverLocalImage(url: url) {
+            FootprintCachedCoverImage(url: url, isLocal: true) {
                 FootprintTypographyCover(show: show, cover: resolvedCover)
             }
+            .bsMaskUserContent()
             .id(url)
         case let .remote(url):
-            FootprintCoverRemoteImage(url: url) {
+            FootprintCachedCoverImage(url: url, isLocal: false) {
                 FootprintTypographyCover(show: show, cover: resolvedCover)
             }
             .id(url)
@@ -53,15 +53,19 @@ struct FootprintResolvedCoverImage: View {
     }
 }
 
-private struct FootprintCoverLocalImage<Fallback: View>: View {
+private struct FootprintCachedCoverImage<Fallback: View>: View {
     let url: URL
+    let isLocal: Bool
     @ViewBuilder let fallback: Fallback
     @State private var image: UIImage?
 
-    init(url: URL, @ViewBuilder fallback: () -> Fallback) {
+    init(url: URL, isLocal: Bool, @ViewBuilder fallback: () -> Fallback) {
         self.url = url
+        self.isLocal = isLocal
         self.fallback = fallback()
-        _image = State(initialValue: FootprintLocalCoverCache.cached(url))
+        _image = State(initialValue: isLocal
+            ? FootprintLocalCoverCache.cached(url)
+            : ShowCoverImageCache.shared.memoryImage(for: url))
     }
 
     var body: some View {
@@ -74,12 +78,11 @@ private struct FootprintCoverLocalImage<Fallback: View>: View {
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .clipped()
-        // `.local` 封面全部来自用户现场素材（记忆照片 / 票根 /
-        // 本地封面文件），一律遮罩；远程 CDN 封面走 remote 分支，不遮。
-        .bsMaskUserContent()
         .task(id: url) {
             guard image == nil else { return }
-            image = await FootprintLocalCoverCache.image(at: url)
+            image = isLocal
+                ? await FootprintLocalCoverCache.image(at: url)
+                : await ShowCoverImageCache.shared.image(from: url)
         }
     }
 }
@@ -104,43 +107,15 @@ enum FootprintLocalCoverCache {
     }
 
     /// A full-width cover on a 3× screen needs about 1300 pixels; photos are often 4000.
-    nonisolated private static func decode(_ url: URL) -> UIImage? {
+    nonisolated static func decode(_ url: URL, maxPixelSize: Int = 1600, cacheImmediately: Bool = true) -> UIImage? {
         guard let source = CGImageSourceCreateWithURL(url as CFURL, nil) else { return nil }
-        let options: [CFString: Any] = [
+        var options: [CFString: Any] = [
             kCGImageSourceCreateThumbnailFromImageAlways: true,
             kCGImageSourceCreateThumbnailWithTransform: true,
-            kCGImageSourceShouldCacheImmediately: true,
-            kCGImageSourceThumbnailMaxPixelSize: 1600,
+            kCGImageSourceThumbnailMaxPixelSize: maxPixelSize,
         ]
+        if cacheImmediately { options[kCGImageSourceShouldCacheImmediately] = true }
         return CGImageSourceCreateThumbnailAtIndex(source, 0, options as CFDictionary).map { UIImage(cgImage: $0) }
-    }
-}
-
-private struct FootprintCoverRemoteImage<Fallback: View>: View {
-    let url: URL
-    @ViewBuilder let fallback: Fallback
-    @State private var image: UIImage?
-
-    init(url: URL, @ViewBuilder fallback: () -> Fallback) {
-        self.url = url
-        self.fallback = fallback()
-        _image = State(initialValue: ShowCoverImageCache.shared.memoryImage(for: url))
-    }
-
-    var body: some View {
-        Group {
-            if let image {
-                Image(uiImage: image).resizable().scaledToFill()
-            } else {
-                fallback
-            }
-        }
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .clipped()
-        .task(id: url) {
-            guard image == nil else { return }
-            image = await ShowCoverImageCache.shared.image(from: url)
-        }
     }
 }
 
@@ -150,7 +125,7 @@ struct FootprintTypographyCover: View {
 
     var body: some View {
         let city = FootprintTextNormalizer.nonEmptyTrimmed(show.city)?.uppercased() ?? "LIVE"
-        let date = footprintEnhancementFullDateText(show.effectiveDate, calendar: show.timingCalendar())
+        let date = footprintFullDateText(show.effectiveDate, calendar: show.timingCalendar())
         GeometryReader { proxy in
             let compact = proxy.size.width < 74
             ZStack(alignment: .topLeading) {

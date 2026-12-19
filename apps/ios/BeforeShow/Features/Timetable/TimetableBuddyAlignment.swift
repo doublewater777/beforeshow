@@ -5,13 +5,6 @@ import UIKit
 enum TimetableBuddyAlignment {
     static let prefix = "BEFORESHOW-PICKS|"
 
-    enum MatchKind: Equatable {
-        case together
-        case buddyOnly
-        case mineOnly
-        case none
-    }
-
     struct Summary {
         let together: [TimetablePerformance]
         let mineOnly: [TimetablePerformance]

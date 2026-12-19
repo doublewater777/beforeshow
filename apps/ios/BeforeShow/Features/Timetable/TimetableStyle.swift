@@ -81,7 +81,6 @@ struct TimetableDaySwitcher: View {
         let label: String
         let date: String
         var isToday = false
-        var issueCount = 0
     }
 
     let items: [Item]
@@ -128,7 +127,6 @@ struct TimetableDaySwitcher: View {
                                 HStack(spacing: 3) {
                                     Text(item.date).font(TimetableStyle.mono(10.5))
                                     if item.isToday { todayDot }
-                                    if item.issueCount > 0 { issueBadge(item.issueCount) }
                                 }
                                 .opacity(0.85)
                             }
@@ -139,7 +137,6 @@ struct TimetableDaySwitcher: View {
                                 Text(item.label).font(.system(size: isLandscape ? 12.5 : 14, weight: .bold))
                                 Text(item.date).font(TimetableStyle.mono(isLandscape ? 11.5 : 13))
                                 if item.isToday { todayDot }
-                                if item.issueCount > 0 { issueBadge(item.issueCount) }
                             }
                             .padding(.horizontal, isLandscape ? 10 : 14)
                             .frame(height: isLandscape ? 30 : 38)
@@ -171,14 +168,6 @@ struct TimetableDaySwitcher: View {
             .fill(TimetableStyle.now)
             .frame(width: 5, height: 5)
             .shadow(color: TimetableStyle.now.opacity(0.9), radius: 3)
-    }
-
-    private func issueBadge(_ count: Int) -> some View {
-        Text("\(count)")
-            .font(BSFont.V3.caption.weight(.bold))
-            .foregroundStyle(TimetableStyle.background)
-            .padding(.horizontal, BSSpacing.xs)
-            .background(Capsule().fill(TimetableStyle.attention))
     }
 }
 
@@ -264,16 +253,6 @@ struct TimetableArtistAvatar: View {
                 )
                 .frame(width: size, height: size)
         }
-    }
-}
-
-/// Privacy notice shown under import actions; timetable photos are processed securely.
-struct TimetableOnDeviceNote: View {
-    var body: some View {
-        Label(BSLocalization.text("时刻表图片仅用于排期整理，不存储个人信息"), systemImage: "lock.shield")
-            .font(.system(size: 12, weight: .semibold))
-            .foregroundStyle(TimetableStyle.dim)
-            .labelStyle(.titleAndIcon)
     }
 }
 

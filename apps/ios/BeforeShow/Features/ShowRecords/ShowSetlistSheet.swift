@@ -13,14 +13,14 @@ struct ShowSetlistSheet: View {
 
     @State private var items: [SetlistSongItem] = []
     @State private var draft = ""
-    @State private var isDraftFocused = false
     @State private var isCatalogPickerPresented = false
     @State private var selectedScreenshot: PhotosPickerItem?
-    @State private var isRecognizingScreenshot = false
     @State private var toggles = 0
     @State private var saveFailed = false
     @State private var playFeedback = false
+    #if DEBUG
     @State private var debugPhase: HomeShowPhase? = nil
+    #endif
     @State private var isExporting = false
 
     private struct SetlistSongItem: Identifiable {
@@ -33,7 +33,10 @@ struct ShowSetlistSheet: View {
     }
 
     private var phase: HomeShowPhase {
-        debugPhase ?? forcedPhase ?? HomeShowPhase(timeState: CurrentShowTimeState(timing: show.timingFields, calendar: show.timingCalendar(), now: Date()))
+        #if DEBUG
+        if let debugPhase { return debugPhase }
+        #endif
+        return forcedPhase ?? HomeShowPhase(timeState: CurrentShowTimeState(timing: show.timingFields, calendar: show.timingCalendar(), now: Date()))
     }
 
     private var isBefore: Bool { phase == .pre }
@@ -121,9 +124,9 @@ struct ShowSetlistSheet: View {
                             .font(.system(size: 11))
                             .foregroundStyle(BSColor.Stage.muted)
                     }
+                    #if DEBUG
                     .contentShape(Rectangle())
                     .onTapGesture(count: 2) {
-                        #if DEBUG
                         withAnimation {
                             switch phase {
                             case .pre: debugPhase = .live
@@ -131,8 +134,8 @@ struct ShowSetlistSheet: View {
                             case .ended, .inactive: debugPhase = .pre
                             }
                         }
-                        #endif
                     }
+                    #endif
                 }
                 BSChromeToolbarCloseButton(accessibilityLabel: "关闭") { dismiss() }
                 ToolbarItem(placement: .confirmationAction) {
@@ -432,25 +435,11 @@ struct ShowSetlistSheet: View {
     }
 
     private func processScreenshot(_ pickerItem: PhotosPickerItem) async {
-        isRecognizingScreenshot = true
-        defer { isRecognizingScreenshot = false }
         guard let data = try? await pickerItem.loadTransferable(type: Data.self),
               let image = UIImage(data: data) else { return }
         if let result = await SetlistOCRRecognizer.recognize(from: image, showArtist: show.artistNames.first) {
             let artist = result.artistName ?? show.artistNames.first ?? ""
-            for title in result.songTitles {
-                if !items.contains(where: { ShowSetlistRecording.normalized($0.title) == ShowSetlistRecording.normalized(title) }) {
-                    items.append(SetlistSongItem(
-                        id: UUID(),
-                        catalogSongID: nil,
-                        title: title,
-                        artistName: artist,
-                        wasPlayed: !isBefore,
-                        isExtra: false
-                    ))
-                }
-            }
-            toggles += 1
+            appendSongs(result.songTitles.map { ShowSetlistRecording.Song(catalogSongID: nil, title: $0, artistName: artist) })
         }
     }
 

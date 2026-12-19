@@ -10,7 +10,7 @@ final class ListeningLoadingTests: XCTestCase {
         let room = ListeningRoomCoordinator(
             context: container.mainContext,
             catalogService: ListeningFixtureCatalog(scenario: .singleFull),
-            artistSearchService: LoadingArtistSearch(),
+            artistSearchService: TestClosureArtistSearch { _ in try await Task.sleep(for: .seconds(5)); return [] },
             playbackFactory: { ListeningFixturePlayer(source: $0) }
         )
         let task = Task { await room.load(show: show) }
@@ -55,7 +55,7 @@ final class ListeningLoadingTests: XCTestCase {
         let room = ListeningRoomCoordinator(
             context: context,
             catalogService: catalog,
-            artistSearchService: EmptyArtistSearch(),
+            artistSearchService: TestClosureArtistSearch(),
             playbackFactory: { ListeningFixturePlayer(source: $0) }
         )
         let load = Task { await room.load(show: show) }
@@ -127,7 +127,7 @@ final class ListeningLoadingTests: XCTestCase {
         let room = ListeningRoomCoordinator(
             context: context,
             catalogService: catalog,
-            artistSearchService: EmptyArtistSearch(),
+            artistSearchService: TestClosureArtistSearch(),
             playbackFactory: { ListeningFixturePlayer(source: $0) }
         )
         defer {
@@ -183,7 +183,7 @@ final class ListeningLoadingTests: XCTestCase {
         let room = ListeningRoomCoordinator(
             context: context,
             catalogService: catalog,
-            artistSearchService: EmptyArtistSearch(),
+            artistSearchService: TestClosureArtistSearch(),
             playbackFactory: { ListeningFixturePlayer(source: $0) }
         )
         defer {
@@ -215,7 +215,7 @@ final class ListeningLoadingTests: XCTestCase {
         XCTAssertEqual(catalog.fullFetchArtistIDs, ["artist-6"])
         XCTAssertEqual(catalog.featuredPlaylistFetchCount, 1)
 
-        room.returnToWholeShow()
+        room.selectScope(.all)
         for _ in 0..<10 { await Task.yield() }
         XCTAssertEqual(catalog.fullFetchCount, 1, "returning to the compilation scope must not fetch other artists")
     }
@@ -279,7 +279,7 @@ final class ListeningLoadingTests: XCTestCase {
         try container.mainContext.save()
         let room = ListeningRoomCoordinator(
             context: container.mainContext, catalogService: GatedLargeFestivalCatalog(),
-            artistSearchService: EmptyArtistSearch(), playbackFactory: { ListeningFixturePlayer(source: $0) }
+            artistSearchService: TestClosureArtistSearch(), playbackFactory: { ListeningFixturePlayer(source: $0) }
         )
         defer { room.stop() }
         await room.load(show: show)
@@ -303,7 +303,7 @@ final class ListeningLoadingTests: XCTestCase {
         let catalog = GatedLargeFestivalCatalog()
         let room = ListeningRoomCoordinator(
             context: context, catalogService: catalog,
-            artistSearchService: EmptyArtistSearch(), playbackFactory: { ListeningFixturePlayer(source: $0) }
+            artistSearchService: TestClosureArtistSearch(), playbackFactory: { ListeningFixturePlayer(source: $0) }
         )
         return (container, catalog, room, show)
     }
@@ -341,7 +341,7 @@ final class ListeningLoadingTests: XCTestCase {
         let room = ListeningRoomCoordinator(
             context: context,
             catalogService: catalog,
-            artistSearchService: EmptyArtistSearch(),
+            artistSearchService: TestClosureArtistSearch(),
             playbackFactory: { ListeningFixturePlayer(source: $0) }
         )
         defer {
@@ -443,7 +443,7 @@ final class ListeningLoadingTests: XCTestCase {
 
         XCTAssertTrue(room.display.player.showsPauseControl)
         XCTAssertTrue(room.display.player.canPlayPause)
-        XCTAssertTrue(room.display.player.shouldRotateDisc)
+        XCTAssertTrue(room.display.player.isPlaybackActive)
 
         room.playPause()
         XCTAssertFalse(room.display.player.showsPauseControl)
@@ -466,7 +466,7 @@ final class ListeningLoadingTests: XCTestCase {
         let room = ListeningRoomCoordinator(
             context: context,
             catalogService: GatedLargeFestivalCatalog(),
-            artistSearchService: EmptyArtistSearch(),
+            artistSearchService: TestClosureArtistSearch(),
             playbackFactory: { _ in player }
         )
         await room.load(show: show)
@@ -488,7 +488,7 @@ final class ListeningLoadingTests: XCTestCase {
         let room = ListeningRoomCoordinator(
             context: container.mainContext,
             catalogService: ListeningFixtureCatalog(scenario: .singleFull),
-            artistSearchService: EmptyArtistSearch(),
+            artistSearchService: TestClosureArtistSearch(),
             playbackFactory: { _ in player }
         )
         defer { room.stop() }
@@ -534,17 +534,6 @@ final class ListeningLoadingTests: XCTestCase {
         }
         XCTFail("Loading state did not arrive")
     }
-}
-
-private struct LoadingArtistSearch: ArtistSearchServicing {
-    func searchArtists(query: String) async throws -> [RecognizedArtist] {
-        try await Task.sleep(for: .seconds(5))
-        return []
-    }
-}
-
-private struct EmptyArtistSearch: ArtistSearchServicing {
-    func searchArtists(query: String) async throws -> [RecognizedArtist] { [] }
 }
 
 private final class GatedLargeFestivalCatalog: ListeningMusicCatalogServicing, @unchecked Sendable {

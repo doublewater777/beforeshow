@@ -84,7 +84,7 @@ struct SharedShowImportHost: View {
     var body: some View {
         Color.clear
             .allowsHitTesting(false)
-            .bsToastOverlay(toast)
+            .bsToastOverlay($toast)
             .sheet(item: $prefilled) { item in
                 AddShowCoordinatorSheet(prefilledDraft: item.draft)
             }
@@ -105,7 +105,8 @@ struct SharedShowImportHost: View {
     private func importFromShareExtension() async {
         guard scenePhase == .active, !isOnboardingActive, prefilled == nil, let shared = ShareHandoff.take() else { return }
         guard let draft = await SharedShowImportRouting.draft(from: shared, linkParser: AddShowFlowView.defaultLinkParser()) else {
-            return showToast(BSLocalization.text("没能从分享内容里读出这场现场，请手动添加"))
+            toast = BSToastPayload(tone: .neutral, message: BSLocalization.text("没能从分享内容里读出这场现场，请手动添加"))
+            return
         }
         inbox.pending = SharedShowInbox.Pending(token: "share-extension-\(UUID().uuidString)", draft: draft)
     }
@@ -122,14 +123,5 @@ struct SharedShowImportHost: View {
             break
         }
         inbox.pending = nil
-    }
-
-    private func showToast(_ message: String) {
-        let payload = BSToastPayload(tone: .neutral, message: message)
-        toast = payload
-        Task { @MainActor in
-            try? await Task.sleep(for: .milliseconds(2200))
-            if toast == payload { toast = nil }
-        }
     }
 }

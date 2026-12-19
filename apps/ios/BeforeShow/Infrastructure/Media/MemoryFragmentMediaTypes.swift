@@ -80,20 +80,19 @@ enum MemoryMediaStoreError: Error {
     /// of space, otherwise returns the original error. Non-isolated so it can be used
     /// from `MemoryImportedFile.copied` (which runs outside the store actor).
     static func map(_ error: Error) -> Error {
-        let nsError = error as NSError
-        if nsError.domain == NSPOSIXErrorDomain && nsError.code == Int(ENOSPC) {
-            return Self.insufficientDiskSpace
-        }
-        if nsError.domain == NSCocoaErrorDomain && nsError.code == NSFileWriteOutOfSpaceError {
-            return Self.insufficientDiskSpace
-        }
-        return error
+        MemoryCapacity.isOutOfSpaceError(error) ? Self.insufficientDiskSpace : error
     }
 }
 
 /// Non-isolated disk-capacity checks, usable from `MemoryImportedFile.copied` and
 /// other non-actor sites that run before the store actor is involved.
 enum MemoryCapacity {
+    static func isOutOfSpaceError(_ error: Error) -> Bool {
+        let nsError = error as NSError
+        return (nsError.domain == NSPOSIXErrorDomain && nsError.code == Int(ENOSPC))
+            || (nsError.domain == NSCocoaErrorDomain && nsError.code == NSFileWriteOutOfSpaceError)
+    }
+
     static func availableBytes(at url: URL, fileManager: FileManager = .default) -> Int64? {
         // `volumeAvailableCapacityForImportantUsageKey` is a volume property, but
         // `URL.resourceValues` fails on a non-existent path. Resolve to the nearest
@@ -129,36 +128,6 @@ enum MemoryCapacity {
         }
         if available < required {
             throw MemoryMediaStoreError.insufficientDiskSpace
-        }
-    }
-}
-
-/// Single-permit async gate that makes media reconciliation and media commits
-/// mutually exclusive. Reconciliation builds its on-disk-valid set from a SwiftData
-/// snapshot while holding the gate; commits copy staging into the final directory and
-/// save to SwiftData while holding the gate. This removes the window in which a
-/// reconciliation snapshot taken before a commit's `save()` could delete that commit's
-/// just-copied files.
-actor MemoryMediaGate {
-    private var inUse = false
-    private var waiters: [CheckedContinuation<Void, Never>] = []
-
-    func acquire() async {
-        if !inUse {
-            inUse = true
-            return
-        }
-        await withCheckedContinuation { continuation in
-            waiters.append(continuation)
-        }
-    }
-
-    func release() {
-        if let next = waiters.first {
-            waiters.removeFirst()
-            next.resume()
-        } else {
-            inUse = false
         }
     }
 }

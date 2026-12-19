@@ -44,26 +44,24 @@ final class ArtistCatalogSnapshot {
         self.fetchedAt = fetchedAt
     }
 
-    func update(
-        artistName: String,
-        artworkURL: String?,
-        editorialText: String?,
-        genreNames: [String],
-        orderedSongIDs: [String],
-        topSongIDs: [String],
-        albumIDs: [String],
-        featuredPlaylists: [ListeningCatalogPlaylistPayload] = [],
-        fetchedAt: Date
-    ) {
-        self.artistName = artistName
-        self.artworkURL = artworkURL
-        self.editorialText = editorialText
-        self.genreNames = genreNames
-        self.orderedSongIDs = orderedSongIDs
-        self.topSongIDs = topSongIDs
-        self.albumIDs = albumIDs
-        self.featuredPlaylistsData = try? JSONEncoder().encode(featuredPlaylists)
-        self.fetchedAt = fetchedAt
+    convenience init(payload: ListeningArtistCatalogPayload) {
+        self.init(
+            artistID: payload.artistID, artistName: payload.artistName, artworkURL: payload.artworkURL,
+            editorialText: payload.editorialText, genreNames: payload.genreNames,
+            orderedSongIDs: payload.orderedSongIDs, topSongIDs: payload.topSongIDs,
+            albumIDs: payload.albumIDs, featuredPlaylists: [], fetchedAt: payload.fetchedAt
+        )
+    }
+
+    func apply(payload: ListeningArtistCatalogPayload) {
+        artistName = payload.artistName
+        artworkURL = payload.artworkURL
+        editorialText = payload.editorialText
+        genreNames = payload.genreNames
+        orderedSongIDs = payload.orderedSongIDs
+        topSongIDs = payload.topSongIDs
+        albumIDs = payload.albumIDs
+        fetchedAt = payload.fetchedAt
     }
 
     func updateFeaturedPlaylists(_ featuredPlaylists: [ListeningCatalogPlaylistPayload]) {

@@ -417,9 +417,9 @@ struct FootprintBookChapterPage: View {
         ZStack {
             Color(white: 0.02)
             VStack {
-                sprockets
+                FootprintFilmSprockets(holeWidth: 10, step: 18, height: 8)
                 Spacer(minLength: 0)
-                sprockets
+                FootprintFilmSprockets(holeWidth: 10, step: 18, height: 8)
             }
             .padding(.vertical, 6)
         }
@@ -430,18 +430,6 @@ struct FootprintBookChapterPage: View {
         }
         .clipped()
         .accessibilityHidden(true)
-    }
-
-    private var sprockets: some View {
-        Canvas { canvas, size in
-            guard size.width.isFinite, size.width > 0, size.height.isFinite, size.height > 0 else { return }
-            var x: CGFloat = 0
-            while x < size.width {
-                canvas.fill(Path(CGRect(x: x, y: 0, width: 10, height: size.height)), with: .color(FootprintRoomPalette.paper.opacity(0.18)))
-                x += 18
-            }
-        }
-        .frame(height: 8)
     }
 }
 

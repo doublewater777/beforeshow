@@ -8,7 +8,6 @@ struct BeforeShowAppCredentials: Equatable, Sendable {
 }
 
 enum BeforeShowCloudClientError: Error, Equatable {
-    case invalidRootURL
     case networkFailure
 }
 

@@ -55,7 +55,7 @@ struct MemoryCaptureModifier: ViewModifier {
                 }
             }
             .sheet(isPresented: $isTextPresented) {
-                MemoryLineSheet(title: BSLocalization.text("写一句"), initialText: "", allowsEmpty: false) { text in
+                MemoryLineSheet(title: BSLocalization.text("写一句")) { text in
                     try await MemoryCaptureCoordinator.saveText(text, to: show, in: modelContext)
                     onFinished(true)
                 }
@@ -107,7 +107,6 @@ extension View {
 
 /// 拍 / 相册 / 写一句, side by side so each is one tap away.
 struct MemoryCaptureBar: View {
-    var compact = false
     let onSelect: (MemoryCreateSourceOption) -> Void
 
     var body: some View {
@@ -115,11 +114,11 @@ struct MemoryCaptureBar: View {
             ForEach(MemoryCreateSourceOption.allCases, id: \.self) { option in
                 Button { onSelect(option) } label: {
                     HStack(spacing: 6) {
-                        Image(systemName: option.iconName).font(.system(size: compact ? 13 : 15, weight: .semibold))
-                        if !compact { Text(option.captureTitle).font(.system(size: 14, weight: .semibold)) }
+                        Image(systemName: option.iconName).font(.system(size: 15, weight: .semibold))
+                        Text(option.captureTitle).font(.system(size: 14, weight: .semibold))
                     }
                     .foregroundStyle(BSColor.Stage.foreground)
-                    .frame(maxWidth: .infinity, minHeight: compact ? 36 : 46)
+                    .frame(maxWidth: .infinity, minHeight: 46)
                     .background(Color.white.opacity(0.08), in: Capsule())
                     .contentShape(Capsule())
                 }
@@ -143,8 +142,6 @@ extension MemoryCreateSourceOption {
 /// One line for a memory: new text, or the caption under a photo. Saving closes it; errors stay here.
 struct MemoryLineSheet: View {
     let title: String
-    let initialText: String
-    let allowsEmpty: Bool
     let onSave: (String) async throws -> Void
 
     @Environment(\.dismiss) private var dismiss
@@ -176,7 +173,7 @@ struct MemoryLineSheet: View {
                 BSChromeToolbarCloseButton(accessibilityLabel: "取消") { dismiss() }
                 ToolbarItem(placement: .confirmationAction) {
                     Button { save() } label: { Image(systemName: "checkmark") }
-                        .disabled(isSaving || (!allowsEmpty && trimmed.isEmpty) || trimmed.count > 500)
+                        .disabled(isSaving || trimmed.isEmpty || trimmed.count > 500)
                         .accessibilityLabel(BSLocalization.text("完成"))
                 }
             }
@@ -184,7 +181,6 @@ struct MemoryLineSheet: View {
         .presentationDetents([.medium])
         .preferredColorScheme(.dark)
         .onAppear {
-            text = initialText
             isFocused = true
         }
     }

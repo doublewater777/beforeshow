@@ -25,11 +25,6 @@ final class ShareCardBylineTests: XCTestCase {
         try assertByline(in: image)
     }
 
-    func testFootprintPageExportCarriesByline() throws {
-        let page = FootprintPageExportView(title: "这些年", kicker: "") { Color.clear.frame(height: 200) }
-        try assertByline(in: render(page, size: CGSize(width: FootprintPageExportLayout.width, height: 360)))
-    }
-
     func testTimetablePosterCarriesByline() throws {
         let poster = TimetableFullPoster(
             identity: TimetableShareIdentity(name: "草莓音乐节", coverURL: nil),

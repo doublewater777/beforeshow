@@ -65,14 +65,6 @@ struct TimetablePerformanceInspectorSheet: View {
         return max(0, Int((seconds / 60).rounded()))
     }
 
-    private var isPlayingPreview: Bool {
-        TimetablePreviewPlayer.shared.isPlaying(performanceID: performance.id)
-    }
-
-    private var isLoadingPreview: Bool {
-        TimetablePreviewPlayer.shared.isLoading(performanceID: performance.id)
-    }
-
     private var activeTrackTitle: String? {
         TimetablePreviewPlayer.shared.currentTrackTitle(for: performance.id)
     }
@@ -118,7 +110,7 @@ struct TimetablePerformanceInspectorSheet: View {
             .scrollDismissesKeyboard(.interactively)
             .scrollContentBackground(.hidden)
             .overlay(alignment: .top) {
-                errorBanner
+                TimetableErrorBanner(message: $saveErrorMessage)
             }
             .task(id: "\(isEditing)|\(draftArtistName)|\(draftAppleMusicArtistID ?? "")|\(searchAttempt)") {
                 guard isEditing else { return }
@@ -305,75 +297,11 @@ struct TimetablePerformanceInspectorSheet: View {
     }
 
     private var previewPlayButton: some View {
-        Button {
-            TimetablePreviewPlayer.shared.toggle(
-                performanceID: performance.id,
-                artistName: isEditing ? draftArtistName : performance.artistName,
-                artistID: isEditing ? draftAppleMusicArtistID : performance.appleMusicArtistID
-            )
-        } label: {
-            ZStack {
-                Circle()
-                    .fill(isPlayingPreview ? TimetableStyle.mine.opacity(0.25) : Color.white.opacity(0.12))
-                    .frame(width: 44, height: 44)
-                if isLoadingPreview {
-                    ProgressView()
-                        .controlSize(.small)
-                        .tint(.white)
-                } else if isPlayingPreview {
-                    Image(systemName: "pause.fill")
-                        .font(.system(size: 16, weight: .bold))
-                        .foregroundStyle(TimetableStyle.mine)
-                } else {
-                    Image(systemName: TimetablePreviewPlayer.shared.failedPerformanceID == performance.id ? "arrow.clockwise" : "play.fill")
-                        .font(.system(size: 15, weight: .bold))
-                        .foregroundStyle(.white)
-                        .offset(x: 1)
-                }
-            }
-            .frame(width: 44, height: 44)
-            .contentShape(Circle())
-        }
-        .buttonStyle(.plain)
-        .accessibilityLabel(BSLocalization.text(isPlayingPreview ? "暂停试听" : "试听"))
-    }
-
-    @ViewBuilder
-    private var errorBanner: some View {
-        if let saveErrorMessage {
-            HStack(spacing: 8) {
-                Image(systemName: "exclamationmark.circle.fill")
-                    .font(.system(size: 14, weight: .semibold))
-                    .foregroundStyle(TimetableStyle.attention)
-                Text(saveErrorMessage)
-                    .font(BSFont.caption.weight(.medium))
-                    .foregroundStyle(TimetableStyle.foreground)
-            }
-            .padding(.horizontal, 16)
-            .padding(.vertical, 10)
-            .background(
-                Capsule()
-                    .fill(Color(red: 0.16, green: 0.16, blue: 0.18).opacity(0.96))
-                    .shadow(color: Color.black.opacity(0.35), radius: 10, y: 4)
-            )
-            .overlay(
-                Capsule()
-                    .strokeBorder(TimetableStyle.attention.opacity(0.35), lineWidth: 1)
-            )
-            .padding(.top, 8)
-            .transition(.move(edge: .top).combined(with: .opacity))
-            .onTapGesture {
-                withAnimation(.spring(response: 0.3, dampingFraction: 0.8)) {
-                    self.saveErrorMessage = nil
-                }
-            }
-            .task(id: saveErrorMessage) {
-                try? await Task.sleep(for: .seconds(3.5))
-                withAnimation(.spring(response: 0.3, dampingFraction: 0.8)) {
-                    self.saveErrorMessage = nil
-                }
-            }
-        }
+        TimetablePreviewPlayButton(
+            performanceID: performance.id,
+            artistName: isEditing ? draftArtistName : performance.artistName,
+            artistID: isEditing ? draftAppleMusicArtistID : performance.appleMusicArtistID
+        )
     }
 
     // MARK: - Editing Content (Editable Form)
@@ -496,184 +424,69 @@ struct TimetablePerformanceInspectorSheet: View {
         isSearchingLoading = false
         guard needsArtistSearch else { return }
         let name = draftArtistName
-        let query = name.trimmingCharacters(in: .whitespacesAndNewlines)
-        artistCandidates = ArtistNameMatching.searchCandidates(linker.savedCandidates(for: query))
         isSearchingLoading = true
-        do {
-            try await Task.sleep(for: .milliseconds(350))
-            let results = try await linker.candidates(for: query)
-            try Task.checkCancellation()
-            guard draftArtistName == name, draftAppleMusicArtistID == nil else { return }
-            artistCandidates = results
-            isSearchingLoading = false
-            if !isRelinking, let match = ArtistNameMatching.matchForTypedName(query, among: results) {
+        await TimetableArtistSearchHelper.search(
+            query: name,
+            linker: linker,
+            shouldContinue: { draftArtistName == name && draftAppleMusicArtistID == nil },
+            allowsAutoConnect: !isRelinking,
+            onSavedCandidates: { artistCandidates = $0 },
+            onResults: { artistCandidates = $0; isSearchingLoading = false },
+            onAutoConnect: { match in
                 draftArtistName = match.canonicalName
                 draftAppleMusicArtistID = match.id
                 draftArtistAvatarURL = match.avatarURL?.absoluteString
                 linker.rememberConnectedArtist(match)
-            }
-        } catch {
-            guard !Task.isCancelled else { return }
-            searchFailure = ArtistSearchFailureMessage(error: error)
-            isSearchingLoading = false
-        }
+            },
+            onFailure: { searchFailure = $0; isSearchingLoading = false }
+        )
     }
 
     // MARK: - Stage Selector
 
     private var stageSection: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            Text(BSLocalization.text("所属舞台"))
-                .font(.system(size: 13, weight: .medium))
-                .foregroundStyle(TimetableStyle.muted)
-                .padding(.horizontal, 4)
-
-            VStack(spacing: 0) {
-                if day.orderedStages.count <= 3 {
-                    HStack(spacing: 6) {
-                        ForEach(day.orderedStages) { stage in
-                            let isSelected = draftStageID == stage.id
-                            let color = TimetableStageLight.color(stage.sortOrder)
-                            Button {
-                                withAnimation(.spring(response: 0.35, dampingFraction: 0.75)) {
-                                    draftStageID = stage.id
-                                }
-                            } label: {
-                                HStack(spacing: 6) {
-                                    TimetableStageLight.marker(stage.sortOrder)
-                                        .fill(color)
-                                        .frame(width: 8, height: 8)
-                                    Text(stage.name)
-                                        .font(.system(size: 14, weight: isSelected ? .semibold : .medium))
-                                        .lineLimit(1)
-                                }
-                                .frame(maxWidth: .infinity)
-                                .padding(.vertical, 9)
-                                .background(
-                                    RoundedRectangle(cornerRadius: 10, style: .continuous)
-                                        .fill(isSelected ? color.opacity(0.18) : Color.white.opacity(0.04))
-                                )
-                                .overlay(
-                                    RoundedRectangle(cornerRadius: 10, style: .continuous)
-                                        .strokeBorder(isSelected ? color.opacity(0.6) : Color.clear, lineWidth: 1)
-                                )
-                                .foregroundStyle(isSelected ? TimetableStyle.foreground : TimetableStyle.muted)
-                            }
-                            .buttonStyle(.plain)
-                        }
-                    }
-                    .padding(8)
-                } else {
-                    ScrollView(.horizontal, showsIndicators: false) {
-                        HStack(spacing: 8) {
-                            ForEach(day.orderedStages) { stage in
-                                let isSelected = draftStageID == stage.id
-                                let color = TimetableStageLight.color(stage.sortOrder)
-                                Button {
-                                    withAnimation(.spring(response: 0.35, dampingFraction: 0.75)) {
-                                        draftStageID = stage.id
-                                    }
-                                } label: {
-                                    HStack(spacing: 6) {
-                                        TimetableStageLight.marker(stage.sortOrder)
-                                            .fill(color)
-                                            .frame(width: 8, height: 8)
-                                        Text(stage.name)
-                                            .font(.system(size: 14, weight: isSelected ? .semibold : .medium))
-                                    }
-                                    .padding(.horizontal, 14)
-                                    .padding(.vertical, 8)
-                                    .background(
-                                        Capsule()
-                                            .fill(isSelected ? color.opacity(0.2) : Color.white.opacity(0.06))
-                                    )
-                                    .overlay(
-                                        Capsule()
-                                            .strokeBorder(isSelected ? color.opacity(0.8) : Color.white.opacity(0.1), lineWidth: 1)
-                                    )
-                                    .foregroundStyle(isSelected ? TimetableStyle.foreground : TimetableStyle.muted)
-                                }
-                                .buttonStyle(.plain)
-                            }
-                        }
-                        .padding(.horizontal, 12)
-                        .padding(.vertical, 10)
-                    }
-                }
-            }
-            .background(
-                RoundedRectangle(cornerRadius: 16, style: .continuous)
-                    .fill(TimetableStyle.card)
-            )
-        }
+        TimetableStagePickerSection(
+            stages: day.orderedStages,
+            selectedStageID: draftStageID,
+            enclosedInCard: true
+        ) { draftStageID = $0 }
     }
 
     // MARK: - Time Section
 
     private var timeSection: some View {
-        VStack(alignment: .leading, spacing: 8) {
+        let range = day.performanceEditingRange(timeZone: timeZone)
+        return VStack(alignment: .leading, spacing: 8) {
             Text(BSLocalization.text("演出时段"))
                 .font(.system(size: 13, weight: .medium))
                 .foregroundStyle(TimetableStyle.muted)
                 .padding(.horizontal, 4)
 
             VStack(spacing: 0) {
-                // Starts At Row
+                timePickerRow(title: BSLocalization.text("开始"), systemImage: "clock", selection: $draftStartsAt, in: range)
+                Divider().padding(.leading, 16).overlay(Color.white.opacity(0.06))
+                timePickerRow(title: BSLocalization.text("结束"), systemImage: "clock.badge.checkmark", selection: $draftEndsAt, in: range)
+                Divider().padding(.leading, 16).overlay(Color.white.opacity(0.06))
                 HStack {
-                    Label(BSLocalization.text("开始"), systemImage: "clock")
-                        .font(.system(size: 15))
-                        .foregroundStyle(TimetableStyle.foreground)
-                    Spacer()
-                    DatePicker("", selection: $draftStartsAt, in: day.performanceEditingRange(timeZone: timeZone), displayedComponents: [.date, .hourAndMinute])
-                    .labelsHidden()
-                    .datePickerStyle(.compact)
-                    .environment(\.timeZone, timeZone)
-                }
-                .padding(.horizontal, 16)
-                .padding(.vertical, 10)
-
-                Divider()
-                    .padding(.leading, 16)
-                    .overlay(Color.white.opacity(0.06))
-
-                // Ends At Row
-                HStack {
-                    Label(BSLocalization.text("结束"), systemImage: "clock.badge.checkmark")
-                        .font(.system(size: 15))
-                        .foregroundStyle(TimetableStyle.foreground)
-                    Spacer()
-                    DatePicker("", selection: $draftEndsAt, in: day.performanceEditingRange(timeZone: timeZone), displayedComponents: [.date, .hourAndMinute])
-                    .labelsHidden()
-                    .datePickerStyle(.compact)
-                    .environment(\.timeZone, timeZone)
-                }
-                .padding(.horizontal, 16)
-                .padding(.vertical, 10)
-
-                Divider()
-                    .padding(.leading, 16)
-                    .overlay(Color.white.opacity(0.06))
-
-                // Duration Row
-                HStack {
-                    Text(BSLocalization.text("总时长"))
-                        .font(.system(size: 14))
-                        .foregroundStyle(TimetableStyle.muted)
-
+                    Text(BSLocalization.text("总时长")).font(.system(size: 14)).foregroundStyle(TimetableStyle.muted)
                     Text(BSLocalization.format("%d 分钟", durationMinutes))
-                        .font(TimetableStyle.mono(14, weight: .semibold))
-                        .foregroundStyle(TimetableStyle.mine)
-
+                        .font(TimetableStyle.mono(14, weight: .semibold)).foregroundStyle(TimetableStyle.mine)
                     Spacer()
                 }
-                .padding(.horizontal, 16)
-                .padding(.vertical, 10)
+                .padding(.horizontal, 16).padding(.vertical, 10)
             }
-            .background(
-                RoundedRectangle(cornerRadius: 16, style: .continuous)
-                    .fill(TimetableStyle.card)
-            )
+            .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(TimetableStyle.card))
         }
+    }
+
+    private func timePickerRow(title: String, systemImage: String, selection: Binding<Date>, in range: ClosedRange<Date>) -> some View {
+        HStack {
+            Label(title, systemImage: systemImage).font(.system(size: 15)).foregroundStyle(TimetableStyle.foreground)
+            Spacer()
+            DatePicker("", selection: selection, in: range, displayedComponents: [.date, .hourAndMinute])
+                .labelsHidden().datePickerStyle(.compact).environment(\.timeZone, timeZone)
+        }
+        .padding(.horizontal, 16).padding(.vertical, 10)
     }
 
     // MARK: - Confirmation & Committing

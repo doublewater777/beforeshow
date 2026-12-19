@@ -97,11 +97,6 @@ struct ShowWeatherAtmospherePolicy: Sendable {
         return .unspecified
     }
 
-    /// 场地室内/露天属性启发式判断
-    static func isLikelyOutdoorVenue(name: String, venueName: String?, venueAddress: String?) -> Bool {
-        resolveVenueEnvironment(name: name, venueName: venueName, venueAddress: venueAddress) != .indoor
-    }
-
     /// 根据现场气象指标生成针对性观演行装建议清单
     func generatePackingList(
         condition: ShowWeatherCondition,
@@ -111,18 +106,9 @@ struct ShowWeatherAtmospherePolicy: Sendable {
         highCelsius: Int,
         dispersalCelsius: Int? = nil,
         dispersalFeelsLike: Int? = nil,
-        venueEnvironment: VenueEnvironment? = nil,
-        isOutdoor: Bool? = nil
+        venueEnvironment: VenueEnvironment? = nil
     ) -> [ShowWeatherPackingItemDTO] {
-        let env: VenueEnvironment = {
-            if let explicitEnv = venueEnvironment {
-                return explicitEnv
-            }
-            if let outdoorBool = isOutdoor {
-                return outdoorBool ? .outdoor : .indoor
-            }
-            return .unspecified
-        }()
+        let env = venueEnvironment ?? .unspecified
         var items: [ShowWeatherPackingItemDTO] = []
 
         // 1. 雨天携带雨具（露天/未明确场景重点提示雨衣，室内提示便携雨伞）
@@ -224,10 +210,9 @@ struct ShowWeatherAtmospherePolicy: Sendable {
         dailyForecasts: [RawDayForecast],
         hourlyForecasts: [RawHourForecast],
         venueEnvironment: VenueEnvironment? = nil,
-        isOutdoor: Bool? = nil,
         now: Date = Date()
     ) throws -> ShowWeatherDTO {
-        let env = venueEnvironment ?? (isOutdoor.map { $0 ? .outdoor : .indoor } ?? .unspecified)
+        let env = venueEnvironment ?? .unspecified
         // 1. 查找演出所在日期的日预报
         guard let dayForecast = dailyForecasts.first(where: {
             calendar.isDate($0.date, inSameDayAs: showDate)

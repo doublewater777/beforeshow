@@ -109,7 +109,9 @@ struct FootprintLedgerView: View {
             dashed
             if let top = receipt.mostExpensive { extreme(BSLocalization.text("最贵"), top, amount: money(top.total)) }
             if receipt.lines.count > 1, let low = receipt.cheapest { extreme(BSLocalization.text("最省"), low, amount: money(low.total)) }
-            barcode.padding(.top, 12)
+            FootprintDecorativeBarcode(widths: Self.barcodeWidths, color: FootprintRoomPalette.receiptInk)
+                .frame(height: 24)
+                .padding(.top, 12)
         }
         .font(Self.mono)
         .foregroundStyle(FootprintRoomPalette.receiptInk)
@@ -151,21 +153,16 @@ struct FootprintLedgerView: View {
             .padding(.vertical, 10)
     }
 
-    private var barcode: some View {
-        Canvas { canvas, size in
-            guard size.width.isFinite, size.width > 0, size.height.isFinite, size.height > 0 else { return }
-            var x: CGFloat = 0
-            var seed: UInt64 = 7
-            while x < size.width {
-                seed = seed &* 6364136223846793005 &+ 1442695040888963407
-                let width: CGFloat = seed >> 62 == 0 ? 2 : 1
-                canvas.fill(Path(CGRect(x: x, y: 0, width: width, height: size.height)), with: .color(FootprintRoomPalette.receiptInk))
-                x += width + CGFloat(2 + (seed >> 61) % 3)
-            }
+    private static let barcodeWidths: [CGFloat] = {
+        var widths: [CGFloat] = []
+        var seed: UInt64 = 7
+        for _ in 0..<80 {
+            seed = seed &* 6364136223846793005 &+ 1442695040888963407
+            widths.append(seed >> 62 == 0 ? 2 : 1)
+            widths.append(CGFloat(1 + (seed >> 61) % 3))
         }
-        .frame(height: 24)
-        .accessibilityHidden(true)
-    }
+        return widths
+    }()
 
     private struct Line: Shape {
         func path(in rect: CGRect) -> Path {

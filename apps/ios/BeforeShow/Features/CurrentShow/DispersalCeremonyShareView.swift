@@ -81,29 +81,18 @@ struct DispersalShareStep: View {
             }
             .padding(.top, 4)
 
-            HStack(spacing: 9) {
-                exportButton(
-                    title: BSLocalization.text("保存图片"),
-                    isLoading: isSaving,
-                    isPrimary: false
-                ) {
-                    Task { await saveToPhotos() }
-                }
-
-                exportButton(
-                    title: BSLocalization.text("分享"),
-                    isLoading: isSharing,
-                    isPrimary: true
-                ) {
-                    Task { await shareImage() }
-                }
-            }
+            BSShareExportActionBar(
+                isSaving: isSaving,
+                isSharing: isSharing,
+                onSave: { Task { await saveToPhotos() } },
+                onShare: { Task { await shareImage() } }
+            )
             .padding(.horizontal, 20)
             .padding(.vertical, 12)
         }
         .navigationTitle(BSLocalization.text("散场评价"))
         .toolbar { toolbarContent }
-        .bsToastOverlay(toast, bottomPadding: 24)
+        .bsToastOverlay($toast, bottomPadding: 24)
         .background {
             ZStack {
                 BSColor.Stage.background.ignoresSafeArea()
@@ -200,34 +189,6 @@ struct DispersalShareStep: View {
         .shadow(color: .black.opacity(0.45), radius: 24, y: 10)
     }
 
-    private func exportButton(
-        title: String,
-        isLoading: Bool,
-        isPrimary: Bool,
-        action: @escaping () -> Void
-    ) -> some View {
-        let label = HStack(spacing: BSSpacing.sm) {
-            if isLoading {
-                ProgressView()
-                    .controlSize(.small)
-                    .tint(isPrimary ? BSColor.Stage.background : BSColor.Stage.foreground)
-            }
-            Text(title)
-        }
-        .frame(maxWidth: .infinity)
-
-        return Group {
-            if isPrimary {
-                Button(action: action) { label }
-                    .buttonStyle(BSPrimaryButtonStyle())
-            } else {
-                Button(action: action) { label }
-                    .buttonStyle(BSSecondaryButtonStyle())
-            }
-        }
-        .disabled(isBusy)
-    }
-
     @MainActor
     private func saveToPhotos() async {
         guard !isBusy else { return }
@@ -237,27 +198,8 @@ struct DispersalShareStep: View {
             isSaving = false
             onBusyChange(false)
         }
-
-        guard let image = await exportImage() else {
-            presentToast(
-                .failure,
-                message: BSLocalization.text("分享图片生成失败，请重试")
-            )
-            return
-        }
-
-        do {
-            try await FootprintPhotoLibrary.save(image)
+        toast = await BSShareImageExporter.saveToPhotos(render: exportImage) {
             ProductAnalytics.capture(.memoryCardShared(showID: show.id, materialCount: shareMaterialCount))
-            presentToast(
-                .success,
-                message: BSLocalization.text("已保存到相册")
-            )
-        } catch {
-            presentToast(
-                .failure,
-                message: BSLocalization.text("保存失败，请检查相册权限")
-            )
         }
     }
 
@@ -270,35 +212,14 @@ struct DispersalShareStep: View {
             isSharing = false
             onBusyChange(false)
         }
-
-        guard let image = await exportImage(),
-              let data = image.pngData() else {
-            presentToast(
-                .failure,
-                message: BSLocalization.text("分享图片生成失败，请重试")
-            )
-            return
-        }
-
-        let url = FileManager.default.temporaryDirectory
-            .appendingPathComponent("BeforeShow-dispersal-\(UUID().uuidString).png")
-
-        do {
-            try data.write(to: url, options: .atomic)
-            guard SystemPNGSharePresenter.present(url: url) else {
-                try? FileManager.default.removeItem(at: url)
-                presentToast(
-                    .failure,
-                    message: BSLocalization.text("系统分享面板暂时无法打开")
-                )
-                return
-            }
+        let failure = await BSShareImageExporter.sharePNG(
+            filePrefix: "BeforeShow-dispersal",
+            render: exportImage
+        ) {
             ProductAnalytics.capture(.memoryCardShared(showID: show.id, materialCount: shareMaterialCount))
-        } catch {
-            presentToast(
-                .failure,
-                message: BSLocalization.text("分享图片生成失败，请重试")
-            )
+        }
+        if let failure {
+            toast = failure
         }
     }
 
@@ -328,16 +249,5 @@ struct DispersalShareStep: View {
             ambientColor: ambient,
             customHeroImage: customHeroImage
         )
-    }
-
-    private func presentToast(_ tone: BSToastTone, message: String) {
-        let payload = BSToastPayload(tone: tone, message: message)
-        toast = payload
-        Task { @MainActor in
-            try? await Task.sleep(for: .milliseconds(2200))
-            if toast == payload {
-                toast = nil
-            }
-        }
     }
 }

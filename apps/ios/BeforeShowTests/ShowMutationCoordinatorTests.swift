@@ -12,8 +12,6 @@ final class ShowMutationCoordinatorTests: XCTestCase {
             Show.self,
             CurrentShowSelection.self,
             NotificationSchedulingState.self,
-            ShowOpeningFamiliarityBaseline.self,
-            ShowOpeningArtistTier.self,
             ShowArtistListeningPreference.self
         ]
         return try ModelContainer(

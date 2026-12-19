@@ -7,7 +7,7 @@ actor MemoryFragmentMediaStore {
     let fileManager: FileManager
     /// Serializes media commits against reconciliation so a stale reconciliation
     /// snapshot can never delete a concurrent commit's just-copied files.
-    private let gate = MemoryMediaGate()
+    private let gate = LocalMediaCommitGate()
 
     init(location: MemoryMediaLocation, fileManager: FileManager = .default) {
         self.location = location

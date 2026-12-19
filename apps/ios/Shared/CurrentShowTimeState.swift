@@ -31,9 +31,6 @@ struct CurrentShowTimeState: Equatable {
     let hasKnownEffectiveDate: Bool
     let isDatedPostponement: Bool
     let countdownText: String
-    let countdownNumber: String
-    let countdownUnit: String
-    let helperText: String
 
     init(
         timing: ShowTimingFields,
@@ -213,20 +210,14 @@ struct CurrentShowTimeState: Equatable {
         self.endBoundary = resolvedBoundary
         self.kind = resolvedKind
 
-        let countdown = Self.countdownCopy(
+        self.countdownText = Self.countdownText(
             kind: resolvedKind,
             dayDistance: daysToFirst,
             startTime: resolvedStart,
             endBoundary: resolvedBoundary,
-            nextSessionStartsAt: resolvedNextStart,
             now: now,
-            retentionDays: retentionDays,
             calendar: eventCalendar
         )
-        self.countdownText = countdown.text
-        self.countdownNumber = countdown.number
-        self.countdownUnit = countdown.unit
-        self.helperText = countdown.helper
     }
 
     var isAutomaticallySelectable: Bool {
@@ -445,23 +436,19 @@ struct CurrentShowTimeState: Equatable {
         return (components.hour ?? 0) * 60 + (components.minute ?? 0)
     }
 
-    private static func countdownCopy(
+    private static func countdownText(
         kind: CurrentShowTimeKind,
         dayDistance: Int,
         startTime: Date?,
         endBoundary: Date?,
-        nextSessionStartsAt: Date?,
         now: Date,
-        retentionDays: Int,
         calendar: Calendar
-    ) -> (text: String, number: String, unit: String, helper: String) {
+    ) -> String {
         switch kind {
         case .canceled:
-            let copy = BSLocalization.text("这场现场已取消，记录仍会留在我的现场。")
-            return (copy, "-", BSLocalization.text("已取消"), copy)
+            return BSLocalization.text("这场现场已取消，记录仍会留在我的现场。")
         case .postponed:
-            let copy = BSLocalization.text("新的日期还没确定，倒计时先暂停。")
-            return (copy, "-", BSLocalization.text("待定"), copy)
+            return BSLocalization.text("新的日期还没确定，倒计时先暂停。")
         case .before:
             if let startTime {
                 let remaining = max(0, Int(startTime.timeIntervalSince(now)))
@@ -469,168 +456,36 @@ struct CurrentShowTimeState: Equatable {
                     remainingSeconds: remaining,
                     dayDistance: dayDistance
                 ) {
-                    return (
-                        BSLocalization.format("还有 %lld 天", Int64(days)),
-                        "\(days)",
-                        BSLocalization.format("天（按天数）", Int64(days)),
-                        BSLocalization.text("慢慢进入状态")
-                    )
+                    return BSLocalization.format("还有 %lld 天", Int64(days))
                 }
-
-                let parts = positiveTimeParts(from: now, to: startTime, calendar: calendar)
-                return (
-                    BSLocalization.format("还有 %lld %@", Int64(parts.value), parts.unit),
-                    "\(parts.value)",
-                    parts.unit,
-                    BSLocalization.text("出门之前，再确认一下")
-                )
+                let parts = positiveTimeParts(from: now, to: startTime)
+                return BSLocalization.format("还有 %lld %@", Int64(parts.value), parts.unit)
             }
-
-            return (
-                BSLocalization.format("还有 %lld 天", Int64(dayDistance)),
-                "\(dayDistance)",
-                BSLocalization.format("天（按天数）", Int64(dayDistance)),
-                BSLocalization.text("慢慢进入状态")
-            )
+            return BSLocalization.format("还有 %lld 天", Int64(dayDistance))
         case .today:
             if let startTime, now < startTime {
-                let parts = positiveTimeParts(from: now, to: startTime, calendar: calendar)
-                return (
-                    BSLocalization.format("还有 %lld %@", Int64(parts.value), parts.unit),
-                    "\(parts.value)",
-                    parts.unit,
-                    BSLocalization.text("出门之前，再确认一下")
-                )
+                let parts = positiveTimeParts(from: now, to: startTime)
+                return BSLocalization.format("还有 %lld %@", Int64(parts.value), parts.unit)
             }
-
             if let endBoundary, now < endBoundary, startTime != nil {
-                return (
-                    BSLocalization.text("正在现场"),
-                    BSLocalization.text("正在"),
-                    BSLocalization.text("现场"),
-                    BSLocalization.text("这场还没有真正结束")
-                )
+                return BSLocalization.text("正在现场")
             }
-
-            return (
-                BSLocalization.text("今天开场"),
-                "0",
-                BSLocalization.text("今天"),
-                BSLocalization.text("出门之前，再确认一下")
-            )
+            return BSLocalization.text("今天开场")
         case .dayEnded:
-            let helper: String
-            if let nextStart = nextSessionStartsAt {
-                let distance = FestivalDay.distance(from: now, to: nextStart, calendar: calendar)
-                let word = FestivalDay.word(for: nextStart, distance: distance, calendar: calendar)
-                let components = calendar.dateComponents([.hour, .minute], from: nextStart)
-                let clock = String(format: "%02d:%02d", components.hour ?? 0, components.minute ?? 0)
-                helper = BSLocalization.format("%@ %@ 再开", word, clock)
-            } else if let startTime,
-                      let nextStart = calendar.date(byAdding: .day, value: 1, to: startTime) {
-                let components = calendar.dateComponents([.hour, .minute], from: nextStart)
-                let clock = String(format: "%02d:%02d", components.hour ?? 0, components.minute ?? 0)
-                helper = BSLocalization.format("明天 %@ 再开", clock)
-            } else {
-                helper = BSLocalization.text("稍作休息，下次现场见")
-            }
-            return (
-                BSLocalization.text("今日已落幕"),
-                BSLocalization.text("今日"),
-                BSLocalization.text("已落幕"),
-                helper
-            )
+            return BSLocalization.text("今日已落幕")
         case .postShow:
-            let elapsedParts = endBoundary.map {
-                positiveTimeParts(from: $0, to: now, calendar: calendar)
-            }
-            let remainingText: String
-            if let endBoundary,
-               let retentionEnd = calendar.date(byAdding: .day, value: retentionDays, to: endBoundary) {
-                remainingText = BSLocalization.format(
-                    "停留期还剩 %@",
-                    remainingTimeText(from: now, to: retentionEnd, calendar: calendar)
-                )
-            } else {
-                remainingText = BSLocalization.text("这场还会在这里停留")
-            }
-            let helper = endBoundary.map {
-                "\(endBoundaryText(for: $0, calendar: calendar)) · \(remainingText)"
-            } ?? remainingText
-
-            if let elapsedParts, elapsedParts.totalHours < 1 {
-                return (
-                    BSLocalization.text("散场后停留期"),
-                    BSLocalization.text("刚"),
-                    BSLocalization.text("散场"),
-                    helper
-                )
-            }
-
-            if let elapsedParts, elapsedParts.totalHours < 24 {
-                return (
-                    BSLocalization.text("散场后停留期"),
-                    "\(elapsedParts.totalHours)",
-                    BSLocalization.text("小时前"),
-                    helper
-                )
-            }
-
-            let elapsedDays = max(0, calendar.dateComponents([.day], from: endBoundary ?? now, to: now).day ?? 0)
-            return (
-                BSLocalization.text("散场后停留期"),
-                "\(elapsedDays)",
-                BSLocalization.text("天前"),
-                helper
-            )
+            return BSLocalization.text("散场后停留期")
         case .ended:
-            return (
-                BSLocalization.text("已结束"),
-                "-",
-                BSLocalization.text("已结束"),
-                BSLocalization.text("这场已结束")
-            )
+            return BSLocalization.text("已结束")
         }
     }
 
-    private static func endBoundaryText(for date: Date, calendar: Calendar) -> String {
-        let components = calendar.dateComponents([.month, .day, .hour, .minute], from: date)
-        let month = components.month ?? 1
-        let day = components.day ?? 1
-        let hour = components.hour ?? 0
-        let minute = components.minute ?? 0
-        return BSLocalization.format(
-            "%lld月%lld日 %@ 结束",
-            Int64(month),
-            Int64(day),
-            String(format: "%02d:%02d", hour, minute)
-        )
-    }
-
-    private static func positiveTimeParts(
-        from start: Date,
-        to end: Date,
-        calendar: Calendar
-    ) -> (value: Int, unit: String, totalHours: Int) {
+    private static func positiveTimeParts(from start: Date, to end: Date) -> (value: Int, unit: String) {
         let seconds = max(0, Int(end.timeIntervalSince(start)))
         let totalHours = seconds / 3_600
         if totalHours >= 1 {
-            return (totalHours, BSLocalization.text("小时"), totalHours)
+            return (totalHours, BSLocalization.text("小时"))
         }
-
-        return (max(1, seconds / 60), BSLocalization.text("分钟"), totalHours)
-    }
-
-    private static func remainingTimeText(from start: Date, to end: Date, calendar: Calendar) -> String {
-        let seconds = max(0, Int(end.timeIntervalSince(start)))
-        let days = seconds / 86_400
-        let hours = (seconds % 86_400) / 3_600
-        if days > 0 {
-            return BSLocalization.format("%lld 天 %lld 小时", Int64(days), Int64(hours))
-        }
-        if hours > 0 {
-            return BSLocalization.format("%lld 小时", Int64(hours))
-        }
-        return BSLocalization.text("不到 1 小时")
+        return (max(1, seconds / 60), BSLocalization.text("分钟"))
     }
 }

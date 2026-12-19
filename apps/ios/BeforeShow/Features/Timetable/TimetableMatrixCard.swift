@@ -284,7 +284,7 @@ struct TimetableMatrixCard: View, Equatable {
     }
 
     private func playPreviewButton(size: CGFloat) -> some View {
-        TimetablePreviewPlayButton(performanceID: card.id, artistName: card.artistName, artistID: artistID, size: size)
+        TimetableCardPreviewPlayButton(performanceID: card.id, artistName: card.artistName, artistID: artistID, size: size)
     }
 
     private func name(compact: Bool, lines: Int) -> some View {
@@ -458,7 +458,7 @@ private struct TimetablePreviewToast: View {
     }
 }
 
-private struct TimetablePreviewPlayButton: View {
+private struct TimetableCardPreviewPlayButton: View {
     let performanceID: UUID
     let artistName: String
     let artistID: String?

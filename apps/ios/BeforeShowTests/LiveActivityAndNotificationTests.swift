@@ -505,7 +505,7 @@ final class LiveActivityAndNotificationTests: XCTestCase {
         XCTAssertEqual(content15.mode, .reminder)
         XCTAssertEqual(content15.kicker, "快开始了")
         XCTAssertEqual(content15.title, "Bonobo")
-        XCTAssertTrue(content15.subtitle?.contains("Green Stage") == true)
+        XCTAssertEqual(content15.lineup?.stage, "Green Stage")
 
         // At 16:00: show starts! Reminder expires and silently switches to .set (Now Playing)
         let stateStart = try XCTUnwrap(LiveActivityPlanner.desiredState(snapshot: festival, now: date(16, 0), coverFilename: nil)).state
@@ -633,35 +633,6 @@ final class LiveActivityAndNotificationTests: XCTestCase {
             now: date(15, 50)
         )
         XCTAssertFalse(lateHandover, "Late handover must be rejected")
-    }
-
-    func testConcurrentConsumptionOnlySucceedsOnce() async throws {
-        let ledger = LiveActivityReminderLedger()
-        let eventKey = PerformanceReminderEventKey(
-            showID: UUID().uuidString,
-            performanceID: UUID().uuidString,
-            scheduledStartsAt: date(16, 0)
-        )
-
-        _ = await ledger.completeHandover(eventKey: eventKey, planVersion: 1, now: date(15, 0))
-
-        // Trigger time is 15:45. Test consumption at 15:46
-        let now = date(15, 46)
-
-        // Simulate concurrent attempts (e.g. app foreground vs background remote task)
-        async let consume1 = ledger.tryConsume(eventKey: eventKey, by: .liveActivity, now: now)
-        async let consume2 = ledger.tryConsume(eventKey: eventKey, by: .liveActivity, now: now)
-        async let wrongChannel = ledger.tryConsume(eventKey: eventKey, by: .localNotification, now: now)
-
-        let (res1, res2, resWrong) = await (consume1, consume2, wrongChannel)
-
-        // Exactly one liveActivity consumption succeeds, wrong channel rejected
-        XCTAssertTrue(res1 != res2, "Exactly one concurrent consume must succeed")
-        XCTAssertFalse(resWrong, "Wrong channel cannot consume handed-over event")
-
-        // Subsequent consume attempt fails
-        let subsequent = await ledger.tryConsume(eventKey: eventKey, by: .liveActivity, now: now)
-        XCTAssertFalse(subsequent)
     }
 
     func testRevocationToLocalBeforeTriggerPoint() async throws {

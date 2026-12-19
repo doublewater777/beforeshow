@@ -146,7 +146,11 @@ struct FootprintTicketFace: View {
                         .font(.system(size: 10, design: .monospaced))
                         .foregroundStyle(Self.ink.opacity(0.75))
                     Spacer()
-                    FootprintTicketBarcode().frame(width: 54, height: 18)
+                    FootprintDecorativeBarcode(
+                        widths: [1, 2, 2, 1, 1, 3, 1, 1, 2, 1, 3, 2, 1, 1, 2, 2, 1, 3, 1, 2],
+                        color: Self.ink
+                    )
+                    .frame(width: 54, height: 18)
                 }
                 if isExport {
                     BSShareByline(tone: Self.ink.opacity(0.55)).padding(.top, 8)
@@ -169,22 +173,6 @@ struct FootprintTicketFace: View {
                 .frame(width: 2)
             }
         }
-    }
-}
-
-private struct FootprintTicketBarcode: View {
-    var body: some View {
-        Canvas { canvas, size in
-            let pattern: [CGFloat] = [1, 2, 2, 1, 1, 3, 1, 1, 2, 1, 3, 2, 1, 1, 2, 2, 1, 3, 1, 2]
-            var x: CGFloat = 0
-            for (index, width) in pattern.enumerated() where x < size.width {
-                if index % 2 == 0 {
-                    canvas.fill(Path(CGRect(x: x, y: 0, width: width, height: size.height)), with: .color(Color(red: 0.106, green: 0.102, blue: 0.09)))
-                }
-                x += width + 1
-            }
-        }
-        .accessibilityHidden(true)
     }
 }
 

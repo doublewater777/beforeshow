@@ -48,14 +48,10 @@ struct HomeCountdownLockup: View {
 
             // The date and time are already beside the number; only the venue follows the name,
             // and before doors the map module below carries the venue instead.
-            if identity.venueSummary != nil, phase != .pre {
-                ViewThatFits(in: .horizontal) {
-                    identityDetails(dateText: nil, venueSummary: identity.venueSummary, opensRoute: onOpenRoute != nil, stacked: false)
-                        .lineLimit(1)
-                        .fixedSize(horizontal: true, vertical: false)
-                    identityDetails(dateText: nil, venueSummary: identity.venueSummary, opensRoute: onOpenRoute != nil, stacked: true)
-                }
-                .padding(.top, 6)
+            if let venueSummary = identity.venueSummary, phase != .pre {
+                locationControl(venueSummary, opensRoute: onOpenRoute != nil)
+                    .lineLimit(2)
+                    .padding(.top, 6)
             }
 
             if let unlocks, !unlocks.isEmpty {
@@ -115,12 +111,6 @@ struct HomeCountdownLockup: View {
                     .lineLimit(1)
                     .minimumScaleFactor(0.6)
                     .padding(.vertical, -14)
-            } else if let headline = ticker.headline {
-                Text(headline)
-                    .font(BSFont.Editorial.serif(40))
-                    .foregroundStyle(ticker.tint)
-                    .lineLimit(2)
-                    .fixedSize(horizontal: false, vertical: true)
             }
             VStack(alignment: .leading, spacing: 4) {
                 if ticker.value != nil {
@@ -202,46 +192,6 @@ struct HomeCountdownLockup: View {
         if distance <= 1 { return BSLocalization.text("稍作休息，明天见") }
         if distance == 2 { return BSLocalization.text("稍作休息，后天见") }
         return BSLocalization.format("稍作休息，%@继续", FestivalDay.word(for: nextStart, distance: distance, calendar: eventCalendar))
-    }
-
-    @ViewBuilder
-    private func identityDetails(
-        dateText: String?,
-        venueSummary: String?,
-        opensRoute: Bool,
-        stacked: Bool
-    ) -> some View {
-        if stacked {
-            VStack(alignment: .leading, spacing: 3) {
-                if let dateText {
-                    identityDateText(dateText)
-                }
-                if let venueSummary {
-                    locationControl(venueSummary, opensRoute: opensRoute)
-                }
-            }
-            .lineLimit(2)
-        } else {
-            HStack(alignment: .firstTextBaseline, spacing: 0) {
-                if let dateText {
-                    identityDateText(dateText)
-                }
-                if dateText != nil, venueSummary != nil {
-                    Text(" · ")
-                        .font(.system(size: 12.5, weight: .regular))
-                        .foregroundStyle(BSColor.Stage.muted)
-                }
-                if let venueSummary {
-                    locationControl(venueSummary, opensRoute: opensRoute)
-                }
-            }
-        }
-    }
-
-    private func identityDateText(_ value: String) -> some View {
-        Text(value)
-            .font(.system(size: 12.5, weight: .regular))
-            .foregroundStyle(BSColor.Stage.muted)
     }
 
     @ViewBuilder

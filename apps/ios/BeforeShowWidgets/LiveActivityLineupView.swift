@@ -5,7 +5,7 @@ import WidgetKit
 // 信息顺序:① 谁在演(头像 + 大字艺人名)② 谁同时在演 ③ 下一场几点、是谁。
 // 计时退到状态行右端小字;剩余交给进度条。
 
-private struct LiveActivityAvatar: View {
+struct LiveActivityAvatar: View {
     let filename: String?
     let name: String
     let size: CGFloat

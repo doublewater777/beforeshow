@@ -181,13 +181,11 @@ struct RevenueCatProSubscriptionStore: ProSubscriptionStore {
     private static func product(from package: Package) -> ProSubscriptionProduct? {
         let id = package.storeProduct.productIdentifier
         guard let plan = planForProductID[id] else { return nil }
-        let fallback = ProSubscriptionCatalog.defaultProducts.first { $0.id == id }
         return ProSubscriptionProduct(
             id: id,
             plan: plan,
             displayName: package.storeProduct.localizedTitle,
             priceText: package.storeProduct.localizedPriceString,
-            benefitCopy: fallback?.benefitCopy ?? [],
             isAvailable: true,
             perMonthEquivalentText: plan == .yearly
                 ? Self.perMonthEquivalentText(for: package.storeProduct)

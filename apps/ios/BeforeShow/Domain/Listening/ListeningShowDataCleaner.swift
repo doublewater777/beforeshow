@@ -10,12 +10,6 @@ enum ListeningShowDataCleaner {
         for row in try modelContext.fetch(FetchDescriptor<ShowArtistListeningPreference>()) where row.showID == showID {
             modelContext.delete(row)
         }
-        for row in try modelContext.fetch(FetchDescriptor<ShowOpeningFamiliarityBaseline>()) where row.showID == showID {
-            modelContext.delete(row)
-        }
-        for row in try modelContext.fetch(FetchDescriptor<ShowOpeningArtistTier>()) where row.showID == showID {
-            modelContext.delete(row)
-        }
         for row in try modelContext.fetch(FetchDescriptor<ShowSetlistMemory>()) where row.showID == showID {
             modelContext.delete(row)
         }
@@ -31,14 +25,23 @@ enum ListeningShowDataCleaner {
         for row in try modelContext.fetch(FetchDescriptor<ShowArtistListeningPreference>()) where !validShowIDs.contains(row.showID) {
             modelContext.delete(row)
         }
-        for row in try modelContext.fetch(FetchDescriptor<ShowOpeningFamiliarityBaseline>()) where !validShowIDs.contains(row.showID) {
-            modelContext.delete(row)
-        }
-        for row in try modelContext.fetch(FetchDescriptor<ShowOpeningArtistTier>()) where !validShowIDs.contains(row.showID) {
-            modelContext.delete(row)
-        }
         for row in try modelContext.fetch(FetchDescriptor<ShowSetlistMemory>()) where !validShowIDs.contains(row.showID) {
             modelContext.delete(row)
         }
+    }
+}
+
+
+@MainActor
+enum ListeningLocalDataCleaner {
+    static func deleteAll(in modelContext: ModelContext) throws {
+        try modelContext.delete(model: ShowRecentListening.self)
+        try modelContext.delete(model: ListeningLoadedDiscState.self)
+        try modelContext.delete(model: ShowArtistListeningPreference.self)
+        try modelContext.delete(model: ShowSetlistMemory.self)
+        try modelContext.delete(model: SongFamiliarityRecord.self)
+        try modelContext.delete(model: ArtistCatalogSnapshot.self)
+        try modelContext.delete(model: CatalogSong.self)
+        try modelContext.delete(model: CatalogAlbum.self)
     }
 }

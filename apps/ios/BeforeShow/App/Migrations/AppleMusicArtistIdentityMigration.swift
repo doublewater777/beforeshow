@@ -32,8 +32,4 @@ enum AppleMusicArtistIdentityMigration {
             try? modelContext.save()
         }
     }
-
-    static func artistID(from rawURL: String) -> String? {
-        AppleMusicArtistIdentity.artistID(from: rawURL)
-    }
 }

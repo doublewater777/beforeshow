@@ -198,41 +198,12 @@ final class ShowDraftTests: XCTestCase {
         XCTAssertTrue(draft.recognizedFields.contains(.venueName))
     }
 
-    func testLocalLinkParserMarksDateAndPresentFieldsRecognized() throws {
-        let parser = ShowLinkDraftParser(calendar: calendar)
-
-        let draft = try parser.draft(
-            from: "https://detail.damai.cn/item.htm?date=2026-07-15&time=20:00&name=测试现场&city=上海&venue=测试场馆&artist=测试艺人"
-        )
-
-        XCTAssertEqual(
-            draft.recognizedFields,
-            [.name, .date, .startTime, .city, .venueName, .artist]
-        )
-    }
-
-    func testLocalLinkParserRejectsLookalikeHosts() {
-        let parser = ShowLinkDraftParser(calendar: calendar)
-
-        // 域名必须严格匹配官方域及其子域名，仿冒 / 包含式匹配都算不支持
-        XCTAssertThrowsError(try parser.draft(from: "https://notdamai.example.com/item?date=2026-07-15"))
-        XCTAssertThrowsError(try parser.draft(from: "https://damai.cn.evil.example/item?date=2026-07-15"))
-        XCTAssertThrowsError(try parser.draft(from: "https://showstart.com.evil.example/item?date=2026-07-15"))
-    }
-
-    func testLinkParserNormalizesBareHostWithoutScheme() throws {
+    func testLinkParserNormalizesBareHostWithoutScheme() {
         // UI 来源 chip 会补 https://；提交解析必须用同一规范化，否则 chip 成功但解析失败
         XCTAssertEqual(
             ShowLinkDraftParser.normalizedLink("detail.damai.cn/item.htm?date=2026-07-15&name=测试"),
             "https://detail.damai.cn/item.htm?date=2026-07-15&name=测试"
         )
-
-        let parser = ShowLinkDraftParser(calendar: calendar)
-        let draft = try parser.draft(
-            from: "detail.damai.cn/item.htm?date=2026-07-15&time=20:00&name=测试现场&city=上海&venue=测试场馆"
-        )
-        XCTAssertEqual(draft.name, "测试现场")
-        XCTAssertTrue(draft.recognizedFields.contains(.date))
     }
 
     func testRemoteShowLinkParsingServiceMarksProvenanceWithoutStartTime() async throws {
@@ -473,9 +444,7 @@ final class ShowDraftTests: XCTestCase {
             ShowLinkParsingError.unsupportedSource,
             ShowLinkParsingError.invalidResponse,
             ShowLinkParsingError.notAShow,
-            ShowLinkParsingError.parseFailed("incomplete"),
-            ShowLinkDraftParser.ParseError.unsupportedSource,
-            ShowLinkDraftParser.ParseError.missingDate
+            ShowLinkParsingError.parseFailed("incomplete")
         ]
 
         for error in errors {
@@ -570,15 +539,6 @@ final class ShowDraftTests: XCTestCase {
             Array(ShowLinkPlatformCatalog.guidePlatforms.prefix(2).map(\.id)),
             ["showstart", "damai"]
         )
-    }
-
-    func testLocalLinkParserOnlySupportsDamaiAndShowstart() throws {
-        let parser = ShowLinkDraftParser(calendar: calendar)
-
-        XCTAssertNoThrow(try parser.draft(from: "https://detail.damai.cn/item.htm?date=2026-07-15&time=20:00&name=测试现场"))
-        XCTAssertNoThrow(try parser.draft(from: "https://wap.showstart.com/activity/123?date=2026-07-15&time=20:00&name=测试现场"))
-        XCTAssertThrowsError(try parser.draft(from: "https://m.maoyan.com/asgard/shows/123?date=2026-07-15&time=20:00"))
-        XCTAssertThrowsError(try parser.draft(from: "https://www.livenation.cn/show/123?date=2026-07-15&time=20:00"))
     }
 
     func testShowstartSingleDayFestivalDraftCanSaveWithoutEndTime() throws {
@@ -880,14 +840,6 @@ final class ShowDraftTests: XCTestCase {
 
         XCTAssertNil(draft.startTime)
         XCTAssertThrowsError(try draft.makeShow())
-    }
-
-    func testLocalLinkParserRejectsDatesAndTimesThatFoundationWouldNormalize() {
-        let parser = ShowLinkDraftParser(calendar: calendar)
-
-        XCTAssertThrowsError(try parser.draft(
-            from: "https://detail.damai.cn/item.htm?date=2026-02-31&time=24:60"
-        ))
     }
 
     func testDraftWithoutStartTimeCannotCreateShow() {

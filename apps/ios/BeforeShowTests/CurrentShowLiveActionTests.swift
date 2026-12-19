@@ -60,7 +60,6 @@ final class CurrentShowLiveActionTests: XCTestCase {
     func testPostShowRetentionQuickActionsLeadWithDispersalCardEntry() {
         let unfinished = CurrentShowQuickAction.actions(
             for: .ended,
-            embedsRouteInLocation: true,
             isPostShowRetention: true,
             hasCompletedDispersalCeremony: false
         )
@@ -71,7 +70,6 @@ final class CurrentShowLiveActionTests: XCTestCase {
 
         let completed = CurrentShowQuickAction.actions(
             for: .ended,
-            embedsRouteInLocation: true,
             isPostShowRetention: true,
             hasCompletedDispersalCeremony: true
         )
@@ -81,7 +79,6 @@ final class CurrentShowLiveActionTests: XCTestCase {
 
         let archived = CurrentShowQuickAction.actions(
             for: .ended,
-            embedsRouteInLocation: true,
             isPostShowRetention: false,
             hasCompletedDispersalCeremony: true
         )
@@ -99,30 +96,6 @@ final class CurrentShowLiveActionTests: XCTestCase {
         XCTAssertEqual(CurrentShowQuickAction.deduplicated(actions, primaryAction: .route), [.companion, .timetable, .memoryFragments])
         XCTAssertEqual(CurrentShowQuickAction.deduplicated(actions, primaryAction: .listen), actions)
         XCTAssertEqual(CurrentShowQuickAction.deduplicated(actions, primaryAction: nil), actions)
-    }
-
-    func testQuickActionsOmitRouteWhenLocationEmbedsIt() {
-        XCTAssertFalse(
-            CurrentShowQuickAction.actions(for: .pre, embedsRouteInLocation: true)
-                .contains(.route)
-        )
-        XCTAssertTrue(
-            CurrentShowQuickAction.actions(for: .pre, embedsRouteInLocation: false)
-                .contains(.route)
-        )
-        XCTAssertEqual(
-            CurrentShowQuickAction.actions(
-                for: .live,
-                embedsRouteInLocation: true
-            ).last,
-            .endShow
-        )
-        XCTAssertFalse(
-            CurrentShowQuickAction.actions(
-                for: .live,
-                embedsRouteInLocation: true
-            ).contains(.route)
-        )
     }
 
     // MARK: Module order

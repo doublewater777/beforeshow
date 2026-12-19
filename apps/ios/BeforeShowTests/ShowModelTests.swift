@@ -151,7 +151,7 @@ final class ShowModelTests: XCTestCase {
             now: makeDate(year: 2026, month: 7, day: 9, hour: 1, minute: 30, calendar: calendar)
         )
         XCTAssertEqual(afterEnd.kind, .postShow)
-        XCTAssertEqual(afterEnd.helperText, "7月9日 01:00 结束 · 停留期还剩 2 天 23 小时")
+        XCTAssertEqual(afterEnd.endBoundary, makeDate(year: 2026, month: 7, day: 9, hour: 1, minute: 0, calendar: calendar))
 
         let afterRetention = CurrentShowTimeState(
             show: show,
@@ -188,7 +188,7 @@ final class ShowModelTests: XCTestCase {
             now: makeDate(year: 2026, month: 7, day: 8, hour: 23, minute: 31, calendar: calendar)
         )
         XCTAssertEqual(afterFallbackEnd.kind, .postShow)
-        XCTAssertTrue(afterFallbackEnd.helperText.contains("23:30"))
+        XCTAssertEqual(afterFallbackEnd.endBoundary, makeDate(year: 2026, month: 7, day: 8, hour: 23, minute: 30, calendar: calendar))
     }
 
     func testConfirmedEndOverridesEstimatedBoundaryAndCanBeUndone() throws {
@@ -282,13 +282,9 @@ final class ShowModelTests: XCTestCase {
         )
         XCTAssertEqual(middleNight.kind, .dayEnded)
         XCTAssertEqual(middleNight.countdownText, "今日已落幕")
-        XCTAssertEqual(middleNight.helperText, "明天 13:00 再开")
         XCTAssertEqual(middleNight.title, "今日已落幕")
         XCTAssertTrue(middleNight.isAutomaticallySelectable)
-        XCTAssertEqual(
-            HomeShowPhase(timeState: middleNight).kickerText(city: "上海", timeState: middleNight),
-            "今日已落幕"
-        )
+        XCTAssertEqual(HomeShowPhase(timeState: middleNight), .ended)
 
         let lastLive = CurrentShowTimeState(
             show: show,
@@ -304,7 +300,7 @@ final class ShowModelTests: XCTestCase {
             now: makeDate(year: 2026, month: 8, day: 17, hour: 23, minute: 0, calendar: calendar)
         )
         XCTAssertEqual(afterLast.kind, .postShow)
-        XCTAssertTrue(afterLast.helperText.contains("8月17日 22:00 结束"))
+        XCTAssertEqual(afterLast.endBoundary, makeDate(year: 2026, month: 8, day: 17, hour: 22, minute: 0, calendar: calendar))
 
         let noEndClock = try Show(
             name: "三日音乐节",
@@ -540,14 +536,6 @@ final class ShowModelTests: XCTestCase {
         draft.endDate = makeDate(year: 2026, month: 8, day: 12, hour: 0, minute: 0, calendar: calendar)
         try show.apply(draft)
         XCTAssertNil(show.endedAt)
-    }
-
-    func testShowCoverFallbackUsesSplashImageWithoutMissingCoverCopy() {
-        let presentation = ShowCoverFallbackPresentation(reason: .noCover)
-
-        XCTAssertEqual(presentation.assetName, "default_cover")
-        XCTAssertEqual(presentation.alignment, .center)
-        XCTAssertTrue(presentation.visibleTexts.isEmpty)
     }
 
     func testTodayPhaseUsesTodayKind() throws {

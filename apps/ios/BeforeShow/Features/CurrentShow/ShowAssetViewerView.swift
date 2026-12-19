@@ -62,7 +62,7 @@ struct ShowAssetViewerView: View {
         .navigationBarTitleDisplayMode(.inline)
         .showTicketBrightnessBoost(enabled: kind == .ticket)
         .toolbar { manageMenu }
-        .bsToastOverlay(toast, bottomPadding: 36)
+        .bsToastOverlay($toast, bottomPadding: 36)
         .task(id: "\(asset.relativePath)|\(asset.updatedAt.timeIntervalSince1970)") {
             image = nil
             await loadImage()
@@ -193,13 +193,6 @@ struct ShowAssetViewerView: View {
     }
 
     private func presentToast(_ tone: BSToastTone, message: String) {
-        let payload = BSToastPayload(tone: tone, message: message)
-        toast = payload
-        Task { @MainActor in
-            try? await Task.sleep(for: .milliseconds(2200))
-            if toast == payload {
-                toast = nil
-            }
-        }
+        toast = BSToastPayload(tone: tone, message: message)
     }
 }

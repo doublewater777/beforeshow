@@ -7,10 +7,6 @@ struct GeocodedCoordinate: Equatable, Sendable {
     let longitude: Double
 }
 
-protocol Geocoding: Sendable {
-    func resolve(city: String?, address: String?) async throws -> GeocodedCoordinate?
-}
-
 final class GeocodeCache: @unchecked Sendable {
     private static let ttl: TimeInterval = 24 * 60 * 60
     private static let keyPrefix = "mapGeocode."
@@ -53,7 +49,7 @@ final class GeocodeCache: @unchecked Sendable {
     }
 }
 
-final class MapKitGeocoding: Geocoding {
+final class MapKitGeocoding: Sendable {
     private let cache: GeocodeCache
 
     init(cache: GeocodeCache = GeocodeCache()) {

@@ -31,17 +31,10 @@ enum BSListeningTokens {
     static let headline = Font.headline
     static let badge = Font.system(size: 10, weight: .semibold)
     static let sleevePalette: [Color] = [BSColor.Accent.warm, BSColor.Accent.info, BSColor.Accent.violet, BSColor.Accent.prepare]
-    static let paper = Color(red: 0.96, green: 0.92, blue: 0.81)
     static let ink = Color(red: 0.11, green: 0.11, blue: 0.12)
-    static let paperOpacity = 0.94
-    static let sleeveInsetFraction = 0.09
-    static let sleeveNumberFraction = 0.24
-    static let sleeveTitleFraction = 0.11
     static let pressDuration = 0.12
     static let releaseDuration = 0.18
     static let selectionAnimation = Animation.easeOut(duration: 0.22)
-    static let lightBlur: CGFloat = 58
-    static let playingLightOpacity = 0.82
 }
 
 /// Subtle press feedback shared by the listening controls.

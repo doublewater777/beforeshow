@@ -10,37 +10,6 @@ final class FootprintArchiveEnhancementTests: XCTestCase {
         return value
     }
 
-    func testMapZoomClampsPinchScaleToMapBounds() {
-        XCTAssertEqual(FootprintMapZoom.settledScale(current: 1, gesture: 1.4), 1.4, accuracy: 0.001)
-        XCTAssertEqual(FootprintMapZoom.settledScale(current: 1.6, gesture: 1.4), 1.7, accuracy: 0.001)
-        XCTAssertEqual(FootprintMapZoom.settledScale(current: 1.1, gesture: 0.5), 1, accuracy: 0.001)
-    }
-
-    func testYearActivityProvidesAllMonthsAndAccumulatesDuration() throws {
-        let first = try makeShow("一月现场", year: 2026, month: 1, durationHours: 2)
-        let second = try makeShow("三月现场", year: 2026, month: 3, durationHours: 3)
-        first.markEnded(at: date(2026, 1, 10, 22))
-        second.markEnded(at: date(2026, 3, 10, 23))
-
-        let archive = FootprintArchiveBuilder.make(
-            shows: [first, second],
-            now: date(2026, 8, 1, 12),
-            calendar: calendar
-        )
-
-        let activity = try XCTUnwrap(archive.yearActivity(for: 2026))
-
-        XCTAssertEqual(activity.months.count, 12)
-        XCTAssertEqual(activity.months.map(\.month), Array(1...12))
-        XCTAssertEqual(activity.months[0].showCount, 1)
-        XCTAssertEqual(activity.months[2].showCount, 1)
-        XCTAssertEqual(activity.months[1].showCount, 0)
-        XCTAssertEqual(activity.months[0].durationMinutes, 120)
-        XCTAssertEqual(activity.months[2].durationMinutes, 180)
-        XCTAssertEqual(activity.peakMonth?.month, 1)
-        XCTAssertEqual(activity.peakMonth?.showCount, 1)
-    }
-
     func testYearActivityTotalsDurationPerYearUsingShowDurationRules() throws {
         let january = try makeShow("一月现场", year: 2026, month: 1, durationHours: 2)
         let march = try makeShow("三月现场", year: 2026, month: 3, durationHours: 3)
@@ -57,9 +26,10 @@ final class FootprintArchiveEnhancementTests: XCTestCase {
             calendar: calendar
         )
 
-        XCTAssertEqual(archive.yearActivity(for: 2026)?.totalShows, 3)
-        XCTAssertEqual(archive.yearActivity(for: 2026)?.totalDurationMinutes, 300)
-        XCTAssertEqual(archive.yearActivity(for: 2025)?.totalDurationMinutes, 240)
+        let byYear = Dictionary(uniqueKeysWithValues: archive.allYearActivities.map { ($0.year, $0) })
+        XCTAssertEqual(byYear[2026]?.totalShows, 3)
+        XCTAssertEqual(byYear[2026]?.totalDurationMinutes, 300)
+        XCTAssertEqual(byYear[2025]?.totalDurationMinutes, 240)
         XCTAssertEqual(archive.allYearActivities.reduce(0) { $0 + $1.totalDurationMinutes }, archive.totalDurationMinutes)
     }
 
@@ -68,108 +38,6 @@ final class FootprintArchiveEnhancementTests: XCTestCase {
         XCTAssertEqual(FootprintYearsView.summaryText(showCount: 1, durationMinutes: 45), "1 场 · 45 分钟")
         XCTAssertEqual(FootprintYearsView.summaryText(showCount: 2, durationMinutes: 5 * 60 + 20), "2 场 · 5 小时")
         XCTAssertEqual(FootprintYearsView.summaryText(showCount: 9, durationMinutes: 110 * 60), "9 场 · 4 天 14 小时")
-    }
-
-    func testArchiveItemsExposeContextAndChronologicalShowIDs() throws {
-        let latest = try makeShow("最近一场", year: 2026, month: 6, durationHours: 2, artist: "A", venue: "场馆一")
-        let first = try makeShow("最早一场", year: 2024, month: 6, durationHours: 2, artist: "A", venue: "场馆二")
-        latest.markEnded(at: date(2026, 6, 10, 22))
-        first.markEnded(at: date(2024, 6, 10, 22))
-
-        let archive = FootprintArchiveBuilder.make(
-            shows: [latest, first],
-            now: date(2026, 8, 1, 12),
-            calendar: calendar
-        )
-
-        let artist = try XCTUnwrap(archive.artistArchiveItems.first)
-        let city = try XCTUnwrap(archive.cityArchiveItems.first)
-        let venue = try XCTUnwrap(archive.venueArchiveItems.first)
-
-        XCTAssertEqual(artist.showIDs, [first.id, latest.id])
-        XCTAssertEqual(artist.yearSpan, FootprintYearSpan(first: 2024, latest: 2026))
-        XCTAssertEqual(city.venueCount, 2)
-        XCTAssertEqual(venue.cities, ["上海"])
-        XCTAssertTrue(venue.isRevisited == false)
-    }
-
-    func testArtistArchiveKeepsRecognizedArtworkURL() throws {
-        let show = try makeShow(
-            "有头像的现场",
-            year: 2026,
-            month: 6,
-            durationHours: 2,
-            artist: "陈奕迅",
-            venue: "场馆"
-        )
-        show.artists = [ArtistSlot(name: "陈奕迅", avatarURL: "https://example.com/eason.jpg")]
-        show.markEnded(at: date(2026, 6, 10, 22))
-
-        let archive = FootprintArchiveBuilder.make(
-            shows: [show],
-            now: date(2026, 8, 1, 12),
-            calendar: calendar
-        )
-
-        XCTAssertEqual(
-            archive.artistArchiveItems.first?.artworkURL,
-            URL(string: "https://example.com/eason.jpg")
-        )
-    }
-
-    func testArtistArtworkPolicyPrefersAvatarAndSkipsAlbumResolution() {
-        let avatar = URL(string: "https://example.com/avatar.jpg")!
-        let persistedAlbum = URL(string: "https://example.com/persisted-album.jpg")!
-        let resolvedAlbum = URL(string: "https://example.com/resolved-album.jpg")!
-
-        XCTAssertEqual(
-            FootprintArtistArtworkPolicy.displayURL(
-                avatarURL: avatar,
-                persistedAlbumURL: persistedAlbum,
-                resolvedAlbumURL: resolvedAlbum
-            ),
-            avatar
-        )
-        XCTAssertFalse(
-            FootprintArtistArtworkPolicy.shouldResolveAlbumArtwork(
-                avatarURL: avatar,
-                persistedAlbumURL: persistedAlbum
-            )
-        )
-    }
-
-    func testArtistArtworkPolicyFallsBackToPersistedThenResolvedAlbum() {
-        let persistedAlbum = URL(string: "https://example.com/persisted-album.jpg")!
-        let resolvedAlbum = URL(string: "https://example.com/resolved-album.jpg")!
-
-        XCTAssertEqual(
-            FootprintArtistArtworkPolicy.displayURL(
-                avatarURL: nil,
-                persistedAlbumURL: persistedAlbum,
-                resolvedAlbumURL: resolvedAlbum
-            ),
-            persistedAlbum
-        )
-        XCTAssertFalse(
-            FootprintArtistArtworkPolicy.shouldResolveAlbumArtwork(
-                avatarURL: nil,
-                persistedAlbumURL: persistedAlbum
-            )
-        )
-        XCTAssertEqual(
-            FootprintArtistArtworkPolicy.displayURL(
-                avatarURL: nil,
-                persistedAlbumURL: nil,
-                resolvedAlbumURL: resolvedAlbum
-            ),
-            resolvedAlbum
-        )
-        XCTAssertTrue(
-            FootprintArtistArtworkPolicy.shouldResolveAlbumArtwork(
-                avatarURL: nil,
-                persistedAlbumURL: nil
-            )
-        )
     }
 
     func testSameVenueNameInDifferentCitiesAreSeparateIdentities() throws {
@@ -212,53 +80,6 @@ final class FootprintArchiveEnhancementTests: XCTestCase {
         XCTAssertEqual(archive.venues.count, archive.venueArchiveItems.count)
     }
 
-    func testArtistArchiveUsesLaterPersistedAlbumArtworkWhenEarliestSlotIsNil() throws {
-        let first = try makeShow("早场", year: 2024, month: 6, durationHours: 2, artist: "A")
-        let later = try makeShow("晚场", year: 2026, month: 6, durationHours: 2, artist: "A")
-        first.artists = [ArtistSlot(name: "A", avatarURL: nil, albumArtworkURL: nil)]
-        later.artists = [ArtistSlot(name: "A", avatarURL: nil, albumArtworkURL: "https://example.com/later.jpg")]
-        first.markEnded(at: date(2024, 6, 10, 22))
-        later.markEnded(at: date(2026, 6, 10, 22))
-
-        let archive = FootprintArchiveBuilder.make(
-            shows: [later, first],
-            now: date(2026, 8, 1, 12),
-            calendar: calendar
-        )
-
-        XCTAssertEqual(
-            archive.artistArchiveItems.first?.albumArtworkURL,
-            URL(string: "https://example.com/later.jpg")
-        )
-    }
-
-    func testAlbumArtworkWritebackPersistsOntoMatchingNilSlots() throws {
-        let show = try makeShow("待写回", year: 2026, month: 6, durationHours: 2, artist: "陈奕迅")
-        show.markEnded(at: date(2026, 6, 10, 22))
-        let url = URL(string: "https://example.com/eason-album.jpg")!
-
-        let changed = FootprintAlbumArtworkWriteback.persist(
-            url,
-            artistName: "陈奕迅",
-            showIDs: [show.id],
-            in: [show]
-        )
-
-        XCTAssertTrue(changed)
-        XCTAssertEqual(show.artists.first?.albumArtworkURL, url.absoluteString)
-
-        // An identity selected while artwork was loading must reject the old writeback.
-        show.artists[0].albumArtworkURL = nil
-        show.artists[0].appleMusicArtistID = "123"
-        XCTAssertFalse(FootprintAlbumArtworkWriteback.persist(
-            url, artistName: "陈奕迅", showIDs: [show.id], in: [show]
-        ))
-        XCTAssertNil(show.artists.first?.albumArtworkURL)
-        XCTAssertTrue(FootprintAlbumArtworkWriteback.persist(
-            url, artistName: "陈奕迅", artistID: "123", showIDs: [show.id], in: [show]
-        ))
-    }
-
     func testArtistArchiveBreaksCountTiesByLatestShow() throws {
         let earlier = try makeShow("早看", year: 2025, month: 1, durationHours: 2, artist: "回声")
         let later = try makeShow("晚看", year: 2026, month: 6, durationHours: 2, artist: "极光")
@@ -271,81 +92,23 @@ final class FootprintArchiveEnhancementTests: XCTestCase {
             calendar: calendar
         )
 
-        XCTAssertEqual(archive.artistArchiveItems.map(\.name), ["极光", "回声"])
-        // Hero / 分享 / seed card 都消费 archive.artists,必须跟档案页同源。
-        XCTAssertEqual(archive.artists.first?.name, archive.artistArchiveItems.first?.name)
+        XCTAssertEqual(archive.artists.map(\.name), ["极光", "回声"])
     }
 
     func testRankingCacheInvalidatesAfterArtistMutation() throws {
         let show = try makeShow("缓存现场", year: 2026, month: 6, durationHours: 2, artist: "旧艺人")
         show.markEnded(at: date(2026, 6, 10, 22))
-        let archive = FootprintArchiveBuilder.make(
-            shows: [show],
-            now: date(2026, 8, 1, 12),
-            calendar: calendar
-        )
 
-        XCTAssertEqual(archive.artistArchiveItems.map(\.name), ["旧艺人"])
-        // Read twice first so the second read is definitely served from the cache.
-        XCTAssertEqual(archive.artistArchiveItems.map(\.name), ["旧艺人"])
+        XCTAssertEqual(FootprintArchiveRankingBuilder.artists(in: [show]).map(\.name), ["旧艺人"])
+        XCTAssertEqual(FootprintArchiveRankingBuilder.artists(in: [show]).map(\.name), ["旧艺人"])
 
         show.artists = [ArtistSlot(name: "新艺人", avatarURL: nil)]
 
         XCTAssertEqual(
-            archive.artistArchiveItems.map(\.name),
+            FootprintArchiveRankingBuilder.artists(in: [show]).map(\.name),
             ["新艺人"],
             "A cached ranking must invalidate when the underlying artist identity changes."
         )
-    }
-
-    func testArtistArchiveKeepsPersistedAlbumArtworkURL() throws {
-        let show = try makeShow(
-            "有专辑封面的现场",
-            year: 2026,
-            month: 6,
-            durationHours: 2,
-            artist: "陈奕迅",
-            venue: "场馆"
-        )
-        show.artists = [ArtistSlot(name: "陈奕迅", avatarURL: nil, albumArtworkURL: "https://example.com/eason-album.jpg")]
-        show.markEnded(at: date(2026, 6, 10, 22))
-
-        let archive = FootprintArchiveBuilder.make(
-            shows: [show],
-            now: date(2026, 8, 1, 12),
-            calendar: calendar
-        )
-
-        XCTAssertEqual(
-            archive.artistArchiveItems.first?.albumArtworkURL,
-            URL(string: "https://example.com/eason-album.jpg")
-        )
-    }
-
-    func testCoordinateProjectorPreservesGeographicOrdering() {
-        let cities = [
-            FootprintCityCoordinate(name: "西南", latitude: 22, longitude: 104),
-            FootprintCityCoordinate(name: "东北", latitude: 40, longitude: 122)
-        ]
-
-        let projected = FootprintCoordinateProjector.project(cities)
-
-        XCTAssertLessThan(try! XCTUnwrap(projected["西南"]?.x), try! XCTUnwrap(projected["东北"]?.x))
-        XCTAssertGreaterThan(try! XCTUnwrap(projected["西南"]?.y), try! XCTUnwrap(projected["东北"]?.y))
-    }
-
-    func testVisibilityEnablesTrendWithOneShow() throws {
-        let show = try makeShow("唯一现场", year: 2026, month: 1, durationHours: 2)
-        show.markEnded(at: date(2026, 1, 10, 22))
-        let archive = FootprintArchiveBuilder.make(
-            shows: [show],
-            now: date(2026, 8, 1, 12),
-            calendar: calendar
-        )
-
-        XCTAssertTrue(archive.visibility.isSeed)
-        XCTAssertTrue(archive.visibility.showsTrend)
-        XCTAssertFalse(archive.visibility.showsYearComparison)
     }
 
     func testCoverResolverPrefersOfficialCoverThenMemoryThenTicketThenArchive() throws {
@@ -389,41 +152,6 @@ final class FootprintArchiveEnhancementTests: XCTestCase {
         )
     }
 
-    func testCoverResolverMarksVideoMemoryFlagFromSourceMedia() throws {
-        let videoShow = try makeShow("视频记忆", year: 2026, month: 1, durationHours: 2)
-        let photoShow = try makeShow("照片记忆", year: 2026, month: 2, durationHours: 2)
-
-        let videoFragment = try MemoryFragment(showID: videoShow.id)
-        try videoFragment.appendMedia(MemoryMediaItem(
-            id: UUID(),
-            kind: .video,
-            relativePath: "\(videoShow.id.uuidString)/video.mov",
-            thumbnailRelativePath: nil,
-            contentTypeIdentifier: "public.movie",
-            videoDuration: 12,
-            sortOrder: 0
-        ))
-        let photoFragment = try MemoryFragment(showID: photoShow.id)
-        try photoFragment.appendMedia(MemoryMediaItem(
-            id: UUID(),
-            kind: .photo,
-            relativePath: "\(photoShow.id.uuidString)/photo.jpg",
-            thumbnailRelativePath: nil,
-            contentTypeIdentifier: "public.jpeg",
-            videoDuration: nil,
-            sortOrder: 0
-        ))
-
-        let covers = FootprintCoverResolver.resolve(
-            shows: [videoShow, photoShow],
-            fragments: [videoFragment, photoFragment],
-            assets: []
-        )
-
-        XCTAssertEqual(covers[videoShow.id]?.isVideoMemory, true)
-        XCTAssertEqual(covers[photoShow.id]?.isVideoMemory, false)
-    }
-
     func testVenueArchiveBreaksCountTiesByLatestShow() throws {
         let earlier = try makeShow("早场", year: 2025, month: 4, durationHours: 2, venue: "滇池草坪")
         let later = try makeShow("晚场", year: 2026, month: 6, durationHours: 2, venue: "奥体中心体育馆")
@@ -447,16 +175,14 @@ final class FootprintArchiveEnhancementTests: XCTestCase {
             count: 1,
             cities: ["上海"],
             showIDs: [UUID()],
-            latestShowDate: date(2026, 6, 10),
-            yearSpan: FootprintYearSpan(first: 2026, latest: 2026)
+            latestShowDate: date(2026, 6, 10)
         )
         let beijing = FootprintVenueArchiveItem(
             name: "体育馆",
             count: 1,
             cities: ["北京"],
             showIDs: [UUID()],
-            latestShowDate: date(2026, 3, 10),
-            yearSpan: FootprintYearSpan(first: 2026, latest: 2026)
+            latestShowDate: date(2026, 3, 10)
         )
 
         XCTAssertEqual(shanghai.rankItem.name, beijing.rankItem.name)

@@ -113,7 +113,6 @@ final class ProductAnalyticsTests: XCTestCase {
         XCTAssertEqual(ShowDraft(source: .screenshotOCR).analyticsMethod, "screenshot")
         XCTAssertEqual(ShowDraft(source: .link).analyticsMethod, "link")
         XCTAssertEqual(ShowDraft(source: .calendar).analyticsMethod, "calendar")
-        XCTAssertEqual(ShowDraft(source: .approvedCatalog).analyticsMethod, "approved_catalog")
 
         var fromApprovalLink = ShowDraft(source: .link)
         fromApprovalLink.approvalID = "gov-2026-001"

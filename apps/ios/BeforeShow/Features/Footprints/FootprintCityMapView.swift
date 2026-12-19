@@ -231,7 +231,7 @@ struct FootprintCityMapView: View {
 
     private func showCard(_ show: Show, showsVenue: Bool) -> some View {
         VStack(alignment: .leading, spacing: 6) {
-            FootprintCoverView(show: show, cover: covers[show.id], showsMetadata: false)
+            FootprintCoverView(show: show, cover: covers[show.id])
                 .frame(width: 96, height: 128)
                 .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
             Text(show.name)
@@ -351,7 +351,7 @@ private struct FootprintPosterPin: View {
                     }
                     Group {
                         if let show {
-                            FootprintCoverView(show: show, cover: cover, showsMetadata: false)
+                            FootprintCoverView(show: show, cover: cover)
                         } else {
                             Color(white: 0.2)
                         }

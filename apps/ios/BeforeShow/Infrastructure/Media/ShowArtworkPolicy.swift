@@ -32,7 +32,7 @@ enum ShowArtworkPolicy {
         resolver: ArtistAvatarResolver = .shared
     ) -> URL? {
         if let poster = posterURL(raw) { return poster }
-        guard ShowFlavor.inferred(name: name, venue: venue) != .festival, !isDoubleBill(name) else { return nil }
+        guard !ShowFlavor.isFestival(name: name, venue: venue), !isDoubleBill(name) else { return nil }
         let slots = Show.normalizedArtistSlots(artists)
         let ids = Set(slots.compactMap { AppleMusicArtistIdentity.artistID(for: $0) })
         let names = Set(slots.map { ArtistNameMatching.normalized($0.name) })

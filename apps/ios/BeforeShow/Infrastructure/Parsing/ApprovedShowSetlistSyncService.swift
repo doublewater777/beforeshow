@@ -44,7 +44,8 @@ struct ApprovedShowSetlistSyncService: Sendable {
         }
 
         // 3. 若本地无曲目且云函数未命中，再从官网实时 catalog.json 兜底拉取。
-        if !localHasSongs, let webShow = await fetchWebCatalogShow(id: rawID) {
+        if !localHasSongs,
+           let webShow = await ApprovedShowCatalogService(webHost: webHost, session: session).fetchWebCatalogShow(id: rawID) {
             ApprovedShowCatalogService.stage(webShow)
             apply(Self.adapt(webShow), approvalID: rawID, to: showID, in: modelContext)
         }
@@ -64,28 +65,6 @@ struct ApprovedShowSetlistSyncService: Sendable {
                 )
             }
         )
-    }
-
-    private func fetchWebCatalogShow(id: String) async -> ApprovedCatalogShow? {
-        var components = URLComponents()
-        components.scheme = "https"
-        components.host = webHost
-        components.path = "/approvals/catalog.json"
-        guard let url = components.url else { return nil }
-
-        var request = URLRequest(url: url)
-        request.httpMethod = "GET"
-        request.setValue("application/json", forHTTPHeaderField: "Accept")
-        request.timeoutInterval = 8
-
-        guard let (data, response) = try? await session.data(for: request),
-              let httpResponse = response as? HTTPURLResponse,
-              (200..<300).contains(httpResponse.statusCode),
-              let decoded = try? JSONDecoder().decode(WebCatalogEnvelope.self, from: data),
-              decoded.ok else {
-            return nil
-        }
-        return decoded.shows.first { $0.id == id }
     }
 
     private func fetchRemoteShow(id: String) async -> RemoteApprovedShow? {
@@ -232,11 +211,6 @@ struct ApprovedShowSetlistSyncService: Sendable {
             artistName: ArtistNameMatching.normalized(artist)
         )
     }
-}
-
-private struct WebCatalogEnvelope: Decodable {
-    let ok: Bool
-    let shows: [ApprovedCatalogShow]
 }
 
 private struct ApprovedShowEnvelope: Decodable {

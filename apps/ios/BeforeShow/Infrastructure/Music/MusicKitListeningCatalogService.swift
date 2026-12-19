@@ -113,25 +113,18 @@ struct MusicKitListeningCatalogService: ListeningMusicCatalogServicing {
             func enqueueNext() {
                 if let (index, source) = iterator.next() {
                     group.addTask {
-                        do {
-                            try Task.checkCancellation()
-                            let detailed = try await source.album.with([.tracks, .artists])
-                            let tracks = try await Self.allItems(from: detailed.tracks)
-                            let songs = tracks.compactMap { track -> Song? in
-                                guard case let .song(song) = track else { return nil }
-                                return song
-                            }
-                            guard ListeningCatalogAlbumDetailLoad.accepts(songCount: songs.count) else {
-                                throw ListeningCatalogError.incompleteCatalog(source.album.id.rawValue)
-                            }
-                            return (index, DetailedAlbum(
-                                album: detailed,
-                                isCompilation: source.isCompilation,
-                                songs: songs
-                            ))
-                        } catch {
-                            throw ListeningCatalogAlbumDetailLoad.propagate(error)
+                        try Task.checkCancellation()
+                        let detailed = try await source.album.with([.tracks, .artists])
+                        let tracks = try await Self.allItems(from: detailed.tracks)
+                        let songs = tracks.compactMap { track -> Song? in
+                            guard case let .song(song) = track else { return nil }
+                            return song
                         }
+                        return (index, DetailedAlbum(
+                            album: detailed,
+                            isCompilation: source.isCompilation,
+                            songs: songs
+                        ))
                     }
                 }
             }
@@ -446,17 +439,6 @@ struct MusicKitListeningCatalogService: ListeningMusicCatalogServicing {
         }
         guard !parts.isEmpty else { return nil }
         return parts.joined(separator: "\n\n")
-    }
-}
-
-enum ListeningCatalogAlbumDetailLoad {
-    /// An album with no songs is still a catalog record. A failed detail load is not.
-    static func accepts(songCount: Int) -> Bool {
-        songCount >= 0
-    }
-
-    static func propagate(_ error: Error) -> Error {
-        error
     }
 }
 

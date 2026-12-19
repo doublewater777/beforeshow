@@ -1,12 +1,8 @@
-import SafariServices
-import UIKit
 import SwiftUI
 
 enum BSColor {
     /// True black stage floor.
     static let background = Color.black
-    /// Elevated cards and sheets, just above black.
-    static let surface = Color(red: 0.10, green: 0.10, blue: 0.11)
     /// Slightly lifted surfaces for hover/pressed states.
     static let surfaceElevated = Color(red: 0.14, green: 0.14, blue: 0.15)
 
@@ -107,12 +103,8 @@ enum BSColor {
 
 enum BSFont {
     static let pageTitle = Font.system(size: 32, weight: .bold)
-    /// Massive countdown / hero numbers.
-    static let display = Font.system(size: 80, weight: .light, design: .default)
     /// Screen titles (current show name, large headings).
     static let heroTitle = Font.system(size: 32, weight: .light, design: .default)
-    /// Section headings.
-    static let title = Font.system(size: 22, weight: .regular, design: .default)
     /// Card titles and primary labels.
     static let headline = Font.system(size: 17, weight: .semibold, design: .default)
     /// Body copy.
@@ -125,10 +117,8 @@ enum BSFont {
     static let titleTracking: CGFloat = 2
 
     enum V3 {
-        static let display = Font.system(size: 40, weight: .light)
         static let title1 = Font.system(size: 28, weight: .semibold)
         static let title2 = Font.system(size: 22, weight: .semibold)
-        static let title3 = Font.system(size: 17, weight: .medium)
         static let body = Font.system(size: 15, weight: .regular)
         static let small = Font.system(size: 13, weight: .regular)
         static let caption = Font.system(size: 11, weight: .medium)
@@ -184,12 +174,9 @@ enum BSRadius {
     static let md: CGFloat = 14
     static let v3Medium: CGFloat = 16
     static let lg: CGFloat = 20
-    static let sheet: CGFloat = 24
-    static let pill: CGFloat = 999
 }
 
 enum BSMotion {
-    static let micro: TimeInterval = 0.16
     static let interface: TimeInterval = 0.22
     static let emphasis: TimeInterval = 0.60
 }
@@ -211,5 +198,3 @@ enum BSLayout {
     /// Maximum content width for comfortable reading on large displays (e.g. iPad).
     static let maxContentWidth: CGFloat = 600
 }
-
-// MARK: - Reusable View Modifiers

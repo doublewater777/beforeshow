@@ -1,47 +1,24 @@
 import Foundation
 import MapKit
 
-enum FootprintMapZoom {
-    static let minimum: CGFloat = 1
-    static let maximum: CGFloat = 1.7
-
-    static func settledScale(current: CGFloat, gesture: CGFloat) -> CGFloat {
-        min(max(current * gesture, minimum), maximum)
-    }
-}
-
 struct FootprintCityCoordinate: Codable, Equatable, Sendable {
     let name: String
     let latitude: Double
     let longitude: Double
 }
 
-struct FootprintProjectedCoordinate: Equatable, Sendable {
-    let x: Double
-    let y: Double
-}
+enum FootprintCoordinateCache {
+    static func load(forKey key: String, defaults: UserDefaults = .standard) -> [String: FootprintCityCoordinate] {
+        guard let data = defaults.data(forKey: key),
+              let decoded = try? JSONDecoder().decode([String: FootprintCityCoordinate].self, from: data) else {
+            return [:]
+        }
+        return decoded
+    }
 
-enum FootprintCoordinateProjector {
-    static func project(_ coordinates: [FootprintCityCoordinate]) -> [String: FootprintProjectedCoordinate] {
-        guard !coordinates.isEmpty else { return [:] }
-        let minLatitude = coordinates.map(\.latitude).min() ?? 0
-        let maxLatitude = coordinates.map(\.latitude).max() ?? 0
-        let minLongitude = coordinates.map(\.longitude).min() ?? 0
-        let maxLongitude = coordinates.map(\.longitude).max() ?? 0
-        let latitudeRange = maxLatitude - minLatitude
-        let longitudeRange = maxLongitude - minLongitude
-        let padding = 0.12
-        let usable = 1 - padding * 2
-
-        return Dictionary(uniqueKeysWithValues: coordinates.map { coordinate in
-            let x = longitudeRange == 0
-                ? 0.5
-                : padding + ((coordinate.longitude - minLongitude) / longitudeRange) * usable
-            let y = latitudeRange == 0
-                ? 0.5
-                : padding + ((maxLatitude - coordinate.latitude) / latitudeRange) * usable
-            return (coordinate.name, FootprintProjectedCoordinate(x: x, y: y))
-        })
+    static func save(_ cache: [String: FootprintCityCoordinate], forKey key: String, defaults: UserDefaults = .standard) {
+        guard let data = try? JSONEncoder().encode(cache) else { return }
+        defaults.set(data, forKey: key)
     }
 }
 
@@ -53,12 +30,7 @@ final class FootprintCityCoordinateResolver {
     private var cache: [String: FootprintCityCoordinate]
 
     private init(defaults: UserDefaults = .standard) {
-        if let data = defaults.data(forKey: cacheKey),
-           let decoded = try? JSONDecoder().decode([String: FootprintCityCoordinate].self, from: data) {
-            cache = decoded
-        } else {
-            cache = [:]
-        }
+        cache = FootprintCoordinateCache.load(forKey: cacheKey, defaults: defaults)
     }
 
     func coordinates(for cityNames: [String]) async -> [String: FootprintCityCoordinate] {
@@ -91,15 +63,8 @@ final class FootprintCityCoordinateResolver {
             return collected
         }
         if !resolved.isEmpty {
-            persist()
+            FootprintCoordinateCache.save(cache, forKey: cacheKey)
         }
-        return cache.filter { names.contains($0.key) }
-    }
-
-    /// Synchronous read of the in-memory cache — used to seed view state so
-    /// offscreen export renders (no time for `.task`) still place city pins.
-    func cachedCoordinates(for cityNames: [String]) -> [String: FootprintCityCoordinate] {
-        let names = Set(cityNames.compactMap(FootprintTextNormalizer.nonEmptyTrimmed))
         return cache.filter { names.contains($0.key) }
     }
 
@@ -122,10 +87,5 @@ final class FootprintCityCoordinateResolver {
         } catch {
             return nil
         }
-    }
-
-    private func persist(defaults: UserDefaults = .standard) {
-        guard let data = try? JSONEncoder().encode(cache) else { return }
-        defaults.set(data, forKey: cacheKey)
     }
 }

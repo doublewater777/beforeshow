@@ -21,7 +21,6 @@ final class AnalyticsInstallIDResolutionTests: XCTestCase {
             writeStatus: .succeeded("generated-id")
         )
         XCTAssertEqual(outcome.identifiedID, "existing-id")
-        XCTAssertNil(outcome.valueToPersist)
     }
 
     /// 写入成功：返回写入的那个 ID。
@@ -37,7 +36,6 @@ final class AnalyticsInstallIDResolutionTests: XCTestCase {
     func testWriteFailureYieldsNoIdentity() {
         let outcome = AnalyticsInstallIDResolution.resolve(existing: nil, writeStatus: .failed)
         XCTAssertNil(outcome.identifiedID)
-        XCTAssertNil(outcome.valueToPersist)
     }
 
     /// 读回空串等同不存在，不能当成身份上报。
@@ -57,7 +55,6 @@ final class AnalyticsInstallIDResolutionTests: XCTestCase {
             writeStatus: .succeeded("winner-id")
         )
         XCTAssertEqual(outcome.identifiedID, "winner-id")
-        XCTAssertNil(outcome.valueToPersist)
     }
 
     /// 重复条目存在但重读失败（项被删除 / 读不到）时不得上报新值：
@@ -65,7 +62,6 @@ final class AnalyticsInstallIDResolutionTests: XCTestCase {
     func testDuplicateItemUnreadableYieldsNoIdentity() {
         let outcome = AnalyticsInstallIDResolution.resolve(existing: nil, writeStatus: .failed)
         XCTAssertNil(outcome.identifiedID)
-        XCTAssertNil(outcome.valueToPersist)
     }
 
     /// 同一次竞争里输入的入参不会改变决策：已存在值始终优先。

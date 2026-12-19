@@ -44,12 +44,6 @@ struct CurrentShowSession {
         selectCurrentShow(from: shows, manualSelection: manualSelection, now: now)?.id == show.id
     }
 
-    /// Any persisted show can be explicitly chosen regardless of lifecycle state.
-    func isManuallySelectable(_ show: Show, now _: Date = Date()) -> Bool {
-        _ = show
-        return true
-    }
-
     func phase(for show: Show, now: Date = Date()) -> CurrentShowTimeState {
         CurrentShowTimeState(
             show: show,
@@ -61,21 +55,6 @@ struct CurrentShowSession {
 
     func snapshot(for show: Show, now: Date = Date()) -> CurrentShowSnapshot {
         CurrentShowSnapshot(show: show, phase: phase(for: show, now: now))
-    }
-
-    func resolve(
-        shows: [Show],
-        manualSelection: CurrentShowSelection? = nil,
-        now: Date = Date()
-    ) -> CurrentShowSnapshot? {
-        guard let show = selectCurrentShow(
-            from: shows,
-            manualSelection: manualSelection,
-            now: now
-        ) else {
-            return nil
-        }
-        return snapshot(for: show, now: now)
     }
 }
 

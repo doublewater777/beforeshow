@@ -15,8 +15,6 @@ enum ReminderDeliveryChannel: String, Codable, Equatable, Sendable {
 enum HandoverStatus: String, Codable, Equatable, Sendable {
     case pending
     case handedOver
-    case consumed
-    case revoked
 }
 
 struct PerformanceReminderEventKey: Hashable, Codable, Sendable {
@@ -46,20 +44,17 @@ struct PerformanceReminderRecord: Codable, Equatable, Sendable {
     var channel: ReminderDeliveryChannel
     var status: HandoverStatus
     var planVersion: Int?
-    var consumedAt: Date?
 
     init(
         eventKey: PerformanceReminderEventKey,
         channel: ReminderDeliveryChannel = .localNotification,
         status: HandoverStatus = .pending,
-        planVersion: Int? = nil,
-        consumedAt: Date? = nil
+        planVersion: Int? = nil
     ) {
         self.eventKey = eventKey
         self.channel = channel
         self.status = status
         self.planVersion = planVersion
-        self.consumedAt = consumedAt
     }
 }
 
@@ -107,29 +102,6 @@ actor LiveActivityReminderLedger {
         return true
     }
 
-    /// 尝试消费主动提醒（唯一消费入口，限制并发且仅触发一次）
-    func tryConsume(
-        eventKey: PerformanceReminderEventKey,
-        by channel: ReminderDeliveryChannel,
-        now: Date
-    ) -> Bool {
-        var current = record(for: eventKey)
-        // 必须通道匹配，且状态尚未被消费
-        guard current.channel == channel else { return false }
-        guard current.status != .consumed && current.status != .revoked else { return false }
-
-        let reminderStart = eventKey.scheduledStartsAt.addingTimeInterval(-15 * 60)
-        // 有效窗口为开演前 15 分钟至开演时刻
-        guard now >= reminderStart && now < eventKey.scheduledStartsAt else {
-            return false
-        }
-
-        current.status = .consumed
-        current.consumedAt = now
-        records[eventKey.stableIdentifier] = current
-        return true
-    }
-
     /// 撤销交接（例如活动失效时交回本地）
     func revokeToLocal(
         eventKey: PerformanceReminderEventKey,
@@ -145,18 +117,11 @@ actor LiveActivityReminderLedger {
         return true
     }
 
-    /// 取消想看或修改时间时废弃
-    func revoke(eventKey: PerformanceReminderEventKey) {
-        var current = record(for: eventKey)
-        current.status = .revoked
-        records[eventKey.stableIdentifier] = current
-    }
-
-    /// 检查指定通知标识符是否已交接给实时活动或已被消费
+    /// 检查指定通知标识符是否已交接给实时活动
     func isHandedOverOrConsumed(notificationIdentifier: String) -> Bool {
         records.values.contains { record in
             record.eventKey.notificationIdentifier == notificationIdentifier
-                && (record.status == .handedOver || record.status == .consumed)
+                && record.status == .handedOver
         }
     }
 

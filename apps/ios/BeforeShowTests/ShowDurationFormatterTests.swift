@@ -160,7 +160,7 @@ final class ShowDurationFormatterTests: XCTestCase {
         let archive = FootprintArchiveBuilder.make(shows: [historical, festival], now: day(2026, 9, 1), calendar: calendar)
 
         XCTAssertEqual(archive.totalDurationMinutes, 150 + 27 * 60)
-        XCTAssertEqual(archive.yearActivity(for: 2026)?.months[7].durationMinutes, 150 + 27 * 60)
+        XCTAssertEqual(archive.allYearActivities.first(where: { $0.year == 2026 })?.totalDurationMinutes, 150 + 27 * 60)
     }
 
     @MainActor

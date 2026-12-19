@@ -467,9 +467,6 @@ struct TimetableSheet: View {
             get: {
                 let days = timetable.orderedDays
                 if let selectedDayID, days.contains(where: { $0.id == selectedDayID }) { return selectedDayID }
-                #if DEBUG
-                if ProcessInfo.processInfo.arguments.contains("--timetable-day-2"), days.count > 1 { return days[1].id }
-                #endif
                 let now = Date()
                 let current = days.first { day in
                     let end = day.performances.map(\.endsAt).max() ?? day.date

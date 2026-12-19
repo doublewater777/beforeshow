@@ -131,7 +131,7 @@ final class MusicKitListeningPlaybackService: ListeningPlaybackServicing {
 
     private func ensureCurrent(_ generation: Int) throws {
         try Task.checkCancellation()
-        guard ListeningPlaybackLoadGate.canWrite(generation: generation, latest: loadGeneration) else {
+        guard generation == loadGeneration else {
             throw CancellationError()
         }
     }
@@ -236,11 +236,5 @@ final class MusicKitListeningPlaybackService: ListeningPlaybackServicing {
         for song in fetched {
             songsByID[song.id.rawValue] = song
         }
-    }
-}
-
-enum ListeningPlaybackLoadGate {
-    static func canWrite(generation: Int, latest: Int) -> Bool {
-        generation == latest
     }
 }

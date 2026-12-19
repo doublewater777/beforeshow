@@ -92,12 +92,7 @@ final class FootprintVenueLocator {
 
     private init(defaults: UserDefaults = .standard) {
         defaults.removeObject(forKey: "FootprintVenueLocator.cache.v2")
-        if let data = defaults.data(forKey: cacheKey),
-           let decoded = try? JSONDecoder().decode([String: FootprintCityCoordinate].self, from: data) {
-            cache = decoded
-        } else {
-            cache = [:]
-        }
+        cache = FootprintCoordinateCache.load(forKey: cacheKey, defaults: defaults)
     }
 
     /// Spot id → where it is. Spots it cannot place are left out; callers fall back to the city.
@@ -125,7 +120,7 @@ final class FootprintVenueLocator {
         }
         if !found.isEmpty {
             cache.merge(found) { _, new in new }
-            if let data = try? JSONEncoder().encode(cache) { UserDefaults.standard.set(data, forKey: cacheKey) }
+            FootprintCoordinateCache.save(cache, forKey: cacheKey)
         }
         return spots.reduce(into: [:]) { result, spot in result[spot.id] = cache[Self.lookupKey(spot)] }
     }

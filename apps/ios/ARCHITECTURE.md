@@ -101,11 +101,11 @@ App -> Shared
 
 如果一个类型只有一个 feature 使用，不要提前放到全局 `UI` 或 `Shared`。
 
-`Footprints` 的 archive 计算、城市映射、封面解析、可见性策略和艺人媒体回写分别保持独立 owner；不要重新聚合成单个 archive helper 大文件。
+`Footprints` 的 archive 计算、城市映射和封面解析分别保持独立 owner；不要重新聚合成单个 archive helper 大文件。
 
 `Companion` 只做本地同行名字的编辑与按人历史（ADR 0048）；名字的领域操作与统计口径在 `Domain/Shows/ShowCompanions.swift`。旧邀请链接只由 `LegacyCompanionInvite` 解码和路由，不再新增邀请能力。
 
-`Subscription` 的 offer 路由、产品目录、entitlement 编解码、store contract、Mock、RevenueCat 适配、免费容量纯 policy、月度基准持久化/协调和限额文案分别保持独立 owner；不要重新聚合成 `ProSubscription.swift`。
+`Subscription` 的 offer 路由、产品目录、entitlement 编解码、store contract、Mock、RevenueCat 适配、免费容量纯 policy 和限额文案分别保持独立 owner；不要重新聚合成 `ProSubscription.swift`。
 
 `ProPaywallView` 只拥有商品加载、购买/恢复、方案选择和 winback 开关等流程状态；页面 chrome、方案卡渲染、winback 视觉和默认 Store 构造保持独立 owner。
 

@@ -392,12 +392,6 @@ final class TimetablePerformance {
         self.endsAt = endsAt
     }
 
-    func shiftTimes(by interval: TimeInterval) {
-        guard interval.isFinite && interval != 0 else { return }
-        self.startsAt = self.startsAt.addingTimeInterval(interval)
-        self.endsAt = self.endsAt.addingTimeInterval(interval)
-    }
-
     func moveTo(stage targetStage: TimetableStage) {
         guard self.stage?.id != targetStage.id else { return }
         self.stage = targetStage
@@ -407,10 +401,5 @@ final class TimetablePerformance {
         self.artistName = artist.canonicalName
         self.appleMusicArtistID = artist.id
         self.artistAvatarURL = artist.avatarURL?.absoluteString
-    }
-
-    func disconnectArtist() {
-        self.appleMusicArtistID = nil
-        self.artistAvatarURL = nil
     }
 }

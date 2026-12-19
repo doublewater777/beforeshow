@@ -107,7 +107,7 @@ final class ListeningReviewerRegressionTests: XCTestCase {
             let prepared = await ListeningChromeBootstrapper.prepare(
                 show: firstShow,
                 context: context,
-                catalogService: ListeningReviewerCatalogStub()
+                catalogService: TestStaticCatalog()
             )
             let firstRoom = try XCTUnwrap(prepared)
             XCTAssertEqual(firstRoom.show?.id, firstShow.id)
@@ -122,7 +122,7 @@ final class ListeningReviewerRegressionTests: XCTestCase {
             let secondRoom = await ListeningChromeBootstrapper.prepare(
                 show: secondShow,
                 context: context,
-                catalogService: ListeningReviewerCatalogStub()
+                catalogService: TestStaticCatalog()
             )
 
             XCTAssertNil(secondRoom, "A disc restored for the previous Current Show must not appear under the new Current Show")
@@ -142,21 +142,4 @@ final class ListeningReviewerRegressionTests: XCTestCase {
         ListeningRoomSessionStore.shared.adopt(nil)
     }
 
-}
-
-private struct ListeningReviewerCatalogStub: ListeningMusicCatalogServicing {
-    func currentAuthorizationStatus() -> ListeningMusicAuthorizationStatus { .authorized }
-
-    func requestAuthorization() async -> ListeningMusicAuthorizationStatus { .authorized }
-
-    func currentAccess() async -> ListeningMusicAccess {
-        ListeningMusicAccess(authorizationStatus: .authorized, canPlayCatalogContent: true)
-    }
-
-    func fetchArtistCatalog(
-        artistID: String,
-        fetchedAt: Date
-    ) async throws -> ListeningArtistCatalogPayload {
-        throw ListeningCatalogError.artistNotFound(artistID)
-    }
 }

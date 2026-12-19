@@ -118,7 +118,7 @@ final class SocialVideoShowcaseController {
     }
 
     func makeArtistSearchService() -> any ArtistSearchServicing {
-        ListeningFixtureArtistSearch(fails: false)
+        ListeningFixtureArtistSearch()
     }
 
     func preloadImages() async {
@@ -328,8 +328,6 @@ final class SocialVideoShowcaseController {
             }
 
             try context.save()
-            try OpeningFamiliarityCoordinator.captureDueBaselines(in: context)
-            try OpeningFamiliarityCoordinator.resolveAvailableTiers(in: context)
         } catch {
             assertionFailure("Failed to seed SocialVideoShowcase: \(error)")
         }

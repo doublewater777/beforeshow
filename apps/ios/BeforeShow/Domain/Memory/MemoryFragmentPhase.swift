@@ -14,9 +14,6 @@ enum MemoryFragmentPhase: String, Codable, CaseIterable, Equatable, Sendable {
         }
     }
 
-    /// 时间流组序：散场后 → 进行中 → 开场前。
-    static let timelineDisplayOrder: [MemoryFragmentPhase] = [.after, .live, .before]
-
     /// 用记录时刻对照现场时间边界解析阶段。
     ///
     /// 这是记忆专用规则，不能直接复用首页 `HomeShowPhase`：
@@ -96,47 +93,5 @@ enum MemoryFragmentPhase: String, Codable, CaseIterable, Equatable, Sendable {
         }
 
         return .after
-    }
-}
-
-enum MemoryFragmentRelativeTime {
-    static func format(_ date: Date, now: Date = Date(), calendar: Calendar = .current) -> String {
-        let diff = max(0, now.timeIntervalSince(date))
-
-        // Keep truly recent fragments relative even when they cross midnight.
-        // A fragment from 23:59 viewed at 00:04 is still more useful as “5 分钟前”
-        // than as a calendar-day label.
-        if diff < 60 { return BSLocalization.text("刚刚") }
-        if diff < 3_600 {
-            return BSLocalization.format("%lld 分钟前", Int64(max(1, Int(diff / 60))))
-        }
-
-        if calendar.isDate(date, inSameDayAs: now) {
-            return BSLocalization.format("%lld 小时前", Int64(max(1, Int(diff / 3_600))))
-        }
-
-        if let yesterday = calendar.date(byAdding: .day, value: -1, to: calendar.startOfDay(for: now)),
-           calendar.isDate(date, inSameDayAs: yesterday) {
-            return BSLocalization.format("昨天 %@", clockText(date, calendar: calendar))
-        }
-
-        return exact(date, now: now, calendar: calendar)
-    }
-
-    static func exact(_ date: Date, now: Date = Date(), calendar: Calendar = .current) -> String {
-        let time = clockText(date, calendar: calendar)
-        let month = calendar.component(.month, from: date)
-        let day = calendar.component(.day, from: date)
-        if calendar.component(.year, from: date) == calendar.component(.year, from: now) {
-            return BSLocalization.format("%lld月%lld日 %@", Int64(month), Int64(day), time)
-        }
-        let year = calendar.component(.year, from: date)
-        return BSLocalization.format("%lld年%lld月%lld日 %@", Int64(year), Int64(month), Int64(day), time)
-    }
-
-    private static func clockText(_ date: Date, calendar: Calendar) -> String {
-        let hour = calendar.component(.hour, from: date)
-        let minute = calendar.component(.minute, from: date)
-        return String(format: "%02d:%02d", hour, minute)
     }
 }

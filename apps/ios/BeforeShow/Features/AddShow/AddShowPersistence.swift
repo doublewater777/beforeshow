@@ -103,10 +103,6 @@ struct AddShowPersistenceResult {
     let committedState: CurrentShowCommittedState
 }
 
-enum AddShowPersistenceError: Error, Equatable {
-    case duplicateShow(existingShowID: UUID)
-}
-
 @MainActor
 enum AddShowPersistenceCoordinator {
     static func persist(
@@ -183,38 +179,16 @@ enum AddShowPersistenceCoordinator {
             ? .footprint
             : (resolved?.id == show.id ? .current : .future)
 
-        let committedState: CurrentShowCommittedState
-        do {
-            try ShowMutationCoordinator.reconcileListening(in: modelContext, now: now)
-            try modelContext.save()
-            let shows = try modelContext.fetch(FetchDescriptor<Show>())
-            let selection = try selectionStore.canonicalSelection()
-            committedState = CurrentShowCommittedState(
-                currentShow: CurrentShowSession().selectCurrentShow(
-                    from: shows,
-                    manualSelection: selection,
-                    now: now
-                ),
-                shows: shows,
-                selection: selection
-            )
-        } catch {
-            modelContext.rollback()
-            throw error
-        }
-
-        onCommittedShow(show.id)
-        beforePostCommit(outcome)
-        _ = await ShowMutationCoordinator.syncPostCommit(
-            committedState,
-            in: modelContext,
-            effects: effects
-        )
-        return AddShowPersistenceResult(
+        return try await commitAndSync(
             outcome: outcome,
             savedShowID: show.id,
             notificationState: notificationState,
-            committedState: committedState
+            selectionStore: selectionStore,
+            in: modelContext,
+            now: now,
+            effects: effects,
+            onCommittedShow: onCommittedShow,
+            beforePostCommit: beforePostCommit
         )
     }
 
@@ -233,7 +207,30 @@ enum AddShowPersistenceCoordinator {
         let notificationState = existing.endedAt == nil
             ? try NotificationSchedulingStateStore.canonicalize(in: modelContext)
             : nil
+        return try await commitAndSync(
+            outcome: .merged,
+            savedShowID: existing.id,
+            notificationState: notificationState,
+            selectionStore: selectionStore,
+            in: modelContext,
+            now: now,
+            effects: effects,
+            onCommittedShow: onCommittedShow,
+            beforePostCommit: beforePostCommit
+        )
+    }
 
+    private static func commitAndSync(
+        outcome: AddShowSaveOutcome,
+        savedShowID: UUID,
+        notificationState: NotificationSchedulingState?,
+        selectionStore: CurrentShowSelectionStore,
+        in modelContext: ModelContext,
+        now: Date,
+        effects: CurrentShowPostCommitEffects,
+        onCommittedShow: @MainActor (UUID) -> Void,
+        beforePostCommit: @MainActor (AddShowSaveOutcome) -> Void
+    ) async throws -> AddShowPersistenceResult {
         let committedState: CurrentShowCommittedState
         do {
             try ShowMutationCoordinator.reconcileListening(in: modelContext, now: now)
@@ -254,16 +251,16 @@ enum AddShowPersistenceCoordinator {
             throw error
         }
 
-        onCommittedShow(existing.id)
-        beforePostCommit(.merged)
+        onCommittedShow(savedShowID)
+        beforePostCommit(outcome)
         _ = await ShowMutationCoordinator.syncPostCommit(
             committedState,
             in: modelContext,
             effects: effects
         )
         return AddShowPersistenceResult(
-            outcome: .merged,
-            savedShowID: existing.id,
+            outcome: outcome,
+            savedShowID: savedShowID,
             notificationState: notificationState,
             committedState: committedState
         )

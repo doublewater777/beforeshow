@@ -1,5 +1,32 @@
 import SwiftUI
 
+struct CurrentShowWeatherCapsule: View {
+    let weather: ShowWeatherDTO
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            HStack(spacing: 5) {
+                Image(systemName: weather.condition.systemSymbolName)
+                    .font(.system(size: 13, weight: .semibold))
+                    .symbolRenderingMode(.hierarchical)
+                    .foregroundStyle(weather.tone.primaryTint)
+
+                Text(verbatim: WeatherTemperatureFormatter.text(weather.temperatureCelsius))
+                    .font(.system(size: 13, weight: .bold, design: .rounded))
+                    .foregroundStyle(Color.white)
+            }
+            .padding(.horizontal, 10)
+            .padding(.vertical, 5)
+            .bsGlassPanel(in: Capsule())
+        }
+        .buttonStyle(.plain)
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel(BSLocalization.format("天气：%1$@，%2$lld度", weather.conditionDescription, Int64(WeatherTemperatureFormatter.degrees(weather.temperatureCelsius))))
+        .accessibilityHint(BSLocalization.text("轻点查看现场天气与穿搭建议"))
+    }
+}
+
 /// The sky behind the weather sheet, painted from the shown day's weather.
 struct CurrentShowWeatherSky: View {
     let tone: WeatherAtmosphereTone?
@@ -50,19 +77,13 @@ struct CurrentShowWeatherSky: View {
         }
 
         switch condition {
-        case .clear, .partlyCloudy:
-            return [
-                Color(red: 0.05, green: 0.10, blue: 0.19),
-                Color(red: 0.08, green: 0.17, blue: 0.31),
-                Color(red: 0.13, green: 0.26, blue: 0.44)
-            ]
         case .cloudy, .windy, .none:
             return [
                 Color(red: 0.05, green: 0.07, blue: 0.10),
                 Color(red: 0.09, green: 0.12, blue: 0.16),
                 Color(red: 0.15, green: 0.19, blue: 0.25)
             ]
-        case .sunset, .rain, .heavyRain, .coldNight:
+        default:
             return [
                 Color(red: 0.05, green: 0.10, blue: 0.19),
                 Color(red: 0.08, green: 0.17, blue: 0.31),

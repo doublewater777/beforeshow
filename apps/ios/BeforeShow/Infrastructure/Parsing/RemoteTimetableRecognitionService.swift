@@ -6,8 +6,6 @@ enum RemoteTimetableRecognitionError: LocalizedError, Equatable {
     case imageTooLarge
     case networkFailure
     case rateLimited
-    case quotaExceeded
-    case parseFailed(String)
     case serverError(String)
 
     var errorDescription: String? {
@@ -20,21 +18,13 @@ enum RemoteTimetableRecognitionError: LocalizedError, Equatable {
             return BSLocalization.text("网络连接失败，请检查网络后重试")
         case .rateLimited:
             return BSLocalization.text("当前识别请求较多，请稍后重试")
-        case .quotaExceeded:
-            return BSLocalization.text("免费识别次数已用完，升级 Pro 可无限次识别")
-        case .parseFailed(let message):
-            return message
         case .serverError(let message):
             return message
         }
     }
 }
 
-protocol TimetableRecognitionService: Sendable {
-    func recognize(images: [UIImage]) async throws -> TimetableExchangeDocument
-}
-
-struct RemoteTimetableRecognitionService: TimetableRecognitionService {
+struct RemoteTimetableRecognitionService: Sendable {
     var client: BeforeShowCloudClient
     var maxImages: Int
     var maxDimension: CGFloat

@@ -14,7 +14,10 @@ enum ListeningDiscPickCandidates {
                 }
             }
         case let .artist(id):
-            return groups.first(where: { $0.scope == .artist(id) })?.discs ?? []
+            return groups.first {
+                if case let .artist(artistID, _, _) = $0.kind { return artistID == id }
+                return false
+            }?.discs ?? []
         }
     }
 }

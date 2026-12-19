@@ -14,16 +14,6 @@ enum DispersalRating: Int, CaseIterable, Identifiable {
 
     var id: Int { rawValue }
 
-    var emoji: String {
-        switch self {
-        case .spoiled: "🥀"
-        case .meh: "😐"
-        case .golden: "😎"
-        case .peak: "🤯"
-        case .fire: "🔥"
-        }
-    }
-
     var label: String {
         switch self {
         case .spoiled: BSLocalization.text("拉完了")
@@ -101,21 +91,6 @@ enum DispersalCeremonyPolicy {
 
     /// 合法评分范围。
     static let ratingRange: ClosedRange<Int> = 1...5
-
-    /// 把任何 Double 四舍五入到最近的合法档位,用于 Slider 拖动后的吸附。
-    static func snap(_ raw: Double) -> Int {
-        let rounded = Int(raw.rounded())
-        return max(ratingRange.lowerBound, min(ratingRange.upperBound, rounded))
-    }
-
-}
-
-/// 评级吸附条:轨道两端落在首尾圆点中心,拉到顶时线不会在圆点外多出一截。
-enum DispersalSnapSliderLayout {
-    static func trackInset(width: CGFloat, nodeCount: Int = DispersalRating.allCases.count) -> CGFloat {
-        guard nodeCount > 0, width > 0 else { return 0 }
-        return width / CGFloat(nodeCount * 2)
-    }
 }
 
 /// 熄灯动画时间轴。视图用 `TimelineView` 每帧喂 elapsed,这里只算 0...1 进度与透明度。
@@ -194,26 +169,6 @@ enum DispersalCeremonyCardCopy {
             return ended
         }
         return BSLocalization.format("%@ · 历时 %@", ended, duration)
-    }
-
-    /// 现场名拆成最多两行:有艺人且标题以「艺人 · 」开头时拆开,贴近海报排版。
-    static func eventLines(name: String, artistNames: [String]) -> [String] {
-        let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !trimmed.isEmpty else { return [] }
-        let artists = artistNames
-            .map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
-            .filter { !$0.isEmpty }
-        guard artists.count == 1, let artist = artists.first else {
-            return [trimmed]
-        }
-        if trimmed == artist { return [trimmed] }
-        let prefix = artist + " · "
-        if trimmed.hasPrefix(prefix) {
-            let rest = String(trimmed.dropFirst(prefix.count))
-                .trimmingCharacters(in: .whitespacesAndNewlines)
-            return rest.isEmpty ? [artist] : [artist, rest]
-        }
-        return [artist, trimmed]
     }
 
     static func footerLeading(identity: FootprintDetailIdentity) -> String {

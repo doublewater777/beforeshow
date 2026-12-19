@@ -106,20 +106,6 @@ final class CurrentShowSelectionTests: XCTestCase {
         XCTAssertNil(selected)
     }
 
-    func testEveryPersistedShowIsManuallySelectableRegardlessOfLifecycle() throws {
-        let endedShow = try makeShow(name: "结束", day: 10)
-        endedShow.markEnded(at: makeDate(year: 2026, month: 6, day: 10, hour: 22))
-        let canceledShow = try makeShow(name: "取消", day: 16)
-        canceledShow.markCanceled()
-        let postponedShow = try makeShow(name: "延期未定", day: 17)
-        postponedShow.markPostponed(newDate: nil)
-        let session = CurrentShowSession(calendar: calendar)
-
-        XCTAssertTrue(session.isManuallySelectable(endedShow, now: now))
-        XCTAssertTrue(session.isManuallySelectable(canceledShow, now: now))
-        XCTAssertTrue(session.isManuallySelectable(postponedShow, now: now))
-    }
-
     @MainActor
     func testSelectionStoreSelectPersistsAndSessionResolvesIt() throws {
         let container = try makeContainer()

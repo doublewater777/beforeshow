@@ -28,13 +28,13 @@ import SwiftData
             room.isOnDeckAndPlaying(album),
             "playback marking must follow the shared active presentation during waiting"
         )
-        XCTAssertFalse(
-            room.isRecentDisc(album),
+        XCTAssertNil(
+            room.recentListening,
             "pending UI intent must never create durable recent-listening history"
         )
         player.failure = .songUnavailable("a1")
         try await waitUntil { room.playbackError != nil }
-        XCTAssertFalse(room.isRecentDisc(album))
+        XCTAssertNil(room.recentListening)
         player.failure = nil
         player.acknowledgesCommands = true
         room.playFromSleeve(album, songID: "a2")
@@ -73,7 +73,7 @@ import SwiftData
         XCTAssertFalse(room.wantsPlayback)
         XCTAssertEqual(room.display.player.phase, .stopped)
         XCTAssertEqual(room.display.player.playPauseAction, .disabled)
-        XCTAssertFalse(room.display.player.shouldRotateDisc)
+        XCTAssertFalse(room.display.player.isPlaybackActive)
         room.stop()
     }
 
@@ -115,11 +115,11 @@ import SwiftData
         player.playError = ListeningPlaybackError.songUnavailable("a1")
         room.playFromSleeve(album, songID: "a1")
         try await ListenTestData.settle(room) { room.playbackError != nil }
-        XCTAssertFalse(room.isRecentDisc(album))
+        XCTAssertNil(room.recentListening)
         player.playError = nil
         room.playFromSleeve(album, songID: "a1")
         try await ListenTestData.settle(room) { room.isPlaying }
-        XCTAssertTrue(room.isRecentDisc(album))
+        XCTAssertEqual(room.recentListening?.discID, album.id)
         XCTAssertEqual(room.track?.id, "a1")
         room.stop()
     }
@@ -159,7 +159,7 @@ import SwiftData
         try context.save()
         let reopened = ListenTestData.room(context)
         await reopened.load(show: show)
-        XCTAssertFalse(reopened.isRecentDisc(album))
+        XCTAssertNil(reopened.recentListening)
         XCTAssertTrue(reopened.containsHeardSongs(album))
     }
 
@@ -182,16 +182,16 @@ import SwiftData
         let room = ListenTestData.room(container.mainContext)
         await room.load(show: show)
         let album = try XCTUnwrap(room.browseArtists.first?.albums.first)
-        XCTAssertFalse(room.isRecentDisc(album))
+        XCTAssertNil(room.recentListening)
         room.browser.open(album)
-        XCTAssertFalse(room.isRecentDisc(album))
+        XCTAssertNil(room.recentListening)
         room.playFromSleeve(album, songID: "a1")
         try await ListenTestData.settle(room) { room.isPlaying }
-        XCTAssertTrue(room.isRecentDisc(album))
+        XCTAssertEqual(room.recentListening?.discID, album.id)
         room.stop()
         let reopened = ListenTestData.room(container.mainContext)
         await reopened.load(show: show)
-        XCTAssertTrue(reopened.isRecentDisc(album))
+        XCTAssertEqual(reopened.recentListening?.discID, album.id)
         XCTAssertEqual(reopened.loadedDisc?.id, album.id)
         XCTAssertNotNil(reopened.track)
         XCTAssertFalse(reopened.isPlaying)
@@ -221,8 +221,6 @@ import SwiftData
         XCTAssertFalse(room.hasLoadedDisc)
         XCTAssertNil(room.track)
         XCTAssertEqual(room.libraryDiscs, room.compilationDiscs)
-        XCTAssertEqual(room.shelfDiscs, Array(room.compilationDiscs.prefix(ListeningDisplayProjector.Shelf.visibleCount)))
-        XCTAssertTrue(room.shelfDiscs.allSatisfy { if case .compilation = $0.origin { true } else { false } })
     }
 
     func testBrowseAndDetailDoNotChangePlayingDisc() async throws {
@@ -258,17 +256,13 @@ import SwiftData
         await room.load(show: show)
         room.selectScope(.artist("a"))
         XCTAssertEqual(room.libraryDiscs.count, 7)
-        XCTAssertEqual(room.shelfDiscs.count, ListeningDisplayProjector.Shelf.visibleCount)
-        XCTAssertTrue(room.display.showsAllDiscs)
         XCTAssertEqual(room.libraryDiscs.first?.id, "album")
         snapshot.albumIDs = Array(snapshot.albumIDs.prefix(2))
         try context.save()
         await room.load(show: show)
         XCTAssertEqual(room.libraryDiscs.count, 2)
-        XCTAssertEqual(room.shelfDiscs.count, 2)
-        XCTAssertFalse(room.display.showsAllDiscs)
         room.selectScope(.artist("c"))
-        XCTAssertTrue(room.shelfDiscs.isEmpty)
+        XCTAssertTrue(room.libraryDiscs.isEmpty)
         XCTAssertTrue(room.browseArtists.contains { $0.id == "c" })
     }
 
@@ -303,14 +297,12 @@ import SwiftData
         XCTAssertFalse(room.isPlaying)
         XCTAssertEqual(room.trackIndex, 0)
         XCTAssertEqual(room.elapsed, 0)
-        XCTAssertEqual(room.timeText, "00:00")
         XCTAssertEqual(room.loadedDisc, album)
 
         let reopened = ListenTestData.room(container.mainContext)
         XCTAssertEqual(reopened.trackIndex, 0)
         XCTAssertEqual(reopened.track?.id, album.tracks.first?.id)
         XCTAssertEqual(reopened.elapsed, 0)
-        XCTAssertEqual(reopened.timeText, "00:00")
 
         room.loadDisc(album)
         XCTAssertEqual(room.trackIndex, 0, "A stopped record plays again from its first track")
@@ -341,21 +333,19 @@ import SwiftData
 
         player.loadDelay = .milliseconds(200)
         room.playPause()
-        XCTAssertTrue(room.isPlayerDisplayPreparing)
-        XCTAssertEqual(room.playerDisplayTrack?.id, targetSongID)
+        XCTAssertEqual(room.deck.phase, .preparing)
+        XCTAssertEqual(room.track?.id, targetSongID)
 
         room.stop()
 
         XCTAssertEqual(room.trackIndex, 0)
-        XCTAssertEqual(room.playerDisplayTrack?.id, firstSongID)
-        XCTAssertFalse(room.isPlayerDisplayPreparing)
+        XCTAssertEqual(room.track?.id, firstSongID)
+        XCTAssertNotEqual(room.deck.phase, .preparing)
         XCTAssertEqual(room.elapsed, 0)
-        XCTAssertEqual(room.playerDisplayTimeText, "00:00")
 
         try await Task.sleep(for: .milliseconds(300))
         XCTAssertEqual(room.trackIndex, 0)
-        XCTAssertEqual(room.playerDisplayTrack?.id, firstSongID)
-        XCTAssertEqual(room.playerDisplayTimeText, "00:00")
+        XCTAssertEqual(room.track?.id, firstSongID)
         XCTAssertFalse(room.wantsPlayback)
     }
 
@@ -370,10 +360,9 @@ import SwiftData
 
         room.playFromSleeve(album, songID: "a2")
 
-        XCTAssertEqual(room.playerDisplayTrack?.id, "a2")
-        XCTAssertEqual(room.playerDisplayTrackIndex, album.tracks.firstIndex(where: { $0.id == "a2" }))
-        XCTAssertTrue(room.isPlayerDisplayPreparing)
-        XCTAssertEqual(room.playerDisplayTimeText, "00:00")
+        XCTAssertEqual(room.track?.id, "a2")
+        XCTAssertEqual(room.trackIndex, album.tracks.firstIndex(where: { $0.id == "a2" }))
+        XCTAssertEqual(room.deck.phase, .preparing)
 
         try await ListenTestData.settle(room) { room.track?.id == "a2" && room.isPlaying }
         room.stop()

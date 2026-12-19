@@ -1,6 +1,11 @@
 import Foundation
 import SwiftData
 
+struct ShowStatusActionResult {
+    let tone: BSToastTone
+    let message: String
+}
+
 /// Conservative content identity used only by the user-facing add-show flow.
 /// A match requires the same normalized name and venue-local start minute; optional
 /// location / artist fields only veto a match when both sides provide conflicting data.
@@ -170,8 +175,8 @@ enum ShowMutationCoordinator {
         _ draft: ShowDraft,
         to show: Show,
         shows: [Show],
-        selections: [CurrentShowSelection],
-        notificationStates: [NotificationSchedulingState],
+        selections: [CurrentShowSelection] = [],
+        notificationStates: [NotificationSchedulingState] = [],
         in modelContext: ModelContext,
         session: CurrentShowSession = CurrentShowSession(),
         effects: CurrentShowPostCommitEffects = .live
@@ -206,8 +211,8 @@ enum ShowMutationCoordinator {
     @MainActor
     static func commitCurrentShowChange(
         shows: [Show],
-        selections: [CurrentShowSelection],
-        notificationStates: [NotificationSchedulingState],
+        selections: [CurrentShowSelection] = [],
+        notificationStates: [NotificationSchedulingState] = [],
         in modelContext: ModelContext,
         session: CurrentShowSession = CurrentShowSession(),
         effects: CurrentShowPostCommitEffects = .live,
@@ -236,8 +241,8 @@ enum ShowMutationCoordinator {
     @MainActor
     static func commitCurrentShowState(
         shows: [Show],
-        selections _: [CurrentShowSelection],
-        notificationStates _: [NotificationSchedulingState],
+        selections _: [CurrentShowSelection] = [],
+        notificationStates _: [NotificationSchedulingState] = [],
         in modelContext: ModelContext,
         session: CurrentShowSession = CurrentShowSession(),
         now: Date = Date()
@@ -294,8 +299,8 @@ enum ShowMutationCoordinator {
         show: Show,
         message: String,
         shows: [Show],
-        selections: [CurrentShowSelection],
-        notificationStates: [NotificationSchedulingState],
+        selections: [CurrentShowSelection] = [],
+        notificationStates: [NotificationSchedulingState] = [],
         in modelContext: ModelContext,
         session: CurrentShowSession = CurrentShowSession(),
         effects: CurrentShowPostCommitEffects = .live,
@@ -328,8 +333,8 @@ enum ShowMutationCoordinator {
         generatesCard: Bool? = nil,
         show: Show,
         shows: [Show],
-        selections: [CurrentShowSelection],
-        notificationStates: [NotificationSchedulingState],
+        selections: [CurrentShowSelection] = [],
+        notificationStates: [NotificationSchedulingState] = [],
         in modelContext: ModelContext,
         session: CurrentShowSession = CurrentShowSession(),
         effects: CurrentShowPostCommitEffects = .live
@@ -355,8 +360,8 @@ enum ShowMutationCoordinator {
     static func selectCurrentShow(
         showID: UUID?,
         shows: [Show],
-        selections: [CurrentShowSelection],
-        notificationStates: [NotificationSchedulingState],
+        selections: [CurrentShowSelection] = [],
+        notificationStates: [NotificationSchedulingState] = [],
         in modelContext: ModelContext,
         session: CurrentShowSession = CurrentShowSession(),
         effects: CurrentShowPostCommitEffects = .live

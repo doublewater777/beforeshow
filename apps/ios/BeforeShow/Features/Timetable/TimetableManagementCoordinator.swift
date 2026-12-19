@@ -8,40 +8,10 @@ import UIKit
 final class TimetableManagementCoordinator {
     var isRecognizing = false
     var recognitionError: String?
-    var draft: TimetableDraft?
     var isSaving = false
     var toast: BSToastPayload?
     var dayManagementError: String?
     private(set) var importSession: TimetableImportSession?
-
-    func recognize(images: [UIImage], show: Show) async {
-        draft = nil
-        guard !images.isEmpty else { return }
-        isRecognizing = true
-        recognitionError = nil
-
-        do {
-            let recognizer = TimetableImageRecognizer(timeZoneIdentifier: show.timetableTimeZoneIdentifier)
-            let parsedDraft = try await recognizer.recognize(
-                images: images,
-                defaultYear: Calendar.current.component(.year, from: show.date),
-                defaultDate: show.date
-            )
-            self.draft = parsedDraft
-            self.isRecognizing = false
-        } catch let err as TimetableRecognitionError {
-            self.isRecognizing = false
-            switch err {
-            case .missingImageData:
-                self.recognitionError = BSLocalization.text("未读取到有效图片")
-            case .noTimetableFound, .recognitionFailed:
-                self.recognitionError = BSLocalization.text("未在图片中识别到演出时刻表，请确保图片清晰或手动重试")
-            }
-        } catch {
-            self.isRecognizing = false
-            self.recognitionError = BSLocalization.text("识别时刻表失败，原图已保留")
-        }
-    }
 
     func commit(
         draft: TimetableDraft,
@@ -49,74 +19,38 @@ final class TimetableManagementCoordinator {
         show: Show,
         modelContext: ModelContext
     ) async -> Bool {
-        isSaving = true
-        await ShowAssetMediaStore.shared.acquireCommitGate()
-        var newAssets: [(id: UUID, path: String)] = []
+        let newTimetable: Timetable
         do {
-            let newTimetable = try draft.buildTimetable()
-
-            // Stage every new image before touching the saved timetable or originals.
-            for data in newImagesData {
-                let assetID = UUID()
-                let path = try await ShowAssetMediaStore.shared.saveImage(
-                    data: data,
-                    showID: show.id,
-                    kind: .timetable,
-                    assetID: assetID
-                )
-                newAssets.append((assetID, path))
-            }
+            newTimetable = try draft.buildTimetable()
+        } catch {
+            presentToast(.failure, message: BSLocalization.text("时刻表保存失败，请重试"))
+            return false
+        }
+        return await persistTimetableTransaction(
+            imagesData: newImagesData,
+            show: show,
+            modelContext: modelContext,
+            successMessage: BSLocalization.text("时刻表已保存"),
+            failureMessage: BSLocalization.text("时刻表保存失败，请重试")
+        ) {
             let isNew = show.timetable == nil
-            let oldAssets = newImagesData.isEmpty ? [] : show.assets.filter { $0.kind == .timetable }
-            let oldPaths = oldAssets.map(\.relativePath)
-
             if let oldTimetable = show.timetable {
                 modelContext.delete(oldTimetable)
                 show.timetable = nil
             }
-
             show.timetable = newTimetable
             show.alignDate(with: newTimetable)
             show.updatedAt = Date()
             modelContext.insert(newTimetable)
-
-            for old in oldAssets {
-                modelContext.delete(old)
-            }
-            for candidate in newAssets {
-                let asset = ShowAsset(
-                    id: candidate.id,
+            return {
+                ProductAnalytics.capture(.timetableSaved(
                     showID: show.id,
-                    kind: .timetable,
-                    relativePath: candidate.path
-                )
-                asset.show = show
-                modelContext.insert(asset)
+                    performanceCount: draft.days.flatMap(\.stages).flatMap(\.performances).count,
+                    isNew: isNew
+                ))
+                let container = modelContext.container
+                Task { await LocalNotificationCenter.shared.reconcilePortfolio(in: ModelContext(container)) }
             }
-
-            try modelContext.save()
-            ProductAnalytics.capture(.timetableSaved(
-                showID: show.id,
-                performanceCount: draft.days.flatMap(\.stages).flatMap(\.performances).count,
-                isNew: isNew
-            ))
-            let container = modelContext.container
-            Task {
-                await LocalNotificationCenter.shared.reconcilePortfolio(in: ModelContext(container))
-            }
-            await deleteImages(oldPaths, showID: show.id)
-            await ShowAssetMediaStore.shared.releaseCommitGate()
-            self.draft = nil
-            self.isSaving = false
-            presentToast(.success, message: BSLocalization.text("时刻表已保存"))
-            return true
-        } catch {
-            modelContext.rollback()
-            await deleteImages(newAssets.map(\.path), showID: show.id)
-            await ShowAssetMediaStore.shared.releaseCommitGate()
-            self.isSaving = false
-            presentToast(.failure, message: BSLocalization.text("时刻表保存失败，请重试"))
-            return false
         }
     }
 
@@ -127,6 +61,23 @@ final class TimetableManagementCoordinator {
         modelContext: ModelContext
     ) async -> Bool {
         guard !imagesData.isEmpty else { return false }
+        return await persistTimetableTransaction(
+            imagesData: imagesData,
+            show: show,
+            modelContext: modelContext,
+            successMessage: BSLocalization.text("时刻表原图已保存"),
+            failureMessage: nil
+        ) { nil }
+    }
+
+    private func persistTimetableTransaction(
+        imagesData: [Data],
+        show: Show,
+        modelContext: ModelContext,
+        successMessage: String,
+        failureMessage: String?,
+        mutate: () throws -> (() -> Void)?
+    ) async -> Bool {
         isSaving = true
         await ShowAssetMediaStore.shared.acquireCommitGate()
         var newAssets: [(id: UUID, path: String)] = []
@@ -134,39 +85,32 @@ final class TimetableManagementCoordinator {
             for data in imagesData {
                 let assetID = UUID()
                 let path = try await ShowAssetMediaStore.shared.saveImage(
-                    data: data,
-                    showID: show.id,
-                    kind: .timetable,
-                    assetID: assetID
+                    data: data, showID: show.id, kind: .timetable, assetID: assetID
                 )
                 newAssets.append((assetID, path))
             }
-            let oldAssets = show.assets.filter { $0.kind == .timetable }
+            let oldAssets = imagesData.isEmpty ? [] : show.assets.filter { $0.kind == .timetable }
             let oldPaths = oldAssets.map(\.relativePath)
-            for old in oldAssets {
-                modelContext.delete(old)
-            }
+            let afterSave = try mutate()
+            for old in oldAssets { modelContext.delete(old) }
             for candidate in newAssets {
-                let asset = ShowAsset(
-                    id: candidate.id,
-                    showID: show.id,
-                    kind: .timetable,
-                    relativePath: candidate.path
-                )
+                let asset = ShowAsset(id: candidate.id, showID: show.id, kind: .timetable, relativePath: candidate.path)
                 asset.show = show
                 modelContext.insert(asset)
             }
             try modelContext.save()
+            afterSave?()
             await deleteImages(oldPaths, showID: show.id)
             await ShowAssetMediaStore.shared.releaseCommitGate()
-            self.isSaving = false
-            presentToast(.success, message: BSLocalization.text("时刻表原图已保存"))
+            isSaving = false
+            presentToast(.success, message: successMessage)
             return true
         } catch {
             modelContext.rollback()
             await deleteImages(newAssets.map(\.path), showID: show.id)
             await ShowAssetMediaStore.shared.releaseCommitGate()
-            self.isSaving = false
+            isSaving = false
+            if let failureMessage { presentToast(.failure, message: failureMessage) }
             return false
         }
     }

@@ -86,10 +86,7 @@ struct WidgetFestivalNow {
 
 enum FestivalWidgetCopy {
     static func clock(_ date: Date, timeZone: TimeZone) -> String {
-        var calendar = Calendar(identifier: .gregorian)
-        calendar.timeZone = timeZone
-        let parts = calendar.dateComponents([.hour, .minute], from: date)
-        return String(format: "%02d:%02d", parts.hour ?? 0, parts.minute ?? 0)
+        BSDateFormat.clock(date, timeZone: timeZone)
     }
 }
 

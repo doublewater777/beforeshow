@@ -207,10 +207,10 @@ final class FeatureRecommendationTests: XCTestCase {
 
     func testLiveActivityLinksRoundTripIntoDeepLinks() throws {
         let showID = UUID()
-        let url = try XCTUnwrap(BeforeShowOpenURL.make(showID: showID.uuidString, destination: BeforeShowOpenURL.routeDestination))
+        let url = try XCTUnwrap(BeforeShowOpenURL.make(showID: showID.uuidString, destination: NotificationDeepLink.Destination.route.rawValue))
         XCTAssertEqual(NotificationDeepLink(url: url), NotificationDeepLink(showID: showID, destination: .route))
         XCTAssertEqual(
-            NotificationDeepLink.Destination(rawValue: BeforeShowOpenURL.memoryCreateDestination),
+            NotificationDeepLink.Destination(rawValue: "memoryCreate"),
             .memoryCreate
         )
         XCTAssertNil(NotificationDeepLink(url: URL(string: "beforeshow://open?show=nope&destination=route")!))

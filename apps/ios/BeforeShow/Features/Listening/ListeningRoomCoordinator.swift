@@ -17,7 +17,6 @@ private let listeningPerformanceLog = OSLog(subsystem: "com.doublewaterapps.befo
     let deck: ListeningDeck
     private(set) var catalogSongs: [CatalogSong] = []
     private(set) var catalogAlbums: [CatalogAlbum] = []
-    private(set) var openingTiers: [ShowOpeningArtistTier] = []
     private(set) var catalogSnapshots: [ArtistCatalogSnapshot] = []
     private var loadedShow: Show?
     var show: Show? { loadedShow?.isAttached == true ? loadedShow : nil }  // nil once deleted
@@ -38,7 +37,6 @@ private let listeningPerformanceLog = OSLog(subsystem: "com.doublewaterapps.befo
     var isPlaying: Bool { deck.isPlaying }
     var wantsPlayback: Bool { deck.wantsPlayback }
     var playPauseAction: ListeningPlayPauseAction { display.player.playPauseAction }
-    private(set) var familiarSongIDs: Set<String> = []
     private(set) var actualSongIDs: Set<String> = []
     private(set) var recentListening: ShowRecentListening?
     @ObservationIgnored private var recordedPlayingSongID: String?
@@ -209,18 +207,7 @@ private let listeningPerformanceLog = OSLog(subsystem: "com.doublewaterapps.befo
         return disc.tracks.firstIndex { $0.id == songID } ?? 0
     }
 
-    var playerDisplayTrack: ListeningDiscTrack? { track }
-    var playerDisplayTrackIndex: Int? {
-        guard let disc = loadedDisc, let track else { return nil }
-        return disc.tracks.firstIndex { $0.id == track.id }
-    }
-    var isPlayerDisplayPreparing: Bool { deck.phase == .preparing }
-    var playerDisplayTimeText: String { isPlayerDisplayPreparing ? "00:00" : timeText }
     var elapsed: TimeInterval { deck.time }
-    var timeText: String {
-        let time = elapsed.isFinite ? Int(max(0, min(elapsed, 86400))) : 0
-        return String(format: "%02d:%02d", time / 60, time % 60)
-    }
     func capability(for track: ListeningDiscTrack?) -> ListeningMusicCapability {
         if let track, ListeningSetlistDiscBuilder.isUnmatchedTrack(track) { return .metadataOnly }
         return ListeningMusicCapabilityResolver.resolve(access: access, hasPreviewAsset: track?.previewURL != nil, hasCatalogMetadata: track != nil)
@@ -236,14 +223,6 @@ private let listeningPerformanceLog = OSLog(subsystem: "com.doublewaterapps.befo
             access: access,
             establishedSource: established
         )
-    }
-    var capabilityTitle: String {
-        switch capability(for: track) {
-        case .fullPlayback: BSLocalization.text("完整播放")
-        case .previewOnly: BSLocalization.text("30 秒试听")
-        case .metadataOnly: BSLocalization.text("仅歌曲信息")
-        case .unavailable: BSLocalization.text("暂不可播放")
-        }
     }
     var currentCatalogArtistIDs: [String] {
         guard let show else { return [] }
@@ -330,8 +309,8 @@ private let listeningPerformanceLog = OSLog(subsystem: "com.doublewaterapps.befo
         notifyCatalogIdleIfNeeded()
         catalogProjection.clear()
         catalogSongs = []; catalogAlbums = []; catalogSnapshots = []; artistPresentations = [:]
-        compilationDiscs = []; browseArtists = []; openingTiers = []
-        familiarSongIDs = []; actualSongIDs = []; excludedArtistIDs = []
+        compilationDiscs = []; browseArtists = []
+        actualSongIDs = []; excludedArtistIDs = []
         projectedShowInputs = nil; projectedShowDay = nil
         // Visible failures belong to the room the user just left. Retry work,
         // including playback-evidence persistence, continues independently.
@@ -774,7 +753,6 @@ private let listeningPerformanceLog = OSLog(subsystem: "com.doublewaterapps.befo
         let previousExcludedArtistIDs = excludedArtistIDs
         excludedArtistIDs = Set(try context.fetch(FetchDescriptor<ShowArtistListeningPreference>(
             predicate: #Predicate { $0.showID == showID && $0.isExcluded })).map(\.artistID))
-        openingTiers = try context.fetch(FetchDescriptor<ShowOpeningArtistTier>(predicate: #Predicate { $0.showID == showID }))
         let catalogChanged = try catalogProjection.refresh(artistIDs: currentCatalogArtistIDs)
         let inputs = ListeningShowInputs(show), showDay = show.timingCalendar().startOfDay(for: now)
         let setlistMemories = (try? ShowSetlistRecording.memories(showID: showID, in: context)) ?? []; let setlistSig = ListeningSetlistDiscBuilder.signature(for: setlistMemories)
@@ -848,22 +826,14 @@ private let listeningPerformanceLog = OSLog(subsystem: "com.doublewaterapps.befo
         LocalNotificationCenter.shared.listeningDataDidChange(in: context.container)
     }
     private func refreshEvidence() throws {
-        guard let show else { return }
-        let showID = show.id
+        guard show != nil else { return }
         let records = try context.fetch(FetchDescriptor<SongFamiliarityRecord>())
-        familiarSongIDs = FamiliarityEvidenceResolver.familiarSongIDs(
-            records: records,
-            setlistMemories: try context.fetch(FetchDescriptor<ShowSetlistMemory>()))
         actualSongIDs = Set(records.compactMap {
             $0.actualListeningAt == nil ? nil : $0.songID
         })
     }
     func containsHeardSongs(_ disc: ListeningDisc) -> Bool {
         disc.tracks.contains { actualSongIDs.contains($0.id) }
-    }
-    func isRecentDisc(_ disc: ListeningDisc) -> Bool {
-        guard let recentListening, recentListening.showID == show?.id, recentListening.discID == disc.id else { return false }
-        return disc.tracks.contains { $0.id == recentListening.songID }
     }
     private func recordPlayingIfNeeded() {
         guard deck.isPlaying, let show, let track, let disc = loadedDisc else { return }
@@ -881,9 +851,6 @@ private let listeningPerformanceLog = OSLog(subsystem: "com.doublewaterapps.befo
             recordedPlayingSongID = track.id
             if !listenedToday { LocalNotificationCenter.shared.listeningDataDidChange(in: context.container) }
         } catch { errorText = BSLocalization.text("保存失败，请重试") }
-    }
-    func filterArtist(_ artistID: String?) {
-        selectScope(artistID.map(ListeningBrowseState.Scope.artist) ?? .all)
     }
     func searchArtists(query: String) async throws -> [RecognizedArtist] {
         try await artistSearchService.searchArtists(query: query)
@@ -1031,14 +998,6 @@ private let listeningPerformanceLog = OSLog(subsystem: "com.doublewaterapps.befo
         case .artist: browsingArtist?.albums ?? []
         }
     }
-    var shelfDiscs: [ListeningDisc] { display.shelfDiscs }
-    func excludeArtist(_ artistID: String, excluded: Bool) {
-        guard let show else { return }
-        do {
-            try ListeningRepository(modelContext: context).setArtistExcluded(showID: show.id, artistID: artistID, isExcluded: excluded)
-            try context.save(); if onlyArtistID == artistID && excluded { selectScope(.all) }; try rebuildDiscs()
-        } catch { context.rollback(); errorText = BSLocalization.text("保存失败，请重试") }
-    }
     func rematch(slotIndex: Int, artist: RecognizedArtist) async {
         guard let show, slotIndex >= 0, slotIndex <= show.artists.count else { return }
         do {
@@ -1175,7 +1134,6 @@ private let listeningPerformanceLog = OSLog(subsystem: "com.doublewaterapps.befo
         do {
             try refreshEvidence()
             LocalNotificationCenter.shared.listeningDataDidChange(in: context.container)
-            if let show { openingTiers = try context.fetch(FetchDescriptor<ShowOpeningArtistTier>()).filter { $0.showID == show.id } }
         } catch { errorText = BSLocalization.text("保存失败，请重试") }
     }
 
@@ -1197,5 +1155,4 @@ private let listeningPerformanceLog = OSLog(subsystem: "com.doublewaterapps.befo
             cancelFeaturedPlaylistTasks()
         }
     }
-    func returnToWholeShow() { selectScope(.all) }
 }
