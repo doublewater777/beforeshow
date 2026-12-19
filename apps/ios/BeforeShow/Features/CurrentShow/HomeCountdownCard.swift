@@ -63,30 +63,15 @@ struct HomeCountdownLockup: View {
                     .transition(.opacity)
             }
 
-            if phase == .pre,
-               let onSaleAt = extras.onSaleAt(for: show.id),
-               onSaleAt > snapshot.now {
-                HomeOnSaleActionsRow(show: show) {
-                    withAnimation(.easeOut(duration: 0.22)) {
-                        extras.markTicketSecured(for: show.id)
-                    }
-                    ShowOnSaleCountdownFormatter.syncReminderIfAuthorized(
-                        showID: show.id,
-                        showName: show.name,
-                        onSaleAt: nil
-                    )
-                }
-            } else {
-                if let primaryAction {
-                    primaryActionButton(primaryAction)
-                }
-                if let onOpenTicketPass, shouldShowTicketPassPill(phase: phase, timeState: timeState) {
-                    HomeTicketPassQuickPill(
-                        seatNote: extras.seatNote(for: show.id),
-                        action: onOpenTicketPass
-                    )
-                    .padding(.top, primaryAction == nil ? 16 : 10)
-                }
+            if let primaryAction {
+                primaryActionButton(primaryAction)
+            }
+            if let onOpenTicketPass, shouldShowTicketPassPill(phase: phase, timeState: timeState) {
+                HomeTicketPassQuickPill(
+                    seatNote: extras.seatNote(for: show.id),
+                    action: onOpenTicketPass
+                )
+                .padding(.top, primaryAction == nil ? 16 : 10)
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -160,15 +145,6 @@ struct HomeCountdownLockup: View {
         let tint = statusColor(for: phase, timeState: timeState)
         switch phase {
         case .pre:
-            if let onSaleAt = extras.onSaleAt(for: show.id),
-               let onSale = ShowOnSaleCountdownFormatter.display(onSaleAt: onSaleAt, now: now, calendar: calendar) {
-                return Ticker(
-                    value: onSale.value,
-                    unit: onSale.unit,
-                    detail: onSale.detail,
-                    tint: onSale.isImminent ? BSColor.Stage.accent : BSColor.Stage.heroWarmGold
-                )
-            }
             guard let total = Self.remainingSeconds(to: start, from: now) else {
                 return Ticker(value: "--", unit: "", detail: startLine, tint: BSColor.Stage.dim)
             }

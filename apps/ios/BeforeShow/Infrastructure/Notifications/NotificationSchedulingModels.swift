@@ -26,6 +26,45 @@ extension NotificationAuthorizationState {
     }
 }
 
+struct NotificationPermissionPolicy {
+    func shouldRequestOnCurrentShow(
+        authorizationState: NotificationAuthorizationState,
+        hasRequestedPermissionAfterFirstShow: Bool,
+        currentShowKind: CurrentShowTimeKind,
+        isCurrentShowVisible: Bool
+    ) -> Bool {
+        guard isCurrentShowVisible,
+              authorizationState == .notDetermined,
+              !hasRequestedPermissionAfterFirstShow else {
+            return false
+        }
+
+        switch currentShowKind {
+        case .before, .today, .dayEnded:
+            return true
+        case .postShow, .ended, .canceled, .postponed:
+            return false
+        }
+    }
+
+    func shouldShowHomeHint(
+        phase: HomeShowPhase,
+        authorizationState: NotificationAuthorizationState,
+        isDismissed: Bool
+    ) -> Bool {
+        phase == .pre
+            && authorizationState == .notDetermined
+            && !isDismissed
+    }
+
+    func shouldRequestOnExplicitReminderIntent(
+        authorizationState: NotificationAuthorizationState,
+        hasFutureReminder: Bool
+    ) -> Bool {
+        authorizationState == .notDetermined && hasFutureReminder
+    }
+}
+
 enum ShowNotificationMilestone: String, CaseIterable, Codable, Equatable {
     case listeningReminder
     case sevenDaysBefore
@@ -184,4 +223,8 @@ final class NotificationSchedulingState {
         self.updatedAt = updatedAt
     }
 
+    func recordPermissionRequest(at date: Date = Date()) {
+        hasRequestedPermissionAfterFirstShow = true
+        updatedAt = date
+    }
 }

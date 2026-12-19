@@ -34,6 +34,7 @@ final class ProductAnalyticsTests: XCTestCase {
             .listenTapped(source: .currentHome, outcome: "started", reason: nil),
             .appleMusicAuthorizationStatus(status: .authorized, source: .currentHome),
             .listeningCatalogMatchFailed(source: .currentHome, stage: "artist_identity", reason: "no_match", failedCount: 2),
+            .notificationPermissionPrompted(source: .homeReturn, granted: true),
             .proPaywallViewed
         ]
         for event in other {
@@ -99,6 +100,12 @@ final class ProductAnalyticsTests: XCTestCase {
         XCTAssertEqual(yearPoster.properties["style"] as? String, "poster")
         XCTAssertEqual(yearPoster.properties["action"] as? String, "save")
         XCTAssertEqual(yearPoster.properties["core_action"] as? Bool, true)
+
+        let permission = AnalyticsEvent.notificationPermissionPrompted(source: .timetableInterested, granted: false)
+        XCTAssertEqual(permission.name, "notification_permission_prompted")
+        XCTAssertEqual(permission.properties["source"] as? String, "timetable_interested")
+        XCTAssertEqual(permission.properties["granted"] as? Bool, false)
+        XCTAssertNil(permission.properties["core_action"])
     }
 
     func testShowDraftAnalyticsMethodDistinguishesCatalogAndCalendar() {
@@ -247,11 +254,19 @@ final class ProductAnalyticsTests: XCTestCase {
         past.markEnded(at: date(day: 1, hour: 23))
         let shows = [future, today, live, past]
 
-        let before = AnalyticsContext(shows: shows, currentShowID: future.id, isPro: true, hasWidget: false, now: now)
+        let before = AnalyticsContext(
+            shows: shows,
+            currentShowID: future.id,
+            isPro: true,
+            hasWidget: false,
+            hasNotificationPermission: true,
+            now: now
+        )
         XCTAssertEqual(before.phase, .before)
         XCTAssertEqual(before.daysUntil, 10)
         XCTAssertEqual(before.properties["current_show_id"] as? String, future.id.uuidString)
         XCTAssertEqual(before.properties["is_pro"] as? Bool, true)
+        XCTAssertEqual(before.properties["has_notification_permission"] as? Bool, true)
         XCTAssertEqual(before.showCount, 4)
         XCTAssertEqual(before.footprintCount, 1)
 
@@ -263,6 +278,7 @@ final class ProductAnalyticsTests: XCTestCase {
         XCTAssertNil(none.properties["current_show_id"])
         XCTAssertNil(none.properties["current_show_days_until"])
         XCTAssertEqual(none.properties["has_widget"] as? Bool, true)
+        XCTAssertEqual(none.properties["has_notification_permission"] as? Bool, false)
         XCTAssertEqual(Set(none.properties.keys).subtracting(AnalyticsContext.keys), [])
     }
 

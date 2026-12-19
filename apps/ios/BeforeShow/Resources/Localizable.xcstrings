@@ -29174,6 +29174,22 @@
         }
       }
     },
+    "开启开场提醒": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turn on show reminders"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "開啟開場提醒"
+          }
+        }
+      }
+    },
     "把倒计时放到桌面": {
       "localizations": {
         "en": {

@@ -285,23 +285,6 @@ final class ApprovedShowSetlistSyncTests: XCTestCase {
         XCTAssertNil(WidgetShowSnapshot(show: festival, generatedAt: .now).coverImageURL)
     }
 
-    func testCatalogArtworkUsesKnownPortraitsAndFallsBackForIncompleteLineups() throws {
-        var item = try XCTUnwrap(ApprovedShowCatalogService.bundledShows().first)
-        item.name = "春日双专场"
-        item.artists = ["乐队 A", "乐队 B"]
-        item.artistAvatarURL = "https://example.com/a.jpg"
-        item.coverImageURL = ApprovedShowCatalogService.defaultCoverURLString(for: item.id)
-        let portraits = [ArtistNameMatching.normalized("乐队 B"): "https://example.com/b.jpg"]
-        XCTAssertEqual(ApprovedCatalogArtwork(item: item, portraits: portraits).thumbnail,
-                       .pair("https://example.com/a.jpg", "https://example.com/b.jpg"))
-        XCTAssertEqual(ApprovedCatalogArtwork(item: item, portraits: [:]).thumbnail, .lineup(item.artists))
-        item.name = "春日音樂節"
-        item.artists = ["乐队 A"]
-        XCTAssertEqual(ApprovedCatalogArtwork(item: item, portraits: portraits).thumbnail, .event)
-        item.name = "春日雙專場"
-        XCTAssertEqual(ApprovedCatalogArtwork(item: item, portraits: portraits).thumbnail, .event)
-    }
-
     func testCatalogOrdersByDateAndDoesNotPresentAnEstimatedStartAsConfirmed() throws {
         var later = try XCTUnwrap(ApprovedShowCatalogService.bundledShows().first { !$0.setlist.isEmpty })
         later.date = "2030-08-12"

@@ -17,19 +17,39 @@ BeforeShow/
 │   ├── Time / lifecycle policies
 │   └── Pure domain values
 ├── Features/
-│   ├── CurrentShow/
 │   ├── AddShow/
-│   ├── Footprints/
-│   ├── Memory/
 │   ├── Companion/
+│   ├── CurrentShow/
+│   ├── Footprints/
+│   ├── Listening/
+│   ├── Memory/
+│   ├── Onboarding/
+│   ├── PlaylistExport/
 │   ├── Settings/
-│   └── Subscription/
+│   ├── ShowRecords/
+│   ├── Shows/
+│   ├── Subscription/
+│   └── Timetable/
 ├── Infrastructure/
-│   ├── Media/
-│   ├── Notifications/
-│   ├── Weather/
+│   ├── Analytics/
+│   ├── Calendar/
 │   ├── Cloud/
-│   └── Analytics/
+│   ├── LiveActivity/
+│   ├── Maps/
+│   ├── Media/
+│   ├── Music/
+│   ├── Notifications/
+│   ├── Observation/
+│   ├── Parsing/
+│   ├── Persistence/
+│   ├── Photos/
+│   ├── Places/
+│   ├── Recommendations/
+│   ├── Region/
+│   ├── Video/
+│   ├── Vision/
+│   ├── Weather/
+│   └── Widgets/
 ├── UI/
 │   ├── DesignSystem/
 │   └── SystemPresentation/

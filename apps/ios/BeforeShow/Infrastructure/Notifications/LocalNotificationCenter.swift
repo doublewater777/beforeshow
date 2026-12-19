@@ -1,4 +1,5 @@
 import Foundation
+import Observation
 import SwiftData
 import UserNotifications
 
@@ -75,14 +76,19 @@ enum NotificationPortfolioRecordStore {
 }
 
 @MainActor
+@Observable
 final class LocalNotificationCenter {
     static let shared = LocalNotificationCenter()
 
-    private let center = UNUserNotificationCenter.current()
-    private let planner = NotificationPortfolioPlanner()
-    private var modelContainer: ModelContainer?
-    private var isReconciling = false
-    private var reconciliationWaiters: [CheckedContinuation<Void, Never>] = []
+    private(set) var cachedAuthorizationState: NotificationAuthorizationState = .notDetermined
+    private(set) var hasResolvedAuthorizationState = false
+
+    @ObservationIgnored private let center = UNUserNotificationCenter.current()
+    @ObservationIgnored private let planner = NotificationPortfolioPlanner()
+    @ObservationIgnored private var modelContainer: ModelContainer?
+    @ObservationIgnored private var isReconciling = false
+    @ObservationIgnored private var isRequestingAuthorization = false
+    @ObservationIgnored private var reconciliationWaiters: [CheckedContinuation<Void, Never>] = []
 
     private init() {}
 
@@ -105,16 +111,72 @@ final class LocalNotificationCenter {
     }
 
     func authorizationState() async -> NotificationAuthorizationState {
-        NotificationAuthorizationState(await center.notificationSettings().authorizationStatus)
+        let state = NotificationAuthorizationState(await center.notificationSettings().authorizationStatus)
+        cachedAuthorizationState = state
+        hasResolvedAuthorizationState = true
+        return state
     }
 
     @discardableResult
     func requestAuthorization() async -> Bool {
+        let granted: Bool
         do {
-            return try await center.requestAuthorization(options: [.alert, .sound, .badge])
+            granted = try await center.requestAuthorization(options: [.alert, .sound, .badge])
         } catch {
+            granted = false
+        }
+        _ = await authorizationState()
+        return granted
+    }
+
+    /// 统一的系统通知权限请求入口：串行防重入、记录已自动询问状态、上报结果并重排通知组合。
+    @discardableResult
+    func requestAuthorization(
+        source: AnalyticsEvent.NotificationPermissionPromptSource,
+        in context: ModelContext? = nil
+    ) async -> Bool {
+        guard !isRequestingAuthorization else { return false }
+        isRequestingAuthorization = true
+        defer { isRequestingAuthorization = false }
+
+        if let context {
+            do {
+                let schedulingState = try NotificationSchedulingStateStore.canonicalize(in: context)
+                if !schedulingState.hasRequestedPermissionAfterFirstShow {
+                    schedulingState.recordPermissionRequest()
+                    try context.save()
+                }
+            } catch {
+                context.rollback()
+            }
+        }
+
+        let granted = await requestAuthorization()
+        ProductAnalytics.capture(.notificationPermissionPrompted(source: source, granted: granted))
+        if let context {
+            await reconcilePortfolio(in: ModelContext(context.container))
+        } else {
+            await reconcilePortfolio()
+        }
+        return granted
+    }
+
+    /// 显式提醒意图（如音乐节标记「想看」演出）触发：仅在权限尚未决定且有未来提醒价值时询问一次。
+    @discardableResult
+    func requestAuthorizationIfNeededForExplicitIntent(
+        hasFutureReminder: Bool,
+        source: AnalyticsEvent.NotificationPermissionPromptSource,
+        in context: ModelContext
+    ) async -> Bool {
+        guard !isRequestingAuthorization else { return false }
+        let state = await authorizationState()
+        guard NotificationPermissionPolicy().shouldRequestOnExplicitReminderIntent(
+            authorizationState: state,
+            hasFutureReminder: hasFutureReminder
+        ) else {
             return false
         }
+        return await requestAuthorization(source: source, in: context)
     }
 
     /// 只给当前现场排全部节点，其他现场只排开场前 3 小时（ADR 0037）。
@@ -151,6 +213,7 @@ final class LocalNotificationCenter {
                     UserDefaults.standard.string(forKey: ProEntitlementStorage.appStorageKey) ?? ""
                 ).isProActive,
                 hasWidget: facts.hasInstalledWidget,
+                hasNotificationPermission: authorization.allowsDelivery,
                 now: now
             )
             ProductAnalytics.register(analyticsContext)

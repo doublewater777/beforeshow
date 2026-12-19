@@ -156,6 +156,9 @@ struct TimetableExperienceView: View {
                     timeZone: timeZone,
                     onPerformanceChanged: {
                         notifyShowMutation()
+                        if perf.isInterested {
+                            requestNotificationPermissionIfNeeded(for: perf)
+                        }
                     },
                     onDelete: {
                         deletePerformance(perf)
@@ -346,6 +349,21 @@ struct TimetableExperienceView: View {
             performance.isInterested.toggle()
         }
         notifyShowMutation()
+        if performance.isInterested {
+            requestNotificationPermissionIfNeeded(for: performance)
+        }
+    }
+
+    private func requestNotificationPermissionIfNeeded(for performance: TimetablePerformance) {
+        let hasFutureReminder = performance.startsAt > Date()
+        let context = modelContext
+        Task { @MainActor in
+            _ = await LocalNotificationCenter.shared.requestAuthorizationIfNeededForExplicitIntent(
+                hasFutureReminder: hasFutureReminder,
+                source: .timetableInterested,
+                in: context
+            )
+        }
     }
 
     private func renameStage(_ stage: TimetableStage, to name: String) {

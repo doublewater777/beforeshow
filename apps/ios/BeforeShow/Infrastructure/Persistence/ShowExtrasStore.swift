@@ -8,18 +8,16 @@ struct BuddyTimetableSelection: Codable, Equatable, Sendable {
     var slotKeys: [String]
 }
 
-/// 挂在单场演出上的轻量扩展状态（座位/检票口、待开票时间、现场最爱曲目、搭子排期对照、散场精选相册照片）。
+/// 挂在单场演出上的轻量扩展状态（座位/检票口、现场最爱曲目、搭子排期对照、散场精选相册照片）。
 /// 单独落在 UserDefaults，零 SwiftData 迁移风险，同时保证线上旧数据平滑兼容。
 struct ShowExtrasRecord: Codable, Equatable, Sendable {
     var seatNote: String?
-    var onSaleAt: Date?
     var favoriteTrackTitles: [String] = []
     var buddyTimetable: BuddyTimetableSelection?
     var dispersalPhotoAssetIDs: [String] = []
 
     var isEmpty: Bool {
         (seatNote?.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ?? true)
-            && onSaleAt == nil
             && favoriteTrackTitles.isEmpty
             && buddyTimetable == nil
             && dispersalPhotoAssetIDs.isEmpty
@@ -54,25 +52,6 @@ final class ShowExtrasStore {
     func setSeatNote(_ note: String?, for showID: UUID) {
         let cleaned = note?.trimmingCharacters(in: .whitespacesAndNewlines)
         mutate(showID) { $0.seatNote = (cleaned?.isEmpty == false) ? cleaned : nil }
-    }
-
-    // MARK: - On-Sale Countdown
-
-    func onSaleAt(for showID: UUID) -> Date? {
-        record(for: showID).onSaleAt
-    }
-
-    func isAwaitingOnSale(showID: UUID, now: Date = Date()) -> Bool {
-        guard let onSaleAt = onSaleAt(for: showID) else { return false }
-        return onSaleAt > now
-    }
-
-    func setOnSaleAt(_ date: Date?, for showID: UUID) {
-        mutate(showID) { $0.onSaleAt = date }
-    }
-
-    func markTicketSecured(for showID: UUID) {
-        mutate(showID) { $0.onSaleAt = nil }
     }
 
     // MARK: - Favorite Live Tracks

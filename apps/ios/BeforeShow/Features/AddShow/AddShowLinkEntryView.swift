@@ -32,7 +32,6 @@ struct AddShowLinkEntryView: View {
 
     @State private var showsEmptyClipboardHint = false
     @State private var showsGuide = false
-    @State private var suppressNextReturnPaste = false
     @State private var seenPasteboardChange = UIPasteboard.general.changeCount
 
     private var detectedLinkSource: String? {
@@ -112,17 +111,8 @@ struct AddShowLinkEntryView: View {
                 AddShowLinkFailureCard(failure: failure, onRetry: onRetry, onManual: onManual)
             }
         }
-        .sheet(isPresented: $showsGuide, onDismiss: handleGuideDismiss) {
-            AddShowLinkGuideView(
-                onPickCatalogDraft: { draft in
-                    suppressNextReturnPaste = true
-                    onCalendarDraft(draft)
-                },
-                onManual: {
-                    suppressNextReturnPaste = true
-                    onManual()
-                }
-            )
+        .sheet(isPresented: $showsGuide, onDismiss: pasteLinkCopiedElsewhere) {
+            AddShowLinkGuideView()
         }
         // 在 sheet 里 scenePhase 不可靠，回到前台以应用通知为准。
         .onReceive(NotificationCenter.default.publisher(for: UIApplication.didBecomeActiveNotification)) { _ in
@@ -133,14 +123,6 @@ struct AddShowLinkEntryView: View {
 }
 
 extension AddShowLinkEntryView {
-    private func handleGuideDismiss() {
-        if suppressNextReturnPaste {
-            suppressNextReturnPaste = false
-            return
-        }
-        pasteLinkCopiedElsewhere()
-    }
-
     private func pasteLinkCopiedElsewhere() {
         let pasteboard = UIPasteboard.general
         guard AddShowLinkReturnPaste.shouldRequest(

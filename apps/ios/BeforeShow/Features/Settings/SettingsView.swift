@@ -502,9 +502,8 @@ private struct NotificationSettingsRow: View {
         Task { @MainActor in
             switch presentation.action {
             case .requestPermission:
-                _ = await LocalNotificationCenter.shared.requestAuthorization()
+                _ = await LocalNotificationCenter.shared.requestAuthorization(source: .settings, in: modelContext)
                 await refreshAuthorizationState()
-                await reconcilePortfolioAfterAuthorizationChange()
             case .openSystemSettings:
                 if let url = URL(string: UIApplication.openSettingsURLString) {
                     await UIApplication.shared.open(url)

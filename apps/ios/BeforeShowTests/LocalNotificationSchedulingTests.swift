@@ -13,6 +13,91 @@ final class LocalNotificationSchedulingTests: XCTestCase {
         now = makeDate(year: 2026, month: 6, day: 15, hour: 10)
     }
 
+    func testNotificationPermissionPolicyGuardsHomeReturnHintAndExplicitIntent() {
+        let policy = NotificationPermissionPolicy()
+
+        for kind in [CurrentShowTimeKind.before, .today, .dayEnded] {
+            XCTAssertTrue(policy.shouldRequestOnCurrentShow(
+                authorizationState: .notDetermined,
+                hasRequestedPermissionAfterFirstShow: false,
+                currentShowKind: kind,
+                isCurrentShowVisible: true
+            ))
+        }
+
+        for kind in [CurrentShowTimeKind.postShow, .ended, .canceled, .postponed] {
+            XCTAssertFalse(policy.shouldRequestOnCurrentShow(
+                authorizationState: .notDetermined,
+                hasRequestedPermissionAfterFirstShow: false,
+                currentShowKind: kind,
+                isCurrentShowVisible: true
+            ))
+        }
+
+        XCTAssertFalse(policy.shouldRequestOnCurrentShow(
+            authorizationState: .notDetermined,
+            hasRequestedPermissionAfterFirstShow: false,
+            currentShowKind: .before,
+            isCurrentShowVisible: false
+        ))
+        for state in [NotificationAuthorizationState.denied, .authorized, .provisional] {
+            XCTAssertFalse(policy.shouldRequestOnCurrentShow(
+                authorizationState: state,
+                hasRequestedPermissionAfterFirstShow: false,
+                currentShowKind: .before,
+                isCurrentShowVisible: true
+            ))
+        }
+        XCTAssertFalse(policy.shouldRequestOnCurrentShow(
+            authorizationState: .notDetermined,
+            hasRequestedPermissionAfterFirstShow: true,
+            currentShowKind: .before,
+            isCurrentShowVisible: true
+        ))
+
+        // Home inline hint: only pre-show, undetermined, and undismissed; never nags when denied.
+        XCTAssertTrue(policy.shouldShowHomeHint(
+            phase: .pre,
+            authorizationState: .notDetermined,
+            isDismissed: false
+        ))
+        for state in [NotificationAuthorizationState.denied, .authorized, .provisional] {
+            XCTAssertFalse(policy.shouldShowHomeHint(
+                phase: .pre,
+                authorizationState: state,
+                isDismissed: false
+            ))
+        }
+        XCTAssertFalse(policy.shouldShowHomeHint(
+            phase: .pre,
+            authorizationState: .notDetermined,
+            isDismissed: true
+        ))
+        for phase in [HomeShowPhase.live, .ended, .inactive] {
+            XCTAssertFalse(policy.shouldShowHomeHint(
+                phase: phase,
+                authorizationState: .notDetermined,
+                isDismissed: false
+            ))
+        }
+
+        // Explicit reminder intent (e.g. marking a future timetable performance as interested).
+        XCTAssertTrue(policy.shouldRequestOnExplicitReminderIntent(
+            authorizationState: .notDetermined,
+            hasFutureReminder: true
+        ))
+        XCTAssertFalse(policy.shouldRequestOnExplicitReminderIntent(
+            authorizationState: .notDetermined,
+            hasFutureReminder: false
+        ))
+        for state in [NotificationAuthorizationState.denied, .authorized, .provisional] {
+            XCTAssertFalse(policy.shouldRequestOnExplicitReminderIntent(
+                authorizationState: state,
+                hasFutureReminder: true
+            ))
+        }
+    }
+
     func testMissedMilestonesAreNotBackfilledWhenShowIsAddedLate() throws {
         let show = try Show(
             name: "夏夜演唱会",
@@ -107,7 +192,9 @@ final class LocalNotificationSchedulingTests: XCTestCase {
     @MainActor
     func testNotificationSchedulingStateCanBeStoredLocally() throws {
         let showID = UUID()
-        let state = NotificationSchedulingState(hasRequestedPermissionAfterFirstShow: true)
+        let state = NotificationSchedulingState()
+        state.recordPermissionRequest()
+        XCTAssertTrue(state.hasRequestedPermissionAfterFirstShow)
         let record = ShowNotificationScheduleRecord(
             showID: showID,
             milestone: .showDay,

@@ -28,10 +28,10 @@ final class ShowDraftTests: XCTestCase {
             encoding: .utf8
         )
 
-        XCTAssertFalse(addShow.contains("requestAuthorization()"))
+        XCTAssertFalse(addShow.contains("requestAuthorization("))
         XCTAssertTrue(addShow.contains("onSaved?(targetID)"))
-        XCTAssertFalse(currentShow.contains("requestAuthorization()"))
-        XCTAssertTrue(settings.contains("await LocalNotificationCenter.shared.requestAuthorization()"))
+        XCTAssertTrue(currentShow.contains("NotificationPermissionPolicy"))
+        XCTAssertTrue(settings.contains("await LocalNotificationCenter.shared.requestAuthorization(source: .settings"))
     }
 
     func testDraftSavesUserEditedValuesAfterConfirmation() throws {

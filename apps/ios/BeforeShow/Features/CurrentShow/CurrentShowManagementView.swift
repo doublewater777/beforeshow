@@ -35,8 +35,6 @@ struct CurrentShowManagementSection: View {
     @State private var installedMapApps: [ExternalMapApp] = []
     @State private var isHeaderOverContent = false
     @AppStorage(LiveModeFocusStore.key, store: LiveModeFocusStore.defaults) private var focusedPerformanceID: String?
-    @AppStorage(FeatureUsageEnvironment.widgetKey) private var hasInstalledWidget = false
-    @AppStorage("home.widgetHintDismissed") private var widgetHintDismissed = false
     @State private var avatars = TimetableArtistAvatarStore()
     @State private var homeArrivalFlags = CurrentShowHomeArrivalFlags.arrived
     /// SwiftUI may nil an item binding before the dismissal animation has ended.
@@ -410,15 +408,12 @@ struct CurrentShowManagementSection: View {
                 .opacity(homeArrivalFlags.hasArrivedActions ? 1 : 0)
                 .offset(y: homeArrivalFlags.hasArrivedActions ? 0 : 12)
 
-            if phase == .pre && !hasInstalledWidget && !widgetHintDismissed {
-                CurrentShowWidgetHintStrip(
-                    onOpenGuide: { presentedSheet = .widgetGuide },
-                    onDismiss: { withAnimation(.easeOut(duration: 0.2)) { widgetHintDismissed = true } }
-                )
-                .padding(.horizontal, contentInset)
-                .padding(.top, 14)
-                .opacity(homeArrivalFlags.hasArrivedActions ? 1 : 0)
-            }
+            CurrentShowHomeHintStrip(
+                phase: phase,
+                onOpenWidgetGuide: { presentedSheet = .widgetGuide }
+            )
+            .padding(.horizontal, contentInset)
+            .opacity(homeArrivalFlags.hasArrivedActions ? 1 : 0)
 
             if !followUpShows.isEmpty {
                 CurrentShowFollowUpSummary(

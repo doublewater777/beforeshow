@@ -72,12 +72,13 @@ struct AnalyticsContext {
     }
 
     static let keys = [
-        "is_pro", "has_widget", "show_count", "footprint_count",
+        "is_pro", "has_widget", "has_notification_permission", "show_count", "footprint_count",
         "current_show_id", "current_show_phase", "current_show_days_until", "current_show_is_festival"
     ]
 
     var isPro: Bool
     var hasWidget: Bool
+    var hasNotificationPermission: Bool
     var showCount: Int
     var footprintCount: Int
     var currentShowID: UUID?
@@ -86,9 +87,17 @@ struct AnalyticsContext {
     var isFestival: Bool?
 
     @MainActor
-    init(shows: [Show], currentShowID: UUID?, isPro: Bool, hasWidget: Bool, now: Date = Date()) {
+    init(
+        shows: [Show],
+        currentShowID: UUID?,
+        isPro: Bool,
+        hasWidget: Bool,
+        hasNotificationPermission: Bool = false,
+        now: Date = Date()
+    ) {
         self.isPro = isPro
         self.hasWidget = hasWidget
+        self.hasNotificationPermission = hasNotificationPermission
         showCount = shows.count
         footprintCount = shows.filter { show in
             show.changeStatus != .canceled
@@ -131,6 +140,7 @@ struct AnalyticsContext {
         var properties: [String: Any] = [
             "is_pro": isPro,
             "has_widget": hasWidget,
+            "has_notification_permission": hasNotificationPermission,
             "show_count": showCount,
             "footprint_count": footprintCount,
             "current_show_phase": phase.rawValue

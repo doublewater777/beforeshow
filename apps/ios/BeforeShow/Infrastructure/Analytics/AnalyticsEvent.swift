@@ -23,6 +23,13 @@ enum AnalyticsEvent {
         case share
     }
 
+    enum NotificationPermissionPromptSource: String {
+        case homeReturn = "home_return"
+        case homeHint = "home_hint"
+        case timetableInterested = "timetable_interested"
+        case settings = "settings"
+    }
+
     case onboardingStarted
     case onboardingPageViewed(page: String)
     case onboardingAddShowTapped
@@ -51,6 +58,7 @@ enum AnalyticsEvent {
     case yearPosterShared(year: Int, showCount: Int, style: String, action: ShareExportAction)
     case appOpenedFrom(source: OpenSource, destination: String, feature: RecommendedFeature?)
     case featureRecommendationTapped(showID: UUID, feature: RecommendedFeature, surface: RecommendationSurface)
+    case notificationPermissionPrompted(source: NotificationPermissionPromptSource, granted: Bool)
     case proPaywallViewed
     case purchaseTapped(plan: String, price: String)
     case purchaseCancelled(plan: String)
@@ -90,6 +98,7 @@ enum AnalyticsEvent {
         case .yearPosterShared: "year_poster_shared"
         case .appOpenedFrom: "app_opened_from"
         case .featureRecommendationTapped: "feature_recommendation_tapped"
+        case .notificationPermissionPrompted: "notification_permission_prompted"
         case .proPaywallViewed: "pro_paywall_viewed"
         case .purchaseTapped: "purchase_tapped"
         case .purchaseCancelled: "purchase_cancelled"
@@ -221,6 +230,8 @@ enum AnalyticsEvent {
             return properties
         case .featureRecommendationTapped(let showID, let feature, let surface):
             return ["show_id": showID.uuidString, "feature": feature.rawValue, "surface": surface.rawValue]
+        case .notificationPermissionPrompted(let source, let granted):
+            return ["source": source.rawValue, "granted": granted]
         case .proPurchaseCompleted(let plan), .proPurchaseFailed(let plan):
             return ["plan": plan]
         case .appReviewPromptRequested(let moment), .appReviewStoreOpened(let moment):

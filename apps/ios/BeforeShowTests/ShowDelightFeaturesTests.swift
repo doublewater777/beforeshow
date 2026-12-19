@@ -4,17 +4,15 @@ import XCTest
 
 final class ShowDelightFeaturesTests: XCTestCase {
     @MainActor
-    func testShowExtrasStorePersistsSeatOnSaleFavoritesBuddyAndPhotos() {
+    func testShowExtrasStorePersistsSeatFavoritesBuddyAndPhotos() {
         let suiteName = "ShowDelightFeaturesTests.\(UUID().uuidString)"
         let defaults = UserDefaults(suiteName: suiteName)!
         defer { defaults.removePersistentDomain(forName: suiteName) }
 
         let showID = UUID()
-        let onSale = Date(timeIntervalSince1970: 1_800_000_000)
 
         let store = ShowExtrasStore(defaults: defaults)
         store.setSeatNote("  内场 A区 3排 8座  ", for: showID)
-        store.setOnSaleAt(onSale, for: showID)
         XCTAssertTrue(store.toggleFavoriteTrack("My Jinji", for: showID))
         store.setBuddyTimetable(
             BuddyTimetableSelection(buddyName: "小周", slotKeys: ["oasis@1000"]),
@@ -24,15 +22,29 @@ final class ShowDelightFeaturesTests: XCTestCase {
 
         let reloaded = ShowExtrasStore(defaults: defaults)
         XCTAssertEqual(reloaded.seatNote(for: showID), "内场 A区 3排 8座")
-        XCTAssertEqual(reloaded.onSaleAt(for: showID), onSale)
         XCTAssertEqual(reloaded.favoriteTrackTitles(for: showID), ["My Jinji"])
         XCTAssertEqual(reloaded.buddyTimetable(for: showID)?.buddyName, "小周")
         XCTAssertEqual(reloaded.dispersalPhotoAssetIDs(for: showID), ["a", "b", "c"])
 
-        reloaded.markTicketSecured(for: showID)
-        XCTAssertNil(reloaded.onSaleAt(for: showID))
         reloaded.removeExtras(for: showID)
         XCTAssertNil(reloaded.seatNote(for: showID))
+    }
+
+    @MainActor
+    func testShowExtrasStoreDecodesLegacyRecordsWithRetiredOnSaleField() {
+        let suiteName = "ShowDelightFeaturesTests.legacy.\(UUID().uuidString)"
+        let defaults = UserDefaults(suiteName: suiteName)!
+        defer { defaults.removePersistentDomain(forName: suiteName) }
+
+        let showID = UUID()
+        let legacyJSON = """
+        {"\(showID.uuidString)":{"seatNote":"看台 B区","onSaleAt":800000000,"favoriteTrackTitles":["My Jinji"],"dispersalPhotoAssetIDs":[]}}
+        """
+        defaults.set(Data(legacyJSON.utf8), forKey: ShowExtrasStore.storageKey)
+
+        let store = ShowExtrasStore(defaults: defaults)
+        XCTAssertEqual(store.seatNote(for: showID), "看台 B区")
+        XCTAssertEqual(store.favoriteTrackTitles(for: showID), ["My Jinji"])
     }
 
     func testShowWindowPhotoFinderSpansBeforeAndAfterShow() {
@@ -62,25 +74,6 @@ final class ShowDelightFeaturesTests: XCTestCase {
         XCTAssertEqual(result.sampleShowCount, 4)
         XCTAssertEqual(result.songs.map(\.title), ["My Jinji", "Burgundy Red"])
         XCTAssertEqual(result.songs.last?.appleMusicSongID, "99123")
-    }
-
-    func testOnSaleCountdownFormatterHandlesDaysHoursMinutesAndPast() {
-        let now = Date(timeIntervalSince1970: 1_780_000_000)
-        let twoDays = ShowOnSaleCountdownFormatter.display(
-            onSaleAt: now.addingTimeInterval(2 * 86_400 + 600),
-            now: now
-        )
-        XCTAssertEqual(twoDays?.value, "02")
-        XCTAssertEqual(twoDays?.isImminent, false)
-
-        let thirtyMin = ShowOnSaleCountdownFormatter.display(
-            onSaleAt: now.addingTimeInterval(30 * 60),
-            now: now
-        )
-        XCTAssertEqual(thirtyMin?.value, "30")
-        XCTAssertEqual(thirtyMin?.isImminent, true)
-
-        XCTAssertNil(ShowOnSaleCountdownFormatter.display(onSaleAt: now.addingTimeInterval(-10), now: now))
     }
 
     func testTimetableBuddyAlignmentRoundTripsAndSummarizes() throws {

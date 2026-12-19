@@ -34,6 +34,7 @@ struct CurrentShowHomeView: View {
     @Query private var notificationStates: [NotificationSchedulingState]
     @Environment(\.scenePhase) private var scenePhase
     @AppStorage(LiveModeFocusStore.key, store: LiveModeFocusStore.defaults) private var focusedPerformanceID: String?
+    @AppStorage("home.notificationHintDismissed") private var notificationHintDismissed = false
     @State private var presentedSheet: CurrentShowHomeSheet?
     #if DEBUG
     @State private var isShowingWidgetPreview = false
@@ -185,6 +186,10 @@ struct CurrentShowHomeView: View {
                 guard canStart else { return }
                 beginPreparedHomeArrivalIfPossible()
             }
+            .onChange(of: isPlaybackActive) { _, isActive in
+                guard isActive else { return }
+                Task { await requestNotificationPermissionIfEligible() }
+            }
             .onChange(of: scenePhase) {
                 if scenePhase == .active {
                     WidgetDataSync.sync(shows: liveShows, manualSelection: CurrentShowSelectionStore.canonical(in: selections))
@@ -192,6 +197,7 @@ struct CurrentShowHomeView: View {
                         await refreshAutomaticCurrentShowIfNeeded()
                         await endCurrentShowAutomaticallyIfNeeded()
                         await reconcileNotificationPortfolio()
+                        await requestNotificationPermissionIfEligible()
                     }
                 }
             }
@@ -305,6 +311,39 @@ struct CurrentShowHomeView: View {
         await LocalNotificationCenter.shared.reconcilePortfolio(
             in: ModelContext(modelContext.container)
         )
+    }
+
+    /// 系统通知权限只在用户自然切回「当前」或 App 回到前台时自动询问一次。
+    /// 主事务（添加现场等 sheet）关闭本身不触发弹窗，避免刚完成动作就叠第二次确认。
+    @MainActor
+    private func requestNotificationPermissionIfEligible() async {
+        guard canStartHomeArrival, let show = currentShow else { return }
+
+        await Task.yield()
+
+        guard canStartHomeArrival, currentShow?.id == show.id else { return }
+
+        let center = LocalNotificationCenter.shared
+        let authorizationState = await center.authorizationState()
+        let schedulingState: NotificationSchedulingState
+        do {
+            schedulingState = try NotificationSchedulingStateStore.canonicalize(in: modelContext)
+        } catch {
+            return
+        }
+
+        let timeKind = CurrentShowTimeState(show: show, calendar: show.timingCalendar()).kind
+        guard NotificationPermissionPolicy().shouldRequestOnCurrentShow(
+            authorizationState: authorizationState,
+            hasRequestedPermissionAfterFirstShow: schedulingState.hasRequestedPermissionAfterFirstShow
+                || notificationHintDismissed,
+            currentShowKind: timeKind,
+            isCurrentShowVisible: canStartHomeArrival
+        ) else {
+            return
+        }
+
+        _ = await center.requestAuthorization(source: .homeReturn, in: modelContext)
     }
 
     private func handleHomeArrivalPrepared(_ showID: UUID) {

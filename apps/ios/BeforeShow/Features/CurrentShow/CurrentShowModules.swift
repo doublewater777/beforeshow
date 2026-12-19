@@ -1,3 +1,4 @@
+import SwiftData
 import SwiftUI
 
 /// 当前 tab 功能区里的一项：现场工具或一类记录，各占一行。
@@ -55,6 +56,118 @@ enum CurrentShowModuleOrder {
         case .inactive:
             nil
         }
+    }
+}
+
+/// 首页开场前轻提示槽位：同一时间最多露一条。
+/// 优先引导未决定通知权限的用户开启开场提醒（已拒绝时绝不催开，见 ADR 0037）；其次展示桌面小组件提示。
+struct CurrentShowHomeHintStrip: View {
+    let phase: HomeShowPhase
+    let onOpenWidgetGuide: () -> Void
+
+    @Environment(\.modelContext) private var modelContext
+    @Environment(\.scenePhase) private var scenePhase
+    @AppStorage(FeatureUsageEnvironment.widgetKey) private var hasInstalledWidget = false
+    @AppStorage("home.widgetHintDismissed") private var widgetHintDismissed = false
+    @AppStorage("home.notificationHintDismissed") private var notificationHintDismissed = false
+    @State private var notificationCenter = LocalNotificationCenter.shared
+
+    private var showsNotificationHint: Bool {
+        notificationCenter.hasResolvedAuthorizationState
+            && NotificationPermissionPolicy().shouldShowHomeHint(
+                phase: phase,
+                authorizationState: notificationCenter.cachedAuthorizationState,
+                isDismissed: notificationHintDismissed
+            )
+    }
+
+    private var showsWidgetHint: Bool {
+        phase == .pre && !hasInstalledWidget && !widgetHintDismissed
+    }
+
+    var body: some View {
+        Group {
+            if showsNotificationHint {
+                CurrentShowNotificationHintStrip(
+                    onEnable: {
+                        Task {
+                            _ = await notificationCenter.requestAuthorization(source: .homeHint, in: modelContext)
+                        }
+                    },
+                    onDismiss: {
+                        withAnimation(.easeOut(duration: 0.2)) {
+                            notificationHintDismissed = true
+                        }
+                    }
+                )
+                .padding(.top, 14)
+            } else if showsWidgetHint {
+                CurrentShowWidgetHintStrip(
+                    onOpenGuide: onOpenWidgetGuide,
+                    onDismiss: {
+                        withAnimation(.easeOut(duration: 0.2)) {
+                            widgetHintDismissed = true
+                        }
+                    }
+                )
+                .padding(.top, 14)
+            }
+        }
+        .task {
+            _ = await notificationCenter.authorizationState()
+        }
+        .onChange(of: scenePhase) { _, newPhase in
+            guard newPhase == .active else { return }
+            Task { _ = await notificationCenter.authorizationState() }
+        }
+    }
+}
+
+/// 首页通知权限未决定时的轻提示条：单行、可永久关闭，点击直接拉起系统通知授权。
+struct CurrentShowNotificationHintStrip: View {
+    let onEnable: () -> Void
+    let onDismiss: () -> Void
+
+    var body: some View {
+        HStack(spacing: 10) {
+            Button(action: onEnable) {
+                HStack(spacing: 10) {
+                    Image(systemName: "bell")
+                        .font(.system(size: 13, weight: .semibold))
+                        .foregroundStyle(BSColor.Stage.foreground.opacity(0.85))
+                    Text(BSLocalization.text("开启开场提醒"))
+                        .font(.system(size: 13, weight: .medium))
+                        .foregroundStyle(BSColor.Stage.foreground)
+                        .lineLimit(1)
+                    Spacer(minLength: 0)
+                    Image(systemName: "chevron.right")
+                        .font(.system(size: 11, weight: .semibold))
+                        .foregroundStyle(BSColor.Stage.muted)
+                }
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityIdentifier("home.notificationHint.enable")
+
+            Button(action: onDismiss) {
+                Image(systemName: "xmark")
+                    .font(.system(size: 11, weight: .semibold))
+                    .foregroundStyle(BSColor.Stage.muted)
+                    .frame(width: 28, height: 28)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel(BSLocalization.text("关闭"))
+            .accessibilityIdentifier("home.notificationHint.dismiss")
+        }
+        .padding(.leading, 14)
+        .padding(.trailing, 8)
+        .frame(minHeight: 44)
+        .background(BSColor.Stage.surface.opacity(0.75), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+        .overlay(
+            RoundedRectangle(cornerRadius: 14, style: .continuous)
+                .stroke(BSColor.Stage.border, lineWidth: 1)
+        )
     }
 }
 
