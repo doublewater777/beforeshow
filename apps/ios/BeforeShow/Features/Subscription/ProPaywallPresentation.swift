@@ -245,14 +245,42 @@ struct ProPaywallBenefitCard: View {
 }
 
 struct ProPaywallActiveCard: View {
+    var showsManageMultiSeat: Bool = false
+    var onManageMultiSeat: (() -> Void)? = nil
+
     var body: some View {
-        HStack(spacing: BSSpacing.compact) {
-            Image(systemName: "checkmark.seal.fill")
-                .font(.system(size: 20))
-                .foregroundStyle(BSColor.brandGradient)
-            Text(BSLocalization.text("Pro 已启用，全部功能已解锁。"))
-                .font(BSFont.body)
-                .foregroundStyle(BSColor.Stage.foreground)
+        VStack(alignment: .leading, spacing: BSSpacing.compact) {
+            HStack(spacing: BSSpacing.compact) {
+                Image(systemName: "checkmark.seal.fill")
+                    .font(.system(size: 20))
+                    .foregroundStyle(BSColor.brandGradient)
+                Text(BSLocalization.text("Pro 已启用，全部功能已解锁。"))
+                    .font(BSFont.body)
+                    .foregroundStyle(BSColor.Stage.foreground)
+            }
+
+            if showsManageMultiSeat, let onManageMultiSeat {
+                Rectangle()
+                    .fill(BSColor.Stage.border)
+                    .frame(height: 1)
+
+                Button(action: onManageMultiSeat) {
+                    HStack(spacing: BSSpacing.compact) {
+                        Image(systemName: "person.2.fill")
+                            .font(.system(size: 13, weight: .semibold))
+                            .foregroundStyle(BSColor.Stage.accent)
+                        Text(BSLocalization.text("管理共享成员"))
+                            .font(.system(size: 13.5, weight: .medium))
+                            .foregroundStyle(BSColor.Stage.foreground)
+                        Spacer(minLength: 0)
+                        Image(systemName: "chevron.right")
+                            .font(.system(size: 11, weight: .semibold))
+                            .foregroundStyle(BSColor.Stage.dim)
+                    }
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+            }
         }
         .padding(BSSpacing.md)
         .frame(maxWidth: .infinity, alignment: .leading)

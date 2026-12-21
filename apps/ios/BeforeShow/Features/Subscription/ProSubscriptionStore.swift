@@ -12,7 +12,19 @@ enum ProSubscriptionError: Error, Equatable {
 protocol ProSubscriptionStore: Sendable {
     func loadProducts() async throws -> [ProSubscriptionProduct]
     func purchase(productID: String) async throws -> ProPurchaseOutcome
+    func purchase(productID: String, seats: Int) async throws -> ProPurchaseOutcome
     func restorePurchases() async throws -> ProEntitlementState
+    func activeMultiSeatOriginalTransactionID() async -> UInt64?
+}
+
+extension ProSubscriptionStore {
+    func purchase(productID: String, seats: Int) async throws -> ProPurchaseOutcome {
+        try await purchase(productID: productID)
+    }
+
+    func activeMultiSeatOriginalTransactionID() async -> UInt64? {
+        nil
+    }
 }
 
 /// 一次购买的结果：本地权益 + 商店交易事实。

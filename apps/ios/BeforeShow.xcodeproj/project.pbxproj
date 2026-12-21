@@ -289,6 +289,7 @@
 		6140FB8B2FFEFA58391B4DA8 /* WidgetListeningProjection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C3C5A49B4E97ABC353D70FE /* WidgetListeningProjection.swift */; };
 		61485BE4E29EDA30D68465C5 /* MerchItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA690EB4502E28E92D70868F /* MerchItem.swift */; };
 		61937E05F48276B160CF0E30 /* ShowModuleGrid.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB97A17F176C8AA3D12BDB9A /* ShowModuleGrid.swift */; };
+		61B2A790AF0A8657B16F48AD /* ProPaywallMultiSeatRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = F162FD5192549E6F3B64DD5F /* ProPaywallMultiSeatRow.swift */; };
 		61E170C8212F8242354BCC5E /* FeatureRecommendationLedger.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC8131006C37C05E342445C9 /* FeatureRecommendationLedger.swift */; };
 		622EDA468D3B0B9AB01282E4 /* ListeningPickAudition.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3EDAB7CD4B3D4D7297F5C0D3 /* ListeningPickAudition.swift */; };
 		62B7C7966F459EF24E2AF4B5 /* TimetableOrientationController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3AD6F90CFFA590687D320534 /* TimetableOrientationController.swift */; };
@@ -335,6 +336,7 @@
 		6F079B245A452BC1F2B56BEB /* TimetablePreviewPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A860EFCC0A5641D73C50D02 /* TimetablePreviewPlayer.swift */; };
 		6F38D917B652F78762037438 /* AddShowPersistence.swift in Sources */ = {isa = PBXBuildFile; fileRef = 288C13297E704676457A8947 /* AddShowPersistence.swift */; };
 		6FAB5FD78A559C5EA4E17A84 /* ShowWeatherModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7655F7BAABBAE1B9A41CB61D /* ShowWeatherModels.swift */; };
+		7078243AE5CADBE53F68510F /* ProMultiSeatPricing.swift in Sources */ = {isa = PBXBuildFile; fileRef = 31E473878C1D0EBF401A4C78 /* ProMultiSeatPricing.swift */; };
 		70CFCF7FC7DBD2E210743B74 /* MemoryFragmentTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9F73275EFB1EC83E825DA94 /* MemoryFragmentTests.swift */; };
 		70F6EEDA00AF78AFD8A3213D /* HomeShowPhase.swift in Sources */ = {isa = PBXBuildFile; fileRef = 13FA246F6A2CD9BBD76F12B3 /* HomeShowPhase.swift */; };
 		70FE501D9CD579689FEF3610 /* NotificationDeepLink.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7B166F749E248A6F5A68C923 /* NotificationDeepLink.swift */; };
@@ -912,6 +914,7 @@
 		312B2D194D81024A1E5D1B30 /* ProLimitPresentation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProLimitPresentation.swift; sourceTree = "<group>"; };
 		312F1A7A5FFB05D9B4BB9BBC /* FootprintBookText.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FootprintBookText.swift; sourceTree = "<group>"; };
 		318F2DFD4B015810680EC5C6 /* ShowUnlockRevealTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShowUnlockRevealTests.swift; sourceTree = "<group>"; };
+		31E473878C1D0EBF401A4C78 /* ProMultiSeatPricing.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProMultiSeatPricing.swift; sourceTree = "<group>"; };
 		32004AD9B8171BCEDFE79A67 /* DynamicCoverRetirement.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DynamicCoverRetirement.swift; sourceTree = "<group>"; };
 		32685B5FE628899D1656FA73 /* FootprintBadgesTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FootprintBadgesTests.swift; sourceTree = "<group>"; };
 		3294E18C9F4F6F982A7F913D /* FootprintStarKeys.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FootprintStarKeys.swift; sourceTree = "<group>"; };
@@ -1448,6 +1451,7 @@
 		F0D0828056BA70804926DB3E /* BSDateFormat.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BSDateFormat.swift; sourceTree = "<group>"; };
 		F1146667815A994A0AAB60FE /* ListeningRoomCoordinator+PlaybackEvidence.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ListeningRoomCoordinator+PlaybackEvidence.swift"; sourceTree = "<group>"; };
 		F13A1B9D952484963ECEFDAC /* TimetableExperienceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimetableExperienceTests.swift; sourceTree = "<group>"; };
+		F162FD5192549E6F3B64DD5F /* ProPaywallMultiSeatRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProPaywallMultiSeatRow.swift; sourceTree = "<group>"; };
 		F183C29A92FD2E5A0843FD34 /* ProEntitlement.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProEntitlement.swift; sourceTree = "<group>"; };
 		F230E93BAB2AA006202C2C0C /* FootprintDebugSeeder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FootprintDebugSeeder.swift; sourceTree = "<group>"; };
 		F2602477A19C8C89F3860E00 /* FootprintSetlistView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FootprintSetlistView.swift; sourceTree = "<group>"; };
@@ -2042,7 +2046,9 @@
 				C1A71E87CECAC2180F2723F0 /* ProEntitlementSyncDelegate.swift */,
 				EE03060FAB5DB6072F932BC6 /* ProFeatureGate.swift */,
 				312B2D194D81024A1E5D1B30 /* ProLimitPresentation.swift */,
+				31E473878C1D0EBF401A4C78 /* ProMultiSeatPricing.swift */,
 				C04A4A55B88B4AB086D4A96A /* ProOfferDeepLinkRouter.swift */,
+				F162FD5192549E6F3B64DD5F /* ProPaywallMultiSeatRow.swift */,
 				4314A0C1E8A83C7D30324CFE /* ProPaywallPlanSelectionView.swift */,
 				DCE0721CA51C4FDB4173FF63 /* ProPaywallPresentation.swift */,
 				A46A59F166AE0BB969DB6337 /* ProPaywallStoreFactory.swift */,
@@ -3359,7 +3365,9 @@
 				828CF8608F72AE245D2FB122 /* ProEntitlementSyncDelegate.swift in Sources */,
 				A8021978AFDBA1543840F8DA /* ProFeatureGate.swift in Sources */,
 				4403AFEBB710611E6A6F5AE3 /* ProLimitPresentation.swift in Sources */,
+				7078243AE5CADBE53F68510F /* ProMultiSeatPricing.swift in Sources */,
 				E7E7A2A11C54E51053AD4FE1 /* ProOfferDeepLinkRouter.swift in Sources */,
+				61B2A790AF0A8657B16F48AD /* ProPaywallMultiSeatRow.swift in Sources */,
 				9490CC9C753B1536589ADAB2 /* ProPaywallPlanSelectionView.swift in Sources */,
 				F5508164A3524535B29B893D /* ProPaywallPresentation.swift in Sources */,
 				125B5C25EA826FB8812816F5 /* ProPaywallStoreFactory.swift in Sources */,
@@ -3800,7 +3808,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 114;
+				CURRENT_PROJECT_VERSION = 115;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_LANGUAGE = "zh-Hans";
 				DEVELOPMENT_TEAM = 29C8MS76CZ;
@@ -3865,7 +3873,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 114;
+				CURRENT_PROJECT_VERSION = 115;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				DEVELOPMENT_LANGUAGE = "zh-Hans";
 				DEVELOPMENT_TEAM = 29C8MS76CZ;

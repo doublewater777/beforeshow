@@ -705,4 +705,110 @@ final class ProSubscriptionTests: XCTestCase {
         let other = NSError(domain: "RevenueCat.ErrorCode", code: ErrorCode.networkError.rawValue)
         XCTAssertFalse(RevenueCatProSubscriptionStore.isPurchaseCancelled(other))
     }
+
+    // MARK: - Multi-Seat Pricing
+
+    func testMultiSeatPricingResolvesTiersTotalsAndSavings() {
+        let pricing = ProMultiSeatPricing(tiers: [
+            ProSeatPriceTier(minimumSeats: 4, maximumSeats: nil, perSeatPrice: 22, perSeatDisplayPrice: "¥22", currencyCode: "CNY"),
+            ProSeatPriceTier(minimumSeats: 1, maximumSeats: 1, perSeatPrice: 38, perSeatDisplayPrice: "¥38", currencyCode: "CNY"),
+            ProSeatPriceTier(minimumSeats: 2, maximumSeats: 3, perSeatPrice: 28, perSeatDisplayPrice: "¥28", currencyCode: "CNY")
+        ])
+
+        XCTAssertTrue(pricing.hasDiscountTiers)
+        XCTAssertEqual(pricing.maxSelectableSeats, ProMultiSeatPricing.defaultMaxSelectableSeats)
+        XCTAssertEqual(pricing.tier(for: 1)?.perSeatPrice, 38)
+        XCTAssertEqual(pricing.tier(for: 2)?.perSeatPrice, 28)
+        XCTAssertEqual(pricing.tier(for: 3)?.perSeatPrice, 28)
+        XCTAssertEqual(pricing.tier(for: 4)?.perSeatPrice, 22)
+        XCTAssertEqual(pricing.tier(for: 6)?.perSeatPrice, 22)
+
+        XCTAssertEqual(pricing.totalPrice(for: 1), 38)
+        XCTAssertEqual(pricing.totalPrice(for: 2), 56)
+        XCTAssertEqual(pricing.totalPrice(for: 3), 84)
+        XCTAssertEqual(pricing.totalPrice(for: 4), 88)
+
+        XCTAssertNil(pricing.savingsPercent(for: 1))
+        XCTAssertEqual(pricing.savingsPercent(for: 2), 26)
+        XCTAssertEqual(pricing.savingsPercent(for: 4), 42)
+
+        XCTAssertEqual(pricing.nextDiscountTier(after: 1)?.minimumSeats, 2)
+        XCTAssertEqual(pricing.nextDiscountTier(after: 2)?.minimumSeats, 4)
+        XCTAssertEqual(pricing.nextDiscountTier(after: 3)?.minimumSeats, 4)
+        XCTAssertNil(pricing.nextDiscountTier(after: 4))
+
+        let zhCN = Locale(identifier: "zh_CN")
+        XCTAssertEqual(pricing.formattedTotalPrice(for: 1, locale: zhCN), "¥38")
+        XCTAssertEqual(pricing.formattedTotalPrice(for: 2, locale: zhCN), "¥56")
+        XCTAssertEqual(pricing.formattedTotalPrice(for: 4, locale: zhCN), "¥88")
+    }
+
+    func testMultiSeatRevenueSumsTierAmountsAndExcludesFreeTrial() {
+        let normal = StoreKitMultiSeatBridge.multiSeatRevenue(
+            tierAmounts: [(price: 28, quantity: 3)],
+            fallbackTransactionPrice: 28,
+            currencyCode: "CNY",
+            isFreeTrial: false
+        )
+        XCTAssertEqual(normal, ProPurchaseRevenue(amount: 84, currency: "CNY"))
+
+        let trial = StoreKitMultiSeatBridge.multiSeatRevenue(
+            tierAmounts: [(price: 28, quantity: 3)],
+            fallbackTransactionPrice: 28,
+            currencyCode: "CNY",
+            isFreeTrial: true
+        )
+        XCTAssertNil(trial)
+
+        let fallback = StoreKitMultiSeatBridge.multiSeatRevenue(
+            tierAmounts: [],
+            fallbackTransactionPrice: 56,
+            currencyCode: "CNY",
+            isFreeTrial: false
+        )
+        XCTAssertEqual(fallback, ProPurchaseRevenue(amount: 56, currency: "CNY"))
+    }
+
+    func testMockStoreMultiSeatPurchaseCalculatesTieredRevenueAndTracksSeats() async throws {
+        let pricing = ProMultiSeatPricing(tiers: [
+            ProSeatPriceTier(minimumSeats: 1, maximumSeats: 1, perSeatPrice: 38, perSeatDisplayPrice: "¥38", currencyCode: "CNY"),
+            ProSeatPriceTier(minimumSeats: 2, maximumSeats: 3, perSeatPrice: 28, perSeatDisplayPrice: "¥28", currencyCode: "CNY"),
+            ProSeatPriceTier(minimumSeats: 4, maximumSeats: nil, perSeatPrice: 22, perSeatDisplayPrice: "¥22", currencyCode: "CNY")
+        ])
+        let yearly = ProSubscriptionProduct(
+            id: ProSubscriptionCatalog.yearlyProductID,
+            plan: .yearly,
+            displayName: "BeforeShow Pro 年度",
+            priceText: "¥38",
+            isAvailable: true,
+            priceAmount: 38,
+            priceCurrency: "CNY",
+            multiSeatPricing: pricing
+        )
+        let store = MockProSubscriptionStore(products: [yearly])
+
+        let outcome = try await store.purchase(productID: yearly.id, seats: 4)
+        let recordedSeats = await store.lastPurchasedSeats
+        let multiSeatTxID = await store.activeMultiSeatOriginalTransactionID()
+
+        XCTAssertTrue(outcome.isProActive)
+        XCTAssertEqual(recordedSeats, 4)
+        XCTAssertEqual(outcome.revenue, ProPurchaseRevenue(amount: 88, currency: "CNY"))
+        XCTAssertNotNil(multiSeatTxID)
+    }
+
+    func testMultiSeatPaywallCopyShowsSeatCountAndSharingNote() {
+        XCTAssertEqual(
+            ProPaywallCopy.ctaTitle(.yearly, price: "¥56/年", seats: 2),
+            BSLocalization.format("订阅 %lld 人年度 Pro · %@", 2, "¥56/年")
+        )
+        XCTAssertEqual(
+            ProPaywallCopy.ctaNote(.yearly, seats: 2),
+            BSLocalization.text("付款后可直接邀请朋友共享，订阅将通过 App Store 自动续订，直到取消。")
+        )
+        XCTAssertEqual(
+            ProPaywallCopy.ctaTitle(.lifetime, price: "¥68", seats: 3),
+            BSLocalization.format("买断终身 Pro · %@", "¥68")
+        )
+    }
 }

@@ -30,6 +30,8 @@ struct ProSubscriptionProduct: Equatable {
     let priceAmount: Decimal?
     /// 金额的 ISO 4217 货币代码（如 `USD` / `CNY`），仅 store 返回时有值。
     let priceCurrency: String?
+    /// iOS 27.3+ 多人拼单阶梯价，仅年度方案开启 Multi-Seat 时有值。
+    let multiSeatPricing: ProMultiSeatPricing?
 
     init(
         id: String,
@@ -39,7 +41,8 @@ struct ProSubscriptionProduct: Equatable {
         isAvailable: Bool = false,
         perMonthEquivalentText: String? = nil,
         priceAmount: Decimal? = nil,
-        priceCurrency: String? = nil
+        priceCurrency: String? = nil,
+        multiSeatPricing: ProMultiSeatPricing? = nil
     ) {
         self.id = id
         self.plan = plan
@@ -49,6 +52,7 @@ struct ProSubscriptionProduct: Equatable {
         self.perMonthEquivalentText = perMonthEquivalentText
         self.priceAmount = priceAmount
         self.priceCurrency = priceCurrency
+        self.multiSeatPricing = multiSeatPricing
     }
 
     func markingAvailable(_ available: Bool = true) -> ProSubscriptionProduct {
@@ -60,17 +64,45 @@ struct ProSubscriptionProduct: Equatable {
             isAvailable: available,
             perMonthEquivalentText: perMonthEquivalentText,
             priceAmount: priceAmount,
-            priceCurrency: priceCurrency
+            priceCurrency: priceCurrency,
+            multiSeatPricing: multiSeatPricing
+        )
+    }
+
+    func withMultiSeatPricing(_ pricing: ProMultiSeatPricing?) -> ProSubscriptionProduct {
+        ProSubscriptionProduct(
+            id: id,
+            plan: plan,
+            displayName: displayName,
+            priceText: priceText,
+            isAvailable: isAvailable,
+            perMonthEquivalentText: perMonthEquivalentText,
+            priceAmount: priceAmount,
+            priceCurrency: priceCurrency,
+            multiSeatPricing: pricing
         )
     }
 
     /// 该产品的实收金额：仅在 store 真实返回价格与货币时非空。
     var revenueIfCharged: ProPurchaseRevenue? {
-        guard isAvailable, let amount = priceAmount, amount > 0, let currency = priceCurrency,
+        revenueIfCharged(seats: 1)
+    }
+
+    func revenueIfCharged(seats: Int) -> ProPurchaseRevenue? {
+        guard isAvailable else { return nil }
+        if seats > 1,
+           let pricing = multiSeatPricing,
+           let total = pricing.totalPrice(for: seats),
+           total > 0,
+           let currency = pricing.tier(for: seats)?.currencyCode ?? priceCurrency,
+           !currency.isEmpty {
+            return ProPurchaseRevenue(amount: total, currency: currency)
+        }
+        guard let amount = priceAmount, amount > 0, let currency = priceCurrency,
               !currency.isEmpty else {
             return nil
         }
-        return ProPurchaseRevenue(amount: amount, currency: currency)
+        return ProPurchaseRevenue(amount: amount * Decimal(max(1, seats)), currency: currency)
     }
 }
 
@@ -82,6 +114,13 @@ enum ProSubscriptionCatalog {
 
     /// 标准在售方案：年度 / 终身。
     static let standardPlans: [ProSubscriptionPlan] = [.yearly, .lifetime]
+
+    static let allProductIDs: Set<String> = [
+        yearlyProductID,
+        lifetimeProductID,
+        yearlyDiscountProductID,
+        lifetimeDiscountProductID
+    ]
 
     /// 目录参考价：仅用于 UI 占位（产品 ID / 方案映射），`isAvailable == false`，
     /// 生产环境不会展示这些 USD 价格，也不会据此允许购买。

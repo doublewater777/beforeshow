@@ -13,22 +13,53 @@ final class ProEntitlementSyncDelegate: NSObject, PurchasesDelegate, @unchecked 
     private let key = ProEntitlementStorage.appStorageKey
 
     func purchases(_ purchases: Purchases, receivedCustomerInfo info: CustomerInfo) {
-        write(info)
+        let rcState = RevenueCatProSubscriptionStore.entitlement(from: info) ?? .free
+        if rcState.isProActive {
+            write(rcState)
+        } else {
+            Task { @MainActor in
+                await reconcileAndWrite(rcState: rcState)
+            }
+        }
     }
 
     /// 启动时主动拉一次，避免 paywall / gate 看到过期的本地状态。
     @MainActor
     func refreshFromServer() async {
+        var rcState: ProEntitlementState?
         do {
             let info = try await Purchases.shared.customerInfo()
-            write(info)
+            rcState = RevenueCatProSubscriptionStore.entitlement(from: info) ?? .free
         } catch {
-            // 拉取失败保留 AppStorage 当前值；下次 purchase / delegate 触发会重写。
+            // 拉取失败保留 AppStorage 当前值，但仍检查 StoreKit 2 受邀席位。
+        }
+        if let rcState, rcState.isProActive {
+            write(rcState)
+            return
+        }
+        if let skState = await StoreKitMultiSeatBridge.activeEntitlement(
+            for: ProSubscriptionCatalog.allProductIDs
+        ) {
+            write(skState)
+            return
+        }
+        if let rcState {
+            write(rcState)
         }
     }
 
-    private func write(_ info: CustomerInfo) {
-        let state = RevenueCatProSubscriptionStore.entitlement(from: info) ?? .free
+    @MainActor
+    private func reconcileAndWrite(rcState: ProEntitlementState) async {
+        if let skState = await StoreKitMultiSeatBridge.activeEntitlement(
+            for: ProSubscriptionCatalog.allProductIDs
+        ) {
+            write(skState)
+        } else {
+            write(rcState)
+        }
+    }
+
+    private func write(_ state: ProEntitlementState) {
         let raw = ProEntitlementStorage.encode(state)
         // PurchasesDelegate 在主线程回调；UserDefaults 写主线程没问题。
         UserDefaults.standard.set(raw, forKey: key)

@@ -8,6 +8,8 @@ struct ProPaywallView: View {
     @State private var purchasingProductID: String?
     @State private var message: String?
     @State private var selectedPlan: ProSubscriptionPlan = .yearly
+    @State private var selectedSeats = 1
+    @State private var multiSeatOriginalTransactionID: UInt64?
     @State private var selectedWinbackPlan: ProSubscriptionPlan = .yearlyDiscount
     @State private var showsWinback: Bool
     @State private var didPurchase = false
@@ -74,6 +76,7 @@ struct ProPaywallView: View {
             registerWinbackCopyExperiment()
             ProductAnalytics.capture(.proPaywallViewed)
             await loadProducts()
+            multiSeatOriginalTransactionID = await store.activeMultiSeatOriginalTransactionID()
         }
         .onDisappear {
             guard !didTrackPaywallClosed else { return }
@@ -171,6 +174,13 @@ struct ProPaywallView: View {
                 noteText(message)
             }
             planCards
+            if selectedPlan == .yearly, let seatPricing = yearlyMultiSeatPricing {
+                ProPaywallMultiSeatRow(
+                    pricing: seatPricing,
+                    selectedSeats: $selectedSeats,
+                    isDisabled: purchasingProductID != nil
+                )
+            }
             ctaButton
             if productsLoadFailed {
                 Button {
@@ -216,13 +226,24 @@ struct ProPaywallView: View {
         guard product(for: selectedPlan)?.isAvailable == true else {
             return BSLocalization.text("价格暂不可用")
         }
-        return ProPaywallCopy.ctaTitle(selectedPlan, price: ctaPrice(for: selectedPlan))
+        let seats = effectiveSeats(for: selectedPlan)
+        return ProPaywallCopy.ctaTitle(
+            selectedPlan,
+            price: ctaPrice(for: selectedPlan, seats: seats),
+            seats: seats
+        )
     }
 
     /// CTA 上的紧凑价格：金额 + 紧凑周期（/年；买断档不带周期）。
     /// store 的 displayPrice 不含周期，这里由方案补上。
-    private func ctaPrice(for plan: ProSubscriptionPlan) -> String {
-        let amount = priceAmount(for: plan)
+    private func ctaPrice(for plan: ProSubscriptionPlan, seats: Int = 1) -> String {
+        let amount: String
+        if plan == .yearly, seats > 1,
+           let formattedTotal = yearlyMultiSeatPricing?.formattedTotalPrice(for: seats) {
+            amount = formattedTotal
+        } else {
+            amount = priceAmount(for: plan)
+        }
         switch plan {
         case .yearly, .yearlyDiscount:
             return BSLocalization.format("%@/年", amount)
@@ -236,7 +257,7 @@ struct ProPaywallView: View {
     private var ctaNote: some View {
         ZStack(alignment: .top) {
             ForEach(ProSubscriptionCatalog.standardPlans, id: \.self) { plan in
-                Text(ProPaywallCopy.ctaNote(plan))
+                Text(ProPaywallCopy.ctaNote(plan, seats: effectiveSeats(for: plan)))
                     .font(.system(size: 10.5))
                     .lineSpacing(3)
                     .multilineTextAlignment(.center)
@@ -251,7 +272,19 @@ struct ProPaywallView: View {
     }
 
     private var activeCard: some View {
-        ProPaywallActiveCard()
+        ProPaywallActiveCard(
+            showsManageMultiSeat: multiSeatOriginalTransactionID != nil,
+            onManageMultiSeat: {
+                guard let id = multiSeatOriginalTransactionID else { return }
+                Task {
+                    do {
+                        try await StoreKitMultiSeatBridge.presentInvitationSheet(originalTransactionID: id)
+                    } catch {
+                        message = BSLocalization.text("暂时无法打开成员管理。")
+                    }
+                }
+            }
+        )
     }
 
     private func noteText(_ text: String) -> some View {
@@ -288,7 +321,7 @@ struct ProPaywallView: View {
             product: product(for:),
             priceAmount: priceAmount(for:),
             standardPriceAmount: standardPriceAmount(for:),
-            ctaPrice: ctaPrice(for:),
+            ctaPrice: { ctaPrice(for: $0) },
             saveLabel: { ProPaywallCopy.winbackSaveLabel($0, variant: winbackExperiment.variant) },
             onSelect: { selectedWinbackPlan = $0 },
             onPurchase: { plan in
@@ -311,6 +344,19 @@ struct ProPaywallView: View {
 
     private func product(for plan: ProSubscriptionPlan) -> ProSubscriptionProduct? {
         products.first { $0.plan == plan }
+    }
+
+    private var yearlyMultiSeatPricing: ProMultiSeatPricing? {
+        guard let pricing = product(for: .yearly)?.multiSeatPricing,
+              pricing.hasDiscountTiers else {
+            return nil
+        }
+        return pricing
+    }
+
+    private func effectiveSeats(for plan: ProSubscriptionPlan) -> Int {
+        guard plan == .yearly, let pricing = yearlyMultiSeatPricing else { return 1 }
+        return min(max(1, selectedSeats), pricing.maxSelectableSeats)
     }
 
     /// 价格字符串只保留金额部分（去掉「/年」后缀），周期由方案推导，
@@ -391,12 +437,13 @@ struct ProPaywallView: View {
     @MainActor
     private func purchase(_ plan: ProSubscriptionPlan) async {
         guard let product = product(for: plan) else { return }
-        ProductAnalytics.capture(.purchaseTapped(plan: plan.rawValue, price: product.priceText))
+        let seats = effectiveSeats(for: plan)
+        ProductAnalytics.capture(.purchaseTapped(plan: plan.rawValue, price: ctaPrice(for: plan, seats: seats)))
         purchasingProductID = product.id
         defer { purchasingProductID = nil }
 
         do {
-            let outcome = try await store.purchase(productID: product.id)
+            let outcome = try await store.purchase(productID: product.id, seats: seats)
             let purchased = outcome.entitlement
             // 商店可能「没取消但也没给出有效权益」（权益同步延迟 / RC 侧未就绪）。
             // 这种结果不能走成功路径：既不记 proPurchaseCompleted，也不显示「已启用」。
@@ -412,6 +459,7 @@ struct ProPaywallView: View {
                 outcome.revenue,
                 transactionID: outcome.transactionID
             )
+            multiSeatOriginalTransactionID = await store.activeMultiSeatOriginalTransactionID()
             didPurchase = true
             message = BSLocalization.text("Pro 已启用。")
             withAnimation(.easeOut(duration: BSMotion.interface)) {
@@ -439,6 +487,7 @@ struct ProPaywallView: View {
         do {
             let entitlement = try await store.restorePurchases()
             entitlementRawValue = ProEntitlementStorage.encode(entitlement)
+            multiSeatOriginalTransactionID = await store.activeMultiSeatOriginalTransactionID()
             ProductAnalytics.capture(.proRestored)
             didPurchase = true
             message = BSLocalization.text("已恢复 Pro。")

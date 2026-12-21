@@ -1,5 +1,6 @@
 import Foundation
 import RevenueCat
+import StoreKit
 
 struct RevenueCatProSubscriptionStore: ProSubscriptionStore {
     /// Dashboard 当前 entitlement identifier 是 "beforeshow Pro"；
@@ -27,12 +28,72 @@ struct RevenueCatProSubscriptionStore: ProSubscriptionStore {
     func loadProducts() async throws -> [ProSubscriptionProduct] {
         let offerings = try await Purchases.shared.offerings()
         guard let current = offerings.current else { return [] }
-        return current.availablePackages
+        let baseProducts = current.availablePackages
             .compactMap(Self.product(from:))
             .sorted { lhs, rhs in
                 ProSubscriptionPlan.allCases.firstIndex(of: lhs.plan) ?? 0
                     < ProSubscriptionPlan.allCases.firstIndex(of: rhs.plan) ?? 0
             }
+        guard let yearlyProduct = baseProducts.first(where: { $0.plan == .yearly }),
+              let multiSeatPricing = await StoreKitMultiSeatBridge.loadMultiSeatPricing(for: yearlyProduct.id) else {
+            return baseProducts
+        }
+        return baseProducts.map { item in
+            item.plan == .yearly ? item.withMultiSeatPricing(multiSeatPricing) : item
+        }
+    }
+
+    func purchase(productID: String, seats: Int) async throws -> ProPurchaseOutcome {
+        guard seats > 1 else {
+            return try await purchase(productID: productID)
+        }
+        guard #available(iOS 27.3, *) else {
+            return try await purchase(productID: productID)
+        }
+        if let plan = Self.planForProductID[productID], plan.isWinback,
+           let current = try await Self.currentEntitlement(), current.isProActive {
+            throw ProSubscriptionError.winbackNotAvailableWhileActive
+        }
+        let skProducts = try await StoreKit.Product.products(for: [productID])
+        guard let skProduct = skProducts.first else {
+            throw ProSubscriptionError.productNotFound
+        }
+        let result = try await skProduct.purchase(options: [.seats(seats)])
+        switch result {
+        case .userCancelled:
+            throw ProSubscriptionError.purchaseCancelled
+        case .pending:
+            return ProPurchaseOutcome(entitlement: .free, transactionID: nil, revenue: nil)
+        case .success(let verification):
+            let transaction = try verification.payloadValue
+            await transaction.finish()
+            let syncedInfo = try? await Purchases.shared.syncPurchases()
+            let rcState = syncedInfo.flatMap(Self.entitlement(from:))
+            let entitlement = (rcState?.isProActive == true ? rcState : nil)
+                ?? .active(productID: transaction.productID, expirationDate: transaction.expirationDate)
+            let tierAmounts = transaction.multiSeatInfo?.priceTiers.map { ($0.price, $0.quantity) } ?? []
+            let currencyCode = transaction.currency?.identifier ?? skProduct.priceFormatStyle.currencyCode
+            let isFreeTrial = transaction.offer?.paymentMode == .freeTrial
+            let revenue = StoreKitMultiSeatBridge.multiSeatRevenue(
+                tierAmounts: tierAmounts,
+                fallbackTransactionPrice: transaction.price,
+                currencyCode: currencyCode,
+                isFreeTrial: isFreeTrial
+            )
+            return ProPurchaseOutcome(
+                entitlement: entitlement,
+                transactionID: String(transaction.id),
+                revenue: revenue
+            )
+        @unknown default:
+            return ProPurchaseOutcome(entitlement: .free, transactionID: nil, revenue: nil)
+        }
+    }
+
+    func activeMultiSeatOriginalTransactionID() async -> UInt64? {
+        await StoreKitMultiSeatBridge.activeAppleManagedMultiSeatOriginalTransactionID(
+            for: ProSubscriptionCatalog.yearlyProductID
+        )
     }
 
     func purchase(productID: String) async throws -> ProPurchaseOutcome {
@@ -74,14 +135,31 @@ struct RevenueCatProSubscriptionStore: ProSubscriptionStore {
 
     func restorePurchases() async throws -> ProEntitlementState {
         let info = try await Purchases.shared.restorePurchases()
-        guard let state = Self.entitlement(from: info) else {
-            throw ProSubscriptionError.nothingToRestore
+        if let state = Self.entitlement(from: info), state.isProActive {
+            return state
         }
-        return state
+        try? await StoreKit.AppStore.sync()
+        if let skState = await StoreKitMultiSeatBridge.activeEntitlement(
+            for: ProSubscriptionCatalog.allProductIDs
+        ) {
+            return skState
+        }
+        if let state = Self.entitlement(from: info) {
+            return state
+        }
+        throw ProSubscriptionError.nothingToRestore
     }
 
     static func currentEntitlement() async throws -> ProEntitlementState? {
         let info = try await Purchases.shared.customerInfo()
+        if let rcState = entitlement(from: info), rcState.isProActive {
+            return rcState
+        }
+        if let skState = await StoreKitMultiSeatBridge.activeEntitlement(
+            for: ProSubscriptionCatalog.allProductIDs
+        ) {
+            return skState
+        }
         return entitlement(from: info)
     }
 

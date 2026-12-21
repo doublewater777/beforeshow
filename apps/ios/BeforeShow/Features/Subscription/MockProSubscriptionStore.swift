@@ -9,6 +9,8 @@ actor MockProSubscriptionStore: ProSubscriptionStore {
     private var simulatedTrial = false
     /// true 时模拟 StoreKit 报不出交易实付金额：权益生效，但不得把标价当实收。
     private var simulatedMissingTransactionPrice = false
+    private var simulatedMultiSeatOriginalTransactionID: UInt64?
+    private(set) var lastPurchasedSeats: Int?
 
     init(
         products: [ProSubscriptionProduct] = ProSubscriptionCatalog.defaultProducts,
@@ -16,7 +18,8 @@ actor MockProSubscriptionStore: ProSubscriptionStore {
         restorableEntitlement: ProEntitlementState? = nil,
         simulatedError: Error? = nil,
         simulatedTrial: Bool = false,
-        simulatedMissingTransactionPrice: Bool = false
+        simulatedMissingTransactionPrice: Bool = false,
+        simulatedMultiSeatOriginalTransactionID: UInt64? = nil
     ) {
         self.products = products
         self.entitlement = entitlement
@@ -24,6 +27,7 @@ actor MockProSubscriptionStore: ProSubscriptionStore {
         self.simulatedError = simulatedError
         self.simulatedTrial = simulatedTrial
         self.simulatedMissingTransactionPrice = simulatedMissingTransactionPrice
+        self.simulatedMultiSeatOriginalTransactionID = simulatedMultiSeatOriginalTransactionID
     }
 
     func setSimulatedError(_ error: Error?) {
@@ -38,6 +42,10 @@ actor MockProSubscriptionStore: ProSubscriptionStore {
     }
 
     func purchase(productID: String) async throws -> ProPurchaseOutcome {
+        try await purchase(productID: productID, seats: 1)
+    }
+
+    func purchase(productID: String, seats: Int) async throws -> ProPurchaseOutcome {
         if let error = simulatedError {
             throw error
         }
@@ -52,22 +60,31 @@ actor MockProSubscriptionStore: ProSubscriptionStore {
             throw ProSubscriptionError.winbackNotAvailableWhileActive
         }
 
+        let normalizedSeats = max(1, seats)
+        lastPurchasedSeats = normalizedSeats
         let purchased = ProEntitlementState.active(productID: productID, expirationDate: nil)
         entitlement = purchased
         restorableEntitlement = purchased
+        if normalizedSeats > 1 && simulatedMultiSeatOriginalTransactionID == nil {
+            simulatedMultiSeatOriginalTransactionID = 900_001
+        }
         // 实收金额只能来自交易实付价格；商品标价 / 占位价不能充数。
         // 免费试用（无实收）与跟不到交易价格（不可信）均上报 nil。
         let revenue: ProPurchaseRevenue?
         if simulatedTrial || simulatedMissingTransactionPrice {
             revenue = nil
         } else {
-            revenue = products.first { $0.id == productID }?.revenueIfCharged
+            revenue = products.first { $0.id == productID }?.revenueIfCharged(seats: normalizedSeats)
         }
         return ProPurchaseOutcome(
             entitlement: purchased,
-            transactionID: "mock-\(productID)",
+            transactionID: normalizedSeats > 1 ? "mock-\(productID)-seats-\(normalizedSeats)" : "mock-\(productID)",
             revenue: revenue
         )
+    }
+
+    func activeMultiSeatOriginalTransactionID() async -> UInt64? {
+        simulatedMultiSeatOriginalTransactionID
     }
 
     func restorePurchases() async throws -> ProEntitlementState {
