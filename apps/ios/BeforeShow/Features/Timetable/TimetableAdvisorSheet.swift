@@ -152,10 +152,12 @@ struct TimetableAdvisorSheet: View {
             }
 
             VStack(alignment: .leading, spacing: 3) {
-                Text(rec.reason)
-                    .font(.system(size: 12))
-                    .foregroundStyle(BSColor.Stage.foreground.opacity(0.85))
-                if let tip = rec.splitTip {
+                if !rec.isOverriddenByUser {
+                    Text(rec.reason)
+                        .font(.system(size: 12))
+                        .foregroundStyle(BSColor.Stage.foreground.opacity(0.85))
+                }
+                if let tip = rec.effectiveSplitTip {
                     Text(tip)
                         .font(.system(size: 11.5))
                         .foregroundStyle(TimetableStyle.muted)
@@ -173,12 +175,7 @@ struct TimetableAdvisorSheet: View {
 
     private var applyBar: some View {
         Button {
-            var updates: [UUID: Bool] = [:]
-            for rec in recommendations {
-                for perf in rec.group.performances {
-                    updates[perf.id] = (perf.id == rec.chosenPerformanceID)
-                }
-            }
+            let updates = TimetableClashAnalyzer.interestedUpdates(for: recommendations)
             onApply(updates)
             dismiss()
         } label: {

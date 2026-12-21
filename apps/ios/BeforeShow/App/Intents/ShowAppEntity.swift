@@ -57,7 +57,7 @@ struct ShowAppEntity: AppEntity, Identifiable, Equatable, Sendable {
         self.city = show.city
         self.venueName = show.venueName
         self.artistsSummary = show.artistNames.joined(separator: " / ")
-        self.date = show.date
+        self.date = show.postponedDate ?? show.date
         self.isHistorical = show.endedAt != nil || show.wasAddedAsHistorical == true
     }
 
@@ -89,10 +89,25 @@ struct ShowAppEntityQuery: EntityStringQuery {
 }
 
 /// 仅供 AppIntents 后台只读查询 SwiftData，不初始化分析或订阅 SDK。
+/// App 运行期间复用主进程共享容器，冷启动时才按需打开。
 enum ShowIntentStoreReader {
     @MainActor
+    private static var sharedContainer: ModelContainer?
+
+    @MainActor
+    static func configure(with container: ModelContainer) {
+        sharedContainer = container
+    }
+
+    @MainActor
+    private static func activeContainer() -> ModelContainer? {
+        if let sharedContainer { return sharedContainer }
+        return try? ModelContainerFactory.make()
+    }
+
+    @MainActor
     static func loadAllEntities() -> [ShowAppEntity] {
-        guard let container = try? ModelContainerFactory.make() else { return [] }
+        guard let container = activeContainer() else { return [] }
         let context = ModelContext(container)
         let descriptor = FetchDescriptor<Show>(sortBy: [SortDescriptor(\Show.date, order: .forward)])
         let shows = (try? context.fetch(descriptor)) ?? []
@@ -101,7 +116,7 @@ enum ShowIntentStoreReader {
 
     @MainActor
     static func loadNextUpcomingShow(referenceDate: Date = Date()) -> ShowAppEntity? {
-        guard let container = try? ModelContainerFactory.make() else { return nil }
+        guard let container = activeContainer() else { return nil }
         let context = ModelContext(container)
         let descriptor = FetchDescriptor<Show>(sortBy: [SortDescriptor(\Show.startTime, order: .forward)])
         let shows = (try? context.fetch(descriptor)) ?? []

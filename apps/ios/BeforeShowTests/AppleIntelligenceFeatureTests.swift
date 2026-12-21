@@ -313,6 +313,72 @@ final class AppleIntelligenceFeatureTests: XCTestCase {
         let callCount = await engine.crossShowCallCount
         XCTAssertEqual(callCount, 1)
     }
+
+    // MARK: - Review Bug-Fix Regressions
+
+    func testPostponedShowUsesPostponedDateInAppEntityAndCountdown() throws {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(identifier: "Asia/Shanghai")!
+        let now = calendar.date(from: DateComponents(year: 2027, month: 5, day: 10, hour: 12, minute: 0))!
+        let originalDate = calendar.date(byAdding: .day, value: -2, to: now)!
+        let postponedDate = calendar.date(byAdding: .day, value: 9, to: now)!
+
+        let show = try Show(name: "延期巡演", date: originalDate, startTime: originalDate, createdAt: originalDate)
+        show.postponedDate = postponedDate
+
+        let entity = ShowIntentStoreReader.selectNextUpcomingShow(from: [show], referenceDate: now)
+        XCTAssertEqual(entity?.date, postponedDate)
+        let dialog = ShowIntentStoreReader.countdownDialog(for: entity, referenceDate: now, calendar: calendar)
+        XCTAssertEqual(dialog, BSLocalization.format("距离「%@」还有 %lld 天。", "延期巡演", 9))
+    }
+
+    func testClashUpdatesOnlyClearActualOverlapsAndOverrideRecomputesSplitTip() {
+        let base = Date(timeIntervalSince1970: 1_800_000_000)
+        let a = TimetableAdvisorPerformanceSnapshot(
+            id: UUID(), artistName: "乐队A", stageName: "主舞台",
+            startsAt: base, endsAt: base.addingTimeInterval(60 * 60), isInterested: false
+        )
+        let b = TimetableAdvisorPerformanceSnapshot(
+            id: UUID(), artistName: "乐队B", stageName: "二舞台",
+            startsAt: base.addingTimeInterval(30 * 60), endsAt: base.addingTimeInterval(90 * 60), isInterested: false
+        )
+        let c = TimetableAdvisorPerformanceSnapshot(
+            id: UUID(), artistName: "乐队C", stageName: "主舞台",
+            startsAt: base.addingTimeInterval(60 * 60), endsAt: base.addingTimeInterval(120 * 60), isInterested: true
+        )
+
+        let group = TimetableClashGroup(id: "chain", performances: [a, b, c])
+        var rec = TimetableClashRecommendation(
+            group: group,
+            chosenPerformanceID: a.id,
+            reason: "原始建议",
+            splitTip: TimetableClashAnalyzer.splitTip(for: group, chosen: a),
+            usedAppleIntelligence: false
+        )
+
+        let updates = TimetableClashAnalyzer.interestedUpdates(for: [rec])
+        XCTAssertEqual(updates[a.id], true)
+        XCTAssertEqual(updates[b.id], false)
+        // C 与 A 无时间重叠，绝不能被误清
+        XCTAssertNil(updates[c.id])
+
+        // 手动改选 B 后，标记为已覆盖，且 splitTip 不再错误推荐 B 自己
+        rec.chosenPerformanceID = b.id
+        XCTAssertTrue(rec.isOverriddenByUser)
+        XCTAssertFalse(rec.effectiveSplitTip?.contains("乐队B") == true)
+    }
+
+    func testUnfamiliarLineupCandidatesExcludesBilingualAliasesOfFamiliarArtists() {
+        let candidates = ArtistRecommendationService.unfamiliarLineupCandidates(
+            lineupNames: [
+                "落日飞车 Sunset Rollercoaster",
+                "万能青年旅店 Omnipotent Youth Society",
+                "橘子海"
+            ],
+            familiarNames: ["落日飞车", "Omnipotent Youth Society"]
+        )
+        XCTAssertEqual(candidates, ["橘子海"])
+    }
 }
 
 // MARK: - Test Doubles

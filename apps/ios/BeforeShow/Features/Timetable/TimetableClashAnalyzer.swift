@@ -27,6 +27,7 @@ struct TimetableClashGroup: Identifiable, Equatable, Sendable {
 /// 单个撞档组的推荐结果。
 struct TimetableClashRecommendation: Identifiable, Equatable, Sendable {
     let group: TimetableClashGroup
+    let originalRecommendedID: UUID
     var chosenPerformanceID: UUID
     let reason: String
     let splitTip: String?
@@ -34,8 +35,33 @@ struct TimetableClashRecommendation: Identifiable, Equatable, Sendable {
 
     var id: String { group.id }
 
+    var isOverriddenByUser: Bool {
+        chosenPerformanceID != originalRecommendedID
+    }
+
     var chosenPerformance: TimetableAdvisorPerformanceSnapshot? {
         group.performances.first { $0.id == chosenPerformanceID }
+    }
+
+    var effectiveSplitTip: String? {
+        guard isOverriddenByUser else { return splitTip }
+        guard let chosen = chosenPerformance else { return nil }
+        return TimetableClashAnalyzer.splitTip(for: group, chosen: chosen)
+    }
+
+    init(
+        group: TimetableClashGroup,
+        chosenPerformanceID: UUID,
+        reason: String,
+        splitTip: String?,
+        usedAppleIntelligence: Bool
+    ) {
+        self.group = group
+        self.originalRecommendedID = chosenPerformanceID
+        self.chosenPerformanceID = chosenPerformanceID
+        self.reason = reason
+        self.splitTip = splitTip
+        self.usedAppleIntelligence = usedAppleIntelligence
     }
 }
 
@@ -230,11 +256,34 @@ enum TimetableClashAnalyzer {
         return total
     }
 
-    private static func splitTip(
+    /// 计算「应用到我的排期」应更新的 `isInterested` 映射：
+    /// 选中场次置 true，仅与选中场次**真实时间重叠**的同组场次置 false，绝不误清空链式组中无重叠的场次。
+    static func interestedUpdates(
+        for recommendations: [TimetableClashRecommendation]
+    ) -> [UUID: Bool] {
+        var updates: [UUID: Bool] = [:]
+        for rec in recommendations {
+            guard let chosen = rec.chosenPerformance else { continue }
+            updates[chosen.id] = true
+            for perf in rec.group.performances where perf.id != chosen.id {
+                let overlapsChosen = perf.startsAt < chosen.endsAt && chosen.startsAt < perf.endsAt
+                if overlapsChosen && updates[perf.id] != true {
+                    updates[perf.id] = false
+                }
+            }
+        }
+        return updates
+    }
+
+    static func splitTip(
         for group: TimetableClashGroup,
         chosen: TimetableAdvisorPerformanceSnapshot
     ) -> String? {
-        guard let other = group.performances.first(where: { $0.id != chosen.id }) else { return nil }
+        guard let other = group.performances.first(where: {
+            $0.id != chosen.id && $0.startsAt < chosen.endsAt && chosen.startsAt < $0.endsAt
+        }) else {
+            return nil
+        }
         let overlapStart = max(chosen.startsAt, other.startsAt)
         let overlapEnd = min(chosen.endsAt, other.endsAt)
         let overlapMinutes = Int(overlapEnd.timeIntervalSince(overlapStart) / 60)

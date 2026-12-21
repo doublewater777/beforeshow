@@ -76,24 +76,36 @@ struct ArtistRecommendationService: Sendable {
     var grounding: any ArtistRecommendationCatalogGrounding = LiveArtistRecommendationCatalogGrounding()
 
     /// 提取当前音乐节中用户尚未熟悉/未标记想看的封闭陌生候选池。
+    /// 支持双语艺人名归一化匹配（如「落日飞车 Sunset Rollercoaster」命中「落日飞车」或「Sunset Rollercoaster」）。
     static func unfamiliarLineupCandidates(
         lineupNames: [String],
         familiarNames: [String]
     ) -> [String] {
-        let familiarKeys = Set(familiarNames.map(TimetableUserTasteSignals.normalize))
+        let familiarKeys = familiarNames
+            .map(TimetableUserTasteSignals.normalize)
+            .filter { !$0.isEmpty }
         var seen = Set<String>()
         var result: [String] = []
         for name in lineupNames {
             let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
             let key = TimetableUserTasteSignals.normalize(trimmed)
             guard !key.isEmpty,
-                  !familiarKeys.contains(key),
+                  !matchesAnyFamiliar(candidateKey: key, familiarKeys: familiarKeys),
                   seen.insert(key).inserted else {
                 continue
             }
             result.append(trimmed)
         }
         return result
+    }
+
+    private static func matchesAnyFamiliar(candidateKey: String, familiarKeys: [String]) -> Bool {
+        for familiar in familiarKeys {
+            if candidateKey == familiar { return true }
+            if familiar.count >= 2 && candidateKey.contains(familiar) { return true }
+            if candidateKey.count >= 2 && familiar.contains(candidateKey) { return true }
+        }
+        return false
     }
 
     /// 场景 A：从当前音乐节陌生阵容中挑出最多 `limit` 组宝藏艺人。
@@ -155,10 +167,23 @@ struct ArtistRecommendationService: Sendable {
             }
         }
 
-        var enriched: [ArtistRecommendation] = []
-        for entry in chosen {
-            let sample = await grounding.verifyAndLoadSample(artistName: entry.name)
-            enriched.append(ArtistRecommendation(
+        let indexedSamples = await withTaskGroup(of: (Int, GroundedArtistSample?).self) { group in
+            for (index, entry) in chosen.enumerated() {
+                group.addTask {
+                    let sample = await grounding.verifyAndLoadSample(artistName: entry.name)
+                    return (index, sample)
+                }
+            }
+            var result: [Int: GroundedArtistSample?] = [:]
+            for await (index, sample) in group {
+                result[index] = sample
+            }
+            return result
+        }
+
+        return chosen.enumerated().map { index, entry in
+            let sample = indexedSamples[index] ?? nil
+            return ArtistRecommendation(
                 artistName: entry.name,
                 reason: entry.reason,
                 source: .festivalLineup,
@@ -167,9 +192,8 @@ struct ArtistRecommendationService: Sendable {
                 sampleTrackTitle: sample?.sampleTrackTitle,
                 samplePreviewURL: sample?.samplePreviewURL,
                 usedAppleIntelligence: entry.usedAI
-            ))
+            )
         }
-        return enriched
     }
 
     /// 场景 B：基于用户历史观演口味推荐跨场艺人，并强制校验真实艺人 + 可试听曲目。

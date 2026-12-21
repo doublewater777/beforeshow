@@ -95,12 +95,33 @@ enum ShowSpotlightIndexer {
 
     static func sync(shows: [Show]) {
         let snapshots = shows.map(IndexableShowSnapshot.init(show:))
-        Task.detached(priority: .utility) {
-            let items = snapshots.map { searchableItem(from: $0) }
-            let index = CSSearchableIndex.default()
-            try? await index.deleteSearchableItems(withDomainIdentifiers: [domainIdentifier])
-            guard !items.isEmpty else { return }
-            try? await index.indexSearchableItems(items)
+        Task(priority: .utility) {
+            await SpotlightSyncCoordinator.shared.enqueue(snapshots: snapshots)
+        }
+    }
+
+    /// 串行化并合并连续的 Spotlight 索引同步，防止并发删除与写入竞态导致索引被清空。
+    private actor SpotlightSyncCoordinator {
+        static let shared = SpotlightSyncCoordinator()
+
+        private var latestSnapshots: [IndexableShowSnapshot]?
+        private var isRunning = false
+
+        func enqueue(snapshots: [IndexableShowSnapshot]) async {
+            latestSnapshots = snapshots
+            guard !isRunning else { return }
+            isRunning = true
+            defer { isRunning = false }
+
+            while let batch = latestSnapshots {
+                latestSnapshots = nil
+                let items = batch.map { ShowSpotlightIndexer.searchableItem(from: $0) }
+                let index = CSSearchableIndex.default()
+                try? await index.deleteSearchableItems(withDomainIdentifiers: [ShowSpotlightIndexer.domainIdentifier])
+                if !items.isEmpty {
+                    try? await index.indexSearchableItems(items)
+                }
+            }
         }
     }
 }

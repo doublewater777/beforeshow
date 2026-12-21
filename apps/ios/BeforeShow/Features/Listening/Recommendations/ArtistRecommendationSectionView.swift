@@ -7,6 +7,7 @@ import SwiftUI
 struct ArtistRecommendationSectionView: View {
     let show: Show
 
+    @Environment(\.isRootTabActive) private var isRootTabActive
     @Query private var allShows: [Show]
 
     @State private var festivalGems: [ArtistRecommendation] = []
@@ -42,6 +43,11 @@ struct ArtistRecommendationSectionView: View {
         .onDisappear {
             previewPlayer.stop()
         }
+        .onChange(of: isRootTabActive) { _, isActive in
+            if !isActive {
+                previewPlayer.stop()
+            }
+        }
     }
 
     private var taskSignature: String {
@@ -60,10 +66,11 @@ struct ArtistRecommendationSectionView: View {
             .flatMap(\.performances)
             .filter(\.isInterested)
             .map(\.artistName) ?? []
+        let headliners = show.timetable != nil ? show.artistNames : []
         let history = allShows
             .filter { $0.id != show.id }
             .flatMap(\.artistNames)
-        return interested + history
+        return interested + headliners + history
     }
 
     private func sectionBlock(
@@ -227,10 +234,13 @@ struct ArtistRecommendationSectionView: View {
         if forceRefreshCrossShow { isRefreshingCrossShow = true }
         defer { isRefreshingCrossShow = false }
 
-        crossShowPicks = await service.crossShowRecommendations(
+        let refreshed = await service.crossShowRecommendations(
             tasteArtists: signals.preferredArtistNames,
             excludedArtists: allKnownArtists,
             forceRefresh: forceRefreshCrossShow
         )
+        if !forceRefreshCrossShow || !refreshed.isEmpty {
+            crossShowPicks = refreshed
+        }
     }
 }
