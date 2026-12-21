@@ -9,6 +9,7 @@ enum ShowScreenshotImageRecognitionError: Error, Equatable {
 
 struct OnDeviceShowScreenshotRecognizer {
     var parser: ShowScreenshotRecognitionService = ShowScreenshotRecognitionService()
+    var semanticParser: ShowTextSemanticDraftParser = ShowTextSemanticDraftParser()
 
     func draft(from image: UIImage) async throws -> ShowDraft {
         try Task.checkCancellation()
@@ -18,7 +19,9 @@ struct OnDeviceShowScreenshotRecognizer {
 
         let recognizedText = try await recognizedText(from: cgImage)
         try Task.checkCancellation()
-        guard let draft = parser.draft(fromRecognizedText: recognizedText) else {
+        var mergedParser = semanticParser
+        mergedParser.regexParser = parser
+        guard let draft = await mergedParser.draftFromOCR(recognizedText: recognizedText) else {
             throw ShowScreenshotImageRecognitionError.noRecognizedDraft
         }
 

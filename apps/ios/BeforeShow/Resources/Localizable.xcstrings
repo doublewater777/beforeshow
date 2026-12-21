@@ -2049,6 +2049,40 @@
         }
       }
     },
+    "%lld 组撞档": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld sets"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 組撞檔"
+          }
+        }
+      }
+    },
+    "%lld 组跨舞台撞档": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld stage overlaps"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 組跨舞台撞檔"
+          }
+        }
+      }
+    },
     "%lld 颗星": {
       "localizations": {
         "en": {
@@ -4415,6 +4449,23 @@
         }
       }
     },
+    "也许下一场会去看": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Artists to Watch Next"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "也許下一場會去看"
+          }
+        }
+      }
+    },
     "买断终身 Pro · %@": {
       "localizations": {
         "en": {
@@ -4601,6 +4652,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "今天 %@ 開場。"
+          }
+        }
+      }
+    },
+    "今天就是「%@」，祝你现场尽兴。": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "\"%@\" is today. Enjoy the show."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今天就是「%@」，祝你現場盡興。"
           }
         }
       }
@@ -5313,6 +5381,23 @@
         }
       }
     },
+    "你给过这场艺人高分，优先看完整场": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Highly rated in your archive — worth catching in full"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你給過這場藝人高分，優先看完整場"
+          }
+        }
+      }
+    },
     "例：五月天上海演唱会": {
       "localizations": {
         "en": {
@@ -5616,6 +5701,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "儲存散場時間"
+          }
+        }
+      }
+    },
+    "保留你已标记的想看场次": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keeping the set you already starred"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保留你已標記的想看場次"
           }
         }
       }
@@ -6200,6 +6302,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "共 %d 天"
+          }
+        }
+      }
+    },
+    "共发现 %lld 组撞档，点击可微调优先场次": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld overlapping slots found — tap any set to adjust"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "共發現 %lld 組撞檔，點擊可微調優先場次"
           }
         }
       }
@@ -7840,6 +7959,57 @@
         }
       }
     },
+    "同场里值得先听听的陌生乐队": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unfamiliar acts on this bill worth a quick listen"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "同場裡值得先聽聽的陌生樂團"
+          }
+        }
+      }
+    },
+    "同场阵容 · 先听 30 秒决定去不去": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On this lineup — preview 30s before deciding"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "同場陣容 · 先聽 30 秒決定去不去"
+          }
+        }
+      }
+    },
+    "同场阵容里值得提前听听的乐队": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Worth previewing from this festival lineup"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "同場陣容裡值得提前聽聽的樂團"
+          }
+        }
+      }
+    },
     "同时在演": {
       "extractionState": "stale",
       "localizations": {
@@ -8220,6 +8390,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "和%@第 %lld 次見面 · 點票根撕下"
+          }
+        }
+      }
+    },
+    "和你的观演口味很接近": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Close match to your live-show taste"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "和你的觀演口味很接近"
           }
         }
       }
@@ -8877,6 +9064,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "在「聽」裡播放"
+          }
+        }
+      }
+    },
+    "在你的想看列表里，优先保留": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Already on your must-see list"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在你的想看列表裡，優先保留"
           }
         }
       }
@@ -10578,6 +10782,23 @@
         }
       }
     },
+    "已打开现场预习。": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opened your show warmup."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已開啟現場預習。"
+          }
+        }
+      }
+    },
     "已拉满亮度 · 方便检票": {
       "extractionState": "manual",
       "localizations": {
@@ -11434,6 +11655,23 @@
         }
       }
     },
+    "应用到我的排期": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apply to My Schedule"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "套用到我的排期"
+          }
+        }
+      }
+    },
     "座城市": {
       "localizations": {
         "en": {
@@ -11613,6 +11851,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "開場前"
+          }
+        }
+      }
+    },
+    "开场前可先去「%@」听前段": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Catch the opening songs of %@ beforehand"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "開場前可先去「%@」聽前段"
           }
         }
       }
@@ -11862,6 +12117,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "當天"
+          }
+        }
+      }
+    },
+    "当天暂无跨舞台撞档": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No cross-stage overlaps on this day"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "當天暫無跨舞台撞檔"
           }
         }
       }
@@ -12950,6 +13222,23 @@
         }
       }
     },
+    "换一批": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Refresh"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "換一批"
+          }
+        }
+      }
+    },
     "换个关键词试试": {
       "localizations": {
         "en": {
@@ -13313,6 +13602,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "搖一搖反饋"
+          }
+        }
+      }
+    },
+    "撞档排期建议": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clash Schedule Helper"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "撞檔排期建議"
           }
         }
       }
@@ -13802,6 +14108,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "散場後停留期"
+          }
+        }
+      }
+    },
+    "散场后可顺路赶去「%@」看尾声": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Catch the closing songs of %@ right after"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "散場後可順路趕去「%@」看尾聲"
           }
         }
       }
@@ -14720,6 +15043,23 @@
         }
       }
     },
+    "时段更完整，方便前后衔接其他舞台": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cleanest fit between surrounding sets"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "時段更完整，方便前後銜接其他舞台"
+          }
+        }
+      }
+    },
     "时长": {
       "localizations": {
         "en": {
@@ -15160,11 +15500,12 @@
       }
     },
     "暂停试听": {
+      "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pause Preview"
+            "value": "Pause preview"
           }
         },
         "zh-Hant": {
@@ -16428,6 +16769,23 @@
         }
       }
     },
+    "查看排期建议": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resolve clashes"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "查看排期建議"
+          }
+        }
+      }
+    },
     "查看教程": {
       "localizations": {
         "en": {
@@ -16737,6 +17095,23 @@
         }
       }
     },
+    "正在为你准备「%@」的现场预习。": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Starting your warmup for \"%@\"."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在為你準備「%@」的現場預習。"
+          }
+        }
+      }
+    },
     "正在保存": {
       "localizations": {
         "en": {
@@ -16874,6 +17249,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "正在播放"
+          }
+        }
+      }
+    },
+    "正在整理撞档排期…": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resolving overlapping sets…"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在整理撞檔排期…"
           }
         }
       }
@@ -20406,6 +20798,23 @@
         }
       }
     },
+    "结合你的足迹口味挑选，点一下直接试听": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Picked from your live archive — tap to preview"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "結合你的足跡口味挑選，點一下直接試聽"
+          }
+        }
+      }
+    },
     "结束": {
       "localizations": {
         "en": {
@@ -21994,6 +22403,23 @@
         }
       }
     },
+    "试听代表作": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preview track"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "試聽代表作"
+          }
+        }
+      }
+    },
     "试听模式": {
       "extractionState": "manual",
       "localizations": {
@@ -22513,6 +22939,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "距今 %@"
+          }
+        }
+      }
+    },
+    "距离「%@」还有 %lld 天。": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%2$lld days until \"%1$@\"."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "距離「%@」還有 %lld 天。"
           }
         }
       }
@@ -23232,6 +23675,23 @@
         }
       }
     },
+    "还没有即将到来的现场，打开开场前添加下一场吧。": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No upcoming shows yet. Open BeforeShow to add your next one."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "還沒有即將到來的現場，開啟開場前新增下一場吧。"
+          }
+        }
+      }
+    },
     "还没有曲目": {
       "localizations": {
         "en": {
@@ -23276,6 +23736,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "還沒有連結？去購票平台找"
+          }
+        }
+      }
+    },
+    "还没看过这组现场，适合优先打卡": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You have not seen them live yet"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "還沒看過這組現場，適合優先打卡"
           }
         }
       }
@@ -24617,6 +25094,23 @@
         }
       }
     },
+    "阵容挖宝": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lineup Gems"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "陣容挖寶"
+          }
+        }
+      }
+    },
     "阿宁": {
       "extractionState": "manual",
       "localizations": {
@@ -24803,6 +25297,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "需要附截圖或錄影？"
+          }
+        }
+      }
+    },
+    "音乐节": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Festival"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "音樂節"
           }
         }
       }

@@ -18,6 +18,7 @@ struct TimetableExperienceView: View {
     @State private var wantOnly: Bool
     @State private var isSharing = false
     @State private var isBuddySheetPresented = false
+    @State private var isAdvisorSheetPresented = false
     @State private var extras = ShowExtrasStore.shared
     @State private var canReturnToNow = false
     @State private var returnToNowRequest = 0
@@ -61,6 +62,13 @@ struct TimetableExperienceView: View {
         currentDay?.performances.filter(\.isInterested).count ?? 0
     }
 
+    private var clashGroupCount: Int {
+        guard let day = currentDay else { return 0 }
+        return TimetableClashAnalyzer.clashGroups(
+            from: TimetableAdvisorService.snapshots(from: day)
+        ).count
+    }
+
     var body: some View {
         TimelineView(.periodic(from: .now, by: 30)) { context in
             if let day = currentDay {
@@ -96,6 +104,11 @@ struct TimetableExperienceView: View {
                         TimetableBuddyTopBanner(buddy: buddy, summary: summary) {
                             isBuddySheetPresented = true
                         }
+                    }
+                }
+                if clashGroupCount > 0 && !isLandscape {
+                    TimetableClashTopBanner(clashCount: clashGroupCount) {
+                        isAdvisorSheetPresented = true
                     }
                 }
             }
@@ -169,6 +182,25 @@ struct TimetableExperienceView: View {
         .sheet(isPresented: $isBuddySheetPresented) {
             if let show {
                 TimetableBuddySheet(showID: show.id, timetable: timetable, timeZone: timeZone)
+            }
+        }
+        .sheet(isPresented: $isAdvisorSheetPresented) {
+            if let day = currentDay {
+                TimetableAdvisorSheet(
+                    festivalName: show?.name ?? BSLocalization.text("音乐节"),
+                    day: day,
+                    timeZone: timeZone,
+                    excludingShowID: show?.id,
+                    onApply: { updates in
+                        for perf in day.performances {
+                            if let isInterested = updates[perf.id] {
+                                perf.isInterested = isInterested
+                            }
+                        }
+                        notifyShowMutation()
+                    }
+                )
+                .bsSystemGlassSheet(detents: [.fraction(0.76), .large])
             }
         }
         .sheet(item: $addingSlot) { slot in

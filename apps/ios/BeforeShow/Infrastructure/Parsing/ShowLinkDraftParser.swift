@@ -2,9 +2,14 @@ import Foundation
 
 struct ShowLinkDraftParser {
     private let service: ShowLinkParsingService
+    private let semanticTextParser: ShowTextSemanticDraftParser?
 
-    init(service: ShowLinkParsingService) {
+    init(
+        service: ShowLinkParsingService,
+        semanticTextParser: ShowTextSemanticDraftParser? = ShowTextSemanticDraftParser()
+    ) {
         self.service = service
+        self.semanticTextParser = semanticTextParser
     }
 
     func draft(from urlString: String) async throws -> ShowDraft {
@@ -14,6 +19,10 @@ struct ShowLinkDraftParser {
             return shared
         }
         guard Self.isParseableHTTPURL(link) else {
+            if let semanticTextParser,
+               let textDraft = await semanticTextParser.draftFromAnnouncementText(urlString) {
+                return textDraft
+            }
             throw ShowLinkParsingError.unsupportedSource
         }
         return try await service.parse(link: link)

@@ -51,7 +51,7 @@ struct ListeningOverviewView: View {
                             headerSpacer
                             rackContent
                         }
-                        .padding(.bottom, BSSpacing.xl)
+                        .padding(.bottom, 96)
                     }
                 }
             } else {
@@ -61,7 +61,7 @@ struct ListeningOverviewView: View {
                         ListeningLineupPoster(room: room, show: show, onArtist: openArtist)
                         rackContent
                     }
-                    .padding(.bottom, BSSpacing.xl)
+                    .padding(.bottom, 96)
                 }
             }
         }
@@ -80,9 +80,11 @@ struct ListeningOverviewView: View {
         if room.showsRack {
             pickSection
             playlistSection
+            ArtistRecommendationSectionView(show: show)
         } else {
             ListeningOverviewStatus(room: room, onMatchArtist: onMatchArtist, onAddArtist: onAddArtist)
                 .padding(.horizontal, BSSpacing.roomy)
+            ArtistRecommendationSectionView(show: show)
         }
     }
 

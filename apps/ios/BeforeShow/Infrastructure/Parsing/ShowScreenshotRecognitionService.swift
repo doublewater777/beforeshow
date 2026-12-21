@@ -5,6 +5,16 @@ struct ShowScreenshotRecognitionService {
     /// Orders ambiguous numeric dates such as 04/03: month first in the US, day first in most of Europe.
     var locale: Locale = .autoupdatingCurrent
 
+    /// 剔除订单号、身份证、手机号、取票码等敏感行，供正则与端侧 Apple 智能共用。
+    func sanitizedText(from text: String) -> String {
+        text
+            .components(separatedBy: .newlines)
+            .map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
+            .filter { !$0.isEmpty }
+            .filter { !containsSensitiveTicketField($0) }
+            .joined(separator: "\n")
+    }
+
     func draft(fromRecognizedText text: String) -> ShowDraft? {
         let lines = text
             .components(separatedBy: .newlines)

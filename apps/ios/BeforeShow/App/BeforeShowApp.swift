@@ -1,4 +1,5 @@
 import AVFoundation
+import CoreSpotlight
 import Foundation
 import PostHog
 import RevenueCat
@@ -128,6 +129,9 @@ struct BeforeShowApp: App {
                         await LocalNotificationCenter.shared.reconcilePortfolio(
                             in: modelContainer.mainContext
                         )
+                        if let allShows = try? modelContainer.mainContext.fetch(FetchDescriptor<Show>()) {
+                            ShowSpotlightIndexer.sync(shows: allShows)
+                        }
                     }
                     .onChange(of: scenePhase) { _, newPhase in
                         guard newPhase == .active, !Self.isSocialVideoShowcase else { return }
@@ -156,6 +160,23 @@ struct BeforeShowApp: App {
             } else {
                 ProgressView()
             }
+            }
+            .onContinueUserActivity(CSSearchableItemActionType) { userActivity in
+                guard let showID = ShowSpotlightIndexer.showID(from: userActivity) else { return }
+                let isHistorical: Bool
+                if let container = persistence.container {
+                    let descriptor = FetchDescriptor<Show>(predicate: #Predicate { $0.id == showID })
+                    let match = (try? container.mainContext.fetch(descriptor).first)
+                    isHistorical = match?.endedAt != nil || match?.wasAddedAsHistorical == true
+                } else {
+                    isHistorical = false
+                }
+                NotificationDeepLinkRouter.shared.route(
+                    to: NotificationDeepLink(
+                        showID: showID,
+                        destination: isHistorical ? .footprint : .home
+                    )
+                )
             }
             .onOpenURL { url in
                 if LegacyCompanionInviteInbox.shared.receive(url) || SharedShowInbox.shared.receive(url) {

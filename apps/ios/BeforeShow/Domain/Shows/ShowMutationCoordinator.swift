@@ -149,7 +149,8 @@ struct CurrentShowPostCommitEffects {
             )
         },
         syncWidget: { shows, selection in
-            WidgetDataSync.sync(shows: shows, manualSelection: selection)
+            ShowSpotlightIndexer.sync(shows: shows)
+            return WidgetDataSync.sync(shows: shows, manualSelection: selection)
         }
     )
 

@@ -19,8 +19,8 @@ options:
   xcodeVersion: "27.0"
 settings:
   base:
-    CURRENT_PROJECT_VERSION: 115
-    MARKETING_VERSION: 1.1.6
+    CURRENT_PROJECT_VERSION: 116
+    MARKETING_VERSION: 1.2.0
     SWIFT_VERSION: 6.0
     DEVELOPMENT_LANGUAGE: zh-Hans
     DEVELOPMENT_TEAM: 29C8MS76CZ
@@ -46,9 +46,10 @@ targets:
         embed: true
       - package: PostHog
       - package: RevenueCat
-      # The SDK marks ActivityStyle as iOS 16.1, but it is absent on iOS 17.
-      # Keep guarded iOS 26 scheduling symbols weak so iOS 17 can launch.
+      # Keep guarded iOS 26 symbols weak so iOS 17–18 can launch cleanly.
       - sdk: ActivityKit.framework
+        weak: true
+      - sdk: FoundationModels.framework
         weak: true
     settings:
       base:
