@@ -15,18 +15,21 @@ struct MemoryContactSheet: View {
     /// The same 3:4 frame as the current tab and the memory roll.
     private static let frameSize = CGSize(width: 132, height: 176)
 
-    private var moments: [MemoryMoment] { MemoryMomentTimeline.moments(from: fragments) }
-
     /// Chapters in the order the night happened; each phase is marked once.
-    private var chapters: [(phase: MemoryFragmentPhase, moments: [MemoryMoment])] {
-        let moments = moments
-        return [MemoryFragmentPhase.before, .live, .after].compactMap { phase in
+    private func chapters(from moments: [MemoryMoment]) -> [(phase: MemoryFragmentPhase, moments: [MemoryMoment])] {
+        [MemoryFragmentPhase.before, .live, .after].compactMap { phase in
             let items = moments.filter { $0.fragment.phase == phase }
             return items.isEmpty ? nil : (phase, items)
         }
     }
 
     var body: some View {
+        let moments = MemoryMomentTimeline.moments(from: fragments)
+        let chapters = chapters(from: moments)
+        let fragmentOrderByID = Dictionary(
+            uniqueKeysWithValues: fragments.enumerated().map { ($0.element.id, $0.offset + 1) }
+        )
+
         VStack(alignment: .leading, spacing: 12) {
             HStack(alignment: .center) {
                 Text(BSLocalization.text("记忆碎片"))
@@ -60,7 +63,7 @@ struct MemoryContactSheet: View {
             VStack(spacing: 8) {
                 sprockets
                 ScrollView(.horizontal, showsIndicators: false) {
-                    HStack(alignment: .top, spacing: 8) {
+                    LazyHStack(alignment: .top, spacing: 8) {
                         if fragments.isEmpty {
                             ForEach([MemoryFragmentPhase.before, .live, .after], id: \.self, content: emptyFrame)
                         }
@@ -69,7 +72,7 @@ struct MemoryContactSheet: View {
                             ForEach(chapter.moments) { moment in
                                 Button { onOpen(moment.fragment) } label: { frame(for: moment) }
                                     .buttonStyle(.plain)
-                                    .accessibilityLabel(fragmentLabel(moment.fragment, (fragments.firstIndex { $0.id == moment.fragment.id } ?? 0) + 1))
+                                    .accessibilityLabel(fragmentLabel(moment.fragment, fragmentOrderByID[moment.fragment.id] ?? 1))
                             }
                         }
                     }

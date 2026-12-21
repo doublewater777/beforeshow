@@ -57,11 +57,14 @@ struct ProPaywallWinbackView: View {
             .buttonStyle(BSPrimaryButtonStyle())
             .disabled(purchasingProductID != nil || product(selectedPlan)?.isAvailable != true)
 
-            Button(BSLocalization.text("暂时不要"), action: onDecline)
-                .font(BSFont.caption)
-                .foregroundStyle(BSColor.Stage.muted)
-                .frame(maxWidth: .infinity)
-                .padding(.vertical, BSSpacing.sm)
+            Button(action: onDecline) {
+                Text(BSLocalization.text("暂时不要"))
+                    .font(BSFont.caption)
+                    .foregroundStyle(BSColor.Stage.muted)
+                    .frame(maxWidth: .infinity, minHeight: BSLayout.minTouchTarget)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
         }
     }
 

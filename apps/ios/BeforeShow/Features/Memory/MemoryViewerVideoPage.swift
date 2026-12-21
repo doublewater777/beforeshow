@@ -7,21 +7,34 @@ import SwiftUI
 /// adjacent TabView pages stay inert and release decoder resources immediately.
 struct MemoryViewerVideoPage: View {
     let url: URL
+    let posterRelativePath: String?
     let isActive: Bool
 
     @State private var player: AVPlayer?
     @State private var holdsListening = false
+    @State private var activationTask: Task<Void, Never>?
+
+    init(url: URL, posterRelativePath: String? = nil, isActive: Bool) {
+        self.url = url
+        self.posterRelativePath = posterRelativePath
+        self.isActive = isActive
+    }
 
     var body: some View {
-        Group {
+        ZStack {
+            Color.black
+
+            if let posterRelativePath, !(isActive && player != nil) {
+                MemoryThumbnail(relativePath: posterRelativePath)
+                    .aspectRatio(contentMode: .fit)
+            }
+
             // Drive AVKit teardown from the page-selection state first. Clearing
             // the player while VideoPlayer is still mounted can race the backing
             // AVPlayerViewController teardown and crash when a memory video opens
             // or a paged viewer changes selection.
             if isActive, let player {
                 VideoPlayer(player: player)
-            } else {
-                Color.black
             }
         }
         // 用户录制的视频同样要遮回来（replay 已关掉全图遮罩）。
@@ -35,6 +48,8 @@ struct MemoryViewerVideoPage: View {
         // When the whole viewer disappears, let SwiftUI/AVKit dismantle its
         // controller before ARC releases the player state. Pausing is enough.
         .onDisappear {
+            activationTask?.cancel()
+            activationTask = nil
             player?.pause()
             letGoOfListening()
         }
@@ -44,16 +59,25 @@ struct MemoryViewerVideoPage: View {
     }
 
     private func updatePlayer() {
+        activationTask?.cancel()
+        activationTask = nil
+
         if isActive {
-            if player == nil {
-                player = AVPlayer(url: url)
+            // Defer decoder spin-up until the horizontal page deceleration settles so
+            // rapidly swiping past videos never stalls the main thread.
+            activationTask = Task { @MainActor in
+                try? await Task.sleep(for: .milliseconds(120))
+                guard !Task.isCancelled, isActive else { return }
+                if player == nil {
+                    player = AVPlayer(url: url)
+                }
+                if !holdsListening {
+                    holdsListening = true
+                    MemoryVideoListeningHandoff.begin()
+                }
+                AppAudioSession.claimFocus(.memoryVideo)
+                player?.play()
             }
-            if !holdsListening {
-                holdsListening = true
-                MemoryVideoListeningHandoff.begin()
-            }
-            AppAudioSession.claimFocus(.memoryVideo)
-            player?.play()
         } else {
             letGoOfListening()
             releasePlayer()

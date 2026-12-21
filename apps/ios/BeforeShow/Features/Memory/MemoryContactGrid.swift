@@ -270,6 +270,12 @@ struct MemoryThumbnail: View {
     let relativePath: String
     @State private var image: UIImage?
 
+    init(relativePath: String) {
+        self.relativePath = relativePath
+        let url = MemoryMediaLocation.applicationSupport().url(for: relativePath)
+        _image = State(initialValue: BSLocalImageCache.shared.cachedThumbnail(for: url))
+    }
+
     var body: some View {
         Group {
             if let image {
@@ -286,8 +292,14 @@ struct MemoryThumbnail: View {
             }
         }
         .task(id: relativePath) {
-            let path = MemoryMediaLocation.applicationSupport().url(for: relativePath).path
-            image = await Task.detached(priority: .userInitiated) { UIImage(contentsOfFile: path) }.value
+            let url = MemoryMediaLocation.applicationSupport().url(for: relativePath)
+            if let cached = BSLocalImageCache.shared.cachedThumbnail(for: url) {
+                image = cached
+                return
+            }
+            let loaded = await BSLocalImageCache.shared.loadThumbnail(for: url)
+            guard !Task.isCancelled else { return }
+            image = loaded
         }
         .bsMaskUserContent()
     }

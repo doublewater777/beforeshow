@@ -75,6 +75,7 @@ struct BSDrawerSheet<Content: View>: View {
         }
         .background {
             BSDrawerWindowHeightReader { windowHeight = $0 }
+                .allowsHitTesting(false)
         }
         .onChange(of: windowHeight) { updateFittedContentHeight() }
         .presentationDragIndicator(.visible)

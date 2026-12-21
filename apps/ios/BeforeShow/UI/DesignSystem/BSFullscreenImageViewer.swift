@@ -152,7 +152,7 @@ struct BSZoomableImagePage: View {
     private static func immediateImage(for source: BSFullscreenImageSource) -> UIImage? {
         switch source {
         case .cover(let url): ShowCoverImageCache.shared.memoryImage(for: url)
-        case .file: nil
+        case .file(let url): BSLocalImageCache.shared.cachedFullscreen(for: url)
         case .image(let image): image
         }
     }
@@ -162,18 +162,82 @@ struct BSZoomableImagePage: View {
         case .cover(let url):
             return await ShowCoverImageCache.shared.image(from: url)
         case .file(let url):
-            return await Task.detached(priority: .userInitiated) {
-                downsampledImage(at: url)
-            }.value
+            return await BSLocalImageCache.shared.loadFullscreen(for: url)
         case .image(let image):
             return image
         }
     }
+}
 
-    /// Long edge capped well above screen pixels so zooming stays sharp.
-    private nonisolated static let maxPixelSize = 3_000
+/// Bounded in-memory cache of pre-decompressed local images (thumbnails & fullscreen photos)
+/// so horizontal swiping and film-strip scrolling render cached frames on frame 0 with zero
+/// main-thread JPEG/HEIC decoding.
+final class BSLocalImageCache: @unchecked Sendable {
+    static let shared = BSLocalImageCache()
 
-    private nonisolated static func downsampledImage(at url: URL) -> UIImage? {
+    private let fullscreenCache: NSCache<NSString, UIImage> = {
+        let cache = NSCache<NSString, UIImage>()
+        cache.countLimit = 8
+        cache.totalCostLimit = 64 * 1024 * 1024
+        return cache
+    }()
+
+    private let thumbnailCache: NSCache<NSString, UIImage> = {
+        let cache = NSCache<NSString, UIImage>()
+        cache.countLimit = 200
+        cache.totalCostLimit = 24 * 1024 * 1024
+        return cache
+    }()
+
+    /// Sharp on 3x screens up to 2-3x zoom while cutting decode cost >50% vs 3000px.
+    static let fullscreenMaxPixelSize = 2_048
+    /// Matches 132pt @3x film-strip cells without decoding multi-megapixel originals.
+    static let thumbnailMaxPixelSize = 420
+
+    func cachedFullscreen(for url: URL) -> UIImage? {
+        fullscreenCache.object(forKey: url.path as NSString)
+    }
+
+    func cachedThumbnail(for url: URL) -> UIImage? {
+        thumbnailCache.object(forKey: url.path as NSString)
+    }
+
+    func loadFullscreen(for url: URL) async -> UIImage? {
+        if let cached = cachedFullscreen(for: url) { return cached }
+        let image = await Task.detached(priority: .userInitiated) {
+            Self.downsampledImage(at: url, maxPixelSize: Self.fullscreenMaxPixelSize)
+        }.value
+        if let image {
+            fullscreenCache.setObject(image, forKey: url.path as NSString, cost: Self.pixelCost(image))
+        }
+        return image
+    }
+
+    func loadThumbnail(for url: URL) async -> UIImage? {
+        if let cached = cachedThumbnail(for: url) { return cached }
+        let image = await Task.detached(priority: .userInitiated) {
+            Self.downsampledImage(at: url, maxPixelSize: Self.thumbnailMaxPixelSize)
+        }.value
+        if let image {
+            thumbnailCache.setObject(image, forKey: url.path as NSString, cost: Self.pixelCost(image))
+        }
+        return image
+    }
+
+    func prefetchFullscreen(urls: [URL]) -> Task<Void, Never> {
+        Task.detached(priority: .utility) { [weak self] in
+            guard let self else { return }
+            for url in urls {
+                if Task.isCancelled { return }
+                if self.cachedFullscreen(for: url) != nil { continue }
+                if let image = Self.downsampledImage(at: url, maxPixelSize: Self.fullscreenMaxPixelSize) {
+                    self.fullscreenCache.setObject(image, forKey: url.path as NSString, cost: Self.pixelCost(image))
+                }
+            }
+        }
+    }
+
+    static func downsampledImage(at url: URL, maxPixelSize: Int) -> UIImage? {
         let options = [kCGImageSourceShouldCache: false] as CFDictionary
         guard let source = CGImageSourceCreateWithURL(url as CFURL, options) else { return nil }
         let thumbnailOptions = [
@@ -184,6 +248,11 @@ struct BSZoomableImagePage: View {
         ] as CFDictionary
         guard let image = CGImageSourceCreateThumbnailAtIndex(source, 0, thumbnailOptions) else { return nil }
         return UIImage(cgImage: image)
+    }
+
+    private static func pixelCost(_ image: UIImage) -> Int {
+        guard let cgImage = image.cgImage else { return 0 }
+        return cgImage.bytesPerRow * cgImage.height
     }
 }
 

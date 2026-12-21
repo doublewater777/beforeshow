@@ -19,7 +19,7 @@ options:
   xcodeVersion: "27.0"
 settings:
   base:
-    CURRENT_PROJECT_VERSION: 113
+    CURRENT_PROJECT_VERSION: 114
     MARKETING_VERSION: 1.1.6
     SWIFT_VERSION: 6.0
     DEVELOPMENT_LANGUAGE: zh-Hans

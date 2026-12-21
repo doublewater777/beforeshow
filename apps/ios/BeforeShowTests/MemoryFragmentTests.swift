@@ -937,6 +937,37 @@ final class MemoryFragmentTests: XCTestCase {
         }
     }
 
+    func testMemoryViewerPageWindowMountsOnlyNeighborsAndSkipsUnchangedCaptionSaves() throws {
+        XCTAssertTrue(MemoryViewerPageWindow.shouldMount(index: 2, selectedIndex: 2))
+        XCTAssertTrue(MemoryViewerPageWindow.shouldMount(index: 1, selectedIndex: 2))
+        XCTAssertTrue(MemoryViewerPageWindow.shouldMount(index: 3, selectedIndex: 2))
+        XCTAssertFalse(MemoryViewerPageWindow.shouldMount(index: 0, selectedIndex: 2))
+        XCTAssertFalse(MemoryViewerPageWindow.shouldMount(index: 4, selectedIndex: 2))
+
+        XCTAssertNil(MemoryViewerPageWindow.captionUpdate(draft: "  原说明 ", original: "原说明", isTextOnly: false))
+        XCTAssertNil(MemoryViewerPageWindow.captionUpdate(draft: "   ", original: "文字", isTextOnly: true))
+        XCTAssertEqual(MemoryViewerPageWindow.captionUpdate(draft: " 新说明 ", original: "原说明", isTextOnly: false), "新说明")
+        XCTAssertEqual(MemoryViewerPageWindow.captionUpdate(draft: "", original: "原说明", isTextOnly: false), "")
+    }
+
+    func testLocalImageCacheDecodesAndCachesThumbnailAndFullscreenImages() async throws {
+        let dir = FileManager.default.temporaryDirectory.appendingPathComponent("bs-img-cache-\(UUID().uuidString)")
+        try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: dir) }
+        let fileURL = dir.appendingPathComponent("sample.jpg")
+        try makeJPEG().write(to: fileURL)
+
+        let cache = BSLocalImageCache()
+        XCTAssertNil(cache.cachedThumbnail(for: fileURL))
+        XCTAssertNil(cache.cachedFullscreen(for: fileURL))
+        let thumb = await cache.loadThumbnail(for: fileURL)
+        let full = await cache.loadFullscreen(for: fileURL)
+        XCTAssertNotNil(thumb)
+        XCTAssertNotNil(full)
+        XCTAssertTrue(cache.cachedThumbnail(for: fileURL) === thumb)
+        XCTAssertTrue(cache.cachedFullscreen(for: fileURL) === full)
+    }
+
     private func makeMedia(kind: MemoryMediaKind, order: Int) -> MemoryMediaItem {
         MemoryMediaItem(
             id: UUID(),

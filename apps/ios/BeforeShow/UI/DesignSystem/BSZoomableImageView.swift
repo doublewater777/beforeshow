@@ -44,8 +44,10 @@ struct BSZoomableImageView: UIViewRepresentable {
         context.coordinator.onSingleTap = onSingleTap
         context.coordinator.onLongPress = onLongPress
         guard let imageView = scrollView.viewWithTag(999) as? UIImageView else { return }
-        imageView.image = image
-        scrollView.setNeedsLayout()
+        if imageView.image !== image {
+            imageView.image = image
+            scrollView.setNeedsLayout()
+        }
     }
 
     /// Keeps the whole image fitted to the screen whenever it is not zoomed in,
