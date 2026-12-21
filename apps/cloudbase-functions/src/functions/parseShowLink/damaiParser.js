@@ -164,7 +164,7 @@ function parseShowTime(showTime) {
     return { date: "", startTime: "" };
   }
 
-  const match = showTime.match(/(\d{4})\.(\d{1,2})\.(\d{1,2})(?:[^\d]*)(\d{1,2}):(\d{2})?/);
+  const match = showTime.match(/(\d{4})[.\-/](\d{1,2})[.\-/](\d{1,2})(?:[^\d]*)(\d{1,2}):(\d{2})?/);
   if (match) {
     const [, year, month, day, hour, minute] = match;
     return {
@@ -173,7 +173,7 @@ function parseShowTime(showTime) {
     };
   }
 
-  const dateOnlyMatch = showTime.match(/(\d{4})\.(\d{1,2})\.(\d{1,2})/);
+  const dateOnlyMatch = showTime.match(/(\d{4})[.\-/](\d{1,2})[.\-/](\d{1,2})/);
   if (dateOnlyMatch) {
     const [, year, month, day] = dateOnlyMatch;
     return {

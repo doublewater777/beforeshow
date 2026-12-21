@@ -59,7 +59,7 @@ enum AddShowSaveBarStatus: Equatable {
         case .missingName:
             return BSLocalization.text("还差现场名称")
         case .needsDateConfirmation:
-            return BSLocalization.text("还差确认开场日期 · 截图没读到日期，已先填今天")
+            return BSLocalization.text("还差确认开场日期 · 未读到日期，请确认或修改")
         case .missingStartTime:
             return BSLocalization.text("还差开场时间 · 用于开场前提醒，可先填大概时间")
         case .invalidEndTime:

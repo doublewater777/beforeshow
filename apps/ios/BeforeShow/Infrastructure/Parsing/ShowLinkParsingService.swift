@@ -122,15 +122,21 @@ struct RemoteShowLinkParsingService: ShowLinkParsingService {
     var client: BeforeShowCloudClient
     var calendar: Calendar
     var overseasEndpoint: URL
+    var retryDelayNanoseconds: UInt64
+    var now: @Sendable () -> Date
 
     init(
         client: BeforeShowCloudClient,
         calendar: Calendar = .current,
-        overseasEndpoint: URL = RemoteShowLinkParsingService.defaultOverseasEndpoint
+        overseasEndpoint: URL = RemoteShowLinkParsingService.defaultOverseasEndpoint,
+        retryDelayNanoseconds: UInt64 = 400_000_000,
+        now: @escaping @Sendable () -> Date = { Date() }
     ) {
         self.client = client
         self.calendar = calendar
         self.overseasEndpoint = overseasEndpoint
+        self.retryDelayNanoseconds = retryDelayNanoseconds
+        self.now = now
     }
 
     func parse(link: String) async throws -> ShowDraft {
@@ -159,8 +165,12 @@ struct RemoteShowLinkParsingService: ShowLinkParsingService {
 
         if preferOverseasEdge {
             do {
-                let data = try await client.postJSON(url: overseasEndpoint, body: body)
+                let data = try await postWithTransientRetry {
+                    try await client.postJSON(url: overseasEndpoint, body: body)
+                }
                 return try decodeRemoteDraft(from: data)
+            } catch is CancellationError {
+                throw CancellationError()
             } catch let error as ShowLinkParsingError where error != .networkFailure {
                 throw error
             } catch {
@@ -170,12 +180,70 @@ struct RemoteShowLinkParsingService: ShowLinkParsingService {
 
         let data: Data
         do {
-            data = try await client.postJSON(path: "parseShowLink", body: body)
+            data = try await postWithTransientRetry {
+                try await client.postJSON(path: "parseShowLink", body: body)
+            }
+        } catch is CancellationError {
+            throw CancellationError()
         } catch {
             throw ShowLinkParsingError.networkFailure
         }
 
         return try decodeRemoteDraft(from: data)
+    }
+
+    /// 链接解析是只读幂等请求：对切回前台后的陈旧连接断链/网关抖动做一次短退避重试，
+    /// 取消错误原样透传，绝不伪装成 `networkFailure`。
+    private func postWithTransientRetry(
+        _ operation: () async throws -> Data
+    ) async throws -> Data {
+        do {
+            return try await operation()
+        } catch {
+            if Self.isCancellation(error) {
+                throw CancellationError()
+            }
+            guard Self.isRetryableTransportError(error) else {
+                throw error
+            }
+            if retryDelayNanoseconds > 0 {
+                try await Task.sleep(nanoseconds: retryDelayNanoseconds)
+            }
+            try Task.checkCancellation()
+            do {
+                return try await operation()
+            } catch {
+                if Self.isCancellation(error) {
+                    throw CancellationError()
+                }
+                throw error
+            }
+        }
+    }
+
+    private static func isCancellation(_ error: Error) -> Bool {
+        if error is CancellationError { return true }
+        if let urlError = error as? URLError, urlError.code == .cancelled { return true }
+        return false
+    }
+
+    private static func isRetryableTransportError(_ error: Error) -> Bool {
+        if let cloudError = error as? BeforeShowCloudClientError, cloudError == .networkFailure {
+            return true
+        }
+        guard let urlError = error as? URLError else { return false }
+        switch urlError.code {
+        case .networkConnectionLost,
+             .timedOut,
+             .cannotFindHost,
+             .cannotConnectToHost,
+             .dnsLookupFailed,
+             .secureConnectionFailed,
+             .notConnectedToInternet:
+            return true
+        default:
+            return false
+        }
     }
 
     private func decodeRemoteDraft(from data: Data) throws -> LinkParsedDraft {
@@ -210,16 +278,31 @@ struct RemoteShowLinkParsingService: ShowLinkParsingService {
     }
 
     private func mapDraft(_ draft: LinkParsedDraft, link: String) throws -> ShowDraft {
-        let parsedStart = parseISODateTime(draft.startDateTime)
+        let trimmedStartDateTime = draft.startDateTime?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        let trimmedDate = draft.date.trimmingCharacters(in: .whitespacesAndNewlines)
+        let parsedStart = parseISODateTime(trimmedStartDateTime)
         let eventCalendar = calendar(
             identifier: draft.timeZoneIdentifier,
             offsetSeconds: parsedStart?.offsetSeconds
         )
-        guard let date = parsedStart?.date ?? parseDate(draft.date, using: eventCalendar) else {
+        let parsedDate = parsedStart?.date ?? parseDate(trimmedDate, using: eventCalendar)
+
+        let hasRecognizedDate: Bool
+        let date: Date
+        if let parsedDate {
+            hasRecognizedDate = true
+            date = parsedDate
+        } else if trimmedStartDateTime.isEmpty && trimmedDate.isEmpty && Self.hasUsableIdentity(draft) {
+            // 票务平台已官宣但「时间待定」的场次（如大麦 date=""）：保留已识别的演出信息，
+            // 默认后移一个月并交由表单的「待确认日期」高亮让用户确认后再保存。
+            hasRecognizedDate = false
+            let today = eventCalendar.startOfDay(for: now())
+            date = eventCalendar.date(byAdding: .month, value: 1, to: today) ?? today
+        } else {
             throw ShowLinkParsingError.invalidResponse
         }
 
-        let parsedEnd = parseISODateTime(draft.endDateTime)
+        let parsedEnd = hasRecognizedDate ? parseISODateTime(draft.endDateTime) : nil
         let endCalendar = calendar(
             identifier: draft.endTimeZoneIdentifier ?? draft.timeZoneIdentifier,
             offsetSeconds: parsedEnd?.offsetSeconds ?? parsedStart?.offsetSeconds
@@ -237,43 +320,47 @@ struct RemoteShowLinkParsingService: ShowLinkParsingService {
             source: .link
         )
 
-        if let parsedStart {
-            showDraft.startTime = parsedStart.date
-        } else if let startTime = draft.startTime, !startTime.isEmpty {
-            guard let parsedStartTime = parseTime(startTime, on: date, using: eventCalendar) else {
-                throw ShowLinkParsingError.invalidResponse
+        if hasRecognizedDate {
+            if let parsedStart {
+                showDraft.startTime = parsedStart.date
+            } else if let startTime = draft.startTime, !startTime.isEmpty {
+                guard let parsedStartTime = parseTime(startTime, on: date, using: eventCalendar) else {
+                    throw ShowLinkParsingError.invalidResponse
+                }
+                showDraft.startTime = parsedStartTime
+            } else {
+                showDraft.startTime = nil
             }
-            showDraft.startTime = parsedStartTime
+            if let parsedEnd {
+                showDraft.endDate = parsedEnd.date
+            } else if let endDate = draft.endDate, !endDate.isEmpty {
+                guard let parsedEndDate = parseDate(endDate, using: endCalendar) else {
+                    throw ShowLinkParsingError.invalidResponse
+                }
+                showDraft.endDate = parsedEndDate
+            }
+            if let parsedEnd {
+                showDraft.endTime = parsedEnd.date
+            } else if let endTime = draft.endTime, !endTime.isEmpty {
+                guard let parsedEndTime = parseTime(
+                    endTime,
+                    on: showDraft.endDate ?? date,
+                    using: endCalendar
+                ) else {
+                    throw ShowLinkParsingError.invalidResponse
+                }
+                showDraft.endTime = parsedEndTime
+            }
         } else {
             showDraft.startTime = nil
-        }
-        if let parsedEnd {
-            showDraft.endDate = parsedEnd.date
-        } else if let endDate = draft.endDate, !endDate.isEmpty {
-            guard let parsedEndDate = parseDate(endDate, using: endCalendar) else {
-                throw ShowLinkParsingError.invalidResponse
-            }
-            showDraft.endDate = parsedEndDate
-        }
-        if let parsedEnd {
-            showDraft.endTime = parsedEnd.date
-        } else if let endTime = draft.endTime, !endTime.isEmpty {
-            guard let parsedEndTime = parseTime(
-                endTime,
-                on: showDraft.endDate ?? date,
-                using: endCalendar
-            ) else {
-                throw ShowLinkParsingError.invalidResponse
-            }
-            showDraft.endTime = parsedEndTime
         }
         showDraft.timeZoneSecondsFromGMT = parsedStart?.offsetSeconds
         showDraft.endTimeZoneSecondsFromGMT = parsedEnd?.offsetSeconds
         showDraft.timeZoneIdentifier = draft.timeZoneIdentifier
         showDraft.endTimeZoneIdentifier = draft.endTimeZoneIdentifier
 
-        // 字段级 provenance：日期无效时已在上方抛 invalidResponse，始终可计入。
-        var recognizedFields: Set<ShowDraftField> = [.date]
+        // 字段级 provenance：仅在真实解析到日期时才计入 `.date`，回退日期交由表单标「待确认」。
+        var recognizedFields: Set<ShowDraftField> = hasRecognizedDate ? [.date] : []
         if !showDraft.name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
             recognizedFields.insert(.name)
         }
@@ -292,6 +379,12 @@ struct RemoteShowLinkParsingService: ShowLinkParsingService {
         showDraft.recognizedFields = recognizedFields
 
         return showDraft
+    }
+
+    private static func hasUsableIdentity(_ draft: LinkParsedDraft) -> Bool {
+        !draft.name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+            || !draft.venueName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+            || !draft.artist.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
     }
 
     /// 按换行和 `,，、` 拆分艺人，保留括号内的标点，与后端头像按 index 对齐。

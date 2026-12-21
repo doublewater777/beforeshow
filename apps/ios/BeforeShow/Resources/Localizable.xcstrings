@@ -19728,18 +19728,18 @@
         }
       }
     },
-    "还差确认开场日期 · 截图没读到日期，已先填今天": {
+    "还差确认开场日期 · 未读到日期，请确认或修改": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Missing confirmed start date · the screenshot had no date, so today was prefilled"
+            "value": "Missing confirmed start date · no date was found, please confirm or edit"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "還缺確認開場日期 · 截圖沒讀到日期，已先填今天"
+            "value": "還缺確認開場日期 · 未讀到日期，請確認或修改"
           }
         }
       }
@@ -24748,6 +24748,121 @@
           "stringUnit": {
             "state": "translated",
             "value": "沒有識別到有效的搭子排期口令"
+          }
+        }
+      }
+    },
+    "BeforeShow 反馈": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "BeforeShow Feedback"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "BeforeShow 反馈"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "BeforeShow 回饋"
+          }
+        }
+      }
+    },
+    "发邮件": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Send Email"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "发邮件"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "寄送郵件"
+          }
+        }
+      }
+    },
+    "复制邮箱": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copy Email"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "复制邮箱"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "複製信箱"
+          }
+        }
+      }
+    },
+    "已复制": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copied"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已复制"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已複製"
+          }
+        }
+      }
+    },
+    "需要附截图或录屏？": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Need to attach screenshots or videos?"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "需要附截图或录屏？"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "需要附截圖或錄影？"
           }
         }
       }

@@ -253,6 +253,20 @@ describe("Damai mtop parser", () => {
     assert.equal(draft.startTime, "");
   });
 
+  it("parses hyphen and slash formatted showTime dates", () => {
+    const hyphen = parseDamaiDetail({
+      item: { itemName: "测试现场", showTime: "2026-09-12 19:30" }
+    });
+    assert.equal(hyphen.date, "2026-09-12");
+    assert.equal(hyphen.startTime, "19:30");
+
+    const slash = parseDamaiDetail({
+      item: { itemName: "测试现场", showTime: "2026/9/12" }
+    });
+    assert.equal(slash.date, "2026-09-12");
+    assert.equal(slash.startTime, "");
+  });
+
   it("rejects Damai merchandise pages (custom showTime + venue TBD)", () => {
     assert.throws(
       () => parseDamaiDetail({

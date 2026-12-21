@@ -4,8 +4,11 @@ import SwiftUI
 struct FeedbackView: View {
     var onSubmitted: (() -> Void)? = nil
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.openURL) private var openURL
     @State private var message = ""
     @State private var sendState: FeedbackSendState = .idle
+    @State private var didCopyEmail = false
+    @State private var copyResetTask: Task<Void, Never>?
     @FocusState private var isMessageFocused: Bool
 
     private let payloadBuilder = FeedbackPayloadBuilder()
@@ -110,10 +113,63 @@ struct FeedbackView: View {
             case .idle, .sending:
                 EmptyView()
             }
+
+            BSSettingsSurface(padding: BSSpacing.md) {
+                VStack(alignment: .leading, spacing: BSSpacing.sm) {
+                    Text(BSLocalization.text("需要附截图或录屏？"))
+                        .font(BSFont.V3.caption)
+                        .foregroundStyle(BSColor.Stage.muted)
+
+                    Text(FeedbackContact.emailAddress)
+                        .font(BSFont.V3.body)
+                        .foregroundStyle(BSColor.Stage.foreground)
+                        .textSelection(.enabled)
+
+                    HStack(spacing: BSSpacing.compact) {
+                        Button {
+                            copyEmailAddress()
+                        } label: {
+                            Label(
+                                didCopyEmail
+                                    ? BSLocalization.text("已复制")
+                                    : BSLocalization.text("复制邮箱"),
+                                systemImage: didCopyEmail ? "checkmark" : "doc.on.doc"
+                            )
+                        }
+                        .buttonStyle(BSSecondaryButtonStyle())
+
+                        Button {
+                            if let url = FeedbackContact.mailURL(
+                                message: message,
+                                diagnostics: payloadBuilder.diagnosticsProvider()
+                            ) {
+                                openURL(url)
+                            }
+                        } label: {
+                            Label(BSLocalization.text("发邮件"), systemImage: "envelope")
+                        }
+                        .buttonStyle(BSSecondaryButtonStyle())
+                    }
+                }
+            }
         }
         .scrollDismissesKeyboard(.interactively)
         .navigationTitle(BSLocalization.text("意见反馈"))
         .navigationBarTitleDisplayMode(.inline)
+        .onDisappear {
+            copyResetTask?.cancel()
+        }
+    }
+
+    private func copyEmailAddress() {
+        UIPasteboard.general.string = FeedbackContact.emailAddress
+        didCopyEmail = true
+        copyResetTask?.cancel()
+        copyResetTask = Task { @MainActor in
+            try? await Task.sleep(for: .seconds(1.8))
+            guard !Task.isCancelled else { return }
+            didCopyEmail = false
+        }
     }
 
     private func submitFeedback() {
