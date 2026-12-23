@@ -1,0 +1,1154 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>薛之谦 JOKER XUE 三亚站 完整大字歌词本</title>
+  <link rel="icon" href="/app-icon.png" type="image/png" />
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg-top: #201014;
+      --bg-bottom: #0A090B;
+      --accent: #E6BE7A;
+      --card-tint: rgba(230, 190, 122, 0.11);
+      --card-border: rgba(230, 190, 122, 0.30);
+      --badge-bg: rgba(230, 190, 122, 0.14);
+      --text: #FAF7F0;
+      --muted: rgba(246, 242, 234, 0.64);
+      --lyric-size: 19px;
+      --lyric-lh: 1.85;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 36%, var(--bg-bottom) 100%);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", sans-serif;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 96px;
+    }
+    a { color: inherit; text-decoration: none; }
+    .serif { font-family: "Songti SC", "STSong", Georgia, serif; }
+    .sticky-nav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      background: rgba(10, 9, 16, 0.84);
+      border-bottom: 1px solid rgba(246, 242, 234, 0.12);
+      padding: 10px 14px;
+    }
+    .nav-inner {
+      max-width: 720px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .nav-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--accent);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(246, 242, 234, 0.16);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-accent {
+      background: var(--badge-bg);
+      border-color: var(--card-border);
+      color: var(--accent);
+    }
+    .wrap {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 20px 16px 0;
+    }
+    .hero {
+      background: linear-gradient(135deg, var(--card-tint) 0%, rgba(255, 255, 255, 0.03) 100%);
+      border: 1px solid var(--card-border);
+      border-radius: 22px;
+      padding: 24px 20px;
+      margin-bottom: 18px;
+    }
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--badge-bg);
+      border: 1px solid var(--card-border);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .hero-artist {
+      font-size: 15px;
+      letter-spacing: 2px;
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .hero h1 {
+      font-size: 28px;
+      line-height: 1.25;
+      font-weight: 900;
+      margin-top: 6px;
+    }
+    .hero h1 span { color: var(--accent); }
+    .hero-info {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(246, 242, 234, 0.12);
+      display: grid;
+      gap: 6px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .hero-info strong { color: var(--text); font-weight: 700; }
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .cta-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 11px 16px;
+      border-radius: 14px;
+      background: var(--accent);
+      color: #121016;
+      font-size: 14px;
+      font-weight: 800;
+      border: none;
+      cursor: pointer;
+    }
+    .cta-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 11px 15px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(246, 242, 234, 0.16);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .search-box {
+      margin: 14px 0 18px;
+      position: relative;
+    }
+    .search-box input {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 14px;
+      border: 1px solid rgba(246, 242, 234, 0.16);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+      font-size: 15px;
+      outline: none;
+    }
+    .search-box input:focus { border-color: var(--accent); }
+    .toc-box {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(246, 242, 234, 0.12);
+      border-radius: 20px;
+      padding: 18px 16px;
+      margin-bottom: 22px;
+    }
+    .toc-title {
+      font-size: 17px;
+      font-weight: 800;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .toc-part { margin-bottom: 16px; }
+    .toc-part:last-child { margin-bottom: 0; }
+    .toc-part-head {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      padding-bottom: 6px;
+      margin-bottom: 8px;
+      border-bottom: 1px solid var(--card-border);
+    }
+    .part-id { font-size: 18px; font-weight: 800; font-style: italic; color: var(--accent); }
+    .part-title { font-size: 13px; color: var(--muted); font-weight: 600; }
+    .toc-list { display: grid; gap: 4px; }
+    .toc-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.025);
+      font-size: 15px;
+    }
+    .toc-row:active { background: var(--badge-bg); }
+    .toc-row.special { opacity: 0.78; }
+    .toc-row .seq { font-family: "SF Mono", Menlo, monospace; font-size: 12px; color: var(--muted); width: 24px; flex-shrink: 0; }
+    .toc-row .name { flex: 1; font-weight: 600; display: flex; align-items: center; gap: 6px; min-width: 0; }
+    .toc-row .span { font-family: "SF Mono", Menlo, monospace; font-size: 12px; font-weight: 700; color: var(--accent); flex-shrink: 0; }
+    .toc-row .note { font-size: 12px; color: var(--muted); flex-shrink: 0; }
+    .pill {
+      display: inline-block;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: var(--badge-bg);
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 700;
+      vertical-align: middle;
+    }
+    .song-card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(246, 242, 234, 0.12);
+      border-radius: 20px;
+      padding: 22px 18px;
+      margin-bottom: 16px;
+      scroll-margin-top: 66px;
+    }
+    .song-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      margin-bottom: 8px;
+    }
+    .kicker-sm { color: var(--accent); font-weight: 700; letter-spacing: 1px; }
+    .mono-sm { font-family: "SF Mono", Menlo, monospace; color: var(--muted); }
+    .song-title {
+      font-size: 24px;
+      font-weight: 900;
+      line-height: 1.25;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .song-credits { font-size: 13px; color: var(--muted); margin-top: 6px; margin-bottom: 16px; }
+    .lyrics-body {
+      font-size: var(--lyric-size);
+      line-height: var(--lyric-lh);
+      color: #FAF7F0;
+      font-weight: 500;
+      letter-spacing: 0.3px;
+    }
+    .lyrics-body p { margin-bottom: 6px; word-break: break-word; }
+    .song-foot {
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(246, 242, 234, 0.09);
+      text-align: right;
+    }
+    .back-toc { font-size: 13px; color: var(--accent); font-weight: 600; }
+    .app-card {
+      margin-top: 26px;
+      background: linear-gradient(135deg, var(--card-tint) 0%, rgba(255, 255, 255, 0.03) 100%);
+      border: 1px solid var(--card-border);
+      border-radius: 22px;
+      padding: 22px 20px;
+    }
+    .app-card h3 { font-size: 20px; font-weight: 900; margin-bottom: 8px; }
+    .app-card p { font-size: 14px; color: var(--muted); line-height: 1.65; margin-bottom: 14px; }
+    .hidden { display: none !important; }
+    @media print {
+      .sticky-nav, .search-box, .hero-cta-row, .song-foot { display: none !important; }
+      body { background: #fff !important; color: #111 !important; padding: 0; }
+      .hero, .toc-box, .song-card, .app-card {
+        background: #fff !important;
+        color: #111 !important;
+        border-color: #ddd !important;
+        break-inside: avoid;
+      }
+      .lyrics-body, .song-title, .hero-info strong { color: #111 !important; }
+      .song-credits, .hero-info, .part-title { color: #555 !important; }
+      .song-card { page-break-after: always; }
+    }
+  </style>
+</head>
+<body>
+  <header class="sticky-nav">
+    <div class="nav-inner">
+      <div class="nav-title">「万兽之王」三亚站歌单</div>
+      <div class="nav-actions">
+        <a href="#toc" class="btn">目录</a>
+        <button type="button" class="btn" id="fontDec">A-</button>
+        <button type="button" class="btn btn-accent" id="fontInc">A+</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="badges">
+        <span class="badge">收录 30 首完整歌词</span>
+        <span class="badge">共 62 页对照索引</span>
+        <span class="badge">手机直读 & 支持打印</span>
+      </div>
+      <div class="serif hero-artist">薛之谦 JOKER XUE</div>
+      <h1>「万兽之王」巡回演唱会<br/><span>三亚站</span> 完整大字歌词本</h1>
+      <div class="hero-info">
+        <div>演出日期：<strong>2027.01.09（周六）– 01.10（周日）</strong></div>
+        <div>演出场馆：<strong>三亚市体育中心白鹭体育场</strong></div>
+        <div>使用提示：点目录任意歌名直达歌词；右上角 <strong>A+</strong> 可调大字号，适合演唱会现场直接跟着唱。</div>
+      </div>
+      <div class="hero-cta-row">
+        
+        <button type="button" class="cta-secondary" onclick="window.print()">🖨 手机打印 / 存 PDF</button>
+      </div>
+    </section>
+
+    <div class="search-box">
+      <input type="search" id="songSearch" placeholder="🔍 搜索歌名或某句歌词（如：大鱼 / 光亮 / 演员）..." />
+    </div>
+
+    <section class="toc-box" id="toc">
+      <div class="toc-title">
+        <span>歌单目录（点击直达）</span>
+        <span style="font-size:12px; color:var(--muted); font-weight:500;">以现场实际演出为准</span>
+      </div>
+      
+      <section class="toc-part">
+        <div class="toc-part-head">
+          <span class="serif part-id">Part 01</span>
+          <span class="part-title">概念故事篇</span>
+        </div>
+        <div class="toc-list">
+          
+                <a class="toc-row" href="#song-1" data-song-title="怪咖">
+                  <span class="seq">01.</span>
+                  <span class="name">怪咖</span>
+                  <span class="span">/P3-4</span>
+                </a>
+              
+                <a class="toc-row" href="#song-2" data-song-title="天外来物">
+                  <span class="seq">02.</span>
+                  <span class="name">天外来物<span class="pill">大合唱</span></span>
+                  <span class="span">/P5-6</span>
+                </a>
+              
+                <a class="toc-row" href="#song-3" data-song-title="金斧子银斧子">
+                  <span class="seq">03.</span>
+                  <span class="name">金斧子银斧子</span>
+                  <span class="span">/P7-8</span>
+                </a>
+              
+                <a class="toc-row" href="#song-4" data-song-title="渡">
+                  <span class="seq">04.</span>
+                  <span class="name">渡</span>
+                  <span class="span">/P9</span>
+                </a>
+              
+                <a class="toc-row" href="#song-5" data-song-title="意外">
+                  <span class="seq">05.</span>
+                  <span class="name">意外<span class="pill">必唱</span></span>
+                  <span class="span">/P10-11</span>
+                </a>
+              
+                <a class="toc-row" href="#song-6" data-song-title="狐狸">
+                  <span class="seq">06.</span>
+                  <span class="name">狐狸</span>
+                  <span class="span">/P12-13</span>
+                </a>
+              
+                <a class="toc-row" href="#song-7" data-song-title="野心">
+                  <span class="seq">07.</span>
+                  <span class="name">野心</span>
+                  <span class="span">/P14</span>
+                </a>
+              
+                <a class="toc-row" href="#song-8" data-song-title="动物世界">
+                  <span class="seq">08.</span>
+                  <span class="name">动物世界</span>
+                  <span class="span">/P15-16</span>
+                </a>
+              
+        </div>
+      </section>
+    
+      <section class="toc-part">
+        <div class="toc-part-head">
+          <span class="serif part-id">Part 02</span>
+          <span class="part-title">情绪深潜篇</span>
+        </div>
+        <div class="toc-list">
+          
+                <a class="toc-row" href="#song-9" data-song-title="无数">
+                  <span class="seq">09.</span>
+                  <span class="name">无数</span>
+                  <span class="span">/P17-18</span>
+                </a>
+              
+                <a class="toc-row" href="#song-10" data-song-title="守村人">
+                  <span class="seq">10.</span>
+                  <span class="name">守村人</span>
+                  <span class="span">/P19-20</span>
+                </a>
+              
+                <a class="toc-row" href="#song-11" data-song-title="骆驼">
+                  <span class="seq">11.</span>
+                  <span class="name">骆驼</span>
+                  <span class="span">/P21-22</span>
+                </a>
+              
+                <a class="toc-row" href="#song-12" data-song-title="哑巴">
+                  <span class="seq">12.</span>
+                  <span class="name">哑巴</span>
+                  <span class="span">/P23-24</span>
+                </a>
+              
+                <a class="toc-row" href="#song-13" data-song-title="湖泊">
+                  <span class="seq">13.</span>
+                  <span class="name">湖泊</span>
+                  <span class="span">/P25-26</span>
+                </a>
+              
+                <a class="toc-row" href="#song-14" data-song-title="肆无忌惮">
+                  <span class="seq">14.</span>
+                  <span class="name">肆无忌惮</span>
+                  <span class="span">/P27-28</span>
+                </a>
+              
+                <a class="toc-row" href="#song-15" data-song-title="迟迟">
+                  <span class="seq">15.</span>
+                  <span class="name">迟迟</span>
+                  <span class="span">/P29-30</span>
+                </a>
+              
+                <a class="toc-row" href="#song-16" data-song-title="顽疾">
+                  <span class="seq">16.</span>
+                  <span class="name">顽疾</span>
+                  <span class="span">/P31-32</span>
+                </a>
+              
+        </div>
+      </section>
+    
+      <section class="toc-part">
+        <div class="toc-part-head">
+          <span class="serif part-id">Part 03</span>
+          <span class="part-title">全场大合唱金曲</span>
+        </div>
+        <div class="toc-list">
+          
+                <a class="toc-row" href="#song-17" data-song-title="认真的雪">
+                  <span class="seq">17.</span>
+                  <span class="name">认真的雪<span class="pill">大合唱</span></span>
+                  <span class="span">/P33-34</span>
+                </a>
+              
+                <a class="toc-row" href="#song-18" data-song-title="其实">
+                  <span class="seq">18.</span>
+                  <span class="name">其实</span>
+                  <span class="span">/P35-36</span>
+                </a>
+              
+                <a class="toc-row" href="#song-19" data-song-title="刚刚好">
+                  <span class="seq">19.</span>
+                  <span class="name">刚刚好<span class="pill">大合唱</span></span>
+                  <span class="span">/P37-38</span>
+                </a>
+              
+                <a class="toc-row" href="#song-20" data-song-title="丑八怪">
+                  <span class="seq">20.</span>
+                  <span class="name">丑八怪<span class="pill">必唱</span></span>
+                  <span class="span">/P39-40</span>
+                </a>
+              
+                <a class="toc-row" href="#song-21" data-song-title="像风一样">
+                  <span class="seq">21.</span>
+                  <span class="name">像风一样</span>
+                  <span class="span">/P41-42</span>
+                </a>
+              
+                <a class="toc-row" href="#song-22" data-song-title="方圆几里">
+                  <span class="seq">22.</span>
+                  <span class="name">方圆几里</span>
+                  <span class="span">/P43-44</span>
+                </a>
+              
+                <a class="toc-row" href="#song-23" data-song-title="最好">
+                  <span class="seq">23.</span>
+                  <span class="name">最好</span>
+                  <span class="span">/P45-46</span>
+                </a>
+              
+                <a class="toc-row" href="#song-24" data-song-title="演员">
+                  <span class="seq">24.</span>
+                  <span class="name">演员<span class="pill">大合唱</span></span>
+                  <span class="span">/P47-48</span>
+                </a>
+              
+        </div>
+      </section>
+    
+      <section class="toc-part">
+        <div class="toc-part-head">
+          <span class="serif part-id">Part 04</span>
+          <span class="part-title">热单与暖冬点歌</span>
+        </div>
+        <div class="toc-list">
+          
+                <a class="toc-row" href="#song-25" data-song-title="绅士">
+                  <span class="seq">25.</span>
+                  <span class="name">绅士</span>
+                  <span class="span">/P49-51</span>
+                </a>
+              
+                <a class="toc-row" href="#song-26" data-song-title="你还要我怎样">
+                  <span class="seq">26.</span>
+                  <span class="name">你还要我怎样<span class="pill">大合唱</span></span>
+                  <span class="span">/P52-53</span>
+                </a>
+              
+                <a class="toc-row" href="#song-27" data-song-title="那是你离开了北京的生活">
+                  <span class="seq">27.</span>
+                  <span class="name">那是你离开了北京的生活</span>
+                  <span class="span">/P54-55</span>
+                </a>
+              
+                <a class="toc-row" href="#song-28" data-song-title="违背的青春">
+                  <span class="seq">28.</span>
+                  <span class="name">违背的青春</span>
+                  <span class="span">/P56-57</span>
+                </a>
+              
+                <a class="toc-row" href="#song-29" data-song-title="人字拖">
+                  <span class="seq">29.</span>
+                  <span class="name">人字拖</span>
+                  <span class="span">/P58-59</span>
+                </a>
+              
+                <a class="toc-row" href="#song-30" data-song-title="暧昧">
+                  <span class="seq">30.</span>
+                  <span class="name">暧昧</span>
+                  <span class="span">/P60-61</span>
+                </a>
+              
+                  <div class="toc-row special">
+                    <span class="seq">31.</span>
+                    <span class="name">三亚站现场点歌 / 巡演限定</span>
+                    <span class="note">以现场为准</span>
+                  </div>
+                
+        </div>
+      </section>
+    
+    </section>
+
+    <section id="songsContainer">
+      
+        <article class="song-card" id="song-1" data-search="怪咖 你的改变 很难制止了 我的取悦 也不是天生的 熟练了 喜怒就合并了 你的理由是星星点点的 我尽量充当气氛营造者 练就成了 无痛的角色 再听多几次分开的话 越致命越不正面回答 感情里的怪咖 有铺垫就不尴尬 所以要找个延期方法 既平静还能突然挣扎 我自愿作怪咖 就不怕被你笑话 你的铺垫 零零散散的 别去揭穿 话题制造者 我记得 你也会不舍 我偶尔取悦也会失手的 搞笑的人变成做恶的 我习惯了 无痛的货色 再听多几次分开的话 越致命越不正面回答 感情里的怪咖 有铺垫就不尴尬 所以要找个延期方法 既平静还能突然挣扎 我自愿作怪咖 就不怕被你笑话 你还有几次分开的话 新鲜感不佳词语匮乏 感情里的怪咖 可手里也没筹码 所以要找个缓冲方法 直到有天我也放得下 我不是个怪咖 是不计较的惩罚 感情里的怪咖 再难过也笑着说吧">
+          <div class="song-meta">
+            <span class="kicker-sm">Part 01 · NO.01</span>
+            <span class="mono-sm">/P3-4</span>
+          </div>
+          <h2 class="song-title">
+            怪咖
+            
+          </h2>
+          <div class="song-credits">薛之谦 JOKER XUE · 词：薛之谦 · 曲：薛之谦</div>
+          <div class="lyrics-body">
+            <p>你的改变 很难制止了</p><p>我的取悦 也不是天生的</p><p>熟练了 喜怒就合并了</p><p>你的理由是星星点点的</p><p>我尽量充当气氛营造者</p><p>练就成了 无痛的角色</p><p>再听多几次分开的话</p><p>越致命越不正面回答</p><p>感情里的怪咖 有铺垫就不尴尬</p><p>所以要找个延期方法</p><p>既平静还能突然挣扎</p><p>我自愿作怪咖 就不怕被你笑话</p><p>你的铺垫 零零散散的</p><p>别去揭穿 话题制造者</p><p>我记得 你也会不舍</p><p>我偶尔取悦也会失手的</p><p>搞笑的人变成做恶的</p><p>我习惯了 无痛的货色</p><p>再听多几次分开的话</p><p>越致命越不正面回答</p><p>感情里的怪咖 有铺垫就不尴尬</p><p>所以要找个延期方法</p><p>既平静还能突然挣扎</p><p>我自愿作怪咖 就不怕被你笑话</p><p>你还有几次分开的话</p><p>新鲜感不佳词语匮乏</p><p>感情里的怪咖 可手里也没筹码</p><p>所以要找个缓冲方法</p><p>直到有天我也放得下</p><p>我不是个怪咖 是不计较的惩罚</p><p>感情里的怪咖 再难过也笑着说吧</p>
+          </div>
+          <div class="song-foot">
+            <a href="#toc" class="back-toc">↑ 返回歌单目录</a>
+          </div>
+        </article>
+      
+        <article class="song-card" id="song-2" data-search="天外来物 你降落的 太突然了 我刚好呢 又路过了 机会难得 又主观觉得 想明抢 又碰不得 你带来了 我的快乐 让这世界 有点颜色 我好想指责 你太随意了 宝物该有人捧着 你是不是我的 你像 天外来物一样 求之不得 你在世俗里的名字 不重要了 正好 我隐藏的人格是契而不舍 直到蜂拥而至的人都透明了 我在 不近又不远处 用明天换你 靠近我 你占领了 我的快乐 和这世界 已没有瓜葛 任事物干渴 都褪去颜色 只有你是天蓝色 我开始找你了 会像 天外来物一样 失而复得 你在世俗里的名字 被人用了 反正 我隐藏的人格是契而不舍 直到蜂拥而至的人都透明了 我在 不近又不远处 用明天换你 靠近我 你就像 天外来物一样 求之不得 我在世俗里的描写被取笑了 反正我隐藏的人格是非你不可 直到别有用心的人都透明了 我在 不近又不远处 用明天换你 靠近我">
+          <div class="song-meta">
+            <span class="kicker-sm">Part 01 · NO.02</span>
+            <span class="mono-sm">/P5-6</span>
+          </div>
+          <h2 class="song-title">
+            天外来物
+            <span class="pill">大合唱</span>
+          </h2>
+          <div class="song-credits">薛之谦 JOKER XUE · 词：薛之谦 · 曲：罗小黑</div>
+          <div class="lyrics-body">
+            <p>你降落的 太突然了</p><p>我刚好呢 又路过了</p><p>机会难得 又主观觉得</p><p>想明抢 又碰不得</p><p>你带来了 我的快乐</p><p>让这世界 有点颜色</p><p>我好想指责 你太随意了</p><p>宝物该有人捧着 你是不是我的</p><p>你像 天外来物一样 求之不得</p><p>你在世俗里的名字 不重要了</p><p>正好 我隐藏的人格是契而不舍</p><p>直到蜂拥而至的人都透明了</p><p>我在 不近又不远处</p><p>用明天换你 靠近我</p><p>你占领了 我的快乐</p><p>和这世界 已没有瓜葛</p><p>任事物干渴 都褪去颜色</p><p>只有你是天蓝色 我开始找你了</p><p>会像 天外来物一样 失而复得</p><p>你在世俗里的名字 被人用了</p><p>反正 我隐藏的人格是契而不舍</p><p>直到蜂拥而至的人都透明了</p><p>我在 不近又不远处</p><p>用明天换你 靠近我</p><p>你就像 天外来物一样 求之不得</p><p>我在世俗里的描写被取笑了</p><p>反正我隐藏的人格是非你不可</p><p>直到别有用心的人都透明了</p><p>我在 不近又不远处</p><p>用明天换你 靠近我</p>
+          </div>
+          <div class="song-foot">
+            <a href="#toc" class="back-toc">↑ 返回歌单目录</a>
+          </div>
+        </article>
+      
+        <article class="song-card" id="song-3" data-search="金斧子银斧子 迷恋 漂泊 溺水 割肉 你掉的是金斧还是银斧 你爱的是真人还是假人 你惹的是金角还是银角 你赚的是真钱还是假钱 （经） 上述带刺 恕不译字 特来肇事 让群儒鄙视 （经） 你的骨子 里有虫子 有没有治 关我鸟事 为河神歌颂 为夺斧溺亡 蜂拥 拽乱世 而不顾 人乃 何物 你掉的是金斧还是银斧 你爱的是真人还是假人 你惹的是金角还是银角 你赚的是真钱还是假钱 你说你掉的是金斧还是银斧 你说你抱的是坏人还是好人 你说你戴的是金表还是银表 你说你卖的是真身还是假身 你说你掉的是金斧还是银斧 你说你怕的是活人还是死人 你说你要的是金山还是银山 你说你躺的是真坟还是假坟 （经） 上述有字 万红千紫 我不懂事 听权贵解释 （经） 鬼神写字 儒生拜师 误人又误事 恕不教子">
+          <div class="song-meta">
+            <span class="kicker-sm">Part 01 · NO.03</span>
+            <span class="mono-sm">/P7-8</span>
+          </div>
+          <h2 class="song-title">
+            金斧子银斧子
+            
+          </h2>
+          <div class="song-credits">薛之谦 JOKER XUE · 词：薛之谦 · 曲：薛之谦</div>
+          <div class="lyrics-body">
+            <p>迷恋 漂泊 溺水 割肉</p><p>你掉的是金斧还是银斧</p><p>你爱的是真人还是假人</p><p>你惹的是金角还是银角</p><p>你赚的是真钱还是假钱</p><p>（经）</p><p>上述带刺 恕不译字</p><p>特来肇事 让群儒鄙视</p><p>（经）</p><p>你的骨子 里有虫子</p><p>有没有治 关我鸟事</p><p>为河神歌颂 为夺斧溺亡</p><p>蜂拥 拽乱世 而不顾</p><p>人乃 何物</p><p>你掉的是金斧还是银斧</p><p>你爱的是真人还是假人</p><p>你惹的是金角还是银角</p><p>你赚的是真钱还是假钱</p><p>你说你掉的是金斧还是银斧</p><p>你说你抱的是坏人还是好人</p><p>你说你戴的是金表还是银表</p><p>你说你卖的是真身还是假身</p><p>你说你掉的是金斧还是银斧</p><p>你说你怕的是活人还是死人</p><p>你说你要的是金山还是银山</p><p>你说你躺的是真坟还是假坟</p><p>（经）</p><p>上述有字 万红千紫</p><p>我不懂事 听权贵解释</p><p>（经）</p><p>鬼神写字 儒生拜师</p><p>误人又误事 恕不教子</p>
+          </div>
+          <div class="song-foot">
+            <a href="#toc" class="back-toc">↑ 返回歌单目录</a>
+          </div>
+        </article>
+      
+        <article class="song-card" id="song-4" data-search="渡 渡人去的夜 用稀有的火焰 照亮了胆怯 燃尽我语言 亏欠都是磁铁 也不能被降解 都想赎去罪孽 再偷偷的怀念 有人在妥协 有人拼命在狡辩 人设太可怜 希望你谅解 都在散播细节 肢体在蔓延 都想要张新脸 骨肉别相连 渡人去的夜 船离开了湖面 过程很简洁 根本没人能幸免 你会坠入深渊 还是不断盘旋 别被渡人听见 你还有所留恋">
+          <div class="song-meta">
+            <span class="kicker-sm">Part 01 · NO.04</span>
+            <span class="mono-sm">/P9</span>
+          </div>
+          <h2 class="song-title">
+            渡
+            
+          </h2>
+          <div class="song-credits">薛之谦 JOKER XUE · 词：薛之谦</div>
+          <div class="lyrics-body">
+            <p>渡人去的夜 用稀有的火焰</p><p>照亮了胆怯 燃尽我语言</p><p>亏欠都是磁铁 也不能被降解</p><p>都想赎去罪孽 再偷偷的怀念</p><p>有人在妥协 有人拼命在狡辩</p><p>人设太可怜 希望你谅解</p><p>都在散播细节 肢体在蔓延</p><p>都想要张新脸 骨肉别相连</p><p>渡人去的夜 船离开了湖面</p><p>过程很简洁 根本没人能幸免</p><p>你会坠入深渊 还是不断盘旋</p><p>别被渡人听见 你还有所留恋</p>
+          </div>
+          <div class="song-foot">
+            <a href="#toc" class="back-toc">↑ 返回歌单目录</a>
+          </div>
+        </article>
+      
+        <article class="song-card" id="song-5" data-search="意外 我在清晨的路上 谁被我遗忘 我在深夜里旅行 谁被我遗忘 肩上的破旧行囊 能收藏多少坚强 不如全身赤裸 还给我那脆弱 明知这是一场意外 你要不要来 明知这是一场重伤害 你会不会来 当疯狂慢慢从爱情离开 还有什么你值得感慨 如果风景早已都不存在 我想我谁都不爱 都不爱都不爱 都不爱都不爱 都不爱 都不爱都不爱 都不爱都不爱 我在清晨的路上 谁被我遗忘 我在深夜里旅行 谁被我遗忘 肩上的破旧行囊 能收藏多少坚强 不如全身赤裸 还给我那脆弱 明知这是一场意外 你要不要来 明知这是一场重伤害 你会不会来 当疯狂慢慢从爱情离开 还有什么你值得感慨 如果风景早已都不存在 我想我谁都不爱 明知这是一场意外 你要不要来 明知这是一场重伤害 你会不会来 当疯狂慢慢从爱情离开 还有什么你值得感慨 如果风景早已都不存在 我想我谁都不爱 谁都不爱">
+          <div class="song-meta">
+            <span class="kicker-sm">Part 01 · NO.05</span>
+            <span class="mono-sm">/P10-11</span>
+          </div>
+          <h2 class="song-title">
+            意外
+            <span class="pill">必唱</span>
+          </h2>
+          <div class="song-credits">薛之谦 JOKER XUE · 词：杨子朴 · 曲：杨子朴</div>
+          <div class="lyrics-body">
+            <p>我在清晨的路上</p><p>谁被我遗忘</p><p>我在深夜里旅行</p><p>谁被我遗忘</p><p>肩上的破旧行囊</p><p>能收藏多少坚强</p><p>不如全身赤裸</p><p>还给我那脆弱</p><p>明知这是一场意外</p><p>你要不要来</p><p>明知这是一场重伤害</p><p>你会不会来</p><p>当疯狂慢慢从爱情离开</p><p>还有什么你值得感慨</p><p>如果风景早已都不存在</p><p>我想我谁都不爱</p><p>都不爱都不爱</p><p>都不爱都不爱</p><p>都不爱</p><p>都不爱都不爱</p><p>都不爱都不爱</p><p>我在清晨的路上</p><p>谁被我遗忘</p><p>我在深夜里旅行</p><p>谁被我遗忘</p><p>肩上的破旧行囊</p><p>能收藏多少坚强</p><p>不如全身赤裸</p><p>还给我那脆弱</p><p>明知这是一场意外</p><p>你要不要来</p><p>明知这是一场重伤害</p><p>你会不会来</p><p>当疯狂慢慢从爱情离开</p><p>还有什么你值得感慨</p><p>如果风景早已都不存在</p><p>我想我谁都不爱</p><p>明知这是一场意外</p><p>你要不要来</p><p>明知这是一场重伤害</p><p>你会不会来</p><p>当疯狂慢慢从爱情离开</p><p>还有什么你值得感慨</p><p>如果风景早已都不存在</p><p>我想我谁都不爱</p><p>谁都不爱</p>
+          </div>
+          <div class="song-foot">
+            <a href="#toc" class="back-toc">↑ 返回歌单目录</a>
+          </div>
+        </article>
+      
+        <article class="song-card" id="song-6" data-search="狐狸 前提 是你要先感受到一丝恶意 具体 请闯入我森林 建议 是你别再玩弄那些小把戏 我的领地 需要你 都铜墙铁壁 那谁来负责表心意 当猎枪响起 看看谁在回避 我内心表现很积极 一路都能尾随你 我尽量保持好距离 衷心让人看不起 世人太警惕 道听途说里 口碑轮不到狐狸 可总是有人来不及证明 就已被看腻 怀里 温度太低感受不到我善意 具体 我心脏在哪里 怀疑 哪种经历配得上这种陷阱 用我领地 讨好你 像觅食群体 展现的褒贬不一 当空枪响起 狐狸还在原地 我还要怎样取悦你 举止要纯洁无比 我尽量学会很压抑 代价是不揭穿你 世人太警惕 道听途说里 口碑轮不到狐狸 总是有人来不及证明 就已被看腻 看腻 要确保五官很立体 看不出我是狐狸 再尽量展现出才艺 尾巴也不能翘起 心跳不整齐 内脏有偏离 这和爱有何关系 大不了当你离开我森林 把皮毛送你 到底 哪种经历配得上这种陷阱">
+          <div class="song-meta">
+            <span class="kicker-sm">Part 01 · NO.06</span>
+            <span class="mono-sm">/P12-13</span>
+          </div>
+          <h2 class="song-title">
+            狐狸
+            
+          </h2>
+          <div class="song-credits">薛之谦 JOKER XUE · 词：薛之谦 · 曲：周以力</div>
+          <div class="lyrics-body">
+            <p>前提 是你要先感受到一丝恶意</p><p>具体 请闯入我森林</p><p>建议 是你别再玩弄那些小把戏</p><p>我的领地 需要你</p><p>都铜墙铁壁 那谁来负责表心意</p><p>当猎枪响起 看看谁在回避</p><p>我内心表现很积极</p><p>一路都能尾随你</p><p>我尽量保持好距离</p><p>衷心让人看不起</p><p>世人太警惕 道听途说里</p><p>口碑轮不到狐狸</p><p>可总是有人来不及证明</p><p>就已被看腻</p><p>怀里 温度太低感受不到我善意</p><p>具体 我心脏在哪里</p><p>怀疑 哪种经历配得上这种陷阱</p><p>用我领地 讨好你</p><p>像觅食群体 展现的褒贬不一</p><p>当空枪响起 狐狸还在原地</p><p>我还要怎样取悦你</p><p>举止要纯洁无比</p><p>我尽量学会很压抑</p><p>代价是不揭穿你</p><p>世人太警惕 道听途说里</p><p>口碑轮不到狐狸</p><p>总是有人来不及证明</p><p>就已被看腻 看腻</p><p>要确保五官很立体</p><p>看不出我是狐狸</p><p>再尽量展现出才艺</p><p>尾巴也不能翘起</p><p>心跳不整齐 内脏有偏离</p><p>这和爱有何关系</p><p>大不了当你离开我森林</p><p>把皮毛送你</p><p>到底 哪种经历配得上这种陷阱</p>
+          </div>
+          <div class="song-foot">
+            <a href="#toc" class="back-toc">↑ 返回歌单目录</a>
+          </div>
+        </article>
+      
+        <article class="song-card" id="song-7" data-search="野心 欢迎你误入这片狼藉的森林 规则是为了片净土而去拼命 用纯白的纱 遮住扭捏的野心 看 过了河 有美丽的繁星 已交出我勇敢的皮肉作指引 求浑浊的泉水再赐我次生命 我们还算干净 至少都挥霍过良心 我望着你 不肯后退的眼睛 也不确定 自己代表了光明 在黑暗里 我们不需要怜悯 在正义里 有回答不了的问题 都想用迫切的心换片龙鳞 越众矢之的越容易一举成名 已看得见归途为何还要前进 再 切掉一点良心换一点野心 我望着你 走投无路的眼睛 也不确定 自己代表了光明 在黑暗里 都不需要怜悯 在正义里 有回答不了的问题 我怀疑你 熙熙攘攘的正义 却放过你 不再还手的身体 在原则里 我必须胜过你 在对手里 你算可敬的宿敌">
+          <div class="song-meta">
+            <span class="kicker-sm">Part 01 · NO.07</span>
+            <span class="mono-sm">/P14</span>
+          </div>
+          <h2 class="song-title">
+            野心
+            
+          </h2>
+          <div class="song-credits">薛之谦 JOKER XUE · 词：薛之谦 · 曲：薛之谦</div>
+          <div class="lyrics-body">
+            <p>欢迎你误入这片狼藉的森林</p><p>规则是为了片净土而去拼命</p><p>用纯白的纱 遮住扭捏的野心</p><p>看 过了河 有美丽的繁星</p><p>已交出我勇敢的皮肉作指引</p><p>求浑浊的泉水再赐我次生命</p><p>我们还算干净</p><p>至少都挥霍过良心</p><p>我望着你 不肯后退的眼睛</p><p>也不确定 自己代表了光明</p><p>在黑暗里 我们不需要怜悯</p><p>在正义里 有回答不了的问题</p><p>都想用迫切的心换片龙鳞</p><p>越众矢之的越容易一举成名</p><p>已看得见归途为何还要前进</p><p>再 切掉一点良心换一点野心</p><p>我望着你 走投无路的眼睛</p><p>也不确定 自己代表了光明</p><p>在黑暗里 都不需要怜悯</p><p>在正义里 有回答不了的问题</p><p>我怀疑你 熙熙攘攘的正义</p><p>却放过你 不再还手的身体</p><p>在原则里 我必须胜过你</p><p>在对手里 你算可敬的宿敌</p>
+          </div>
+          <div class="song-foot">
+            <a href="#toc" class="back-toc">↑ 返回歌单目录</a>
+          </div>
+        </article>
+      
+        <article class="song-card" id="song-8" data-search="动物世界 东打一下西戳一下 动物未必需要尖牙 示爱的方法有礼貌或是我管它 要将情人一口吞下 还要显得温文尔雅 螳螂委屈的展示旧伤疤 求偶时候一惊一乍 因为害怕时常倒挂 走投无路的情况下舍弃了尾巴 如果不能将它同化就寄生于它 大不了一同腐化 努力进化 笑动物世界都太假 祖先 已磨去爪牙 相爱相杀 一定有更好的办法 攀比一下 谁先跪下 不再进化 动物世界里都太傻 为情表现到浮夸 得到了你就该丢下 人性来不及粉刷 所以啊 人总患孤寡 麋鹿本来约在树下 说好一起浪迹天涯 系上铃铛还在往那个方向挣扎 如果有只豺狼它英勇披上婚纱 同伴笑他读过童话 别再进化 别让动物世界太假 我们 该露出爪牙 相爱相杀 别再想更好的办法 优胜劣汰 自舔伤疤 假装进化 拼命想和动物有差 玩一出高贵优雅 在人们腐烂的欲望下 兽性来不及抹杀 算了吧 懒得去挣扎 人类用沙 想捏出梦里通天塔 为贪念不惜代价 驾驭着昂贵的木马 巢穴一层层叠加 最后啊 却一丝不挂 别害怕 我们都孤寡">
+          <div class="song-meta">
+            <span class="kicker-sm">Part 01 · NO.08</span>
+            <span class="mono-sm">/P15-16</span>
+          </div>
+          <h2 class="song-title">
+            动物世界
+            
+          </h2>
+          <div class="song-credits">薛之谦 JOKER XUE · 词：薛之谦 · 曲：郭顶</div>
+          <div class="lyrics-body">
+            <p>东打一下西戳一下</p><p>动物未必需要尖牙</p><p>示爱的方法有礼貌或是我管它</p><p>要将情人一口吞下</p><p>还要显得温文尔雅</p><p>螳螂委屈的展示旧伤疤</p><p>求偶时候一惊一乍</p><p>因为害怕时常倒挂</p><p>走投无路的情况下舍弃了尾巴</p><p>如果不能将它同化就寄生于它</p><p>大不了一同腐化</p><p>努力进化 笑动物世界都太假</p><p>祖先 已磨去爪牙</p><p>相爱相杀 一定有更好的办法</p><p>攀比一下 谁先跪下</p><p>不再进化 动物世界里都太傻</p><p>为情表现到浮夸</p><p>得到了你就该丢下</p><p>人性来不及粉刷</p><p>所以啊 人总患孤寡</p><p>麋鹿本来约在树下</p><p>说好一起浪迹天涯</p><p>系上铃铛还在往那个方向挣扎</p><p>如果有只豺狼它英勇披上婚纱</p><p>同伴笑他读过童话</p><p>别再进化 别让动物世界太假</p><p>我们 该露出爪牙</p><p>相爱相杀 别再想更好的办法</p><p>优胜劣汰 自舔伤疤</p><p>假装进化 拼命想和动物有差</p><p>玩一出高贵优雅</p><p>在人们腐烂的欲望下</p><p>兽性来不及抹杀</p><p>算了吧 懒得去挣扎</p><p>人类用沙 想捏出梦里通天塔</p><p>为贪念不惜代价</p><p>驾驭着昂贵的木马</p><p>巢穴一层层叠加</p><p>最后啊 却一丝不挂</p><p>别害怕 我们都孤寡</p>
+          </div>
+          <div class="song-foot">
+            <a href="#toc" class="back-toc">↑ 返回歌单目录</a>
+          </div>
+        </article>
+      
+        <article class="song-card" id="song-9" data-search="无数 有个地方真实存在 有着复眼能看到的色彩 人们身上都没有口袋 不用装下愤怒和悲哀 快告诉我你真的存在 翻过山河让一切重来 请赐予我自由自在 还能停止那该死的买卖 在人们无数次沉没里 怎么还有条船不远万里 它带着幼稚的真理 还背负着勇敢的罪名 在我无数次失败里 你凭什么陪我颠沛流离 在平行故事里 总会有个我没辜负你 我拿什么证明我存在 能看肉眼禁锢的色彩 他们终将用一句活该 来概括我们所有的无奈 在人们无数次沉没里 怎么还有条船不远万里 它带着幼稚的真理 还炫耀着徒手的正义 在我无数次失败里 你凭什么陪我颠沛流离 在平行故事里 总会有个我没辜负你 在我们无数次沉没里 我原谅了你的不敢靠近 要放下幼稚的真理 一遍遍的举起那白旗 在我无数次失败里 你为何要陪我颠沛流离 在下个故事里 让我把世界给你">
+          <div class="song-meta">
+            <span class="kicker-sm">Part 02 · NO.09</span>
+            <span class="mono-sm">/P17-18</span>
+          </div>
+          <h2 class="song-title">
+            无数
+            
+          </h2>
+          <div class="song-credits">薛之谦 JOKER XUE · 词：薛之谦 · 曲：薛之谦</div>
+          <div class="lyrics-body">
+            <p>有个地方真实存在</p><p>有着复眼能看到的色彩</p><p>人们身上都没有口袋</p><p>不用装下愤怒和悲哀</p><p>快告诉我你真的存在</p><p>翻过山河让一切重来</p><p>请赐予我自由自在</p><p>还能停止那该死的买卖</p><p>在人们无数次沉没里</p><p>怎么还有条船不远万里</p><p>它带着幼稚的真理</p><p>还背负着勇敢的罪名</p><p>在我无数次失败里</p><p>你凭什么陪我颠沛流离</p><p>在平行故事里 总会有个我没辜负你</p><p>我拿什么证明我存在</p><p>能看肉眼禁锢的色彩</p><p>他们终将用一句活该</p><p>来概括我们所有的无奈</p><p>在人们无数次沉没里</p><p>怎么还有条船不远万里</p><p>它带着幼稚的真理</p><p>还炫耀着徒手的正义</p><p>在我无数次失败里</p><p>你凭什么陪我颠沛流离</p><p>在平行故事里 总会有个我没辜负你</p><p>在我们无数次沉没里</p><p>我原谅了你的不敢靠近</p><p>要放下幼稚的真理</p><p>一遍遍的举起那白旗</p><p>在我无数次失败里</p><p>你为何要陪我颠沛流离</p><p>在下个故事里 让我把世界给你</p>
+          </div>
+          <div class="song-foot">
+            <a href="#toc" class="back-toc">↑ 返回歌单目录</a>
+          </div>
+        </article>
+      
+        <article class="song-card" id="song-10" data-search="守村人 爱穿破烂的衣裳 真名必须要隐藏 我的船长 会带我去远航 要陪伴你们的成长 要扮丑扮脏扮疯狂 被石块丢被水泼会笑场 一个个都不归的模样 我偷听过你志向 我被挑选要镇守一方 请带话 给我亲爱的船长 你看 守村的夜晚 天星星闪闪 被照亮的我并不孤单 亲人未散 热腾腾的饭 在我梦里都有 你看 守村的呐喊 犬猫就围满 听我吹 会长鼻的勇敢 嘿船长你看 我早有预感 很强的人都孤单 一去不归是何等模样 想跟踪你去向 你带回红绿三五张 掩盖你 一路的不治之伤 你看 守村的夜晚 灯忽明忽闪 最爱你的人望眼欲穿 烟花点不燃 我没像样的伞 为何不留一晚 你看 守村的呐喊 萤火就围满 听我吹 他后辈的勇敢 你所有难堪 我闭口不谈 美梦被轰鸣声驱散 你看 守村的那晚 巨兽在臂展 只有我不退不让不散 别撕我衣衫 别笑我命烂 非本村的靠边站 守村的夜晚 被灰尘堆满 的我与废墟为伴 谁来者不善 谁勋章挂满 我用小树杈对你宣战 我会撑到 下一个我赶来">
+          <div class="song-meta">
+            <span class="kicker-sm">Part 02 · NO.10</span>
+            <span class="mono-sm">/P19-20</span>
+          </div>
+          <h2 class="song-title">
+            守村人
+            
+          </h2>
+          <div class="song-credits">薛之谦 JOKER XUE · 词：薛之谦 · 曲：宋涛</div>
+          <div class="lyrics-body">
+            <p>爱穿破烂的衣裳 真名必须要隐藏</p><p>我的船长 会带我去远航</p><p>要陪伴你们的成长</p><p>要扮丑扮脏扮疯狂</p><p>被石块丢被水泼会笑场</p><p>一个个都不归的模样</p><p>我偷听过你志向</p><p>我被挑选要镇守一方</p><p>请带话 给我亲爱的船长</p><p>你看 守村的夜晚 天星星闪闪</p><p>被照亮的我并不孤单</p><p>亲人未散 热腾腾的饭</p><p>在我梦里都有 你看</p><p>守村的呐喊 犬猫就围满</p><p>听我吹 会长鼻的勇敢</p><p>嘿船长你看 我早有预感</p><p>很强的人都孤单</p><p>一去不归是何等模样</p><p>想跟踪你去向</p><p>你带回红绿三五张</p><p>掩盖你 一路的不治之伤</p><p>你看 守村的夜晚 灯忽明忽闪</p><p>最爱你的人望眼欲穿</p><p>烟花点不燃 我没像样的伞</p><p>为何不留一晚 你看</p><p>守村的呐喊 萤火就围满</p><p>听我吹 他后辈的勇敢</p><p>你所有难堪 我闭口不谈</p><p>美梦被轰鸣声驱散</p><p>你看 守村的那晚 巨兽在臂展</p><p>只有我不退不让不散</p><p>别撕我衣衫 别笑我命烂</p><p>非本村的靠边站</p><p>守村的夜晚 被灰尘堆满</p><p>的我与废墟为伴</p><p>谁来者不善 谁勋章挂满</p><p>我用小树杈对你宣战</p><p>我会撑到 下一个我赶来</p>
+          </div>
+          <div class="song-foot">
+            <a href="#toc" class="back-toc">↑ 返回歌单目录</a>
+          </div>
+        </article>
+      
+        <article class="song-card" id="song-11" data-search="骆驼 是什么在召唤着我提醒我 我懦弱过犹豫过 若我能挣脱那绳索 旁若无人见我来议论我 我是骆驼没见过最美的沙漠 井里的青蛙劝我别相信候鸟胡说 我心里有片沙漠 那里有很多骆驼 不再寂寞会围绕着我陪我说说 我心里有片沙漠 点缀着森林湖泊 雨季一过有我爱吃的小水果 我终于挣脱了绳索从不曾 这么自在过轻松过 我决定找回骆驼的生活 不要再跟着我再骑着我 沿途云朵趁没人看见就降落 提醒着我再往前就从没人出去过 转眼就看见沙漠 那里有没有骆驼 在期待我它是否在哪偷偷看我 明明就来到沙漠 为何看不到骆驼 是不是说我来的不是时候 原来这就是沙漠 本来就没有骆驼 负责地说那什么是我什么是我 全世界都是沙漠 人心里住着骆驼 你就当做 我根本没有来过 来过 都怪我亲手杀了骆驼">
+          <div class="song-meta">
+            <span class="kicker-sm">Part 02 · NO.11</span>
+            <span class="mono-sm">/P21-22</span>
+          </div>
+          <h2 class="song-title">
+            骆驼
+            
+          </h2>
+          <div class="song-credits">薛之谦 JOKER XUE · 词：甘世佳 · 曲：郭顶</div>
+          <div class="lyrics-body">
+            <p>是什么在召唤着我提醒我</p><p>我懦弱过犹豫过</p><p>若我能挣脱那绳索</p><p>旁若无人见我来议论我</p><p>我是骆驼没见过最美的沙漠</p><p>井里的青蛙劝我别相信候鸟胡说</p><p>我心里有片沙漠</p><p>那里有很多骆驼</p><p>不再寂寞会围绕着我陪我说说</p><p>我心里有片沙漠</p><p>点缀着森林湖泊</p><p>雨季一过有我爱吃的小水果</p><p>我终于挣脱了绳索从不曾</p><p>这么自在过轻松过</p><p>我决定找回骆驼的生活</p><p>不要再跟着我再骑着我</p><p>沿途云朵趁没人看见就降落</p><p>提醒着我再往前就从没人出去过</p><p>转眼就看见沙漠</p><p>那里有没有骆驼</p><p>在期待我它是否在哪偷偷看我</p><p>明明就来到沙漠</p><p>为何看不到骆驼</p><p>是不是说我来的不是时候</p><p>原来这就是沙漠</p><p>本来就没有骆驼</p><p>负责地说那什么是我什么是我</p><p>全世界都是沙漠</p><p>人心里住着骆驼</p><p>你就当做 我根本没有来过 来过</p><p>都怪我亲手杀了骆驼</p>
+          </div>
+          <div class="song-foot">
+            <a href="#toc" class="back-toc">↑ 返回歌单目录</a>
+          </div>
+        </article>
+      
+        <article class="song-card" id="song-12" data-search="哑巴 我们都迁就嘴巴 我们都憋着真话 我们都让爱先发芽 我们会接受惩罚 有一个变成哑巴 越退让越不会表达 所有的安静都是人造的冷清 所有的杂音在安慰后平静 我不需要证明 我不需要声音 我就像一个哑巴一样 你翻译不了我的声响 怕腻烦过量 我举止要限量 你可以当我哑巴一样 你不会看见我的抵抗 请别怕我受伤 我自己会圆场 我们会接受惩罚 有一个变成哑巴 越退让越不会表达 所有的安静都是人造的冷清 所有的杂音在安慰后平静 我不需要证明 我不需要声音 我就像一个哑巴一样 你翻译不了我的声响 怕腻烦过量 我举止要限量 你可以当我哑巴一样 你不会看见我的抵抗 请别怕我受伤 我自己会圆场 我就像一个哑巴一样 反正我也不擅长抵抗">
+          <div class="song-meta">
+            <span class="kicker-sm">Part 02 · NO.12</span>
+            <span class="mono-sm">/P23-24</span>
+          </div>
+          <h2 class="song-title">
+            哑巴
+            
+          </h2>
+          <div class="song-credits">薛之谦 JOKER XUE</div>
+          <div class="lyrics-body">
+            <p>我们都迁就嘴巴</p><p>我们都憋着真话</p><p>我们都让爱先发芽</p><p>我们会接受惩罚</p><p>有一个变成哑巴</p><p>越退让越不会表达</p><p>所有的安静都是人造的冷清</p><p>所有的杂音在安慰后平静</p><p>我不需要证明</p><p>我不需要声音</p><p>我就像一个哑巴一样</p><p>你翻译不了我的声响</p><p>怕腻烦过量</p><p>我举止要限量</p><p>你可以当我哑巴一样</p><p>你不会看见我的抵抗</p><p>请别怕我受伤 我自己会圆场</p><p>我们会接受惩罚</p><p>有一个变成哑巴</p><p>越退让越不会表达</p><p>所有的安静都是人造的冷清</p><p>所有的杂音在安慰后平静</p><p>我不需要证明</p><p>我不需要声音</p><p>我就像一个哑巴一样</p><p>你翻译不了我的声响</p><p>怕腻烦过量</p><p>我举止要限量</p><p>你可以当我哑巴一样</p><p>你不会看见我的抵抗</p><p>请别怕我受伤 我自己会圆场</p><p>我就像一个哑巴一样</p><p>反正我也不擅长抵抗</p>
+          </div>
+          <div class="song-foot">
+            <a href="#toc" class="back-toc">↑ 返回歌单目录</a>
+          </div>
+        </article>
+      
+        <article class="song-card" id="song-13" data-search="湖泊 我卷入了乱 流 水快要淹没 头 孩子问妈妈 那人能不能获救 “快走 别看了 快走” 有人旁观袖 手 有人开摄像 头 热闹着起哄 指责我的不成熟 “哎哟 活该嘛 哎哟” 让我睡着在 湖泊 湖泊 湖泊 湖泊 把身体交给 湖泊 湖泊 湖泊 湖泊 放任那浑浊 抚摸 抚摸我 既无能挣脱 那只能沉默 让我睡着在 湖泊 湖泊 湖泊 湖泊 把身体交给 湖泊 湖泊 湖泊 湖泊 放任那浑浊 抚摸 抚摸我 既无能挣脱 那只能沉默 生于（生于湖泊里 死于湖泊里） 死于（善于湖泊里 恶于湖泊里） 善于（生于湖泊里 死于湖泊里） 恶于（善于湖泊里 恶于湖泊里） 生于（生于湖泊里 死于湖泊里） 死于（善于湖泊里 恶于湖泊里） 善于（生于湖泊里 死于湖泊里） 恶于（善于湖泊里 恶于湖泊里） 湖泊">
+          <div class="song-meta">
+            <span class="kicker-sm">Part 02 · NO.13</span>
+            <span class="mono-sm">/P25-26</span>
+          </div>
+          <h2 class="song-title">
+            湖泊
+            
+          </h2>
+          <div class="song-credits">薛之谦 JOKER XUE · 词：张荣昊 · 曲：张荣昊</div>
+          <div class="lyrics-body">
+            <p>我卷入了乱 流</p><p>水快要淹没 头</p><p>孩子问妈妈</p><p>那人能不能获救</p><p>“快走 别看了 快走”</p><p>有人旁观袖 手</p><p>有人开摄像 头</p><p>热闹着起哄</p><p>指责我的不成熟</p><p>“哎哟 活该嘛 哎哟”</p><p>让我睡着在 湖泊 湖泊 湖泊 湖泊</p><p>把身体交给 湖泊 湖泊 湖泊 湖泊</p><p>放任那浑浊 抚摸 抚摸我</p><p>既无能挣脱 那只能沉默</p><p>让我睡着在 湖泊 湖泊 湖泊 湖泊</p><p>把身体交给 湖泊 湖泊 湖泊 湖泊</p><p>放任那浑浊 抚摸 抚摸我</p><p>既无能挣脱 那只能沉默</p><p>生于（生于湖泊里 死于湖泊里）</p><p>死于（善于湖泊里 恶于湖泊里）</p><p>善于（生于湖泊里 死于湖泊里）</p><p>恶于（善于湖泊里 恶于湖泊里）</p><p>生于（生于湖泊里 死于湖泊里）</p><p>死于（善于湖泊里 恶于湖泊里）</p><p>善于（生于湖泊里 死于湖泊里）</p><p>恶于（善于湖泊里 恶于湖泊里）</p><p>湖泊</p>
+          </div>
+          <div class="song-foot">
+            <a href="#toc" class="back-toc">↑ 返回歌单目录</a>
+          </div>
+        </article>
+      
+        <article class="song-card" id="song-14" data-search="肆无忌惮 角色精湛 主题略荒诞 理由太短 是让人不安 疑信参半 却无比期盼 你的惯犯 圆满 别让纠缠 显得 孤单 你肆无忌惮 你急着闹翻 用词刁钻 要观后感 爱本是两端 要倾斜不难 要摧毁简单 我顺其自然 我表现勇敢 补缺填满 随意调侃 爱会变习惯 维护者喜欢 自愈的快感 理由丰满 角色越骨感 染上情感 退让都不谈 承载过半 还奋力纠缠 你的预判 圆满 我尽量延缓 胡闹狂欢 你肆无忌惮 你急着闹翻 用词刁钻 要观后感 爱本是两端 要倾斜不难 要摧毁简单 我违背自然 我表演勇敢 宁缺勿滥 严加看管 无用的手段 维护者习惯 让自己难堪 最后的离散 请用词温暖">
+          <div class="song-meta">
+            <span class="kicker-sm">Part 02 · NO.14</span>
+            <span class="mono-sm">/P27-28</span>
+          </div>
+          <h2 class="song-title">
+            肆无忌惮
+            
+          </h2>
+          <div class="song-credits">薛之谦 JOKER XUE · 词：薛之谦 · 曲：张洢豪</div>
+          <div class="lyrics-body">
+            <p>角色精湛 主题略荒诞</p><p>理由太短 是让人不安</p><p>疑信参半 却无比期盼</p><p>你的惯犯 圆满</p><p>别让纠缠 显得 孤单</p><p>你肆无忌惮 你急着闹翻</p><p>用词刁钻 要观后感</p><p>爱本是两端</p><p>要倾斜不难 要摧毁简单</p><p>我顺其自然 我表现勇敢</p><p>补缺填满 随意调侃</p><p>爱会变习惯</p><p>维护者喜欢 自愈的快感</p><p>理由丰满 角色越骨感</p><p>染上情感 退让都不谈</p><p>承载过半 还奋力纠缠</p><p>你的预判 圆满</p><p>我尽量延缓 胡闹狂欢</p><p>你肆无忌惮 你急着闹翻</p><p>用词刁钻 要观后感</p><p>爱本是两端</p><p>要倾斜不难 要摧毁简单</p><p>我违背自然 我表演勇敢</p><p>宁缺勿滥 严加看管</p><p>无用的手段</p><p>维护者习惯 让自己难堪</p><p>最后的离散 请用词温暖</p>
+          </div>
+          <div class="song-foot">
+            <a href="#toc" class="back-toc">↑ 返回歌单目录</a>
+          </div>
+        </article>
+      
+        <article class="song-card" id="song-15" data-search="迟迟 熙熙攘攘 天越亮越紧张 还没到场 似你平时一样 人来人往 我等你逆着光 出嫁衣裳 配你爱的淡妆 我百计千方 怕美梦不长 笑我请 当场 都沸沸扬扬 你一定在彩云上 耳朵先撒了谎 是你靠近的声响 来探我梳妆的模样 我着白纱登场 和你希望的一样 我走的很慢 像你在对面一样 关于我俩 连分开都很长 旧友到场 带遗憾的探望 我百计千方 不受你影响 笑我请 到场 别惹我独往 再陪你东飘西荡 耳朵先撒了谎 是你靠近的声响 来探我梳妆的模样 我着白纱登场 和你希望的一样 我走的很慢 像你在对面一样 我怎么都是余光 你是否背靠着墙 你别为我疯狂 我知道你不擅长 耳朵先撒了谎 是你寻我的声响 我可以再爱你一趟 你迟迟没到场 我最擅长的失望 我走的很慢 和离开你时一样">
+          <div class="song-meta">
+            <span class="kicker-sm">Part 02 · NO.15</span>
+            <span class="mono-sm">/P29-30</span>
+          </div>
+          <h2 class="song-title">
+            迟迟
+            
+          </h2>
+          <div class="song-credits">薛之谦 JOKER XUE · 词：子望 · 曲：薛之谦/周以力</div>
+          <div class="lyrics-body">
+            <p>熙熙攘攘 天越亮越紧张</p><p>还没到场 似你平时一样</p><p>人来人往 我等你逆着光</p><p>出嫁衣裳 配你爱的淡妆</p><p>我百计千方 怕美梦不长</p><p>笑我请 当场</p><p>都沸沸扬扬 你一定在彩云上</p><p>耳朵先撒了谎 是你靠近的声响</p><p>来探我梳妆的模样 我着白纱登场</p><p>和你希望的一样 我走的很慢</p><p>像你在对面一样</p><p>关于我俩 连分开都很长</p><p>旧友到场 带遗憾的探望</p><p>我百计千方 不受你影响</p><p>笑我请 到场</p><p>别惹我独往 再陪你东飘西荡</p><p>耳朵先撒了谎 是你靠近的声响</p><p>来探我梳妆的模样 我着白纱登场</p><p>和你希望的一样 我走的很慢</p><p>像你在对面一样</p><p>我怎么都是余光 你是否背靠着墙</p><p>你别为我疯狂 我知道你不擅长</p><p>耳朵先撒了谎 是你寻我的声响</p><p>我可以再爱你一趟 你迟迟没到场</p><p>我最擅长的失望</p><p>我走的很慢 和离开你时一样</p>
+          </div>
+          <div class="song-foot">
+            <a href="#toc" class="back-toc">↑ 返回歌单目录</a>
+          </div>
+        </article>
+      
+        <article class="song-card" id="song-16" data-search="顽疾 我像是得了一场病 可忍着疼还说不清 重复着癫狂和冷静 我也想找些人聆听 四周越热闹越孤零零 有点像换了便装故意在接近 周遭怎么都软包裹 关不严的门缝能探视我 随餐的药越攒越多 没确诊也没人问我 在哼什么 你怎么像患者的固有资产 随着时间推移累积了感叹 用上效率极高的手段 其他的可以都不管 病历上肆意拉扯来回写满 摊开它给你欣赏下我的不堪 可是要治好顽疾 有多难 莫名又期待谁来 了断 窗外放褪色的烟火 越入耳的声音越刺痛我 耐药后又会有轮廓 你是不是我挽留过 的那一个 你怎么像患者的固有资产 催着往事追忆任病情延展 我用上不眠不休的手段 抵抗梦里你的温暖 病历上肆意拉扯来回写满 试遍所有方案怎么还有隐患 要治好顽疾 别回头看 这是我最后心软 你怎能对患者剥夺掉五感 只留下些念想 又不可逆转 我用过偏执极端的手段 像生死不惧的浑蛋 病历上肆意拉扯来回写满 揪不出左心房被嵌入的子弹 其实所有的顽疾 都有隐瞒 是我自愿想一直 与你有关 就让我余生一人 享受余欢">
+          <div class="song-meta">
+            <span class="kicker-sm">Part 02 · NO.16</span>
+            <span class="mono-sm">/P31-32</span>
+          </div>
+          <h2 class="song-title">
+            顽疾
+            
+          </h2>
+          <div class="song-credits">薛之谦 JOKER XUE · 词：薛之谦/茶茶 · 曲：茶茶</div>
+          <div class="lyrics-body">
+            <p>我像是得了一场病</p><p>可忍着疼还说不清</p><p>重复着癫狂和冷静</p><p>我也想找些人聆听</p><p>四周越热闹越孤零零</p><p>有点像换了便装故意在接近</p><p>周遭怎么都软包裹</p><p>关不严的门缝能探视我</p><p>随餐的药越攒越多</p><p>没确诊也没人问我 在哼什么</p><p>你怎么像患者的固有资产</p><p>随着时间推移累积了感叹</p><p>用上效率极高的手段</p><p>其他的可以都不管</p><p>病历上肆意拉扯来回写满</p><p>摊开它给你欣赏下我的不堪</p><p>可是要治好顽疾 有多难</p><p>莫名又期待谁来 了断</p><p>窗外放褪色的烟火</p><p>越入耳的声音越刺痛我</p><p>耐药后又会有轮廓</p><p>你是不是我挽留过 的那一个</p><p>你怎么像患者的固有资产</p><p>催着往事追忆任病情延展</p><p>我用上不眠不休的手段</p><p>抵抗梦里你的温暖</p><p>病历上肆意拉扯来回写满</p><p>试遍所有方案怎么还有隐患</p><p>要治好顽疾 别回头看</p><p>这是我最后心软</p><p>你怎能对患者剥夺掉五感</p><p>只留下些念想 又不可逆转</p><p>我用过偏执极端的手段</p><p>像生死不惧的浑蛋</p><p>病历上肆意拉扯来回写满</p><p>揪不出左心房被嵌入的子弹</p><p>其实所有的顽疾 都有隐瞒</p><p>是我自愿想一直 与你有关</p><p>就让我余生一人 享受余欢</p>
+          </div>
+          <div class="song-foot">
+            <a href="#toc" class="back-toc">↑ 返回歌单目录</a>
+          </div>
+        </article>
+      
+        <article class="song-card" id="song-17" data-search="认真的雪 雪下得那么深 下得那么认真 倒映出我躺在雪中的伤痕 夜深人静 那是爱情 偷偷的控制着我的心 提醒我 爱你要随时待命 音乐安静 还是爱情啊 一步一步吞噬着我的心 爱上你我失去了我自己 爱得那么认真 爱得那么认真 可还是听见了你说不可能 已经十几年没下雪的上海突然飘雪 就在你说了分手的瞬间 雪下得那么深 下得那么认真 倒映出我躺在雪中的伤痕 我并不在乎自己究竟多伤痕累累 可我在乎今后你有谁陪 音乐安静 还是爱情啊 一步一步吞噬着我的心 爱上你我失去了我自己 爱得那么认真 爱得那么认真 可还是听见了你说不可能 已经十几年没下雪的上海突然飘雪 就在你说了分手的瞬间 雪下得那么深 下得那么认真 倒映出我躺在雪中的伤痕 我并不在乎自己究竟多伤痕累累 可我在乎今后你有谁陪 爱得那么深 爱得那么认真 可还是听见了你说不可能 已经十几年没下雪的上海突然飘雪 就在你说了分手的瞬间 雪下得那么深 下得那么认真 倒映出我躺在雪中的伤痕 我并不在乎自己究竟多伤痕累累 可我在乎今后你有谁陪 爱得那么深 比谁都认真 可最后还是只剩我一个人 漫天风雪请别再把我的眼泪擦去 毕竟那是我最爱的女人 毕竟我曾是她深爱的人">
+          <div class="song-meta">
+            <span class="kicker-sm">Part 03 · NO.17</span>
+            <span class="mono-sm">/P33-34</span>
+          </div>
+          <h2 class="song-title">
+            认真的雪
+            <span class="pill">大合唱</span>
+          </h2>
+          <div class="song-credits">薛之谦 JOKER XUE · 词：薛之谦 · 曲：薛之谦</div>
+          <div class="lyrics-body">
+            <p>雪下得那么深 下得那么认真</p><p>倒映出我躺在雪中的伤痕</p><p>夜深人静 那是爱情</p><p>偷偷的控制着我的心</p><p>提醒我 爱你要随时待命</p><p>音乐安静 还是爱情啊</p><p>一步一步吞噬着我的心</p><p>爱上你我失去了我自己</p><p>爱得那么认真 爱得那么认真</p><p>可还是听见了你说不可能</p><p>已经十几年没下雪的上海突然飘雪</p><p>就在你说了分手的瞬间</p><p>雪下得那么深 下得那么认真</p><p>倒映出我躺在雪中的伤痕</p><p>我并不在乎自己究竟多伤痕累累</p><p>可我在乎今后你有谁陪</p><p>音乐安静 还是爱情啊</p><p>一步一步吞噬着我的心</p><p>爱上你我失去了我自己</p><p>爱得那么认真 爱得那么认真</p><p>可还是听见了你说不可能</p><p>已经十几年没下雪的上海突然飘雪</p><p>就在你说了分手的瞬间</p><p>雪下得那么深 下得那么认真</p><p>倒映出我躺在雪中的伤痕</p><p>我并不在乎自己究竟多伤痕累累</p><p>可我在乎今后你有谁陪</p><p>爱得那么深 爱得那么认真</p><p>可还是听见了你说不可能</p><p>已经十几年没下雪的上海突然飘雪</p><p>就在你说了分手的瞬间</p><p>雪下得那么深 下得那么认真</p><p>倒映出我躺在雪中的伤痕</p><p>我并不在乎自己究竟多伤痕累累</p><p>可我在乎今后你有谁陪</p><p>爱得那么深 比谁都认真</p><p>可最后还是只剩我一个人</p><p>漫天风雪请别再把我的眼泪擦去</p><p>毕竟那是我最爱的女人</p><p>毕竟我曾是她深爱的人</p>
+          </div>
+          <div class="song-foot">
+            <a href="#toc" class="back-toc">↑ 返回歌单目录</a>
+          </div>
+        </article>
+      
+        <article class="song-card" id="song-18" data-search="其实 不需要借口 爱淡了就放手 我不想听 你也没说平静的交错 随便找个理由 决定了就别回头 不爱你的人 说什么都没用 分开时难过不能说 谁没谁不能好好过 那天我们走了很久 没有争吵过 分开时难过不要说 如果被你一笑而过 还不如让你选择 想要的生活 分开后我会笑着说 当朋友问你关于我 我都会轻描淡写 仿佛没爱过 其实我根本没人说 其实我没你不能活 其实我给你的爱 比你想的多 分开时难过不能说 谁没谁不能好好过 那天我们走了很久 没有争吵过 分开时难过不要说 如果被你一笑而过 还不如让你选择 想要的生活 wow wow 分开后我会笑着说 当朋友问你关于我 我都会轻描淡写 仿佛没爱过 其实我根本没人说 其实我没你不能活 其实我给你的爱 比你想的多 其实我爱你比你 想的多得多">
+          <div class="song-meta">
+            <span class="kicker-sm">Part 03 · NO.18</span>
+            <span class="mono-sm">/P35-36</span>
+          </div>
+          <h2 class="song-title">
+            其实
+            
+          </h2>
+          <div class="song-credits">薛之谦 JOKER XUE · 词：薛之谦 · 曲：薛之谦</div>
+          <div class="lyrics-body">
+            <p>不需要借口</p><p>爱淡了就放手</p><p>我不想听</p><p>你也没说平静的交错</p><p>随便找个理由</p><p>决定了就别回头</p><p>不爱你的人</p><p>说什么都没用</p><p>分开时难过不能说</p><p>谁没谁不能好好过</p><p>那天我们走了很久</p><p>没有争吵过</p><p>分开时难过不要说</p><p>如果被你一笑而过</p><p>还不如让你选择</p><p>想要的生活</p><p>分开后我会笑着说</p><p>当朋友问你关于我</p><p>我都会轻描淡写</p><p>仿佛没爱过</p><p>其实我根本没人说</p><p>其实我没你不能活</p><p>其实我给你的爱</p><p>比你想的多</p><p>分开时难过不能说</p><p>谁没谁不能好好过</p><p>那天我们走了很久</p><p>没有争吵过</p><p>分开时难过不要说</p><p>如果被你一笑而过</p><p>还不如让你选择</p><p>想要的生活</p><p>wow wow</p><p>分开后我会笑着说</p><p>当朋友问你关于我</p><p>我都会轻描淡写</p><p>仿佛没爱过</p><p>其实我根本没人说</p><p>其实我没你不能活</p><p>其实我给你的爱</p><p>比你想的多</p><p>其实我爱你比你</p><p>想的多得多</p>
+          </div>
+          <div class="song-foot">
+            <a href="#toc" class="back-toc">↑ 返回歌单目录</a>
+          </div>
+        </article>
+      
+        <article class="song-card" id="song-19" data-search="刚刚好 如果有人在灯塔 拨弄她的头发 思念刻在墙和瓦 如果感情会挣扎 没有说的儒雅 把挽回的手放下 镜子里的人说假话 违心的样子你决定了吗 装聋或者作哑 要不我先说话 我们的爱情 到这刚刚好 剩不多也不少 还能忘掉 我应该可以 把自己照顾好 我们的距离 到这刚刚好 不够我们拥抱 就挽回不了 用力爱过的人 不该计较 是否要逼人弃了甲 亮出一条伤疤 不堪的根源在哪 可是感情会挣扎 没有别的办法 它劝你不如退下 如果分手太复杂 流浪的歌手会放下吉他 故事要美必须藏着真话 我们的爱情 到这刚刚好 剩不多也不少 还能忘掉 我应该可以 把自己照顾好 我们的距离 到这刚刚好 不够我们拥抱 就挽回不了 用力爱过的人 不该计较 我们的爱情到这刚刚好 再不争也不吵 不必再煎熬 你可以不用 记得我的好 我们的流浪到这刚刚好 趁我们还没到 天涯海角 我也不是非要去那座城堡 天空有些暗了暗的刚刚好 我难过的样子就没人看到 你别太在意我身上的记号">
+          <div class="song-meta">
+            <span class="kicker-sm">Part 03 · NO.19</span>
+            <span class="mono-sm">/P37-38</span>
+          </div>
+          <h2 class="song-title">
+            刚刚好
+            <span class="pill">大合唱</span>
+          </h2>
+          <div class="song-credits">薛之谦 JOKER XUE · 词：薛之谦 · 曲：薛之谦</div>
+          <div class="lyrics-body">
+            <p>如果有人在灯塔</p><p>拨弄她的头发</p><p>思念刻在墙和瓦</p><p>如果感情会挣扎</p><p>没有说的儒雅</p><p>把挽回的手放下</p><p>镜子里的人说假话</p><p>违心的样子你决定了吗</p><p>装聋或者作哑 要不我先说话</p><p>我们的爱情 到这刚刚好</p><p>剩不多也不少 还能忘掉</p><p>我应该可以 把自己照顾好</p><p>我们的距离 到这刚刚好</p><p>不够我们拥抱 就挽回不了</p><p>用力爱过的人 不该计较</p><p>是否要逼人弃了甲</p><p>亮出一条伤疤</p><p>不堪的根源在哪</p><p>可是感情会挣扎</p><p>没有别的办法</p><p>它劝你不如退下</p><p>如果分手太复杂</p><p>流浪的歌手会放下吉他</p><p>故事要美必须藏着真话</p><p>我们的爱情 到这刚刚好</p><p>剩不多也不少 还能忘掉</p><p>我应该可以 把自己照顾好</p><p>我们的距离 到这刚刚好</p><p>不够我们拥抱 就挽回不了</p><p>用力爱过的人 不该计较</p><p>我们的爱情到这刚刚好</p><p>再不争也不吵 不必再煎熬</p><p>你可以不用 记得我的好</p><p>我们的流浪到这刚刚好</p><p>趁我们还没到 天涯海角</p><p>我也不是非要去那座城堡</p><p>天空有些暗了暗的刚刚好</p><p>我难过的样子就没人看到</p><p>你别太在意我身上的记号</p>
+          </div>
+          <div class="song-foot">
+            <a href="#toc" class="back-toc">↑ 返回歌单目录</a>
+          </div>
+        </article>
+      
+        <article class="song-card" id="song-20" data-search="丑八怪 如果世界漆黑 其实我很美 在爱情里面进退 最多被消费 无关痛痒的是非 又怎么不对 无所谓 如果像你一样 总有人赞美 围绕着我的卑微 也许能消退 其实我并不在意 有很多机会 像巨人一样的无畏 放纵我 心里的鬼 可是我不配 丑八怪 能否别把灯打开 我要的爱 出没在 漆黑一片的舞台 丑八怪 在这暧昧的时代 我的存在 像意外 有人用一滴泪 会红颜祸水 有人丢掉称谓 什么也不会 只要你足够虚伪 就不怕魔鬼 对不对 如果剧本写好 谁比谁高贵 我只能沉默以对 美丽本无罪 当欲望开始贪杯 有更多机会 像尘埃一样的无畏 化成灰 谁认得谁 管他配不配 丑八怪 能否别把灯打开 我要的爱 出没在 漆黑一片的舞台 丑八怪 在这暧昧的时代 我的存在 不意外 丑八怪 其实见多就不怪 放肆去high 用力踩 那不堪一击的洁白 丑八怪 这是我们的时代 我不存在 才意外">
+          <div class="song-meta">
+            <span class="kicker-sm">Part 03 · NO.20</span>
+            <span class="mono-sm">/P39-40</span>
+          </div>
+          <h2 class="song-title">
+            丑八怪
+            <span class="pill">必唱</span>
+          </h2>
+          <div class="song-credits">薛之谦 JOKER XUE · 词：甘世佳 · 曲：李荣浩</div>
+          <div class="lyrics-body">
+            <p>如果世界漆黑 其实我很美</p><p>在爱情里面进退 最多被消费</p><p>无关痛痒的是非</p><p>又怎么不对 无所谓</p><p>如果像你一样 总有人赞美</p><p>围绕着我的卑微 也许能消退</p><p>其实我并不在意 有很多机会</p><p>像巨人一样的无畏</p><p>放纵我 心里的鬼</p><p>可是我不配</p><p>丑八怪 能否别把灯打开</p><p>我要的爱 出没在</p><p>漆黑一片的舞台</p><p>丑八怪 在这暧昧的时代</p><p>我的存在 像意外</p><p>有人用一滴泪 会红颜祸水</p><p>有人丢掉称谓 什么也不会</p><p>只要你足够虚伪 就不怕魔鬼</p><p>对不对</p><p>如果剧本写好 谁比谁高贵</p><p>我只能沉默以对 美丽本无罪</p><p>当欲望开始贪杯 有更多机会</p><p>像尘埃一样的无畏 化成灰</p><p>谁认得谁</p><p>管他配不配</p><p>丑八怪 能否别把灯打开</p><p>我要的爱 出没在</p><p>漆黑一片的舞台</p><p>丑八怪 在这暧昧的时代</p><p>我的存在 不意外</p><p>丑八怪 其实见多就不怪</p><p>放肆去high 用力踩</p><p>那不堪一击的洁白</p><p>丑八怪 这是我们的时代</p><p>我不存在 才意外</p>
+          </div>
+          <div class="song-foot">
+            <a href="#toc" class="back-toc">↑ 返回歌单目录</a>
+          </div>
+        </article>
+      
+        <article class="song-card" id="song-21" data-search="像风一样 我等的模样好不具象 用皮肤感受你的流向 你竟然能做到带走阳光 我一味的跟随过了量 像风一样 你靠近云都下降 你卷起千层海浪我躲也不躲往里闯 你不就像风一样 侵略时沙沙作响 再宣布恢复晴朗 就好像我们两个没爱过一样 曲折的夕阳负责格挡 让委屈的感官无法释放 最近我的伤口没生长 因为我躲在没风的地方 像风一样 你靠近云都下降 你卷起千层海浪我躲也不躲往里闯 你不就像风一样 侵略时沙沙作响 再宣布恢复晴朗 就好像我们两个没爱过一样 你像风一样 触摸时温柔流淌 席卷我所有抵抗不急着要我投降 你不就像风一样 掠夺时沙沙作响 可惜我自投罗网 你也就没什么可骄傲的地方 和风一样 你离开不声不响 我喜欢这种收场 看上去谁也不曾亏欠过对方">
+          <div class="song-meta">
+            <span class="kicker-sm">Part 03 · NO.21</span>
+            <span class="mono-sm">/P41-42</span>
+          </div>
+          <h2 class="song-title">
+            像风一样
+            
+          </h2>
+          <div class="song-credits">薛之谦 JOKER XUE · 词：薛之谦 · 曲：薛之谦</div>
+          <div class="lyrics-body">
+            <p>我等的模样好不具象</p><p>用皮肤感受你的流向</p><p>你竟然能做到带走阳光</p><p>我一味的跟随过了量</p><p>像风一样</p><p>你靠近云都下降</p><p>你卷起千层海浪我躲也不躲往里闯</p><p>你不就像风一样</p><p>侵略时沙沙作响</p><p>再宣布恢复晴朗</p><p>就好像我们两个没爱过一样</p><p>曲折的夕阳负责格挡</p><p>让委屈的感官无法释放</p><p>最近我的伤口没生长</p><p>因为我躲在没风的地方</p><p>像风一样</p><p>你靠近云都下降</p><p>你卷起千层海浪我躲也不躲往里闯</p><p>你不就像风一样</p><p>侵略时沙沙作响</p><p>再宣布恢复晴朗</p><p>就好像我们两个没爱过一样</p><p>你像风一样</p><p>触摸时温柔流淌</p><p>席卷我所有抵抗不急着要我投降</p><p>你不就像风一样</p><p>掠夺时沙沙作响</p><p>可惜我自投罗网</p><p>你也就没什么可骄傲的地方</p><p>和风一样</p><p>你离开不声不响</p><p>我喜欢这种收场</p><p>看上去谁也不曾亏欠过对方</p>
+          </div>
+          <div class="song-foot">
+            <a href="#toc" class="back-toc">↑ 返回歌单目录</a>
+          </div>
+        </article>
+      
+        <article class="song-card" id="song-22" data-search="方圆几里 感觉很诚恳 是好事 不需要发誓 那么幼稚 本以为可以 就这样随你 反正我也无处可去 我怕太负责任的人 因为他随时会牺牲 爱不爱都可以 我怎样都依你 连借口 我都帮你寻 与其在你不要的世界里 不如痛快把你忘记 这道理谁都懂说容易 爱透了还要嘴硬 我宁愿 留在你方圆几里 我的心 要不回就送你 因为我爱你 和你没关系 感觉会压抑的样子 勉强也没什么意思 我不算很自私 也越来越懂事 爱你只是我的事 与其在你不要的世界里 不如痛快把你忘记 这道理谁都懂说容易 爱透了还要嘴硬 我宁愿 留在你方圆几里 至少能感受你的悲喜 在你需要我的时候 就能陪你 我在你 不要的世界里 何苦不找个人来代替 可惜我 谁劝都不听 我宁愿 留在你方圆几里 我的心 要不回就送你 爱不爱都可以 我怎样都依你 因为我爱你 和你没关系 我的爱 扩散在方圆几里 近的能 听见你的呼吸 只要你转身 我就在这里">
+          <div class="song-meta">
+            <span class="kicker-sm">Part 03 · NO.22</span>
+            <span class="mono-sm">/P43-44</span>
+          </div>
+          <h2 class="song-title">
+            方圆几里
+            
+          </h2>
+          <div class="song-credits">薛之谦 JOKER XUE · 词：薛之谦 · 曲：薛之谦</div>
+          <div class="lyrics-body">
+            <p>感觉很诚恳 是好事</p><p>不需要发誓 那么幼稚</p><p>本以为可以 就这样随你</p><p>反正我也无处可去</p><p>我怕太负责任的人</p><p>因为他随时会牺牲</p><p>爱不爱都可以 我怎样都依你</p><p>连借口 我都帮你寻</p><p>与其在你不要的世界里</p><p>不如痛快把你忘记</p><p>这道理谁都懂说容易 爱透了还要嘴硬</p><p>我宁愿 留在你方圆几里</p><p>我的心 要不回就送你</p><p>因为我爱你 和你没关系</p><p>感觉会压抑的样子</p><p>勉强也没什么意思</p><p>我不算很自私 也越来越懂事</p><p>爱你只是我的事</p><p>与其在你不要的世界里</p><p>不如痛快把你忘记</p><p>这道理谁都懂说容易 爱透了还要嘴硬</p><p>我宁愿 留在你方圆几里</p><p>至少能感受你的悲喜</p><p>在你需要我的时候 就能陪你</p><p>我在你 不要的世界里</p><p>何苦不找个人来代替</p><p>可惜我 谁劝都不听</p><p>我宁愿 留在你方圆几里</p><p>我的心 要不回就送你</p><p>爱不爱都可以 我怎样都依你</p><p>因为我爱你 和你没关系</p><p>我的爱 扩散在方圆几里</p><p>近的能 听见你的呼吸</p><p>只要你转身 我就在这里</p>
+          </div>
+          <div class="song-foot">
+            <a href="#toc" class="back-toc">↑ 返回歌单目录</a>
+          </div>
+        </article>
+      
+        <article class="song-card" id="song-23" data-search="最好 最好就这样能把你忘掉 最好能不想还有多困扰 这复杂的情绪向我奔跑 由来已经太少 或者已经无药 最好的都已经送你不要 最好的朋友说我太无聊 最好的方式也只能这样 反正你不要了 都好 说不清他比我适合 适合这种时刻 还是他比我懂得更让你快乐 也许没资格 也只能怀念了 我懂 没有意外了 或许他比较适合 适合这种值得 他说他比我懂得更让你快乐 最好 不要记得我 最好的都已经送你不要 最好的朋友说我太无聊 最好的方式也只能这样 反正你不要了 都好 说不清他比我适合 适合这种时刻 还是他比我懂得更让你快乐 也许没资格 也只能怀念了 我懂 没有意外了 或许他比较适合 适合这种值得 他说他比我懂得更让你快乐 最好 不要记得 最好 不要记得 最好 不要记得我">
+          <div class="song-meta">
+            <span class="kicker-sm">Part 03 · NO.23</span>
+            <span class="mono-sm">/P45-46</span>
+          </div>
+          <h2 class="song-title">
+            最好
+            
+          </h2>
+          <div class="song-credits">薛之谦 JOKER XUE · 词：小寒/廖慧明/郭顶 · 曲：林倛玉/郭顶</div>
+          <div class="lyrics-body">
+            <p>最好就这样能把你忘掉</p><p>最好能不想还有多困扰</p><p>这复杂的情绪向我奔跑</p><p>由来已经太少 或者已经无药</p><p>最好的都已经送你不要</p><p>最好的朋友说我太无聊</p><p>最好的方式也只能这样</p><p>反正你不要了 都好</p><p>说不清他比我适合 适合这种时刻</p><p>还是他比我懂得更让你快乐</p><p>也许没资格 也只能怀念了</p><p>我懂 没有意外了</p><p>或许他比较适合 适合这种值得</p><p>他说他比我懂得更让你快乐</p><p>最好 不要记得我</p><p>最好的都已经送你不要</p><p>最好的朋友说我太无聊</p><p>最好的方式也只能这样</p><p>反正你不要了 都好</p><p>说不清他比我适合 适合这种时刻</p><p>还是他比我懂得更让你快乐</p><p>也许没资格 也只能怀念了</p><p>我懂 没有意外了</p><p>或许他比较适合 适合这种值得</p><p>他说他比我懂得更让你快乐</p><p>最好 不要记得</p><p>最好 不要记得</p><p>最好 不要记得我</p>
+          </div>
+          <div class="song-foot">
+            <a href="#toc" class="back-toc">↑ 返回歌单目录</a>
+          </div>
+        </article>
+      
+        <article class="song-card" id="song-24" data-search="演员 简单点 说话的方式简单点 递进的情绪请省略 你又不是个演员 别设计那些情节 没意见 我只想看看你怎么圆 你难过的太表面 像没天赋的演员 观众一眼能看见 该配合你演出的我演视而不见 在逼一个最爱你的人即兴表演 什么时候我们开始收起了底线 顺应时代的改变看那些拙劣的表演 可你曾经那么爱我干嘛演出细节 我该变成什么样子才能延缓厌倦 原来当爱放下防备后的这些那些 才是考验 没意见 你想怎样我都随便 你演技也有限 又不用说感言 分开就平淡些 该配合你演出的我演视而不见 别逼一个最爱你的人即兴表演 什么时候我们开始没有了底线 顺着别人的谎言被动就不显得可怜 可你曾经那么爱我干嘛演出细节 我该变成什么样子才能配合出演 原来当爱放下防备后的这些那些 都有个期限 其实台下的观众就我一个 其实我也看出你有点不舍 场景也习惯我们来回拉扯 还计较着什么 其实说分不开的也不见得 其实感情最怕的就是拖着 越演到重场戏越哭不出了 是否还值得 该配合你演出的我尽力在表演 像情感节目里的嘉宾任人挑选 如果还能看出我有爱你的那面 请剪掉那些情节让我看上去体面 可你曾经那么爱我干嘛演出细节 不在意的样子是我最后的表演 是因为爱你我才选择表演 这种成全">
+          <div class="song-meta">
+            <span class="kicker-sm">Part 03 · NO.24</span>
+            <span class="mono-sm">/P47-48</span>
+          </div>
+          <h2 class="song-title">
+            演员
+            <span class="pill">大合唱</span>
+          </h2>
+          <div class="song-credits">薛之谦 JOKER XUE · 词：薛之谦 · 曲：薛之谦</div>
+          <div class="lyrics-body">
+            <p>简单点</p><p>说话的方式简单点</p><p>递进的情绪请省略</p><p>你又不是个演员</p><p>别设计那些情节</p><p>没意见</p><p>我只想看看你怎么圆</p><p>你难过的太表面</p><p>像没天赋的演员</p><p>观众一眼能看见</p><p>该配合你演出的我演视而不见</p><p>在逼一个最爱你的人即兴表演</p><p>什么时候我们开始收起了底线</p><p>顺应时代的改变看那些拙劣的表演</p><p>可你曾经那么爱我干嘛演出细节</p><p>我该变成什么样子才能延缓厌倦</p><p>原来当爱放下防备后的这些那些</p><p>才是考验</p><p>没意见</p><p>你想怎样我都随便</p><p>你演技也有限</p><p>又不用说感言</p><p>分开就平淡些</p><p>该配合你演出的我演视而不见</p><p>别逼一个最爱你的人即兴表演</p><p>什么时候我们开始没有了底线</p><p>顺着别人的谎言被动就不显得可怜</p><p>可你曾经那么爱我干嘛演出细节</p><p>我该变成什么样子才能配合出演</p><p>原来当爱放下防备后的这些那些</p><p>都有个期限</p><p>其实台下的观众就我一个</p><p>其实我也看出你有点不舍</p><p>场景也习惯我们来回拉扯</p><p>还计较着什么</p><p>其实说分不开的也不见得</p><p>其实感情最怕的就是拖着</p><p>越演到重场戏越哭不出了</p><p>是否还值得</p><p>该配合你演出的我尽力在表演</p><p>像情感节目里的嘉宾任人挑选</p><p>如果还能看出我有爱你的那面</p><p>请剪掉那些情节让我看上去体面</p><p>可你曾经那么爱我干嘛演出细节</p><p>不在意的样子是我最后的表演</p><p>是因为爱你我才选择表演</p><p>这种成全</p>
+          </div>
+          <div class="song-foot">
+            <a href="#toc" class="back-toc">↑ 返回歌单目录</a>
+          </div>
+        </article>
+      
+        <article class="song-card" id="song-25" data-search="绅士 好久没见了什么角色呢 细心装扮着 白色衬衫的袖扣是你送的 尽量表现着像不在意的 频繁暴露了自欺欺人者 越掩饰越深刻 你说我说听说 忍着言不由衷的段落 我反正决定自己难过 我想摸你的头发 只是简单的试探啊 我想给你个拥抱 像以前一样可以吗 你退半步的动作认真的吗 小小的动作伤害还那么大 我只能扮演个绅士 才能和你说说话 我能送你回家吗 可能外面要下雨啦 我能给你个拥抱 像朋友一样可以吗 我忍不住从背后抱了一下 尺度掌握在不能说想你啊 你就当刚认识的绅士 闹了个笑话吧 尽量表现着善解人意的 频繁暴露了不欲人知的 越掩饰越深刻 想说听说别说 忍着言不由衷的段落 我反正注定留在角落 我想摸你的头发 只是简单的试探啊 我想给你个拥抱 像以前一样可以吗 你退半步的动作认真的吗 小小的动作伤害还那么大 我只能扮演个绅士 才能和你说说话 我能送你回家吗 可能外面要下雨啦 我能给你个拥抱 像朋友一样可以吗 我忍不住从背后抱了一下 尺度掌握在不能说想你啊 你就当刚认识的绅士 闹了个笑话吧 你能给我只左手 牵你到马路那头吗 我会像以前一样 看着来往的车子啊 我们的距离在眉间皱了下 迅速还原成路人的样子啊 越有礼貌我越害怕 绅士要放得下">
+          <div class="song-meta">
+            <span class="kicker-sm">Part 04 · NO.25</span>
+            <span class="mono-sm">/P49-51</span>
+          </div>
+          <h2 class="song-title">
+            绅士
+            
+          </h2>
+          <div class="song-credits">薛之谦 JOKER XUE · 词：薛之谦 · 曲：薛之谦</div>
+          <div class="lyrics-body">
+            <p>好久没见了什么角色呢</p><p>细心装扮着</p><p>白色衬衫的袖扣是你送的</p><p>尽量表现着像不在意的</p><p>频繁暴露了自欺欺人者</p><p>越掩饰越深刻</p><p>你说我说听说</p><p>忍着言不由衷的段落</p><p>我反正决定自己难过</p><p>我想摸你的头发</p><p>只是简单的试探啊</p><p>我想给你个拥抱</p><p>像以前一样可以吗</p><p>你退半步的动作认真的吗</p><p>小小的动作伤害还那么大</p><p>我只能扮演个绅士</p><p>才能和你说说话</p><p>我能送你回家吗</p><p>可能外面要下雨啦</p><p>我能给你个拥抱</p><p>像朋友一样可以吗</p><p>我忍不住从背后抱了一下</p><p>尺度掌握在不能说想你啊</p><p>你就当刚认识的绅士</p><p>闹了个笑话吧</p><p>尽量表现着善解人意的</p><p>频繁暴露了不欲人知的</p><p>越掩饰越深刻</p><p>想说听说别说</p><p>忍着言不由衷的段落</p><p>我反正注定留在角落</p><p>我想摸你的头发</p><p>只是简单的试探啊</p><p>我想给你个拥抱</p><p>像以前一样可以吗</p><p>你退半步的动作认真的吗</p><p>小小的动作伤害还那么大</p><p>我只能扮演个绅士</p><p>才能和你说说话</p><p>我能送你回家吗</p><p>可能外面要下雨啦</p><p>我能给你个拥抱</p><p>像朋友一样可以吗</p><p>我忍不住从背后抱了一下</p><p>尺度掌握在不能说想你啊</p><p>你就当刚认识的绅士</p><p>闹了个笑话吧</p><p>你能给我只左手</p><p>牵你到马路那头吗</p><p>我会像以前一样</p><p>看着来往的车子啊</p><p>我们的距离在眉间皱了下</p><p>迅速还原成路人的样子啊</p><p>越有礼貌我越害怕</p><p>绅士要放得下</p>
+          </div>
+          <div class="song-foot">
+            <a href="#toc" class="back-toc">↑ 返回歌单目录</a>
+          </div>
+        </article>
+      
+        <article class="song-card" id="song-26" data-search="你还要我怎样 你停在了这条我们熟悉的街 把你准备好的台词全念一遍 我还在逞强 说着谎 也没能力遮挡 你去的方向 至少分开的时候我落落大方 我后来都会选择绕过那条街 又多希望在另一条街能遇见 思念在逞强 不肯忘 怪我没能力跟随 你去的方向 若越爱越被动 越要落落大方 你还要我怎样 要怎样 你突然来的短信就够我悲伤 我没能力遗忘 你不用提醒我 哪怕结局就这样 我还能怎样 能怎样 最后还不是落得情人的立场 你从来不会想 我何必这样 我慢慢的回到自己的生活圈 也开始可以接触新的人选 爱你到最后 不痛不痒 留言在计较 谁爱过一场 我剩下一张 没后悔的模样 你还要我怎样 要怎样 你千万不要在我婚礼的现场 我听完你爱的歌 就上了车 爱过你很值得 我不要你怎样 没怎样 我陪你走的路你不能忘 因为那是我 最快乐的时光 后来我的生活还算理想 没为你落到孤单的下场 有一天晚上 梦一场 你白发苍苍 说带我流浪 我还是没犹豫 就随你去天堂 不管能怎样 我能陪你到天亮">
+          <div class="song-meta">
+            <span class="kicker-sm">Part 04 · NO.26</span>
+            <span class="mono-sm">/P52-53</span>
+          </div>
+          <h2 class="song-title">
+            你还要我怎样
+            <span class="pill">大合唱</span>
+          </h2>
+          <div class="song-credits">薛之谦 JOKER XUE · 词：薛之谦 · 曲：薛之谦</div>
+          <div class="lyrics-body">
+            <p>你停在了这条我们熟悉的街</p><p>把你准备好的台词全念一遍</p><p>我还在逞强 说着谎</p><p>也没能力遮挡 你去的方向</p><p>至少分开的时候我落落大方</p><p>我后来都会选择绕过那条街</p><p>又多希望在另一条街能遇见</p><p>思念在逞强 不肯忘</p><p>怪我没能力跟随 你去的方向</p><p>若越爱越被动 越要落落大方</p><p>你还要我怎样 要怎样</p><p>你突然来的短信就够我悲伤</p><p>我没能力遗忘 你不用提醒我</p><p>哪怕结局就这样</p><p>我还能怎样 能怎样</p><p>最后还不是落得情人的立场</p><p>你从来不会想 我何必这样</p><p>我慢慢的回到自己的生活圈</p><p>也开始可以接触新的人选</p><p>爱你到最后 不痛不痒</p><p>留言在计较 谁爱过一场</p><p>我剩下一张 没后悔的模样</p><p>你还要我怎样 要怎样</p><p>你千万不要在我婚礼的现场</p><p>我听完你爱的歌 就上了车</p><p>爱过你很值得</p><p>我不要你怎样 没怎样</p><p>我陪你走的路你不能忘</p><p>因为那是我 最快乐的时光</p><p>后来我的生活还算理想</p><p>没为你落到孤单的下场</p><p>有一天晚上 梦一场</p><p>你白发苍苍 说带我流浪</p><p>我还是没犹豫 就随你去天堂</p><p>不管能怎样 我能陪你到天亮</p>
+          </div>
+          <div class="song-foot">
+            <a href="#toc" class="back-toc">↑ 返回歌单目录</a>
+          </div>
+        </article>
+      
+        <article class="song-card" id="song-27" data-search="那是你离开了北京的生活 试着留盏灯假装陪伴失眠的我 窗口就有等待的效果 已经习惯摆放好两人份的餐桌 这样看上去就不寂寞 那是你离开了北京的生活 街上的人偶尔会模仿你小动作 轻而易举就能将我击破 那些承诺提起人是你 还是我 那是你离开了北京的生活 我以为我爱了 就会留下些什么 纪念那些曲折 我们快乐的 争吵的 不舍的 分分合合 我还是撑着 不说 我应该平静的 面对你离开了北京的生活 是否有人在对街窥探我的生活 督促我别过的不快乐 一晃而过看不清的是你 还是我 那是你离开了北京的生活 我以为我疯了 你在提醒我什么 别再故意招惹 那些爱过的 美好的 快乐的 不是施舍 我还是撑着 不说 我可以平静的 接受你离开了北京的生活 我以为是规则 失去最爱的一个 才能记忆深刻 那些 幼稚的 轻狂的 勇敢的 从此收着 我还在羡慕什么 街上哭的那个 你却无比希望他抱住另一个 那是你离开了北京的生活">
+          <div class="song-meta">
+            <span class="kicker-sm">Part 04 · NO.27</span>
+            <span class="mono-sm">/P54-55</span>
+          </div>
+          <h2 class="song-title">
+            那是你离开了北京的生活
+            
+          </h2>
+          <div class="song-credits">薛之谦 JOKER XUE · 词：薛之谦 · 曲：方毅</div>
+          <div class="lyrics-body">
+            <p>试着留盏灯假装陪伴失眠的我</p><p>窗口就有等待的效果</p><p>已经习惯摆放好两人份的餐桌</p><p>这样看上去就不寂寞</p><p>那是你离开了北京的生活</p><p>街上的人偶尔会模仿你小动作</p><p>轻而易举就能将我击破</p><p>那些承诺提起人是你 还是我</p><p>那是你离开了北京的生活</p><p>我以为我爱了 就会留下些什么</p><p>纪念那些曲折</p><p>我们快乐的 争吵的 不舍的 分分合合</p><p>我还是撑着 不说 我应该平静的</p><p>面对你离开了北京的生活</p><p>是否有人在对街窥探我的生活</p><p>督促我别过的不快乐</p><p>一晃而过看不清的是你 还是我</p><p>那是你离开了北京的生活</p><p>我以为我疯了 你在提醒我什么</p><p>别再故意招惹</p><p>那些爱过的 美好的 快乐的 不是施舍</p><p>我还是撑着 不说 我可以平静的</p><p>接受你离开了北京的生活</p><p>我以为是规则 失去最爱的一个</p><p>才能记忆深刻</p><p>那些 幼稚的 轻狂的 勇敢的 从此收着</p><p>我还在羡慕什么 街上哭的那个</p><p>你却无比希望他抱住另一个</p><p>那是你离开了北京的生活</p>
+          </div>
+          <div class="song-foot">
+            <a href="#toc" class="back-toc">↑ 返回歌单目录</a>
+          </div>
+        </article>
+      
+        <article class="song-card" id="song-28" data-search="违背的青春 我该规矩的 跳入每格 我好像还记得 愿望是什么 挡住的 自行车 一个色 我在叛逆的 坚持什么 用我仅剩的 硬币做选择 反正我 也没去处要叵测 原谅我可好 我傲慢的青春 在触摸里奔跑 在黑夜里舞蹈 你们嘲笑的船会停靠 原谅我可好 我失陪的青春 最遗憾的是你 用最后的距离 目送我 躁动的远离 满是歉意 我在尝试着 放弃哪格 可是幼稚的 愿望多难得 以前的 自行车 五颜六色 我该经历的 皮毛有了 我可以复杂的 介绍我了 电视里 我的英雄 过期了 原谅我可好 我傲慢的青春 在触摸里奔跑 在黑夜里舞蹈 你们嘲笑的船会停靠 原谅我可好 我失陪的青春 最遗憾的是你 用婉转的距离 守着我 不安的远离 再无归期 嘲笑我可好 我幼稚的青春 用木剑来争吵 为尊严而摔倒 不能让的 咬着牙也不放掉 原谅我可好 我违背的青春 在拥挤的人潮 我妥协了多少 一直到让我什么也不曾 得到 原谅我可好 原谅我可好 我逝去的青春">
+          <div class="song-meta">
+            <span class="kicker-sm">Part 04 · NO.28</span>
+            <span class="mono-sm">/P56-57</span>
+          </div>
+          <h2 class="song-title">
+            违背的青春
+            
+          </h2>
+          <div class="song-credits">薛之谦 JOKER XUE · 词：薛之谦 · 曲：薛之谦</div>
+          <div class="lyrics-body">
+            <p>我该规矩的 跳入每格</p><p>我好像还记得 愿望是什么</p><p>挡住的 自行车 一个色</p><p>我在叛逆的 坚持什么</p><p>用我仅剩的 硬币做选择</p><p>反正我 也没去处要叵测</p><p>原谅我可好</p><p>我傲慢的青春</p><p>在触摸里奔跑 在黑夜里舞蹈</p><p>你们嘲笑的船会停靠</p><p>原谅我可好</p><p>我失陪的青春</p><p>最遗憾的是你 用最后的距离</p><p>目送我 躁动的远离</p><p>满是歉意</p><p>我在尝试着 放弃哪格</p><p>可是幼稚的 愿望多难得</p><p>以前的 自行车 五颜六色</p><p>我该经历的 皮毛有了</p><p>我可以复杂的 介绍我了</p><p>电视里 我的英雄 过期了</p><p>原谅我可好</p><p>我傲慢的青春</p><p>在触摸里奔跑 在黑夜里舞蹈</p><p>你们嘲笑的船会停靠</p><p>原谅我可好</p><p>我失陪的青春</p><p>最遗憾的是你 用婉转的距离</p><p>守着我 不安的远离</p><p>再无归期</p><p>嘲笑我可好</p><p>我幼稚的青春</p><p>用木剑来争吵 为尊严而摔倒</p><p>不能让的 咬着牙也不放掉</p><p>原谅我可好</p><p>我违背的青春</p><p>在拥挤的人潮 我妥协了多少</p><p>一直到让我什么也不曾 得到</p><p>原谅我可好</p><p>原谅我可好</p><p>我逝去的青春</p>
+          </div>
+          <div class="song-foot">
+            <a href="#toc" class="back-toc">↑ 返回歌单目录</a>
+          </div>
+        </article>
+      
+        <article class="song-card" id="song-29" data-search="人字拖 好像在淮海路的灯牌也没写着 我们能够再遇见 是毫无防备的忽然了解 那是在入夏以后总晚来的夜 在中介旁边新开的烟酒店 你难掩的疲惫 还笑着跟友人道别 穿人字的拖鞋 我还记得 你离开的夜班车 是蓝色的 造梦的人逃离拥挤的巷弄 我像路人普通 灯牌的背后都是苦涩 我还记得 呼吸传来的阵痛 是刺耳的 快乐被遗忘在花店的角落 你闭眼我就路过 真实的存在又禁止触摸 我还在深秋以后会冒热气的小摊 你曾固执的陪伴 好像能决定时间的快慢 欠了你她们都有的 你总说不稀罕 简单的耳环就算精心打扮 我难掩的疲惫 还要笑着跟往事道别 穿人字的拖鞋 我还记得 你离开的末班车 是无色的 造梦的人困在单行的路口 那少年没了影踪 满街的霓虹还无动于衷 我还记得 被劝解的人最痛 是逆耳的 挣扎就定格在剧场的角落 不谢幕还要解脱 感谢曾青睐残缺的我 这就是鄙人的片面感受">
+          <div class="song-meta">
+            <span class="kicker-sm">Part 04 · NO.29</span>
+            <span class="mono-sm">/P58-59</span>
+          </div>
+          <h2 class="song-title">
+            人字拖
+            
+          </h2>
+          <div class="song-credits">薛之谦 JOKER XUE · 词：方毅/薛之谦 · 曲：方毅</div>
+          <div class="lyrics-body">
+            <p>好像在淮海路的灯牌也没写着</p><p>我们能够再遇见</p><p>是毫无防备的忽然了解</p><p>那是在入夏以后总晚来的夜</p><p>在中介旁边新开的烟酒店</p><p>你难掩的疲惫</p><p>还笑着跟友人道别</p><p>穿人字的拖鞋</p><p>我还记得</p><p>你离开的夜班车 是蓝色的</p><p>造梦的人逃离拥挤的巷弄</p><p>我像路人普通 灯牌的背后都是苦涩</p><p>我还记得</p><p>呼吸传来的阵痛 是刺耳的</p><p>快乐被遗忘在花店的角落</p><p>你闭眼我就路过</p><p>真实的存在又禁止触摸</p><p>我还在深秋以后会冒热气的小摊</p><p>你曾固执的陪伴</p><p>好像能决定时间的快慢</p><p>欠了你她们都有的 你总说不稀罕</p><p>简单的耳环就算精心打扮</p><p>我难掩的疲惫</p><p>还要笑着跟往事道别</p><p>穿人字的拖鞋</p><p>我还记得</p><p>你离开的末班车 是无色的</p><p>造梦的人困在单行的路口</p><p>那少年没了影踪</p><p>满街的霓虹还无动于衷</p><p>我还记得</p><p>被劝解的人最痛 是逆耳的</p><p>挣扎就定格在剧场的角落</p><p>不谢幕还要解脱</p><p>感谢曾青睐残缺的我</p><p>这就是鄙人的片面感受</p>
+          </div>
+          <div class="song-foot">
+            <a href="#toc" class="back-toc">↑ 返回歌单目录</a>
+          </div>
+        </article>
+      
+        <article class="song-card" id="song-30" data-search="暧昧 反正现在的感情 都暧昧 你大可不必为难 找般配 付出过的人排队 谈体会 趁年轻别害怕一个人睡 可能是现在感情 太昂贵 让付出真心的人 好狼狈 还不如听首情歌 的机会 忘了谁 感情像牛奶一杯 越甜越让人生畏 都早有些防备 润色前的原味 所以人们都拿起咖啡 把试探放在两人位 距离感一对 就不必再赤裸相对 反正现在的感情 都暧昧 你大可不必为难 找般配 付出过的人排队 谈体会 弃之可惜 食而无味 可能是现在感情 太珍贵 让付出真心的人 好疲惫 谁不曾用过卑微的词汇 想留住谁 还贪恋着衣衫昂贵 却输给了廉价香水 他先诱你入位 还刻意放低了分贝 可感情越爱越妩媚 像烂掉的苹果一堆 连基因都不对 还在意什么鱼腥味 反正现在的感情 都暧昧 你大可不必为难 找般配 何必给自己沉迷 的机会 不如用误会来结尾 反正现在的我们 算暧昧 我愿意给的感情 请浪费 反正流过的眼泪 难收回 就别再安慰 看你入眠的侧脸 有多美 和你丢下的一切 好匹配 我还以为我能 多狼狈 我自以为">
+          <div class="song-meta">
+            <span class="kicker-sm">Part 04 · NO.30</span>
+            <span class="mono-sm">/P60-61</span>
+          </div>
+          <h2 class="song-title">
+            暧昧
+            
+          </h2>
+          <div class="song-credits">薛之谦 JOKER XUE · 词：薛之谦 · 曲：薛之谦</div>
+          <div class="lyrics-body">
+            <p>反正现在的感情 都暧昧</p><p>你大可不必为难 找般配</p><p>付出过的人排队 谈体会</p><p>趁年轻别害怕一个人睡</p><p>可能是现在感情 太昂贵</p><p>让付出真心的人 好狼狈</p><p>还不如听首情歌 的机会</p><p>忘了谁</p><p>感情像牛奶一杯</p><p>越甜越让人生畏</p><p>都早有些防备</p><p>润色前的原味</p><p>所以人们都拿起咖啡</p><p>把试探放在两人位</p><p>距离感一对</p><p>就不必再赤裸相对</p><p>反正现在的感情 都暧昧</p><p>你大可不必为难 找般配</p><p>付出过的人排队 谈体会</p><p>弃之可惜 食而无味</p><p>可能是现在感情 太珍贵</p><p>让付出真心的人 好疲惫</p><p>谁不曾用过卑微的词汇</p><p>想留住谁</p><p>还贪恋着衣衫昂贵</p><p>却输给了廉价香水</p><p>他先诱你入位</p><p>还刻意放低了分贝</p><p>可感情越爱越妩媚</p><p>像烂掉的苹果一堆</p><p>连基因都不对</p><p>还在意什么鱼腥味</p><p>反正现在的感情 都暧昧</p><p>你大可不必为难 找般配</p><p>何必给自己沉迷 的机会</p><p>不如用误会来结尾</p><p>反正现在的我们 算暧昧</p><p>我愿意给的感情 请浪费</p><p>反正流过的眼泪 难收回</p><p>就别再安慰</p><p>看你入眠的侧脸 有多美</p><p>和你丢下的一切 好匹配</p><p>我还以为我能 多狼狈</p><p>我自以为</p>
+          </div>
+          <div class="song-foot">
+            <a href="#toc" class="back-toc">↑ 返回歌单目录</a>
+          </div>
+        </article>
+      
+    </section>
+
+    <section class="app-card">
+      <h3>把这一晚完整留在「开场前」BeforeShow</h3>
+      <p>专为看演唱会与 Livehouse 做的 iOS 陪伴 App：桌面与锁屏倒计时小组件、当天场馆路线与气温、检票亮票码、整晚「记忆碎片」齿孔胶卷与年度现场年票。</p>
+      <a class="cta-primary" href="https://beforeshow.doublewaterapps.com/" target="_blank" rel="noopener">前往了解「开场前」BeforeShow →</a>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      var sizes = [17, 19, 22, 26];
+      var idx = 1;
+      function applySize() {
+        document.documentElement.style.setProperty("--lyric-size", sizes[idx] + "px");
+        document.documentElement.style.setProperty("--lyric-lh", idx >= 2 ? "1.75" : "1.85");
+      }
+      document.getElementById("fontInc").addEventListener("click", function () {
+        idx = Math.min(sizes.length - 1, idx + 1);
+        applySize();
+      });
+      document.getElementById("fontDec").addEventListener("click", function () {
+        idx = Math.max(0, idx - 1);
+        applySize();
+      });
+      var input = document.getElementById("songSearch");
+      var cards = Array.from(document.querySelectorAll(".song-card"));
+      input.addEventListener("input", function () {
+        var q = input.value.trim().toLowerCase();
+        cards.forEach(function (card) {
+          var hay = card.getAttribute("data-search") || "";
+          card.classList.toggle("hidden", Boolean(q) && !hay.includes(q));
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

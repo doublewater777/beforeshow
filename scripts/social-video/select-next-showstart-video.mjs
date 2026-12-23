@@ -6,15 +6,21 @@
 // and emits ready-to-publish Xiaohongshu + Weibo payloads.
 //
 // Usage:
-//   node scripts/social-video/select-next-showstart-video.mjs [--mode slides|video] [--city 上海] [--activity-id 314087] [--transit-json path] [--dry-run] [--rebuild]
-//   node scripts/social-video/select-next-showstart-video.mjs --mark-posted --activity-id <id> [--note-id <xhsId>] [--weibo-url <url>]
+//   node scripts/social-video/select-next-showstart-video.mjs [--mode slides|video] [--variant auto|year-end-archive|widget-home|memory-film] [--city 上海] [--activity-id 314087] [--transit-json path] [--dry-run] [--rebuild]
+//   node scripts/social-video/select-next-showstart-video.mjs --mark-posted --activity-id <id> [--note-id <xhsId>] [--weibo-url <url>] [--variant <variant>]
+//   node scripts/social-video/select-next-showstart-video.mjs --ab-report
 
 import { existsSync } from "node:fs";
 import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { generateShowStartSlidesCopy, generateShowStartVideoCopy } from "./copy-builder.mjs";
+import {
+  SLIDE_VARIANTS,
+  generateShowStartSlidesCopy,
+  generateShowStartVideoCopy,
+  normalizeSlideVariant,
+} from "./copy-builder.mjs";
 import {
   HOT_CITIES,
   downloadAssetToFile,
@@ -63,6 +69,32 @@ function artistCityKey(show) {
   const mainArtist = normalizeText(show.artists?.[0]?.name || show.title);
   const city = normalizeText(show.city);
   return `${city}:${mainArtist}`;
+}
+
+const YEAR_END_WEIGHTED_CYCLE = ["year-end-archive", "widget-home", "year-end-archive", "memory-film"];
+const BALANCED_CYCLE = ["widget-home", "memory-film", "year-end-archive"];
+
+export function isYearEndRecapSeason(now = new Date()) {
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Shanghai",
+    month: "2-digit",
+    day: "2-digit",
+  }).formatToParts(now);
+  const month = Number(parts.find(p => p.type === "month")?.value || 0);
+  const day = Number(parts.find(p => p.type === "day")?.value || 0);
+  return (month === 12 && day >= 15) || (month === 1 && day <= 15);
+}
+
+export function selectSlideVariant({ requestedVariant = "auto", historyCount = 0, now = new Date() } = {}) {
+  const raw = String(requestedVariant || "auto").trim().toLowerCase();
+  if (raw === "auto" || !raw) {
+    const cycle = isYearEndRecapSeason(now) ? YEAR_END_WEIGHTED_CYCLE : BALANCED_CYCLE;
+    return cycle[Math.abs(Number(historyCount) || 0) % cycle.length];
+  }
+  if (!SLIDE_VARIANTS.includes(raw)) {
+    throw new Error(`Unsupported --variant "${requestedVariant}". Use "auto", ${SLIDE_VARIANTS.map(v => `"${v}"`).join(", ")}.`);
+  }
+  return normalizeSlideVariant(raw);
 }
 
 export function buildCityScanOrder(ledger, forcedCity = null) {
@@ -305,6 +337,7 @@ async function main() {
     }
     const noteId = getOpt("--note-id") || null;
     const weiboUrl = getOpt("--weibo-url") || null;
+    const variantArg = getOpt("--variant") || null;
 
     // Read staging manifest if available so ledger records full show metadata & advances cityCursor.
     let manifest = null;
@@ -323,6 +356,7 @@ async function main() {
         artist: manifest?.show?.artists?.[0]?.name || "",
         artistCityKey: manifest?.show ? artistCityKey(manifest.show) : null,
         date: manifest?.show?.date || "",
+        variant: variantArg || manifest?.variant || null,
         noteId,
         weiboUrl,
         publishedAt: new Date().toISOString(),
@@ -351,6 +385,34 @@ async function main() {
     return;
   }
 
+  if (args.includes("--ab-report")) {
+    const counts = {};
+    for (const item of ledger.history) {
+      const key = item.variant || "legacy";
+      counts[key] = (counts[key] || 0) + 1;
+    }
+    console.log(
+      JSON.stringify(
+        {
+          ok: true,
+          totalPosted: ledger.history.length,
+          variants: counts,
+          recentWithVariant: ledger.history.slice(-10).map(item => ({
+            activityId: item.activityId,
+            city: item.city,
+            title: item.title,
+            variant: item.variant || "legacy",
+            noteId: item.noteId || null,
+            publishedAt: item.publishedAt,
+          })),
+        },
+        null,
+        2
+      )
+    );
+    return;
+  }
+
   if (args.includes("--check-health")) {
     const snapshot = await sampleSystemHealth();
     const verdict = evaluateSystemHealth(snapshot);
@@ -363,6 +425,14 @@ async function main() {
     throw new Error(`Unsupported --mode "${modeRaw}". Use "slides" or "video".`);
   }
   const mode = modeRaw;
+  const abHistoryCount = ledger.history.filter(item => item.variant && SLIDE_VARIANTS.includes(item.variant)).length;
+  const variant =
+    mode === "slides"
+      ? selectSlideVariant({
+          requestedVariant: getOpt("--variant") || "auto",
+          historyCount: abHistoryCount,
+        })
+      : null;
   const transitJsonPath = getOpt("--transit-json");
   const transitInfo = transitJsonPath ? JSON.parse(await fs.readFile(transitJsonPath, "utf8")) : null;
   const forcedCity = getOpt("--city");
@@ -401,6 +471,7 @@ async function main() {
           show,
           albums: itunes.albums,
           transitSummary: transitInfo?.summary || null,
+          variant,
         })
       : generateShowStartVideoCopy({
           show,
@@ -414,6 +485,7 @@ async function main() {
         {
           ok: true,
           mode,
+          variant,
           dryRun: true,
           activityId: show.activityId,
           city: show.city,
@@ -471,11 +543,13 @@ async function main() {
       footprints,
       posterPathOrUrl: downloaded.localShowCoverURL,
       transitInfo,
+      variant,
     });
 
     const result = {
       ok: true,
       mode: "showstart_livehouse_slides",
+      variant,
       activityId: show.activityId,
       cityIndex,
       show,

@@ -16,13 +16,13 @@ Autonomously turns trending upcoming ShowStart (`秀动`) live-music shows acros
    - Skips non-music events (theater, standup, magic, exhibitions, tribute/fan parties) and skips artists without `>= 4` Apple Music / iTunes album covers.
    - Shared dedup ledger: `/Users/yangpan/.local/share/beforeshow-social/showstart-video-ledger.json`.
    - **Strict Format Rule**: Always use **6-page 3:4 `LIVEHOUSE 行前手册` Slides** (`--mode slides`). Do NOT use 15s screen-recording videos unless the user explicitly overrides (`--mode video`) — Dec 2026 XHS telemetry confirmed 6-page guides deliver **5–16× views and real saves/shares** vs 0 saves for 15s videos.
-2. **Primary Format — 6-Page 3:4 `LIVEHOUSE 行前手册` Slides (`npm run social:next-slides`, Default)**:
-   - **P1 封面登机牌**: Blurred poster atmospheric backdrop + crisp concert poster + countdown & venue floating badges + TOC bar.
-   - **P2 场馆定位与到场指南**: Exact date/weekday/start time, venue name/address, ticket status, and 3-step arrival guide (supports `--transit-json <path>` for verified subway/exit directions; never fabricates unverified subway exits).
-   - **P3 核心专辑预习**: Top 3 full-length albums with real iTunes artwork, year/track count, and track pills.
-   - **P4 曲库补全 & `冲天抛洒`**: 4 singles/extra releases + native-style BeforeShow `冲天抛洒` iPhone mockup with all real album covers.
-   - **P5 入场防踩坑清单**: 5 practical Livehouse reminders (arrival buffer, ID/tickets, layering, bag/drinks, post-show exit).
-   - **P6 倒计时 & 年度足迹海报墙**: Dual BeforeShow iPhone mockups (`当前现场` countdown + `足迹 · 全部现场` poster wall) + song-request engagement prompt.
+2. **Primary Format — 6-Page 3:4 `LIVEHOUSE 行前手册` Slides (`npm run social:next-slides`, Default, 70/30 A/B/C Test)**:
+   - **Shared 70% Organic Guide Backbone (P1, P2, P3, P5)**: P1 cover boarding pass (blurred poster + countdown/venue badges, zero hard-sell banners), P2 venue & arrival guide, P3 top 3 core albums with real iTunes artwork/tracks, P5 5-point Livehouse entry checklist — preserves ShowStart organic search traffic & save rate.
+   - **30% Single-Variable Conversion Showcase (P4 + P6, `--variant auto|year-end-archive|widget-home|memory-film`)**:
+     - `year-end-archive` (**50% weight during Dec 15 – Jan 15**): P4 Footprints Archive Rooms (剧场跑马灯、艺人星空、场馆霓虹招牌、城市巡演地图、回忆册) + P6 `BEFORESHOW · THE YEAR` dark film poster & warm archival `现场年票` dual year-end summary.
+     - `widget-home` (**25% weight in year-end season, 33% off-season**): P4 Desktop/Lockscreen countdown & listening widgets + Home dark Apple Map route card + show-hours weather + ticket brightness + Dynamic Island; P6 Current Show + `帮我挑一张` (`冲天抛洒`).
+     - `memory-film` (**25% weight in year-end season, 33% off-season**): P4 3-phase sprocket film `记忆碎片` (`开场前 / 现场 / 散场后`) + dispersal lights-out ceremony & digital record unlock; P6 Current Show + Footprints poster wall.
+   - Ledger records `variant` automatically on `--mark-posted`; inspect distribution anytime with `node scripts/social-video/select-next-showstart-video.mjs --ab-report`.
    - Renders via headless Chrome (`playwright-core`) in ~5s with minimal CPU; never blocked by iOS Simulator load spikes.
 3. **Optional Format — Three-Scene Native App Video (`npm run social:next-video` / `--mode video`)**:
    - **Scene 1 (`冲天抛洒`) → Scene 2 (`当前现场`) → Scene 3 (`足迹 · 全部现场`)** with real iTunes 30s BGM + system-health & FPS smoothness gate. If `SYSTEM_OVERLOADED` or `VIDEO_STUTTER_DETECTED` occurs, fall back to `npm run social:next-slides` rather than publishing choppy video.

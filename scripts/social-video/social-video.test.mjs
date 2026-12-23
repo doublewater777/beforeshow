@@ -23,7 +23,14 @@ import {
   computeLeadDays,
   rankCandidatesByHeat,
   rankCandidatesForGrowth,
+  selectSlideVariant,
 } from "./select-next-showstart-video.mjs";
+import {
+  cleanLrcToLyrics,
+  estimateVisualLineCount,
+  formatPageSpan,
+  paginateSongLines,
+} from "./lyrics-book-builder.mjs";
 import {
   evaluateSystemHealth,
   parseMemoryFreePercent,
@@ -219,8 +226,8 @@ test("generateShowStartSlidesCopy produces <= 20 unit audience title, link-free 
   assert.equal(xhsTitleUnits(copy.title), copy.titleUnits);
   assert.doesNotMatch(copy.xhsBody, /https?:\/\//i);
   assert.doesNotMatch(copy.xhsBody, /App Store/i);
-  assert.match(copy.xhsBody, /只剩 3 天/);
-  assert.match(copy.xhsBody, /冲天抛洒/);
+  assert.equal(copy.xhsBody.includes("3 天") || copy.xhsBody.includes("只剩 3 天"), true);
+  assert.match(copy.xhsBody, /开场前/);
   assert.match(copy.pinnedComment, /App Store.*开场前/);
   assert.match(copy.weiboText, /https:\/\/beforeshow\.doublewaterapps\.com/);
 });
@@ -263,4 +270,96 @@ test("slides-renderer buckets studio albums vs singles, computes CN countdown, a
   assert.equal(data.countdownNum, "03");
   assert.equal(data.weekday, "周五");
   assert.equal(data.transit.steps.length, 3);
+  assert.equal(data.variant, "year-end-archive");
+});
+
+test("A/B/C variants weight year-end-archive 50% in late Dec, balance off-season, and respect XHS & glossary constraints", () => {
+  const lateDec = new Date("2026-12-21T10:00:00Z");
+  assert.deepEqual(
+    [0, 1, 2, 3].map(historyCount => selectSlideVariant({ requestedVariant: "auto", historyCount, now: lateDec })),
+    ["year-end-archive", "widget-home", "year-end-archive", "memory-film"]
+  );
+
+  const spring = new Date("2026-04-10T10:00:00Z");
+  assert.deepEqual(
+    [0, 1, 2].map(historyCount => selectSlideVariant({ requestedVariant: "auto", historyCount, now: spring })),
+    ["widget-home", "memory-film", "year-end-archive"]
+  );
+
+  assert.equal(selectSlideVariant({ requestedVariant: "memory-film", historyCount: 0, now: lateDec }), "memory-film");
+  assert.throws(() => selectSlideVariant({ requestedVariant: "unknown" }), /Unsupported --variant/);
+
+  const show = {
+    activityId: "315928",
+    title: "XMASwu吴骜《Chapter.2: WU》2026巡演 深圳站",
+    city: "深圳",
+    date: "2026-12-26",
+    startTime: "20:00",
+    venueName: "ON AIR音乐现场",
+    artists: [{ name: "XMASwu (吴骜)" }],
+  };
+  const albums = [
+    { title: "剧本之外", trackCount: 6, trackTitles: ["Whiskey + Shisha"] },
+    { title: "黑洞太阳", trackCount: 1, trackTitles: ["黑洞太阳"] },
+  ];
+
+  for (const variant of ["year-end-archive", "widget-home", "memory-film"]) {
+    const copy = generateShowStartSlidesCopy({
+      show,
+      albums,
+      variant,
+      now: lateDec,
+    });
+    assert.equal(copy.variant, variant);
+    assert.ok(copy.titleUnits <= 20, `${variant} title exceeded 20 units: ${copy.title} (${copy.titleUnits})`);
+    assert.doesNotMatch(copy.xhsBody, /https?:\/\//i);
+    assert.doesNotMatch(copy.xhsBody, /App Store/i);
+    assert.doesNotMatch(copy.xhsBody, /粘贴识别|免费下载|3秒导入/);
+    assert.match(copy.xhsBody, /开场前/);
+    assert.match(copy.pinnedComment, /App Store.*开场前/);
+    assert.match(copy.weiboText, /https:\/\/beforeshow\.doublewaterapps\.com/);
+  }
+});
+
+test("lyrics-book-builder strips Chinese/English studio credits while preserving lyricist, composer, dialogue, and pagination", () => {
+  const sampleLrc = [
+    "[ti:光亮]",
+    "[ar:周深]",
+    "[00:00.00]光亮 - 周深",
+    "[00:00.10]词：苏轼（北宋）/苟璘",
+    "[00:00.20]曲：钱雷",
+    "[00:00.30]弦乐编写：胡静成",
+    "[00:00.40]器乐录音工程师/ Instruments Recording Engineer：刘芒",
+    "[00:00.50]主题歌音乐专辑工作团队：",
+    "[00:00.60]（歌曲旋律均为原创，盗版必究）",
+    "[00:12.00]海上 一阵风吹起",
+    "[00:16.00]白云涌向陆地",
+    "[00:20.00]戏曲念白：",
+    "[00:24.00]莫听穿林打叶声",
+    "[03:50.00]特别鸣谢：周深工作室",
+    "[03:55.00]OP：腾讯音乐",
+  ].join("\n");
+
+  const parsed = cleanLrcToLyrics(sampleLrc, "光亮", "周深");
+  assert.equal(parsed.lyricist, "苏轼（北宋）/苟璘");
+  assert.equal(parsed.composer, "钱雷");
+  assert.deepEqual(parsed.lines, [
+    "海上 一阵风吹起",
+    "白云涌向陆地",
+    "戏曲念白：",
+    "莫听穿林打叶声",
+  ]);
+
+  assert.equal(formatPageSpan(81, 81), "/P81");
+  assert.equal(formatPageSpan(3, 5), "/P3-5");
+  assert.equal(estimateVisualLineCount("海浪无声将夜幕深深淹没"), 1);
+  assert.equal(estimateVisualLineCount("一二三四五六七八九十一二三四五六七八九十一二三四五六七八九十"), 2);
+
+  const short24 = Array.from({ length: 24 }, (_, i) => `第${i + 1}句歌词`);
+  assert.equal(paginateSongLines(short24, 24).length, 1);
+
+  const long40 = Array.from({ length: 40 }, (_, i) => `第${i + 1}句歌词`);
+  const chunks = paginateSongLines(long40, 24);
+  assert.equal(chunks.length, 2);
+  assert.equal(chunks[0].length + chunks[1].length, 40);
 });
